@@ -128,6 +128,10 @@ for (const p of rasters) {
   // Chrome: real pages, no stale placeholders for them.
   for (const stale of ['not-in-prototype.html#careers', 'not-in-prototype.html#contact', 'not-in-prototype.html#community']) if (chrome.includes(stale)) fail(`Chrome still links ${stale}`);
   if (!chrome.includes('href="search.html"') || /search-btn[^>]*aria-disabled/.test(chrome)) fail('Header search must open search.html');
+  // Sitemap lists the new pages; old placeholder links forward to them.
+  const sitemap = await read('sitemap.xml');
+  for (const pg of ['contact', 'careers', 'community']) if (!sitemap.includes(`<loc>https://sercle.com/${pg}</loc>`)) fail(`Sitemap missing /${pg}`);
+  for (const pg of ['community', 'careers', 'contact']) if (!new RegExp(`${pg}: '${pg}\\.html'`).test(na)) fail(`Old placeholder link #${pg} must forward to ${pg}.html`);
   // Watch video: OFF until an approved asset exists; when ON, files, captions, poster and CSP must be present.
   const vd = (js['assets/js/video-data.js'].match(/^window\.SERCLE_VIDEO = .*$/m) || [''])[0];   // the real setting, not the comment example
   if (!vd) fail('video-data.js must set window.SERCLE_VIDEO');

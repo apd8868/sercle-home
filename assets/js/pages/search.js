@@ -8,7 +8,7 @@
     list.innerHTML = results.map(function (r) {
       return '<li><a href="' + esc(r.href) + '"><span class="search-kind">' + esc(r.kind) + '</span><strong>' + esc(r.title) + '</strong><span class="search-text">' + esc(r.text) + '</span></a></li>';
     }).join('');
-    status.textContent = !q.trim() ? 'Type a World or page name.' : results.length ? results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + q.trim() + '”.' : 'No results for “' + q.trim() + '”.';
+    status.textContent = !q.trim() ? 'Type a World or page name.' : q.trim().length < 2 ? 'Type at least 2 characters.' : results.length ? results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + q.trim() + '”.' : 'No results for “' + q.trim() + '”.';
     if (push) history.replaceState(null, '', q.trim() ? 'search.html?q=' + encodeURIComponent(q.trim()) : 'search.html');
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value, true); });   // nothing is submitted anywhere

@@ -19,7 +19,7 @@ window.SERCLE_SEARCH_PAGES = [
   { href: 'credits.html',      title: 'Credits',         text: 'Image credits. NASA Earth imagery, AI-generated imagery disclosure.' }
 ];
 window.sercleSearch = function (query) {
-  var words = String(query || '').toLowerCase().replace(/[^a-z0-9@.\s-]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 8);
+  var words = String(query || '').toLowerCase().replace(/[^a-z0-9@.\s-]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 2; }).slice(0, 8);   // 1-letter words match everything
   if (!words.length) return [];
   var items = (window.SERCLE_WORLDS || []).map(function (w) {
     var st = (window.SERCLE_STATUS || {})[w.status] || { label: '' };
