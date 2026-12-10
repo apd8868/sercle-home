@@ -18,12 +18,12 @@ function showWorld() {
     '<div class="world-hero">' +
       '<figure>' + worldPicture(w.id, '(max-width:1023px) 100vw, 50vw', 'wide', true) + (window.worldDisclosure ? worldDisclosure(w.id) : '') + '</figure>' +
       '<div><p class="eyebrow">World preview</p><h1>' + w.name + '</h1><p class="copy">' + w.copy + '</p>' +
-      '<dl class="facts"><dt>Public status</dt><dd>' + statusChip(w.status) + ' <span class="help-inline">— ' + st.help + '</span></dd>' +
+      '<dl class="facts"><dt>Public status</dt><dd>' + statusChip(w.status) + ' <span class="help-inline">— ' + (w.notice ? 'Open to existing members; new members are paused.' : st.help) + '</span></dd>' +
       (live ? '<dt>Public address</dt><dd>' + w.publicUrl.replace('https://', '') + '</dd>' : '') +
       '</dl>' +
       (live
         ? '<a class="btn btn-primary world-enter" href="' + w.publicUrl + '" rel="noopener">Enter ' + w.name + '<span class="visually-hidden">, external site</span></a>' +
-          '<p class="notice" id="enter-note">' + w.name + ' is live. Enter opens ' + w.publicUrl.replace('https://', '') + '.</p></div>'
+          '<p class="notice" id="enter-note">' + w.name + ' is live. Enter opens ' + w.publicUrl.replace('https://', '') + '.' + (w.notice ? ' ' + w.notice : '') + '</p></div>'
         : '<button class="btn btn-primary" type="button" aria-disabled="true" aria-describedby="enter-note">Enter ' + w.name + '</button>' +
           '<p class="notice" id="enter-note">' + w.name + ' is ' + st.label.toLowerCase() + '. Entry is not available.</p></div>') +
     '</div>';
