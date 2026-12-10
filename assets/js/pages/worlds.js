@@ -18,7 +18,7 @@
     document.getElementById('dir-grid').innerHTML = list.map(function (w) {
       return '<li><a class="dir-card" href="world.html#' + w.id + '">' +
         '<figure>' + worldPicture(w.id, '(max-width:599px) 136px, (max-width:1023px) calc(50vw - 40px), 312px', narrow.matches ? 'square' : 'wide') + '</figure>' +
-        '<span class="body">' + statusChip(w.status) + '<h2>' + w.name + '</h2><p>' + w.copy + '</p><span class="more">Preview <span aria-hidden="true">→</span></span></span></a></li>';
+        '<span class="body">' + statusChip(w.status) + '<h2>' + w.name + '</h2><p>' + w.copy + (w.notice ? ' <span class="world-notice">New members paused.</span>' : '') + '</p><span class="more">Preview <span aria-hidden="true">→</span></span></span></a></li>';
     }).join('');
     document.getElementById('empty').hidden = list.length > 0;
     document.getElementById('result-line').textContent = list.length + (list.length === 1 ? ' world' : ' worlds') + ' shown';
