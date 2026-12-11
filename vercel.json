@@ -35,7 +35,7 @@
   ],
   "rewrites": [
     {
-      "source": "/account/:section([a-z-]{2,40})",
+      "source": "/account/:section",
       "destination": "/account.html"
     },
     {

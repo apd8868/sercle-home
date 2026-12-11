@@ -177,7 +177,7 @@ for (const p of rasters) {
   if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
   const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
   if (slugs.length !== 19 || new Set(slugs).size !== 19) fail(`My Sercle needs 14 sections + 5 reserved extensions with unique routes (${slugs.length})`);
-  if (!vercel.includes('"source": "/account/:section([a-z-]{2,40})"') || !vercel.includes('"destination": "/account.html"')) fail('vercel.json must route /account/<section> to account.html');
+  if (!vercel.includes('"source": "/account/:section"') || !vercel.includes('"destination": "/account.html"')) fail('vercel.json must route /account/<section> to account.html');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
   if (line === 'window.SERCLE_ACCOUNT = null;') {
