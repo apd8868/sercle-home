@@ -167,6 +167,9 @@ for (const p of rasters) {
     if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
     if (!/connect-src https:\/\/accounts\.sercle\.com;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com');
     if (!/connect-src[^;"]*https:\/\/accounts\.sercle\.com/.test(vercel)) fail('Account on: vercel.json CSP connect-src must allow https://accounts.sercle.com');
+    if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
+    const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
+    if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);
   }
 }
 

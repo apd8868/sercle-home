@@ -38,12 +38,12 @@
           '<nav class="primary-nav" aria-label="Primary"><ul>' + navItems(opts.current, false) + '</ul></nav>' +
           '<div class="head-actions">' +
             '<a class="icon-btn search-btn" href="search.html"' + (opts.current === 'search' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="visually-hidden">Search</span></a>' +
-            '<a class="text-link" href="account.html#sign-in"' + (opts.current === 'account' ? ' aria-current="page"' : '') + '>Sign in<span class="visually-hidden"> (placeholder)</span></a>' +
-            '<a class="btn btn-ghost" href="account.html#create-account">Create account<span class="visually-hidden"> (placeholder)</span></a>' +
+            '<a class="text-link" href="account.html#sign-in"' + (opts.current === 'account' ? ' aria-current="page"' : '') + '>Sign in</a>' +
+            '<a class="btn btn-ghost" href="not-in-prototype.html#create-account">Create account<span class="visually-hidden"> (not available)</span></a>' +
             '<button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span class="visually-hidden">Menu</span></button>' +
           '</div>' +
           '<nav class="mobile-menu" id="mobile-menu" aria-label="Primary (mobile)" data-open="false"><ul>' + navItems(opts.current, true) +
-            '<li><a href="account.html#create-account">Create account<span class="visually-hidden"> (placeholder)</span></a></li></ul></nav>' +
+            '<li><a href="not-in-prototype.html#create-account">Create account<span class="visually-hidden"> (not available)</span></a></li></ul></nav>' +
         '</header>';
       top.innerHTML = '<a class="skip-link" href="#main">Skip to content</a>' + banner() + header;
       wireMenu(top);
