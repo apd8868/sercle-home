@@ -1,0 +1,78 @@
+/* My Sercle — user management centre. Builds on the approved functional theme and dashboard pieces (.app, .rail, .ws-top, .panel). */
+[hidden]{display:none !important}
+.ms-app{grid-template-columns:268px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--bg-raised) 267px,var(--line) 267px,var(--line) 268px,var(--bg) 268px)}
+.ms-app .rail{height:100vh;padding:20px 14px 28px}
+.ms-rail-title{margin:0 10px 6px;font:400 22px/1.2 var(--font-display)}
+.ms-group{margin:16px 10px 4px;font:600 var(--size-eyebrow)/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-subtle)}
+.ms-app .rail a{font-size:14.5px}
+.ms-na-dot{width:6px;height:6px;margin-left:auto;border-radius:50%;background:var(--disabled-line)}
+.ms-more{margin:14px 0 0}
+.ms-more summary{display:flex;align-items:center;min-height:var(--target-min);padding:0 10px;cursor:pointer;font:600 var(--size-eyebrow)/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-subtle)}
+.ms-more a{color:var(--text-muted)}
+.ms-back{margin-top:18px;display:flex;align-items:center;min-height:var(--target-min);padding:0 var(--space-3);font-weight:600}
+.ms-main{min-width:0;display:flex;flex-direction:column}
+.ms-app .ws-top{position:sticky;top:0;z-index:var(--z-sticky);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.ms-app .ws-top h1:focus{outline:none}
+.ms-back-link{display:none;font-weight:600;text-decoration:none;min-height:var(--target-min);align-items:center}
+.ms-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ms-content:focus{outline:none}
+.ms-hello-id{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4)}
+.ms-hello-id h2{font:400 26px/1.2 var(--font-display)}
+.ms-avatar-l{width:56px;height:56px;font-size:18px}
+.ms-facts{margin:0 0 var(--space-4)}
+.ms-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3)}
+.ms-card{height:100%;align-items:flex-start;padding:14px;color:var(--text)}
+.ms-card svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none;margin-top:2px}
+.ms-card .t small{line-height:1.4}
+.ms-card .pill{align-self:flex-start;margin-top:8px;white-space:nowrap}
+.ms-card .t{display:flex;flex-direction:column;align-items:flex-start}
+.ms-pill-na{background:transparent;border-style:dashed;color:var(--text-muted);font-weight:600}
+.ms-commerce-note{margin-top:var(--space-2)}
+.ms-na{display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+.ms-na p{margin:0}
+.ms-h3{font:600 15px/1.3 var(--font-body);margin:var(--space-5) 0 var(--space-2)}
+.ms-form{max-width:520px}
+.ms-form select{width:100%;min-height:52px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:var(--bg-raised);color:var(--text);font:inherit}
+.ms-form select:focus-visible{outline:3px solid var(--focus-ring);outline-offset:1px}
+.ms-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.ms-avatars{border:0;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ms-avatars legend{font:600 14px/1.3 var(--font-body);margin:0 0 8px;padding:0}
+.ms-avatars label.opt{display:inline-flex;align-items:center;gap:6px;min-height:var(--target-min);padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-pill);cursor:pointer}
+.ms-avatars label.opt:has(input:checked){border-color:var(--text);font-weight:600}
+.ms-links{margin:0;padding-left:18px;line-height:2}
+.ms-block{display:block}
+.ms-meter{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:160px}
+.ms-meter meter{width:160px;height:10px}
+.ms-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-3)}
+.ms-chips .pill{min-height:36px;cursor:pointer}
+.ms-chips .pill[aria-pressed="true"]{background:var(--text);color:var(--bg-raised);border-color:var(--text)}
+.ms-table-wrap{overflow-x:auto}
+.ms-table{width:100%;border-collapse:collapse;font-size:14px}
+.ms-table th{text-align:left;font-weight:600;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.ms-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ms-synthetic{grid-column:1/-1;margin:0;padding:10px 14px;border:2px dashed var(--danger);border-radius:var(--radius-s);background:var(--danger-bg);color:var(--danger);font-weight:700}
+.btn-danger{border:1px solid var(--danger);background:var(--danger);color:#fff}
+.btn-danger:disabled{opacity:.45;cursor:not-allowed}
+.ms-dialog{max-width:min(460px,calc(100vw - 32px));padding:24px;border:1px solid var(--line-strong);border-radius:var(--radius-l);background:var(--bg-raised);color:var(--text)}
+.ms-dialog::backdrop{background:var(--scrim)}
+.ms-dialog h2{font:600 19px/1.3 var(--font-body);margin:0 0 10px}
+.ms-dialog .field input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-m);font:inherit}
+.ms-status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:var(--z-banner);max-width:calc(100vw - 32px);margin:0;padding:0;font-size:14px}
+.ms-status:not(:empty){padding:10px 16px;border-radius:var(--radius-m);background:var(--text);color:var(--bg-raised);box-shadow:var(--shadow-overlay)}
+.ms-return{min-height:var(--target-min)}
+sercle-user-menu{--sercle-menu-font:500 14px/1.4 var(--font-body);--sercle-menu-bg:var(--bg-raised);--sercle-menu-line:var(--line);--sercle-menu-text:var(--text);--sercle-menu-muted:var(--text-muted);--sercle-menu-accent:var(--focus-ring)}
+@media (max-width:1199px){.ms-content{grid-template-columns:1fr}}
+@media (max-width:899px){
+  .ms-app{grid-template-columns:1fr;background:none}
+  .ms-back-link:not([hidden]){display:inline-flex}
+  .ms-app .ws-top h1{flex:1 1 auto}
+  .ms-app .ws-top .right{margin-left:auto}
+  .ms-app .ws-top .right{gap:6px}
+  .ms-cards{grid-template-columns:1fr}
+  .ms-row{grid-template-columns:1fr}
+  .ms-table thead{display:none}
+  .ms-table tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  .ms-table td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0}
+  .ms-table td::before{content:attr(data-label);color:var(--text-muted)}
+  .ms-meter{align-items:flex-start}
+}

@@ -1,0 +1,8 @@
+{
+  "format": "sercle.my-sercle.integration.v1",
+  "platformName": "Loop",
+  "platformOrigin": "https://loop.sercle.com",
+  "account": { "baseUrl": "https://accounts.sercle.com", "clientId": "loop-web" },
+  "commerce": null,
+  "platformSettingsUrl": "https://loop.sercle.com/settings"
+}

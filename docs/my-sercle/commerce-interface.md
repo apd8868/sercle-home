@@ -1,0 +1,95 @@
+# Sercle Commerce — interface My Sercle needs (requirements, not an implementation)
+
+Status: **not built, not connected.** In production `window.SERCLE_COMMERCE = null`, so every commerce section shows "Not available yet". CI refuses any other value until the Owner authorizes Commerce.
+
+This document states what My Sercle will read. The client side of the boundary already exists: `assets/js/mysercle/commerce.mjs`, covered by local synthetic layout checks.
+
+## 1. Principles
+
+1. **Commerce is the authority.** Rights, memberships, balances and orders come only from Commerce, computed on the server. My Sercle and platforms never grant or infer rights from client configuration.
+2. **Read-only for My Sercle (v1).** Only `GET`. Buying, cancelling, refunding, changing payment methods and payouts are separate, later flows. Each will need Owner approval, a payment provider and fresh-authentication rules.
+3. **The person's own data only.** Every endpoint is `/v1/me/...`. There is never an account id in the URL or body: the person is the signed-in session.
+4. **No card data.** Commerce returns card `brand`, `last4`, `expMonth` and `expYear` at most. Full numbers and CVC never reach Sercle servers: the payment provider tokenizes them.
+5. **Not in Account.** Commerce keeps its own store, linked to Account by `principal_id`. Account's schema does not change.
+
+## 2. Authentication
+
+My Sercle calls Commerce from the browser with `credentials: 'include'` and `redirect: 'error'`. Options for Commerce to identify the person, to be decided:
+
+- **A (recommended).** Commerce trusts the Sercle Account session through Account's platform ticket (`platform-ticket`, which needs `authority.platform`). Commerce runs as a registered platform and exchanges the ticket for its own short session cookie on its own origin. There is no token in browser storage.
+- **B.** Commerce is served under `accounts.sercle.com` and shares the session. This is simpler, but it puts commerce in the Account deployment, against the boundary rule.
+
+Either way:
+- CORS allows only `https://sercle.com` and the platform origins in `links.json`;
+- `Access-Control-Allow-Credentials: true`;
+- CSRF protection on every future write;
+- `connect-src` in `account.html` and `vercel.json` gains the Commerce origin. This is a reviewed change, and CI checks it.
+
+## 3. Envelope
+
+Every response:
+
+```json
+{ "status": "OK" | "NOT_AVAILABLE" | "ERROR", "data": { … }, "nextCursor": "opaque or null", "code": "ERROR_CODE (on ERROR)" }
+```
+
+- `NOT_AVAILABLE` (or HTTP 404/501): the area is not offered yet. My Sercle shows "Not available yet".
+- `ERROR`: My Sercle shows "not available right now". It never shows partial or guessed values.
+- `401` / `SESSION_INVALID`: My Sercle asks the person to sign in again.
+- Lists are paged with `?cursor=` (opaque, at most 200 characters). Default page size is 20.
+- Times are ISO 8601 UTC. Money is `{ "amountMinor": 1299, "currency": "USD", "exponent": 2 }`: integer minor units, ISO 4217 currency, and `exponent` when the currency is not 2-decimal. My Sercle only formats it.
+
+## 4. Endpoints and fields
+
+| Area | Endpoint | `data` |
+|---|---|---|
+| Membership | `GET /v1/me/membership` | `memberships[]`: `id, name, platform\|null (null = all Sercle), status (active\|trial\|canceled\|expired), startedAt, renewsAt\|null, endsAt\|null, price (money)\|null` |
+| Products & Access | `GET /v1/me/entitlements` | `rights[]` (see §5) |
+| Usage & Credits | `GET /v1/me/usage` | `meters[]`: `id, name, unit, used, included, period {start, end}`; `credits {balance, expiresAt\|null}\|null` |
+| Purchases | `GET /v1/me/purchases` | `orders[]`: `id, at, title, kind (§6), platform, total (money), status (paid\|refunded\|pending\|failed), receiptUrl\|null` |
+| Billing & Payments | `GET /v1/me/billing` | `payments[]`: `id, at, description, amount (money), status, invoiceUrl\|null`; `methods[]`: `brand, last4, expMonth, expYear` |
+| My Library | `GET /v1/me/library` | `items[]`: `id, title, kind (§6), creator\|null, platform, scope (§5), acquiredAt, expiresAt\|null, openUrl\|null` |
+| Seller Center | `GET /v1/me/seller` | `status (none\|pending\|active\|suspended), listings, balances {pending (money), available (money)}, payoutsEnabled: false` |
+
+`receiptUrl`, `invoiceUrl` and `openUrl` must be `https` URLs on a Sercle origin. This release does not show them yet; when it does, it will link only allowed Sercle origins.
+
+## 5. Rights (SERCLE-MY-ACCOUNT-001 §6)
+
+Each right:
+
+```json
+{ "id": "…", "product": "The Long Orbit", "platform": "Reading", "scope": "access|ownership|license|commercial",
+  "source": "membership|purchase|grant|promotion|included", "sourceRef": "order or membership id",
+  "startsAt": "…", "endsAt": "…|null",
+  "restrictions": [ { "type": "age|region|product|devices|seats", "value": "…", "note": "human-readable" } ] }
+```
+
+- Age restrictions use Account's age class (`ADULT` / `MINOR`), read by Commerce on the server.
+- Regions use ISO 3166-1 codes.
+- My Sercle shows source, scope, dates and restrictions exactly as given.
+
+## 6. Item kinds, including the future reading platform
+
+`ebook`, `audiobook`, `reading-membership`, `author-work`, `publishing-license`, `membership`, `credits`, `digital-asset`, `model`, `video`, `music`, `world-access`, `other`.
+
+My Library filters by kind. A publishing licence uses `scope: "license"` and `expiresAt`. An author's own works use `kind: "author-work"`, `scope: "ownership"`.
+
+## 7. Not in v1 (each needs its own Owner approval)
+
+- Checkout and charging.
+- Subscriptions management (cancel or upgrade).
+- Refunds.
+- Adding or removing payment methods (through the provider's hosted page).
+- Seller onboarding and KYC.
+- Payouts (the button stays disabled).
+- Invoices as files.
+- Family and organization billing.
+
+## 8. Acceptance for connecting Commerce (later)
+
+- Contract tests for each endpoint against §3–§6.
+- CORS and credential tests from `sercle.com` and from one platform.
+- Proof that `/v1/me/*` returns only the session's own data (a second test person sees nothing of the first).
+- No card number or CVC in any response or log.
+- My Sercle browser acceptance re-run with Commerce in a test environment.
+- The `commerce-config.js` and CSP change goes through a PR, then Owner approval, then deployment.

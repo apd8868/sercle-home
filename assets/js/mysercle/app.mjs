@@ -1,0 +1,511 @@
+// My Sercle — the user management centre for the whole Sercle ecosystem (SERCLE-MY-ACCOUNT-001/002), at https://sercle.com/account.
+// Identity and security come from Sercle Account through the official browser client 1.5.0; commercial areas come from Sercle Commerce
+// (not connected yet → "Not available yet"). Rules kept from WEB-005 / access package 1.1.0 docs/web.md:
+//  - no Account value is stored by this page (only a short "which section" note in sessionStorage while signing in), no iframe, no proxy;
+//  - AUTHORITY_UNAVAILABLE means "no decision": never shown as signed in or signed out;
+//  - every request is about the signed-in person only (the session cookie lives on Account's origin; no identifier is ever sent);
+//  - new-account registration stays closed (createAccount must be exactly true to offer it).
+import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
+import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
+import { slugFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
+import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
+import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
+import './user-menu.mjs';
+
+const cfg = window.SERCLE_ACCOUNT;
+const RETURN_KEY = 'mysercle.return';   // the validated platform return link of this tab (never an Account value)
+const commerce = createCommerce(window.SERCLE_COMMERCE || null);
+const MESSAGES = {
+  AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
+  RATE_LIMIT: 'Too many attempts. Please wait a moment and try again.',
+  AUTHENTICATION_FAILED: 'Sign-in did not complete. Please try again.',
+  SESSION_INVALID: 'Your session has ended. Please sign in again.',
+  REAUTHENTICATION_REQUIRED: 'For your security, please sign in again, then repeat this step.',
+  ACCOUNT_DEACTIVATED: 'This account is deactivated. You can restore it by signing in again.',
+  AGE_REQUIRED: 'Sercle Account needs your age before continuing.',
+  AGE_INELIGIBLE: 'This account cannot use Sercle at this time.',
+  MFA_REQUIRED: 'Sercle Account needs an extra sign-in step.',
+  HANDLE_INVALID: 'Handles use 3–24 characters: a letter first, then lowercase letters, numbers or _. Some words are reserved.',
+  HANDLE_UNAVAILABLE: 'That handle is taken. Please choose another.',
+  PROFILE_INVALID: 'Please check the profile details.',
+  CONFLICT: 'Your profile changed somewhere else. It has been reloaded; please try again.',
+  CSRF_REJECTED: 'Please reload the page and try again.'
+};
+const message = (code) => MESSAGES[code] || MESSAGES.AUTHORITY_UNAVAILABLE;
+
+const $ = (id) => document.getElementById(id);
+const status = $('acct-status');
+const say = (text) => { status.textContent = ''; requestAnimationFrame(() => { status.textContent = text; }); };
+
+if (cfg) start();
+
+function currentReturn() {
+  const q = new URLSearchParams(location.search).get('return_to');
+  const fromQuery = safeReturn(q);
+  if (fromQuery) { sessionStorage.setItem(RETURN_KEY, fromQuery.href); return fromQuery; }
+  return safeReturn(sessionStorage.getItem(RETURN_KEY));
+}
+
+async function start() {
+  const client = createBrowserClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId });
+  const params = new URLSearchParams(location.search);
+  const returned = params.get('account_error');
+  if (returned) say(message(/^[A-Z_]{3,40}$/.test(returned) ? returned : ''));
+  if (params.has('account_error')) { params.delete('account_error'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); }
+
+  let slug = slugFromPath(location.pathname) ?? (location.pathname.startsWith('/account') ? 'not-found' : 'overview');
+  // Back from Sercle Account (always to /account): resume the section the person asked for.
+  const resume = readResume(sessionStorage.getItem(RESUME_KEY));
+  sessionStorage.removeItem(RESUME_KEY);
+
+  let state;
+  try { state = await client.getSessionState(); } catch (e) { say(message(e.code)); return; }
+  if (state.state === 'AUTHORITY_UNAVAILABLE') { say(message('AUTHORITY_UNAVAILABLE')); return; }
+  document.querySelector('.env').textContent = 'Connected to Sercle Account';
+
+  if (state.state !== 'AUTHENTICATED') return signedOut(client, slug);
+  if (resume && slug === 'overview') {
+    slug = resume.slug;
+    if (resume.ret) sessionStorage.setItem(RETURN_KEY, resume.ret);
+    history.replaceState(null, '', sectionHref(slug, resume.ret));
+  }
+  const app = new App(client);
+  try { await app.load(); } catch (e) {
+    if (e.code === 'SESSION_INVALID') return signedOut(client, slug);
+    say(message(e.code)); return;
+  }
+  app.show(slug);
+}
+
+function beginSignIn(client, slug, begin) {
+  return async () => {
+    try {
+      sessionStorage.setItem(RESUME_KEY, makeResume(slug, currentReturn()?.href));
+      const r = await (begin || client.beginSignIn)();
+      location.assign(r.authorizationUrl);
+    } catch (e) { sessionStorage.removeItem(RESUME_KEY); say(message(e.code)); }
+  };
+}
+
+function signedOut(client, slug) {
+  const live = $('acct-live'), placeholder = document.querySelector('.form-wrap');
+  $('ms-app').hidden = true; document.querySelector('.auth').hidden = false;
+  placeholder.hidden = true; live.hidden = false;
+  const target = section(slug);
+  const ret = currentReturn();
+  const actions = el('p', { class: 'acct-actions' }, button('Sign in to Sercle', beginSignIn(client, slug), true));
+  if (cfg.createAccount === true) actions.append(button('Create account', beginSignIn(client, slug, client.beginCreateAccount)));
+  live.replaceChildren(
+    el('p', { class: 'eyebrow' }, 'My Sercle'),
+    el('h1', {}, 'Sign in to Sercle'),
+    el('p', { class: 'sub' }, target && slug !== 'overview'
+      ? 'Sign in to open ' + target.title + '. You will continue on the Sercle sign-in page and come back here.'
+      : 'One account and one place to manage it, for every Sercle platform. You will continue on the Sercle sign-in page and come back here.'),
+    actions,
+    el('p', { class: 'methods' }, 'New Sercle accounts are not open yet. Existing accounts can sign in.'),
+    ret ? el('p', { class: 'form-links' }, el('a', { href: ret.href }, '← Back to ' + ret.label)) : '');
+  document.title = (target ? target.title + ' — ' : '') + 'My Sercle';
+}
+
+class App {
+  constructor(client) { this.client = client; this.account = null; this.profile = null; this.age = null; this.slug = null; }
+
+  async load() {
+    this.account = await this.client.getCurrentAccount();
+    try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
+    try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
+    document.querySelector('.auth').hidden = true;
+    $('ms-app').hidden = false;
+    this.renderRail();
+    const menu = $('ms-user-menu');
+    menu.setAttribute('signout-label', 'Sign out on this browser'); menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = this.client;
+    menu.addEventListener('sercle-signout', async (ev) => {
+      ev.preventDefault();
+      try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+    });
+    menu.addEventListener('sercle-signed-out-everywhere', () => { say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); });
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest && ev.target.closest('a[data-ms]');
+      if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      this.show(a.dataset.ms, true);
+    });
+    addEventListener('popstate', () => this.show(slugFromPath(location.pathname) ?? 'not-found', true));
+  }
+
+  link(slug, label, attrs = {}) {
+    return el('a', { href: sectionHref(slug, currentReturn()?.href), 'data-ms': slug, ...attrs }, ...[].concat(label));
+  }
+
+  renderRail() {
+    const rail = $('ms-rail'); rail.replaceChildren();
+    rail.append(el('a', { class: 'brand', href: '/', 'aria-label': 'Sercle home' }, svgLogo(), el('span', { class: 'wordmark' }, 'SERCLE')));
+    rail.append(el('p', { class: 'ms-rail-title' }, 'My Sercle'));
+    for (const g of GROUPS) {
+      const ul = el('ul', {});
+      for (const s of SECTIONS.filter((x) => x.group === g.id)) {
+        ul.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', {}, s.title), s.source === 'commerce' || s.source === 'reserved' ? el('span', { class: 'ms-na-dot', title: 'Not available yet' }, el('span', { class: 'visually-hidden' }, ' (not available yet)')) : ''])));
+      }
+      rail.append(el('p', { class: 'ms-group' }, g.label), ul);
+    }
+    const more = el('ul', {});
+    for (const x of EXTENSIONS) more.append(el('li', {}, this.link(x.slug, [el('span', {}, x.title), el('span', { class: 'visually-hidden' }, ' (not available yet)')], { class: 'ms-ext' })));
+    rail.append(el('details', { class: 'ms-more' }, el('summary', {}, 'Coming later'), more));
+    const ret = currentReturn();
+    if (ret) rail.append(el('a', { class: 'ms-back', href: ret.href }, '← Back to ' + ret.label));
+  }
+
+  async show(slug, focus) {
+    this.slug = slug;
+    const s = section(slug);
+    for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {
+      if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    const title = s ? s.title : 'Page not found';
+    $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
+    document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
+    const back = $('ms-back');
+    back.hidden = slug === 'overview';
+    back.setAttribute('href', sectionHref('overview', currentReturn()?.href));
+    const ret = currentReturn(), topRet = $('ms-return');
+    topRet.hidden = !ret; if (ret) { topRet.href = ret.href; topRet.textContent = 'Back to ' + ret.label; }
+    const content = $('ms-content');
+    content.replaceChildren(el('div', { class: 'skeleton', 'aria-hidden': 'true' }));
+    let nodes;
+    try { nodes = await this.render(slug); } catch (e) {
+      if (e.code === 'SESSION_INVALID') { signedOut(this.client, slug); say(message('SESSION_INVALID')); return; }
+      nodes = [panel('Something went wrong', [el('p', { class: 'error-box', role: 'alert' }, message(e.code))], { wide: true })];
+    }
+    if (this.slug !== slug) return;   // a later navigation won
+    content.replaceChildren(...nodes);
+    if (focus) $('ms-title').focus();
+  }
+
+  async render(slug) {
+    if (slug === 'not-found' || !section(slug)) return [panel('Page not found', [el('p', {}, 'This My Sercle page does not exist. '), this.link('overview', 'Go to My Sercle')], { wide: true })];
+    if (isExtension(slug)) { const x = section(slug); return [notAvailable(x.title, x.summary, 'This area is planned for a later release of My Sercle.', { wide: true })]; }
+    const R = {
+      overview: () => this.overview(), 'personal-information': () => this.personal(), security: () => this.security(),
+      privacy: () => this.privacy(), help: () => this.help(), preferences: () => this.reserved('preferences'),
+      notifications: () => this.reserved('notifications'), membership: () => this.membership(), 'products-access': () => this.access(),
+      'usage-credits': () => this.usage(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
+      seller: () => this.seller()
+    };
+    return R[slug]();
+  }
+
+  // ---------- Account-backed sections ----------
+  displayName() { return (this.profile && (this.profile.displayName || this.profile.handle)) || 'your Sercle Account'; }
+  ageLabel() {
+    const a = this.age && this.age.ageEligibility;
+    return a === 'ADULT' ? 'Adult' : a === 'MINOR' ? 'Under 18 (minor protections apply)' : a === 'UNDECLARED' ? 'Not declared yet' : a === 'INELIGIBLE' ? 'Not eligible' : 'Not available';
+  }
+  stateLabel() {
+    const s = this.account && this.account.state;
+    return s === 'ACTIVE' ? 'Active' : s === 'DEACTIVATED' ? 'Deactivated' : s === 'DELETION_PENDING' ? 'Deletion requested' : s ? s.charAt(0) + s.slice(1).toLowerCase() : 'Unknown';
+  }
+
+  overview() {
+    const hello = el('section', { class: 'panel wide ms-hello' },
+      el('div', { class: 'ms-hello-id' }, el('span', { class: 'avatar ms-avatar-l', 'aria-hidden': 'true' }, initials(this.profile)),
+        el('div', {}, el('h2', {}, this.profile ? 'Hello, ' + (this.profile.displayName || this.profile.handle) : 'Welcome to My Sercle'),
+          el('p', { class: 'hint' }, 'One account and one place to manage it, for every Sercle platform.'))),
+      facts([
+        this.profile && ['Handle', '@' + this.profile.handle],
+        ['Account status', this.stateLabel()],
+        this.account && this.account.created_at && ['Member since', String(this.account.created_at).slice(0, 10)],
+        ['Age status', this.ageLabel()],
+        ['Membership', 'Not available yet']
+      ]),
+      this.profile ? '' : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Create your profile', { class: 'btn btn-primary' })));
+    const cards = el('ul', { class: 'ms-cards' });
+    for (const s of SECTIONS.filter((x) => x.slug !== 'overview')) {
+      const na = s.source === 'commerce' || s.source === 'reserved';
+      cards.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', { class: 't' }, el('strong', {}, s.title), el('small', {}, s.summary),
+        na ? el('span', { class: 'pill ms-pill-na' }, 'Not available yet') : '')], { class: 'tile ms-card' })));
+    }
+    const note = el('p', { class: 'anno ms-commerce-note' }, commerce.connected
+      ? (commerce.synthetic ? 'Synthetic test data — local layout check only.' : 'Membership and purchase data come from Sercle Commerce.')
+      : 'Memberships, purchases, payments, credits and sales will appear here when Sercle Commerce opens. Nothing is charged today.');
+    const later = el('ul', { class: 'ms-links' }, ...EXTENSIONS.map((x) => el('li', {}, this.link(x.slug, x.title), ' — not available yet')));
+    return [hello, el('section', { class: 'panel wide' }, el('div', { class: 'panel-head' }, el('h2', {}, 'Manage your account')), cards),
+      panel('Coming later', [later], { wide: true, hint: 'Planned areas of My Sercle.' }), note];
+  }
+
+  personal() {
+    const out = [];
+    const view = el('div', {});
+    const draw = () => {
+      if (!this.profile) {
+        view.replaceChildren(el('p', {}, 'You have not created a Sercle profile yet. Your profile is how you appear on Sercle platforms.'), this.profileForm(view, draw));
+        return;
+      }
+      const p = this.profile;
+      view.replaceChildren(facts([['Display name', p.displayName], ['Handle', '@' + p.handle], ['Profile picture', avatarLabel(p.avatar)],
+        p.updated_at && ['Last updated', String(p.updated_at).slice(0, 10)]]),
+      el('p', { class: 'acct-actions' }, button('Edit profile', () => { view.replaceChildren(this.profileForm(view, draw)); view.querySelector('input').focus(); }, true)));
+    };
+    draw();
+    out.push(panel('Profile', [view], { hint: 'Shown on Sercle platforms.' }));
+    out.push(panel('Age status', [this.ageView()], { hint: 'Sercle Account decides the age class; this page never calculates it.' }));
+    out.push(panel('Sign-in email', [el('p', {}, 'Your sign-in email and password are managed on the Sercle sign-in page. To change your password, choose "Reset password" there.')]));
+    return out;
+  }
+
+  profileForm(view, done) {
+    const p = this.profile || { displayName: '', handle: '', avatar: 'default' };
+    const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
+    const f = el('form', { class: 'ms-form', novalidate: '' },
+      field('ms-dn', 'Display name', el('input', { id: 'ms-dn', name: 'displayName', maxlength: '80', autocomplete: 'nickname', value: p.displayName || '', required: '' }), 'Up to 80 characters.'),
+      field('ms-h', 'Handle', el('input', { id: 'ms-h', name: 'handle', maxlength: '24', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'none', value: p.handle || '', required: '' }), '3–24 characters: a letter first, then lowercase letters, numbers or _.'),
+      el('fieldset', { class: 'ms-avatars' }, el('legend', {}, 'Profile picture'),
+        ...['default', 'circle', 'leaf', 'star'].map((a) => el('label', { class: 'opt' }, el('input', { type: 'radio', name: 'avatar', value: a, ...(a === (p.avatar || 'default') ? { checked: '' } : {}) }), avatarLabel(a)))),
+      err,
+      el('p', { class: 'acct-actions' }, el('button', { type: 'submit', class: 'btn btn-primary' }, this.profile ? 'Save changes' : 'Create profile'),
+        this.profile ? button('Cancel', () => done()) : ''));
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const data = { displayName: f.displayName.value.trim(), handle: f.handle.value.trim().toLowerCase(), avatar: f.avatar.value || 'default' };
+      err.hidden = true;
+      if (!data.displayName || data.displayName.length > 80) { err.textContent = 'Please enter a display name (up to 80 characters).'; err.hidden = false; f.displayName.focus(); return; }
+      if (!/^[a-z][a-z0-9_]{2,23}$/.test(data.handle)) { err.textContent = message('HANDLE_INVALID'); err.hidden = false; f.handle.focus(); return; }
+      const submit = f.querySelector('button[type=submit]'); submit.disabled = true;
+      try {
+        this.profile = this.profile ? await this.client.updateProfile(data, this.profile.revision) : await this.client.createProfile(data);
+        say('Profile saved.'); done();
+      } catch (e) {
+        if (e.code === 'CONFLICT') { try { this.profile = await this.client.getCurrentProfile(); } catch { /* keep */ } }
+        if (e.code === 'AGE_REQUIRED') { err.textContent = 'Please declare your age below first.'; } else err.textContent = message(e.code);
+        err.hidden = false;
+      } finally { submit.disabled = false; }
+    });
+    return f;
+  }
+
+  ageView() {
+    const box = el('div', {});
+    const a = this.age && this.age.ageEligibility;
+    if (!this.age) { box.append(el('p', {}, 'Age status is not available right now.')); return box; }
+    box.append(facts([['Status', this.ageLabel()]]));
+    if (a !== 'UNDECLARED') return box;
+    const now = new Date(), years = [];
+    for (let y = now.getFullYear(); y >= now.getFullYear() - 110; y--) years.push(y);
+    const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
+    const f = el('form', { class: 'ms-form', novalidate: '' },
+      el('p', {}, 'Some Sercle platforms need to know whether you are an adult. Enter your birth month and year. Only the result (adult, under 18) is kept, not your birth date.'),
+      el('div', { class: 'ms-row' },
+        field('ms-bm', 'Birth month', el('select', { id: 'ms-bm', name: 'm', required: '' }, el('option', { value: '' }, 'Month'), ...Array.from({ length: 12 }, (_, i) => el('option', { value: String(i + 1) }, new Date(2000, i, 1).toLocaleString('en', { month: 'long' }))))),
+        field('ms-by', 'Birth year', el('select', { id: 'ms-by', name: 'y', required: '' }, el('option', { value: '' }, 'Year'), ...years.map((y) => el('option', { value: String(y) }, String(y)))))),
+      el('p', { class: 'hint' }, 'You can declare this once; it cannot be changed here afterwards. People under 13 cannot use Sercle, and their account is closed.'),
+      err, el('p', { class: 'acct-actions' }, el('button', { type: 'submit', class: 'btn btn-primary' }, 'Declare age')));
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault(); err.hidden = true;
+      const birthMonth = Number(f.m.value), birthYear = Number(f.y.value);
+      if (!birthMonth || !birthYear) { err.textContent = 'Please choose your birth month and year.'; err.hidden = false; return; }
+      const ok = await confirmDialog({ title: 'Declare your age?', body: 'You are declaring ' + f.m.selectedOptions[0].textContent + ' ' + birthYear + '. This cannot be changed here afterwards.', confirm: 'Declare age' });
+      if (!ok) return;
+      try { this.age = await this.client.declareAge({ birthYear, birthMonth }); say('Age declared.'); box.replaceWith(this.ageView()); }
+      catch (e) { if (e.code === 'AGE_INELIGIBLE') { signedOut(this.client, 'overview'); say(message('AGE_INELIGIBLE')); return; } err.textContent = message(e.code); err.hidden = false; }
+    });
+    box.append(f);
+    return box;
+  }
+
+  async security() {
+    const sessions = panel('Sign-in and sessions', [
+      el('p', {}, 'You sign in on the Sercle sign-in page. To change your password, choose "Reset password" on that page.'),
+      facts([['Two-step verification', 'Not available yet']]),
+      el('p', { class: 'acct-actions' },
+        button('Sign out on this browser', async () => {
+          try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+        }),
+        button('Sign out of Sercle on all devices', async () => {
+          const ok = await confirmDialog({ title: 'Sign out of Sercle on all devices?', body: 'This ends every Sercle session you have, on every platform and device, including this one.', confirm: 'Sign out everywhere' });
+          if (!ok) return;
+          try { await this.client.signOutEverywhere(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+        }))], { hint: 'Sessions are managed by Sercle Account.' });
+    let del = null;
+    try { del = await this.client.getDeletionStatus(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; }
+    const lifecycle = el('div', {});
+    if (del && del.state && del.state !== 'ACTIVE') {
+      lifecycle.append(el('p', { class: 'error-box' }, 'Deletion of this account has been requested. It cannot be cancelled.'));
+    } else {
+      lifecycle.append(
+        el('h3', { class: 'ms-h3' }, 'Deactivate account'),
+        el('p', {}, 'Your account is paused and you are signed out everywhere. You can restore it later by signing in and choosing to restore it.'),
+        el('p', { class: 'acct-actions' }, button('Deactivate account', () => this.lifecycle('deactivate'))),
+        el('h3', { class: 'ms-h3' }, 'Delete account'),
+        el('p', {}, 'Your Sercle Account and its data are deleted on every platform. This cannot be undone or cancelled. Consider downloading your data first.'),
+        el('p', { class: 'acct-actions' }, button('Delete account…', () => this.lifecycle('delete'), false, 'btn btn-danger')));
+    }
+    return [sessions, panel('Account status', [facts([['Status', this.stateLabel()]]), lifecycle], { hint: 'For your security, these steps may ask you to sign in again first.' })];
+  }
+
+  async lifecycle(kind) {
+    const del = kind === 'delete';
+    const ok = await confirmDialog(del
+      ? { title: 'Delete your Sercle Account?', body: 'Your account and its data will be deleted on every Sercle platform. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
+      : { title: 'Deactivate your Sercle Account?', body: 'You will be signed out everywhere. You can restore the account later by signing in.', confirm: 'Deactivate', danger: true });
+    if (!ok) return;
+    try {
+      if (del) await this.client.requestDeletion(); else await this.client.requestDeactivation();
+      say(del ? 'Deletion requested. You have been signed out.' : 'Account deactivated. You have been signed out.');
+      signedOut(this.client, 'overview');
+    } catch (e) { this.reauthOr(e, 'security'); }
+  }
+
+  reauthOr(e, slug) {
+    if (e.code === 'REAUTHENTICATION_REQUIRED' || e.code === 'MFA_REQUIRED') {
+      say(message(e.code));
+      const go = beginSignIn(this.client, slug, e.code === 'MFA_REQUIRED' ? this.client.beginStepUp : this.client.beginSignIn);
+      const c = $('ms-content');
+      c.prepend(panel('Sign in again', [el('p', {}, message(e.code)), el('p', { class: 'acct-actions' }, button('Sign in again', go, true))], { wide: true }));
+      return;
+    }
+    say(message(e.code));
+  }
+
+  privacy() {
+    return [
+      panel('Download your data', [
+        el('p', {}, 'Get a copy of what Sercle Account holds about you: account, profile, age status, sign-in methods, active sessions, platforms used and account events. Data that platforms hold themselves is downloaded from each platform.'),
+        el('p', { class: 'acct-actions' }, button('Download my data', async () => {
+          try {
+            const data = await this.client.exportData();
+            const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+            const a = el('a', { href: url, download: 'sercle-account-export.json' }); document.body.append(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000); say('Your data download has started.');
+          } catch (e) { this.reauthOr(e, 'privacy'); }
+        }, true))], { hint: 'Format sercle.account.export.v1 (JSON).' }),
+      panel('How your data is handled', [el('ul', { class: 'ms-links' },
+        el('li', {}, el('a', { href: '/privacy' }, 'Sercle Privacy Policy')), el('li', {}, el('a', { href: '/terms' }, 'Sercle Terms')),
+        el('li', {}, this.link('security', 'Deactivate or delete your account')), el('li', {}, el('a', { href: 'mailto:privacy@sercle.com' }, 'privacy@sercle.com')))]),
+      notAvailable('Privacy choices', 'Choices such as personalisation and data sharing across platforms will be managed here.', 'Not available yet.')
+    ];
+  }
+
+  help() {
+    return [
+      panel('Contact Sercle', [el('ul', { class: 'ms-links' },
+        el('li', {}, el('a', { href: 'mailto:hello@sercle.com' }, 'hello@sercle.com'), ' — general questions'),
+        el('li', {}, el('a', { href: 'mailto:privacy@sercle.com' }, 'privacy@sercle.com'), ' — privacy and your data'),
+        el('li', {}, el('a', { href: 'mailto:legal@sercle.com' }, 'legal@sercle.com'), ' — legal'))]),
+      panel('Find answers', [el('ul', { class: 'ms-links' },
+        el('li', {}, el('a', { href: '/support' }, 'Support')), el('li', {}, el('a', { href: '/status' }, 'Platform status')),
+        el('li', {}, el('a', { href: '/worlds' }, 'All Sercle worlds')))])
+    ];
+  }
+
+  reserved(slug) {
+    const s = section(slug);
+    const plans = slug === 'preferences'
+      ? ['Language and region', 'Display and accessibility', 'Content preferences shared by every platform']
+      : ['Account and security messages', 'Product news', 'Messages from platforms you use'];
+    return [notAvailable(s.title, s.summary, 'Not available yet. Planned: ' + plans.join(', ') + '.', { wide: true })];
+  }
+
+  // ---------- Commerce-backed sections ----------
+  async commerceArea(area) {
+    const r = await commerce.read(area);
+    return r;
+  }
+  commerceShell(slug, r, renderOk, emptyText) {
+    const s = section(slug);
+    if (r.status === 'NOT_AVAILABLE') return [notAvailable(s.title, s.summary, 'Not available yet. This will show your information from Sercle Commerce when it opens. Nothing is charged today.', { wide: true })];
+    if (r.status !== 'OK') return [panel(s.title, [el('p', { class: 'error-box', role: 'alert' }, 'This information is not available right now. Please try again later.')], { wide: true })];
+    const banner = commerce.synthetic ? [el('p', { class: 'ms-synthetic', role: 'note' }, 'Synthetic test data — local layout check only. Not real.')] : [];
+    const body = renderOk(r.data || {});
+    return [...banner, ...(body.length ? body : [panel(s.title, [el('p', { class: 'empty' }, emptyText)], { wide: true })])];
+  }
+
+  async membership() {
+    const r = await this.commerceArea('membership');
+    return this.commerceShell('membership', r, (d) => (d.memberships || []).length ? [panel('Your memberships', [list(d.memberships.map((m) => [
+      el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta' }, ' ' + (m.platform || 'All Sercle platforms'))),
+      el('span', { class: 'meta' }, statusLabel(m.status) + (m.renewsAt ? ' · renews ' + day(m.renewsAt) : m.endsAt ? ' · ends ' + day(m.endsAt) : ''))]))], { wide: true })] : [], 'You have no memberships.');
+  }
+
+  async access() {
+    const r = await this.commerceArea('entitlements');
+    const pub = el('ul', { class: 'list' });
+    for (const w of window.SERCLE_WORLDS || []) {
+      const st = (window.SERCLE_STATUS || {})[w.status] || { label: w.status };
+      pub.append(el('li', {}, el('span', {}, el('strong', {}, w.name), w.notice ? el('small', { class: 'meta ms-block' }, w.notice) : ''),
+        el('span', { class: 'meta' }, st.label + (w.publicUrl ? ' · ' : ''), w.publicUrl ? el('a', { href: w.publicUrl }, 'Open') : '')));
+    }
+    const publicPanel = panel('Platform availability', [pub], { hint: 'Public availability of each platform — not a personal right.' });
+    const rights = this.commerceShell('products-access', r, (d) => (d.rights || []).length ? [panel('Your rights', [list(d.rights.map((x) => [
+      el('span', {}, el('strong', {}, x.product), el('small', { class: 'meta ms-block' }, [x.platform, RIGHT_SCOPES[x.scope] || 'Use', 'from ' + (RIGHT_SOURCES[x.source] || 'Sercle')].filter(Boolean).join(' · ')),
+        (x.restrictions || []).length ? el('small', { class: 'meta ms-block' }, 'Limits: ' + x.restrictions.map((q) => q.note || q.type).join('; ')) : ''),
+      el('span', { class: 'meta' }, (x.startsAt ? 'from ' + day(x.startsAt) : '') + (x.endsAt ? ' · until ' + day(x.endsAt) : ' · no end date'))]))],
+    { wide: true, hint: 'From Sercle Commerce (authoritative). This page cannot grant rights.' })] : [], 'You have no product rights yet.');
+    return [...rights, publicPanel];
+  }
+
+  async usage() {
+    const r = await this.commerceArea('usage');
+    return this.commerceShell('usage-credits', r, (d) => (d.meters || []).length ? [panel('This period', [list(d.meters.map((m) => [
+      el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta ms-block' }, day(m.period && m.period.start) + ' – ' + day(m.period && m.period.end))),
+      el('span', { class: 'ms-meter' }, el('meter', { min: '0', max: String(m.included || 1), value: String(Math.min(m.used || 0, m.included || 1)), 'aria-label': m.name }),
+        el('span', { class: 'meta' }, num(m.used) + ' / ' + num(m.included) + ' ' + (m.unit || '')))]))], { wide: true })] : [], 'No usage yet.');
+  }
+
+  async purchases() {
+    const r = await this.commerceArea('purchases');
+    return this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Orders', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
+      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), o.platform || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true })] : [], 'You have no purchases.');
+  }
+
+  async billing() {
+    const r = await this.commerceArea('billing');
+    return this.commerceShell('billing', r, (d) => {
+      const out = [];
+      if ((d.payments || []).length) out.push(panel('Payment history', [table(['Date', 'Description', 'Amount', 'Status'], d.payments.map((p) => [day(p.at), p.description, formatMoney(p.amount), statusLabel(p.status)]))], { wide: true }));
+      if ((d.methods || []).length) out.push(panel('Payment methods', [list(d.methods.map((m) => [el('span', {}, el('strong', {}, (m.brand || 'Card') + ' ending ' + String(m.last4 || '').replace(/\D/g, '').slice(-4))), el('span', { class: 'meta' }, 'expires ' + String(m.expMonth).padStart(2, '0') + '/' + m.expYear)])),
+        el('p', { class: 'hint' }, 'Sercle never shows or stores full card numbers. Changing payment methods is not available yet.')]));
+      return out;
+    }, 'No payments yet.');
+  }
+
+  async library() {
+    const r = await this.commerceArea('library');
+    return this.commerceShell('library', r, (d) => {
+      const items = d.items || [];
+      if (!items.length) return [];
+      const kinds = [...new Set(items.map((i) => i.kind))];
+      const listEl = el('ul', { class: 'list' });
+      const draw = (k) => listEl.replaceChildren(...items.filter((i) => !k || i.kind === k).map((i) => el('li', {},
+        el('span', {}, el('strong', {}, i.title), el('small', { class: 'meta ms-block' }, [ITEM_KINDS[i.kind] || 'Item', i.creator, i.platform].filter(Boolean).join(' · '))),
+        el('span', { class: 'meta' }, (RIGHT_SCOPES[i.scope] || 'Use') + (i.expiresAt ? ' · until ' + day(i.expiresAt) : '')))));
+      const chips = el('div', { class: 'ms-chips', role: 'group', 'aria-label': 'Filter by kind' });
+      const chip = (k, label) => { const b = el('button', { type: 'button', class: 'pill', 'aria-pressed': k ? 'false' : 'true' }, label); b.addEventListener('click', () => { chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(k); }); return b; };
+      chips.append(chip('', 'All'), ...kinds.map((k) => chip(k, ITEM_KINDS[k] || 'Item')));
+      draw('');
+      return [panel('Your library', [chips, listEl], { wide: true, hint: 'Things you own or are licensed to use, on every platform.' })];
+    }, 'Your library is empty.');
+  }
+
+  async seller() {
+    const r = await this.commerceArea('seller');
+    return this.commerceShell('seller', r, (d) => d.status ? [panel('Seller account', [facts([['Status', statusLabel(d.status)], ['Listings', num(d.listings)],
+      ['Pending earnings', formatMoney(d.balances && d.balances.pending)], ['Available earnings', formatMoney(d.balances && d.balances.available)]]),
+    el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
+    el('p', { class: 'hint' }, 'Payouts are not available yet.')], { wide: true })] : [], 'You are not a seller yet.');
+  }
+}
+
+// ---------- small helpers ----------
+function field(id, label, control, help) {
+  return el('div', { class: 'field' }, el('label', { for: id }, label), help ? el('span', { class: 'help', id: id + '-h' }, help) : '', control);
+}
+function list(rows) { return el('ul', { class: 'list' }, ...rows.map((r) => el('li', {}, ...r))); }
+function table(head, rows) {
+  return el('div', { class: 'ms-table-wrap' }, el('table', { class: 'ms-table' }, el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, ...rows.map((r) => el('tr', {}, ...r.map((c, i) => el('td', { 'data-label': head[i] }, c)))))));
+}
+const day = (v) => (v ? String(v).slice(0, 10) : '—');
+const num = (n) => (Number.isFinite(n) ? n.toLocaleString() : '—');
+const statusLabel = (s) => ({ active: 'Active', canceled: 'Cancelled', cancelled: 'Cancelled', expired: 'Expired', paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed', completed: 'Completed', trial: 'Trial' }[s] || (s ? String(s) : '—'));
+const avatarLabel = (a) => ({ default: 'Default', circle: 'Circle', leaf: 'Leaf', star: 'Star' }[a] || 'Default');
+function svgLogo() { const svg = document.querySelector('.auth .brand svg'); return svg ? svg.cloneNode(true) : ''; }

@@ -1,0 +1,160 @@
+{
+  "format": "sercle.my-sercle.links.v1",
+  "base": "https://sercle.com/account",
+  "returnParameter": "return_to",
+  "returnOrigins": [
+    "https://sercle.com",
+    "https://aeon.sercle.com",
+    "https://atmos.sercle.com",
+    "https://loop.sercle.com",
+    "https://narrative.sercle.com",
+    "https://cast.sercle.com",
+    "https://audio.sercle.com",
+    "https://forge.sercle.com",
+    "https://lens.sercle.com",
+    "https://render.sercle.com",
+    "https://stage.sercle.com",
+    "https://cinema.sercle.com"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "url": "https://sercle.com/account",
+      "owner": "Sercle Account",
+      "available": true
+    },
+    {
+      "id": "personal-information",
+      "title": "Personal Information",
+      "url": "https://sercle.com/account/personal-information",
+      "owner": "Sercle Account",
+      "available": true
+    },
+    {
+      "id": "membership",
+      "title": "Membership",
+      "url": "https://sercle.com/account/membership",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "products-access",
+      "title": "Products & Access",
+      "url": "https://sercle.com/account/products-access",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "usage-credits",
+      "title": "Usage & Credits",
+      "url": "https://sercle.com/account/usage-credits",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "purchases",
+      "title": "Purchases",
+      "url": "https://sercle.com/account/purchases",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "billing",
+      "title": "Billing & Payments",
+      "url": "https://sercle.com/account/billing",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "library",
+      "title": "My Library",
+      "url": "https://sercle.com/account/library",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "seller",
+      "title": "Seller Center",
+      "url": "https://sercle.com/account/seller",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "url": "https://sercle.com/account/security",
+      "owner": "Sercle Account",
+      "available": true
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy & Data",
+      "url": "https://sercle.com/account/privacy",
+      "owner": "Sercle Account",
+      "available": true
+    },
+    {
+      "id": "preferences",
+      "title": "Preferences",
+      "url": "https://sercle.com/account/preferences",
+      "owner": "reserved",
+      "available": false
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "url": "https://sercle.com/account/notifications",
+      "owner": "reserved",
+      "available": false
+    },
+    {
+      "id": "help",
+      "title": "Help & Support",
+      "url": "https://sercle.com/account/help",
+      "owner": "sercle.com",
+      "available": true
+    }
+  ],
+  "reserved": [
+    {
+      "id": "family",
+      "title": "Family",
+      "url": "https://sercle.com/account/family",
+      "available": false
+    },
+    {
+      "id": "organization",
+      "title": "Organization",
+      "url": "https://sercle.com/account/organization",
+      "available": false
+    },
+    {
+      "id": "developer",
+      "title": "Developer",
+      "url": "https://sercle.com/account/developer",
+      "available": false
+    },
+    {
+      "id": "verification",
+      "title": "Identity Verification",
+      "url": "https://sercle.com/account/verification",
+      "available": false
+    },
+    {
+      "id": "activity",
+      "title": "Activity Center",
+      "url": "https://sercle.com/account/activity",
+      "available": false
+    }
+  ],
+  "userMenu": [
+    "overview",
+    "membership",
+    "purchases",
+    "usage-credits",
+    "personal-information",
+    "security",
+    "help"
+  ]
+}
