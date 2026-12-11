@@ -171,3 +171,28 @@
 .pager[hidden]{display:none}
 
 .world-hero figure .ai-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 14px;background:rgba(5,7,10,.86);color:#e8ecf0;font-size:13px;line-height:1.4}
+
+/* SERCLE-WEB-002: Contact, Community, Search */
+.contact-list{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:28px 0;font-size:17px}
+.contact-list dt{color:var(--text-muted)}.contact-list dd{margin:0}
+.na a:not(.btn){color:var(--text);text-underline-offset:3px}
+.community-worlds{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.community-worlds a{display:block;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius-m);color:var(--text-muted);text-decoration:none}
+.community-worlds a:hover,.community-worlds a:focus-visible{border-color:var(--text)}
+.community-worlds strong{color:var(--text)}
+.world-notice{color:var(--text)}
+.site-search{display:grid;grid-template-columns:1fr auto;gap:10px 12px;margin:28px 0 8px}
+.site-search label{grid-column:1/-1;color:var(--text-muted);font-size:14px}
+.site-search input{min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:transparent;color:var(--text);font:inherit;font-size:16px}
+.site-search input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.search-status{color:var(--text-muted);font-size:14px;min-height:1.6em}
+.search-results{list-style:none;padding:0;margin:8px 0 28px;display:grid;gap:10px}
+.search-results a{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-m);color:var(--text);text-decoration:none}
+.search-results a:hover,.search-results a:focus-visible{border-color:var(--text)}
+.search-kind{font-size:var(--size-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-muted)}
+.search-text{color:var(--text-muted);font-size:14.5px}
+.search-note{font-size:14px}
+.video-dialog{width:min(960px,94vw);padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:#05070a;color:var(--text)}
+.video-dialog::backdrop{background:rgba(5,7,10,.82)}
+.video-dialog video{display:block;width:100%;height:auto}
+.video-close{position:absolute;top:8px;right:8px;z-index:1}

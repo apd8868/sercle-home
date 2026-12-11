@@ -5,9 +5,10 @@
     { href: 'index.html', label: 'Home', key: 'home', mobileOnly: true },
     { href: 'worlds.html', label: 'Worlds', key: 'worlds' },
     { href: 'about.html', label: 'About', key: 'about' },
-    { href: 'not-in-prototype.html#community', label: 'Community', key: 'community', unavailable: true },
+    { href: 'community.html', label: 'Community', key: 'community' },
     { href: 'not-in-prototype.html#pricing', label: 'Pricing', key: 'pricing', unavailable: true },
-    { href: 'support.html', label: 'Support', key: 'support' }
+    { href: 'support.html', label: 'Support', key: 'support' },
+    { href: 'search.html', label: 'Search', key: 'search', mobileOnly: true }
   ];
   var NA = '<span class="visually-hidden"> (not available yet)</span>';
   function navItems(current, includeMobileOnly) {
@@ -36,7 +37,7 @@
           '<a class="brand" href="index.html" aria-label="Sercle home">' + LOGO + '<span class="wordmark">SERCLE</span></a>' +
           '<nav class="primary-nav" aria-label="Primary"><ul>' + navItems(opts.current, false) + '</ul></nav>' +
           '<div class="head-actions">' +
-            '<button class="icon-btn search-btn" type="button" aria-disabled="true" aria-describedby="search-na"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="visually-hidden">Search</span></button><span id="search-na" class="visually-hidden">Search is not available yet</span>' +
+            '<a class="icon-btn search-btn" href="search.html"' + (opts.current === 'search' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="visually-hidden">Search</span></a>' +
             '<a class="text-link" href="account.html#sign-in"' + (opts.current === 'account' ? ' aria-current="page"' : '') + '>Sign in<span class="visually-hidden"> (placeholder)</span></a>' +
             '<a class="btn btn-ghost" href="account.html#create-account">Create account<span class="visually-hidden"> (placeholder)</span></a>' +
             '<button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span class="visually-hidden">Menu</span></button>' +
@@ -54,8 +55,8 @@
         '<a class="brand" href="index.html" aria-label="Sercle home">' + LOGO + '<span class="wordmark">SERCLE</span></a>' +
         '<nav aria-label="Legal and company"><ul>' +
           '<li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li>' +
-          '<li><a href="about.html">About</a></li><li><a href="not-in-prototype.html#careers">Careers</a></li>' +
-          '<li><a href="not-in-prototype.html#contact">Contact</a></li><li><a href="credits.html">Credits</a></li></ul></nav>' +
+          '<li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li>' +
+          '<li><a href="contact.html">Contact</a></li><li><a href="credits.html">Credits</a></li></ul></nav>' +
         '<p class="footer-note">A more open tomorrow.</p></div></footer>';
     }
     document.querySelectorAll('[aria-disabled="true"]').forEach(function (el) {

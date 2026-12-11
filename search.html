@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search — Sercle</title>
+<link rel="icon" href="assets/brand/sercle-favicon-official.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/public.css">
+<script src="assets/js/worlds-data.js"></script>
+<script src="assets/js/components.js"></script>
+</head>
+<body class="theme-cinematic">
+<div id="chrome-top" data-current="search"></div>
+<script src="assets/js/chrome-boot.js"></script>
+<main id="main" tabindex="-1" class="na search-page">
+  <p class="eyebrow">Search</p>
+  <h1>Search Sercle</h1>
+  <form class="site-search" role="search" id="site-search" action="search.html" method="get">
+    <label for="search-q">Search Worlds and pages</label>
+    <input id="search-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="80">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+  <ul class="search-results" id="search-results"></ul>
+  <p class="na-body search-note">Search runs in your browser over this site's own pages. Nothing you type is sent anywhere.</p>
+</main>
+<div id="chrome-footer"></div>
+<script src="assets/js/chrome-boot.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/pages/search.js"></script>
+</body>
+</html>

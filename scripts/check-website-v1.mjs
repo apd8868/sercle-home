@@ -100,4 +100,49 @@ for (const p of rasters) {
   if (manifest.get(p) !== h) fail(`Raster not in approved manifest: ${p}`);
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters).`);
+
+// ---- SERCLE-WEB-002: Contact, Search, Careers, Community, Watch video (prepared) ----
+{
+  const { existsSync } = await import('node:fs');
+  const p2 = Object.fromEntries(await Promise.all(['contact.html', 'careers.html', 'community.html', 'search.html'].map(async (f) => [f, await read(f)])));
+  const js = Object.fromEntries(await Promise.all(['assets/js/search-index.js', 'assets/js/pages/search.js', 'assets/js/pages/community.js', 'assets/js/video-data.js', 'assets/js/pages/video.js'].map(async (f) => [f, await read(f)])));
+  const strictCsp = "connect-src 'none'";
+  for (const [f, html] of Object.entries(p2)) {
+    if (!html.includes(strictCsp) || !html.includes("form-action 'none'")) fail(`${f}: strict CSP (no network, no form submission) missing`);
+    if (!html.includes('id="chrome-top"') || !html.includes('id="chrome-footer"')) fail(`${f}: shared chrome missing`);
+  }
+  // Contact: only the addresses already published on Support; no form; says there is no form.
+  const published = new Set([...(await read('support.html')).matchAll(/mailto:([^"]+)/g)].map((m) => m[1]));
+  const contactMails = [...p2['contact.html'].matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]);
+  if (!contactMails.length || contactMails.some((m) => !published.has(m))) fail(`Contact lists an address not published on Support: ${contactMails.join(',')}`);
+  if (/<form|<input|<textarea/i.test(p2['contact.html']) || !p2['contact.html'].includes('There is no contact form')) fail('Contact must have no form and say so');
+  // Careers: no invented roles or application flow.
+  if (/<form|<input|apply now|job description|salary|full-time|part-time/i.test(p2['careers.html']) || !p2['careers.html'].includes('No open roles are listed')) fail('Careers must list no roles and accept no applications');
+  // Community: informational only; no sign-up, posting or forms.
+  if (/<form|<input|<textarea|sign up now|join the community/i.test(p2['community.html'] + js['assets/js/pages/community.js'])) fail('Community must not offer sign-up or posting');
+  if (!js['assets/js/pages/community.js'].includes("w.status === 'live'")) fail('Community must list only live Worlds');
+  // Search: local static index only; every indexed page exists; results are escaped.
+  if (/fetch\(|XMLHttpRequest|sendBeacon|https?:\/\//.test(js['assets/js/search-index.js'] + js['assets/js/pages/search.js'])) fail('Search must stay local (no network)');
+  for (const m of js['assets/js/search-index.js'].matchAll(/href: '([^']+)'/g)) if (!existsSync(new URL(m[1], root))) fail(`Search index points to a missing page: ${m[1]}`);
+  if (!js['assets/js/pages/search.js'].includes('function esc(') || !/esc\(r\.title\)/.test(js['assets/js/pages/search.js'])) fail('Search results must be escaped');
+  // Chrome: real pages, no stale placeholders for them.
+  for (const stale of ['not-in-prototype.html#careers', 'not-in-prototype.html#contact', 'not-in-prototype.html#community']) if (chrome.includes(stale)) fail(`Chrome still links ${stale}`);
+  if (!chrome.includes('href="search.html"') || /search-btn[^>]*aria-disabled/.test(chrome)) fail('Header search must open search.html');
+  // Sitemap lists the new pages; old placeholder links forward to them.
+  const sitemap = await read('sitemap.xml');
+  for (const pg of ['contact', 'careers', 'community']) if (!sitemap.includes(`<loc>https://sercle.com/${pg}</loc>`)) fail(`Sitemap missing /${pg}`);
+  for (const pg of ['community', 'careers', 'contact']) if (!new RegExp(`${pg}: '${pg}\\.html'`).test(na)) fail(`Old placeholder link #${pg} must forward to ${pg}.html`);
+  // Watch video: OFF until an approved asset exists; when ON, files, captions, poster and CSP must be present.
+  const vd = (js['assets/js/video-data.js'].match(/^window\.SERCLE_VIDEO = .*$/m) || [''])[0];   // the real setting, not the comment example
+  if (!vd) fail('video-data.js must set window.SERCLE_VIDEO');
+  const home = pages['index.html'];
+  if (!home.includes('data-video-trigger') || !home.includes('assets/js/pages/video.js')) fail('Home video hook missing');
+  if (vd === 'window.SERCLE_VIDEO = null;') {
+    if (!/aria-disabled="true" aria-describedby="video-na" data-video-trigger/.test(home) || !home.includes('Video coming soon.')) fail('Video is off: the home button must stay disabled with "Video coming soon."');
+  } else {
+    const cfg = {}; for (const k of ['src', 'poster', 'captions']) { const m = vd.match(new RegExp(`${k}:\\s*'([^']+)'`)); if (!m) fail(`Video ${k} missing`); cfg[k] = m[1]; if (!existsSync(new URL(m[1], root))) fail(`Video file missing: ${m[1]}`); }
+    if (!cfg.captions.endsWith('.vtt')) fail('Video captions must be WebVTT');
+    if (!/media-src 'self'/.test(home)) fail("Video enabled but index.html CSP has no media-src 'self'");
+  }
+}
+console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off).`);
