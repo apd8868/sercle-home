@@ -172,7 +172,8 @@ for (const p of rasters) {
   // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.
   if (cc.match(/^window\.SERCLE_COMMERCE = .*$/m)?.[0] !== 'window.SERCLE_COMMERCE = null;') fail('Sercle Commerce is not connected: commerce-config.js must be window.SERCLE_COMMERCE = null; until the Owner authorizes it');
   if (!ms.commerce.includes("cfg.localSynthetic === true && isLocalHost()") || !ms.commerce.includes("return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';")) fail('Synthetic commerce data must only ever be possible on a local host');
-  if (/method:\s*'(POST|PUT|PATCH|DELETE)'/.test(ms.commerce)) fail('My Sercle may only read from Sercle Commerce (no purchases, charges or payouts)');
+  // Only the sign-in handshake may write: Commerce session begin/start/end and Account's one-time platform ticket.
+  if (ms.commerce.split('\n').some((l) => /method:\s*'(POST|PUT|PATCH|DELETE)'/.test(l) && !/'\/v1\/session(\/begin)?'|\/platform-ticket`|localTicketUrl/.test(l))) fail('My Sercle may only read from Sercle Commerce (no purchases, charges or payouts)');
   if (/amountMinor:\s*\d|last4:\s*'\d|\$\d/.test(allMs + acct)) fail('Shipped My Sercle files must not contain transaction, balance or card values');
   if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
   const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
@@ -184,7 +185,7 @@ for (const p of rasters) {
     if (!acct.includes("connect-src 'none'") || !acct.includes('Placeholder · not connected to Sercle Account')) fail('Account is off: account.html must keep the placeholder and connect-src none');
   } else {
     if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
-    if (!/connect-src https:\/\/accounts\.sercle\.com;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com');
+    if (!/connect-src https:\/\/accounts\.sercle\.com( https:\/\/commerce\.sercle\.com)?;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com (plus the Commerce origin)');
     if (!/connect-src[^;"]*https:\/\/accounts\.sercle\.com/.test(vercel)) fail('Account on: vercel.json CSP connect-src must allow https://accounts.sercle.com');
     if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);

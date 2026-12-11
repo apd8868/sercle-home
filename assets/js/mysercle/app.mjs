@@ -15,6 +15,7 @@ import './user-menu.mjs';
 const cfg = window.SERCLE_ACCOUNT;
 const RETURN_KEY = 'mysercle.return';   // the validated platform return link of this tab (never an Account value)
 const commerce = createCommerce(window.SERCLE_COMMERCE || null);
+let commerceLive = false; // true only after this person's Commerce session was actually established
 const MESSAGES = {
   AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
   RATE_LIMIT: 'Too many attempts. Please wait a moment and try again.',
@@ -69,6 +70,7 @@ async function start() {
     if (resume.ret) sessionStorage.setItem(RETURN_KEY, resume.ret);
     history.replaceState(null, '', sectionHref(slug, resume.ret));
   }
+  commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null); // when it fails, the commerce areas show "unavailable" as today
   const app = new App(client);
   try { await app.load(); } catch (e) {
     if (e.code === 'SESSION_INVALID') return signedOut(client, slug);
@@ -107,6 +109,14 @@ function signedOut(client, slug) {
   document.title = (target ? target.title + ' — ' : '') + 'My Sercle';
 }
 
+// A section is "not available yet" when it is a planned extension, or Commerce-backed while no Commerce session exists.
+const notYet = (s) => s.source === 'reserved' || (s.source === 'commerce' && !commerceLive);
+function membershipSummary(r) {
+  if (!r || r.status !== 'OK') return 'Not available right now';
+  const m = ((r.data && r.data.memberships) || []).find((x) => x.status === 'active' || x.status === 'trialing');
+  return m ? m.name : 'No membership';
+}
+
 class App {
   constructor(client) { this.client = client; this.account = null; this.profile = null; this.age = null; this.slug = null; }
 
@@ -114,6 +124,7 @@ class App {
     this.account = await this.client.getCurrentAccount();
     try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
+    this.membershipLabel = commerceLive ? membershipSummary(await commerce.read('membership')) : 'Not available yet';
     document.querySelector('.auth').hidden = true;
     $('ms-app').hidden = false;
     this.renderRail();
@@ -121,7 +132,7 @@ class App {
     menu.setAttribute('signout-label', 'Sign out on this browser'); menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = this.client;
     menu.addEventListener('sercle-signout', async (ev) => {
       ev.preventDefault();
-      try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+      try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
     });
     menu.addEventListener('sercle-signed-out-everywhere', () => { say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); });
     document.addEventListener('click', (ev) => {
@@ -145,7 +156,7 @@ class App {
     for (const g of GROUPS) {
       const ul = el('ul', {});
       for (const s of SECTIONS.filter((x) => x.group === g.id)) {
-        ul.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', {}, s.title), s.source === 'commerce' || s.source === 'reserved' ? el('span', { class: 'ms-na-dot', title: 'Not available yet' }, el('span', { class: 'visually-hidden' }, ' (not available yet)')) : ''])));
+        ul.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', {}, s.title), notYet(s) ? el('span', { class: 'ms-na-dot', title: 'Not available yet' }, el('span', { class: 'visually-hidden' }, ' (not available yet)')) : ''])));
       }
       rail.append(el('p', { class: 'ms-group' }, g.label), ul);
     }
@@ -175,7 +186,8 @@ class App {
     let nodes;
     try { nodes = await this.render(slug); } catch (e) {
       if (e.code === 'SESSION_INVALID') { signedOut(this.client, slug); say(message('SESSION_INVALID')); return; }
-      nodes = [panel('Something went wrong', [el('p', { class: 'error-box', role: 'alert' }, message(e.code))], { wide: true })];
+      // only a coded error from Sercle Account is reported as one; anything else is this page's own failure
+      nodes = [panel('Something went wrong', [el('p', { class: 'error-box', role: 'alert' }, e && e.code ? message(e.code) : 'This page could not be shown. Please reload and try again.')], { wide: true })];
     }
     if (this.slug !== slug) return;   // a later navigation won
     content.replaceChildren(...nodes);
@@ -216,16 +228,16 @@ class App {
         ['Account status', this.stateLabel()],
         this.account && this.account.created_at && ['Member since', String(this.account.created_at).slice(0, 10)],
         ['Age status', this.ageLabel()],
-        ['Membership', 'Not available yet']
+        ['Membership', this.membershipLabel || 'Not available yet']
       ]),
       this.profile ? '' : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Create your profile', { class: 'btn btn-primary' })));
     const cards = el('ul', { class: 'ms-cards' });
     for (const s of SECTIONS.filter((x) => x.slug !== 'overview')) {
-      const na = s.source === 'commerce' || s.source === 'reserved';
+      const na = notYet(s);
       cards.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', { class: 't' }, el('strong', {}, s.title), el('small', {}, s.summary),
         na ? el('span', { class: 'pill ms-pill-na' }, 'Not available yet') : '')], { class: 'tile ms-card' })));
     }
-    const note = el('p', { class: 'anno ms-commerce-note' }, commerce.connected
+    const note = el('p', { class: 'anno ms-commerce-note' }, commerceLive
       ? (commerce.synthetic ? 'Synthetic test data — local layout check only.' : 'Membership and purchase data come from Sercle Commerce.')
       : 'Memberships, purchases, payments, credits and sales will appear here when Sercle Commerce opens. Nothing is charged today.');
     const later = el('ul', { class: 'ms-links' }, ...EXTENSIONS.map((x) => el('li', {}, this.link(x.slug, x.title), ' — not available yet')));
@@ -318,12 +330,12 @@ class App {
       facts([['Two-step verification', 'Not available yet']]),
       el('p', { class: 'acct-actions' },
         button('Sign out on this browser', async () => {
-          try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }),
         button('Sign out of Sercle on all devices', async () => {
           const ok = await confirmDialog({ title: 'Sign out of Sercle on all devices?', body: 'This ends every Sercle session you have, on every platform and device, including this one.', confirm: 'Sign out everywhere' });
           if (!ok) return;
-          try { await this.client.signOutEverywhere(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOutEverywhere(); await commerce.disconnect(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }))], { hint: 'Sessions are managed by Sercle Account.' });
     let del = null;
     try { del = await this.client.getDeletionStatus(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; }

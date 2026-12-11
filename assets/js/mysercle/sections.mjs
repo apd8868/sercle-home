@@ -9,7 +9,7 @@ export const BASE_PATH = '/account';
 
 export const GROUPS = [
   { id: 'account', label: 'Account' },
-  { id: 'commerce', label: 'Membership & purchases' },
+  { id: 'commerce', label: 'Plans & purchases' },
   { id: 'safety', label: 'Security & privacy' },
   { id: 'settings', label: 'Settings & help' }
 ];
