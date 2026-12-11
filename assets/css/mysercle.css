@@ -61,6 +61,20 @@
 .ms-status:not(:empty){padding:10px 16px;border-radius:var(--radius-m);background:var(--text);color:var(--bg-raised);box-shadow:var(--shadow-overlay)}
 .ms-return{min-height:var(--target-min)}
 sercle-user-menu{--sercle-menu-font:500 14px/1.4 var(--font-body);--sercle-menu-bg:var(--bg-raised);--sercle-menu-line:var(--line);--sercle-menu-text:var(--text);--sercle-menu-muted:var(--text-muted);--sercle-menu-accent:var(--focus-ring)}
+/* MY-ACCOUNT-006: professional identity + Creator Center (same pieces: .pill, .list, .ms-cards, .panel) */
+.ms-pill-ok{background:transparent;border-color:var(--success);color:var(--success)}
+.ms-id-pills{list-style:none;margin:0 0 var(--space-3);padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ms-id-pills .pill small{font-weight:500;color:var(--text-muted)}
+.ms-id-primary{border-color:var(--text)}
+.ms-id-hidden{border-style:dashed;color:var(--text-muted)}
+.ms-id-note{margin-top:var(--space-3)}
+.ms-id-form{max-width:none}
+.ms-id-edit{margin:0 0 var(--space-4);padding:0}
+.ms-id-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ms-id-ctl select{min-height:40px;width:auto}
+.ms-id-prim{display:inline-flex;align-items:center;gap:4px;font-size:14px;min-height:40px;padding:0 6px}
+.ms-btn-s{min-height:40px;padding:0 10px}
+.ms-pub-name{font-size:17px}
 @media (max-width:1199px){.ms-content{grid-template-columns:1fr}}
 @media (max-width:899px){
   .ms-app{grid-template-columns:1fr;background:none}

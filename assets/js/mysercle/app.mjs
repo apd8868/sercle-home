@@ -6,15 +6,19 @@
 //  - every request is about the signed-in person only (the session cookie lives on Account's origin; no identifier is ever sent);
 //  - new-account registration stays closed (createAccount must be exactly true to offer it).
 import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
+import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
-import { slugFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
+import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
+import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity } from './identity.mjs';
+import { CREATOR_AREAS, creatorArea, suggested, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
 const cfg = window.SERCLE_ACCOUNT;
 const RETURN_KEY = 'mysercle.return';   // the validated platform return link of this tab (never an Account value)
 const commerce = createCommerce(window.SERCLE_COMMERCE || null);
+const works = createWorks(window.SERCLE_CREATOR || null);   // MY-ACCOUNT-006: platform work references (null in production → not connected)
 let commerceLive = false; // true only after this person's Commerce session was actually established
 const MESSAGES = {
   AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
@@ -30,7 +34,13 @@ const MESSAGES = {
   HANDLE_UNAVAILABLE: 'That handle is taken. Please choose another.',
   PROFILE_INVALID: 'Please check the profile details.',
   CONFLICT: 'Your profile changed somewhere else. It has been reloaded; please try again.',
-  CSRF_REJECTED: 'Please reload the page and try again.'
+  CSRF_REJECTED: 'Please reload the page and try again.',
+  IDENTITY_PRIMARY_HIDDEN: 'Your primary identity must be public. Make it public or choose another primary.',
+  IDENTITY_PRIMARY_MULTIPLE: 'Choose only one primary identity.',
+  IDENTITY_DUPLICATE: 'Each identity can be added once.',
+  IDENTITY_UNKNOWN_TYPE: 'That identity is not available.',
+  IDENTITIES_TOO_MANY: 'You have added the maximum number of identities.',
+  IDENTITIES_INVALID: 'Please check your professional identities.'
 };
 const message = (code) => MESSAGES[code] || MESSAGES.AUTHORITY_UNAVAILABLE;
 
@@ -71,7 +81,9 @@ async function start() {
     history.replaceState(null, '', sectionHref(slug, resume.ret));
   }
   commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null); // when it fails, the commerce areas show "unavailable" as today
-  const app = new App(client);
+  // MY-ACCOUNT-008: professional identities through the separate Account add-on client, only when switched on (off in production).
+  const pi = window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
+  const app = new App(client, pi);
   try { await app.load(); } catch (e) {
     if (e.code === 'SESSION_INVALID') return signedOut(client, slug);
     say(message(e.code)); return;
@@ -118,12 +130,13 @@ function membershipSummary(r) {
 }
 
 class App {
-  constructor(client) { this.client = client; this.account = null; this.profile = null; this.age = null; this.slug = null; }
+  constructor(client, pi) { this.client = client; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; }
 
   async load() {
     this.account = await this.client.getCurrentAccount();
     try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
+    if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
     this.membershipLabel = commerceLive ? membershipSummary(await commerce.read('membership')) : 'Not available yet';
     document.querySelector('.auth').hidden = true;
     $('ms-app').hidden = false;
@@ -145,8 +158,8 @@ class App {
     addEventListener('popstate', () => this.show(slugFromPath(location.pathname) ?? 'not-found', true));
   }
 
-  link(slug, label, attrs = {}) {
-    return el('a', { href: sectionHref(slug, currentReturn()?.href), 'data-ms': slug, ...attrs }, ...[].concat(label));
+  link(slug, label, attrs = {}, area) {
+    return el('a', { href: sectionHref(slug, currentReturn()?.href, area), 'data-ms': slug, ...attrs }, ...[].concat(label));
   }
 
   renderRail() {
@@ -173,12 +186,15 @@ class App {
     for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
-    const title = s ? s.title : 'Page not found';
+    this.area = slug === 'creator' ? areaFromPath(location.pathname) : null;   // Creator Center sub-area, read back from the path
+    const ca = this.area ? creatorArea(this.area) : null;
+    const title = s ? (ca ? ca.title : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
     const back = $('ms-back');
     back.hidden = slug === 'overview';
-    back.setAttribute('href', sectionHref('overview', currentReturn()?.href));
+    back.setAttribute('href', sectionHref(ca ? 'creator' : 'overview', currentReturn()?.href)); back.dataset.ms = ca ? 'creator' : 'overview';
+    back.textContent = ca ? '‹ Creator Center' : '‹ My Sercle';
     const ret = currentReturn(), topRet = $('ms-return');
     topRet.hidden = !ret; if (ret) { topRet.href = ret.href; topRet.textContent = 'Back to ' + ret.label; }
     const content = $('ms-content');
@@ -202,7 +218,7 @@ class App {
       privacy: () => this.privacy(), help: () => this.help(), preferences: () => this.reserved('preferences'),
       notifications: () => this.reserved('notifications'), membership: () => this.membership(), 'products-access': () => this.access(),
       'usage-credits': () => this.usage(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
-      seller: () => this.seller()
+      seller: () => this.seller(), creator: () => this.creator()
     };
     return R[slug]();
   }
@@ -228,6 +244,7 @@ class App {
         ['Account status', this.stateLabel()],
         this.account && this.account.created_at && ['Member since', String(this.account.created_at).slice(0, 10)],
         ['Age status', this.ageLabel()],
+        ['Professional identity', this.identitySummary()],
         ['Membership', this.membershipLabel || 'Not available yet']
       ]),
       this.profile ? '' : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Create your profile', { class: 'btn btn-primary' })));
@@ -260,6 +277,7 @@ class App {
     };
     draw();
     out.push(panel('Profile', [view], { hint: 'Shown on Sercle platforms.' }));
+    out.push(this.identityPanel());
     out.push(panel('Age status', [this.ageView()], { hint: 'Sercle Account decides the age class; this page never calculates it.' }));
     out.push(panel('Sign-in email', [el('p', {}, 'Your sign-in email and password are managed on the Sercle sign-in page. To change your password, choose "Reset password" there.')]));
     return out;
@@ -417,6 +435,211 @@ class App {
     return [notAvailable(s.title, s.summary, 'Not available yet. Planned: ' + plans.join(', ') + '.', { wide: true })];
   }
 
+  // ---------- Professional identity (MY-ACCOUNT-006; Account profile extension, proposed) ----------
+  identityList() { return (this.identities && this.identities.identities) || []; }
+  identitySummary() {
+    if (!this.identity.available) return 'Not available yet';
+    const list = this.identityList();
+    if (!list.length) return 'None (optional)';
+    const p = primaryIdentity(list);
+    const rest = list.filter((x) => x !== p).map((x) => identityLabel(x.type) + (x.visibility === 'hidden' ? ' (hidden)' : ''));
+    return (p ? identityLabel(p.type) + ' (primary)' : 'No primary') + (rest.length ? ' · ' + rest.join(', ') : '');
+  }
+  identityPills(list, { publicOnly } = {}) {
+    const shown = publicOnly ? publicIdentities(list) : list.map((x) => ({ type: x.type, label: identityLabel(x.type), primary: x.primary === true, verified: x.verification?.state === 'verified', hidden: x.visibility === 'hidden' }));
+    return el('ul', { class: 'ms-id-pills', 'aria-label': publicOnly ? 'Public professional identities' : 'Your professional identities' },
+      ...shown.map((x) => el('li', { class: 'pill' + (x.primary ? ' ms-id-primary' : '') + (x.hidden ? ' ms-id-hidden' : '') },
+        x.label, x.primary ? el('small', {}, ' · primary') : '', x.hidden ? el('small', {}, ' · hidden') : '', x.verified ? el('small', {}, ' · verified') : '')));
+  }
+  identityRightsNote() {
+    return el('p', { class: 'hint ms-id-note' }, 'A professional identity is a label on your profile. It does not give you publishing, selling or payout rights or any Sercle staff role, and it does not change how you sign in. Those are granted separately by each platform and by Sercle Commerce.');
+  }
+
+  identityPanel() {
+    const box = el('div', { id: 'identity' });
+    if (!this.identity.available) {
+      return notAvailable('Professional identity', 'Show what you do on Sercle: Author, Director, Musician, Seller and more.', 'Not available yet. Sercle Account does not offer professional identities yet.');
+    }
+    const draw = () => {
+      const list = this.identityList();
+      if (!list.length) {
+        box.replaceChildren(el('p', {}, 'You have not added a professional identity. You do not need one to use Sercle.'),
+          el('p', { class: 'acct-actions' }, button('Add a professional identity', () => { box.replaceChildren(this.identityEditor(box, draw)); }, true)), this.identityRightsNote());
+        return;
+      }
+      box.replaceChildren(this.identityPills(list),
+        facts(list.map((x) => [identityLabel(x.type), [VISIBILITY[x.visibility], x.primary ? 'primary' : '', VERIFICATION[x.verification?.state || 'none']].filter(Boolean).join(' · ')])),
+        el('p', { class: 'acct-actions' }, button('Manage identities', () => { box.replaceChildren(this.identityEditor(box, draw)); }, true)),
+        this.identityRightsNote());
+    };
+    draw();
+    return panel('Professional identity', [box], { hint: 'Optional and free, with or without a membership. Hidden identities are visible only to you; public ones can be shown to others when Sercle profiles open.' });
+  }
+
+  identityEditor(box, done) {
+    let draft = this.identityList().map((x) => ({ type: x.type, visibility: x.visibility, primary: x.primary === true, verification: x.verification }));
+    const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
+    const rows = el('ol', { class: 'list ms-id-edit', 'aria-label': 'Your identities, in display order' });
+    const addSel = el('select', { id: 'ms-id-add', 'aria-label': 'Identity to add' });
+    const draw = () => {
+      rows.replaceChildren(...draft.map((x, i) => {
+        const vis = el('select', { 'aria-label': 'Visibility of ' + identityLabel(x.type) }, ...Object.entries(VISIBILITY).map(([v, l]) => el('option', { value: v, ...(v === x.visibility ? { selected: '' } : {}) }, l)));
+        vis.addEventListener('change', () => { x.visibility = vis.value; if (x.visibility === 'hidden' && x.primary) { x.primary = false; const next = draft.find((y) => y.visibility === 'public'); if (next) next.primary = true; } draw(); });
+        const prim = el('input', { type: 'radio', name: 'ms-id-primary', 'aria-label': 'Make ' + identityLabel(x.type) + ' primary', ...(x.primary ? { checked: '' } : {}), ...(x.visibility === 'hidden' ? { disabled: '' } : {}) });
+        prim.addEventListener('change', () => { draft.forEach((y) => { y.primary = y === x; }); draw(); });
+        const move = (d) => () => { const j = i + d; if (j < 0 || j >= draft.length) return; [draft[i], draft[j]] = [draft[j], draft[i]]; draw(); };
+        const small = (label, fn, aria, dis) => { const b = el('button', { type: 'button', class: 'btn btn-ghost ms-btn-s', 'aria-label': aria, ...(dis ? { disabled: '' } : {}) }, label); b.addEventListener('click', fn); return b; };
+        return el('li', {},
+          el('span', {}, el('strong', {}, identityLabel(x.type)), el('small', { class: 'meta ms-block' }, VERIFICATION[x.verification?.state || 'none'])),
+          el('span', { class: 'ms-id-ctl' }, el('label', { class: 'ms-id-prim' }, prim, ' Primary'), vis,
+            small('↑', move(-1), 'Move ' + identityLabel(x.type) + ' up', i === 0), small('↓', move(1), 'Move ' + identityLabel(x.type) + ' down', i === draft.length - 1),
+            small('Remove', () => { const wasPrimary = x.primary; draft = draft.filter((y) => y !== x); if (wasPrimary) { const n = draft.find((y) => y.visibility === 'public'); if (n) n.primary = true; } draw(); }, 'Remove ' + identityLabel(x.type))));
+      }));
+      const left = IDENTITY_TYPES.filter((t) => !draft.some((x) => x.type === t.id));
+      addSel.replaceChildren(el('option', { value: '' }, left.length ? 'Choose an identity…' : 'All identities added'), ...left.map((t) => el('option', { value: t.id }, t.label + ' — ' + t.group)));
+      addSel.disabled = !left.length;
+    };
+    const add = button('Add', () => {
+      if (!addSel.value) return;
+      draft.push({ type: addSel.value, visibility: 'public', primary: !draft.some((x) => x.primary), verification: { state: 'none' } });
+      draw();
+    });
+    draw();
+    const save = el('button', { type: 'button', class: 'btn btn-primary' }, 'Save identities');
+    save.addEventListener('click', async () => {
+      err.hidden = true; save.disabled = true;
+      try {
+        this.identities = await this.identity.save(draft, this.identities && this.identities.revision);
+        say('Professional identity saved.'); done();
+      } catch (e) {
+        if (e.code === 'CONFLICT') { try { this.identities = await this.identity.get(); } catch { /* keep */ } }
+        err.textContent = message(e.code); err.hidden = false;
+      } finally { save.disabled = false; }
+    });
+    return el('div', { class: 'ms-form ms-id-form' },
+      el('p', {}, 'Add the identities that describe your work. Choose one primary identity, the order they appear in, and whether each is public.'),
+      rows,
+      el('div', { class: 'field ms-id-addrow' }, el('label', { for: 'ms-id-add' }, 'Add an identity'), el('div', { class: 'ms-id-ctl' }, addSel, add)),
+      this.identityRightsNote(), err,
+      el('p', { class: 'acct-actions' }, save, button('Cancel', () => done())));
+  }
+
+  // ---------- Creator Center (MY-ACCOUNT-006) ----------
+  async creatorContext() {
+    const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
+    const list = this.identityList();
+    return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, identityAvailable: this.identity.available };
+  }
+  statePill(state) {
+    return el('span', { class: 'pill ' + (state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, STATE_LABELS[state]);
+  }
+  syntheticBanner(ctx) {
+    return (works.synthetic || commerce.synthetic) ? [el('p', { class: 'ms-synthetic', role: 'note' }, 'Synthetic test data — local prototype only. These people, works and amounts are not real.')] : [];
+  }
+
+  async creator() {
+    const ctx = await this.creatorContext();
+    if (this.area) {
+      const a = creatorArea(this.area);
+      if (!a) return [panel('Page not found', [el('p', {}, 'This Creator Center page does not exist. '), this.link('creator', 'Go to Creator Center')], { wide: true })];
+      return [...this.syntheticBanner(ctx), ...(await this.creatorAreaView(a, ctx))];
+    }
+    const out = [...this.syntheticBanner(ctx)];
+    const list = ctx.list, p = primaryIdentity(list);
+    const head = el('section', { class: 'panel wide ms-hello' },
+      el('div', { class: 'ms-hello-id' }, el('span', { class: 'avatar ms-avatar-l', 'aria-hidden': 'true' }, initials(this.profile)),
+        el('div', {}, el('h2', {}, this.displayName()),
+          el('p', { class: 'hint' }, p ? identityLabel(p.type) + ' on Sercle' : list.length ? 'No primary identity chosen' : 'No professional identity'))),
+      list.length ? this.identityPills(list) : '',
+      !ctx.identityAvailable ? el('p', {}, 'Professional identities are not available yet.')
+        : !list.length ? el('div', {}, el('p', {}, 'Creator Center is for people who make, publish or sell on Sercle. You do not need it to use Sercle.'),
+          el('p', { class: 'acct-actions' }, this.link('personal-information', 'Add a professional identity', { class: 'btn btn-primary' })))
+          : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-ghost' })),
+      this.identityRightsNote());
+    out.push(head);
+    const mine = CREATOR_AREAS.filter((a) => suggested(a, ctx)), other = CREATOR_AREAS.filter((a) => !suggested(a, ctx));
+    const card = (a) => el('li', {}, this.link('creator', [el('span', { class: 't' }, el('strong', {}, a.title), el('small', {}, a.summary), this.statePill(areaState(a, ctx)))], { class: 'tile ms-card' }, a.id));
+    if (mine.length) out.push(el('section', { class: 'panel wide' }, el('div', { class: 'panel-head' }, el('div', {}, el('h2', {}, 'Your creator areas'), el('p', { class: 'hint' }, 'Suggested from your identities and your Sercle Commerce seller account. Data comes from each platform and from Sercle Commerce.'))), el('ul', { class: 'ms-cards' }, ...mine.map(card))));
+    out.push(el('section', { class: 'panel wide' }, el('details', { class: 'ms-more', ...(mine.length ? {} : { open: '' }) }, el('summary', {}, mine.length ? 'Other areas' : 'All Creator Center areas'), el('ul', { class: 'ms-cards' }, ...other.map(card)))));
+    out.push(this.platformPanel(ctx));
+    out.push(panel('Bought, not made', [el('p', {}, 'Works you bought or are licensed to use are in ', this.link('library', 'My Library'), '. Creator Center only lists works you created or hold rights to.'),
+      el('p', {}, 'Selling, earnings and payouts are handled by Sercle Commerce in ', this.link('seller', 'Seller Center'), '.')]));
+    return out;
+  }
+
+  platformPanel(ctx) {
+    const w = ctx.works;
+    if (!w || w.status !== 'OK') return panel('Platforms', [el('p', {}, 'Not connected. No Sercle platform reports works to My Sercle yet, so no works are shown.')], { hint: 'Each platform stays the authority for its own works.' });
+    return panel('Platforms', [list(w.data.platforms.map((x) => [el('strong', {}, PLATFORMS[x.platformId] || x.platformId), el('span', { class: 'pill ' + (x.state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, PLATFORM_STATES[x.state] || 'Not connected')]))],
+      { hint: 'Each platform stays the authority for its own works. Creator Center only shows what a connected platform reports.' });
+  }
+
+  worksTable(rows) {
+    const pf = (w) => PLATFORMS[w.platformId] || w.platformId;
+    return table(['Work', 'Type', 'Platform', 'Made by you', 'Your rights', 'Contributors', 'Status', 'Manage'], rows.map((w) => [
+      el('span', {}, el('strong', {}, w.title), w.visibility === 'private' ? el('small', { class: 'meta ms-block' }, 'Private on ' + pf(w)) : '',
+        w.visibility === 'public' && !w.publicDisplay ? el('small', { class: 'meta ms-block' }, 'Not shown on your public profile') : ''),
+      WORK_TYPES[w.workType] || 'Work', pf(w), w.created ? 'Yes' : 'No', RELATIONSHIPS[w.relationship],
+      w.contributors.map((a) => a.displayName + (a.role ? ' (' + a.role + ')' : '')).join(', ') || '—', WORK_STATUS[w.status] || '—',
+      w.manageUrl ? el('a', { href: w.manageUrl, rel: 'noopener' }, 'On ' + pf(w)) : '—']));
+  }
+
+  async creatorAreaView(a, ctx) {
+    const state = areaState(a, ctx);
+    const head = (extra) => panel(a.title, [el('p', {}, a.summary), el('p', {}, this.statePill(state)), ...(extra || [])], { wide: true });
+    if (a.source === 'identity') {
+      const list = ctx.list;
+      if (!ctx.identityAvailable) return [notAvailable(a.title, a.summary, 'Not available yet. Sercle Account does not offer professional identities yet.', { wide: true })];
+      const pub = publicIdentities(list);
+      return [panel('How others see you', [el('p', { class: 'ms-pub-name' }, el('strong', {}, this.displayName()), this.profile ? el('span', { class: 'meta' }, ' @' + this.profile.handle) : ''),
+        pub.length ? this.identityPills(list, { publicOnly: true }) : el('p', { class: 'hint' }, 'No public identity. Others would see only your name and handle.'),
+        el('p', { class: 'hint' }, 'Public Sercle profiles are not open yet. When they open, others will see only your public identities, in this order. Hidden identities are visible only to you.')], { wide: true }),
+      panel('Your identities', [list.length ? facts(list.map((x) => [identityLabel(x.type), [VISIBILITY[x.visibility], x.primary ? 'primary' : '', VERIFICATION[x.verification?.state || 'none']].filter(Boolean).join(' · ')])) : el('p', {}, 'None.'),
+        el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-primary' })), this.identityRightsNote()]),
+      panel('Verification', [el('p', {}, 'Verified identities are not available yet. When they are, Sercle Account will verify an identity; you cannot mark yourself verified.')])];
+    }
+    if (a.source === 'none') {
+      return [panel(a.title, [el('div', { class: 'empty ms-na' }, this.statePill('not-connected'), el('p', {}, a.summary),
+        el('p', { class: 'hint' }, a.id === 'royalties'
+          ? 'Not connected. Royalties and revenue shares will be calculated and paid only by Sercle Commerce, under terms Sercle sets. Nothing is estimated here.'
+          : 'Not connected. No Sercle platform reports this yet, so nothing is shown. Sercle never estimates followers, readers, views or plays.'))], { wide: true })];
+    }
+    if (a.source === 'link') {
+      return [head([facts([['Seller account (Sercle Commerce)', sellerLabel(ctx.sellerStatus)]]),
+        state === 'needs-seller' ? el('p', {}, 'Choosing the Seller identity does not create a seller account. A seller account is opened and approved in Sercle Commerce.') : '',
+        el('p', { class: 'acct-actions' }, this.link('seller', 'Open Seller Center', { class: 'btn btn-primary' }))])];
+    }
+    if (a.source === 'seller') {
+      if (state === 'not-available') return [notAvailable(a.title, a.summary, 'Not available yet. This shows your information from Sercle Commerce when it opens.', { wide: true })];
+      const d = ctx.seller.data;
+      if (state === 'needs-seller') return [head([facts([['Seller account (Sercle Commerce)', sellerLabel(d.status)]]),
+        el('p', {}, 'Sercle Commerce has no active seller account for you, so there is nothing to show. Earnings appear only from real sales through Sercle Commerce; a professional identity never creates earnings or a seller account.'),
+        el('p', { class: 'acct-actions' }, this.link('seller', 'Open Seller Center', { class: 'btn btn-ghost' }))])];
+      if (a.id === 'earnings') return [head([facts([['Pending (in hold period)', formatMoney(d.balances && d.balances.pending)], ['Available', formatMoney(d.balances && d.balances.available)], ['Active listings', num(d.listings)]]),
+        el('p', { class: 'hint' }, 'From Sercle Commerce (authoritative). Per-sale statements: not connected yet. Fees and revenue splits are set by Sercle.')])];
+      return [head([facts([['Payouts', d.payoutsEnabled ? 'Enabled' : 'Not available']]), el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
+        el('p', { class: 'hint' }, 'Payouts are not available yet. Payout policy, timing and fees are decided by Sercle and handled only by Sercle Commerce.')])];
+    }
+    // works-backed areas
+    const w = ctx.works;
+    if (!w || w.status !== 'OK') return [panel(a.title, [el('div', { class: 'empty ms-na' }, this.statePill('not-connected'), el('p', {}, a.summary), el('p', { class: 'hint' }, 'Not connected. No Sercle platform reports works to My Sercle yet, so no works are shown.'))], { wide: true }), this.platformPanel(ctx)];
+    const rows = a.filter ? w.data.works.filter(a.filter) : w.data.works;
+    const out = [];
+    if (a.id === 'rights') {
+      const by = {};
+      for (const x of w.data.works) (by[x.relationship] ||= []).push(x);
+      out.push(panel('Your rights in your works', Object.keys(by).length ? Object.entries(by).map(([rel, ws]) => el('div', {}, el('h3', { class: 'ms-h3' }, RELATIONSHIPS[rel] + ' — ' + ws.length), this.worksTable(ws)))
+        : [el('p', { class: 'empty' }, 'No works reported by connected platforms.')], { wide: true, hint: 'As each platform records it. Your identity never changes a rights relationship.' }));
+      out.push(panel('Licences you offer', [this.statePill('not-connected'), el('p', { class: 'hint' }, 'Not connected. Licences are sold through Sercle Commerce listings; My Sercle cannot read your listings yet. Licensing terms and fees are set by Sercle.')]));
+      out.push(panel('Licences you hold', [el('p', {}, 'Licences you bought are in ', this.link('library', 'My Library'), '.')]));
+    } else {
+      out.push(panel(a.title, rows.length ? [this.worksTable(rows)] : [el('p', { class: 'empty' }, 'No works of this kind reported by connected platforms.')],
+        { wide: true, hint: a.id === 'works' ? 'Works you made or hold rights to, as each platform records them. Making a work and holding its rights are shown separately. Bought works are in My Library; buying never gives rights.' : a.summary }));
+    }
+    out.push(this.platformPanel(ctx));
+    return out;
+  }
+
   // ---------- Commerce-backed sections ----------
   async commerceArea(area) {
     const r = await commerce.read(area);
@@ -500,7 +723,7 @@ class App {
 
   async seller() {
     const r = await this.commerceArea('seller');
-    return this.commerceShell('seller', r, (d) => d.status ? [panel('Seller account', [facts([['Status', statusLabel(d.status)], ['Listings', num(d.listings)],
+    return this.commerceShell('seller', r, (d) => d.status ? [panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
       ['Pending earnings', formatMoney(d.balances && d.balances.pending)], ['Available earnings', formatMoney(d.balances && d.balances.available)]]),
     el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
     el('p', { class: 'hint' }, 'Payouts are not available yet.')], { wide: true })] : [], 'You are not a seller yet.');
@@ -519,5 +742,6 @@ function table(head, rows) {
 const day = (v) => (v ? String(v).slice(0, 10) : '—');
 const num = (n) => (Number.isFinite(n) ? n.toLocaleString() : '—');
 const statusLabel = (s) => ({ active: 'Active', canceled: 'Cancelled', cancelled: 'Cancelled', expired: 'Expired', paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed', completed: 'Completed', trial: 'Trial' }[s] || (s ? String(s) : '—'));
+const sellerLabel = (s) => ({ active: 'Active', pending: 'Applied — waiting for approval', suspended: 'Suspended', none: 'No seller account' }[s] || 'Not available');
 const avatarLabel = (a) => ({ default: 'Default', circle: 'Circle', leaf: 'Leaf', star: 'Star' }[a] || 'Default');
 function svgLogo() { const svg = document.querySelector('.auth .brand svg'); return svg ? svg.cloneNode(true) : ''; }

@@ -177,7 +177,20 @@ for (const p of rasters) {
   if (/amountMinor:\s*\d|last4:\s*'\d|\$\d/.test(allMs + acct)) fail('Shipped My Sercle files must not contain transaction, balance or card values');
   if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
   const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-  if (slugs.length !== 19 || new Set(slugs).size !== 19) fail(`My Sercle needs 14 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  if (slugs.length !== 20 || new Set(slugs).size !== 20) fail(`My Sercle needs 15 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  // MY-ACCOUNT-006: Creator Center reads only; works stay on their platforms; identities never grant rights.
+  const cr = (await read('assets/js/mysercle/creator.mjs')).replace(/\r\n/g, '\n'), idm = (await read('assets/js/mysercle/identity.mjs')).replace(/\r\n/g, '\n');
+  const crc = await read('assets/js/creator-config.js');
+  if (crc.match(/^window\.SERCLE_CREATOR = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_CREATOR = null;') fail('Creator Center work references are not connected: creator-config.js must be window.SERCLE_CREATOR = null; until the Owner authorizes it');
+  if (/method:\s*'(POST|PUT|PATCH|DELETE)'/.test(cr) || /fetch\(/.test(idm)) fail('Creator Center may only read work references; identities are written only through the Sercle Account client');
+  if (/localStorage|indexedDB|document\.cookie|innerHTML|insertAdjacentHTML|eval\(|new Function/.test(cr + idm)) fail('Creator Center must not store values or inject markup');
+  if (!acct.includes('src="/assets/js/creator-config.js"')) fail('account.html must load creator-config.js');
+  // MY-ACCOUNT-008: professional identities only through the separate, pinned Account add-on client; off until the Owner approves.
+  const piv = (await read('assets/vendor/sercle-professional-identity-client-1.0.0.mjs')).replace(/\r\n/g, '\n');
+  if (createHash('sha256').update(piv).digest('hex') !== '17e378ebc9cf85b89157a13d46f2785ebb78a9a2a27e998435d3d8e22565cf90') fail('Professional identity client must be the unmodified sercle-professional-identity-client 1.0.0');
+  if (crc.match(/^window\.SERCLE_PROFESSIONAL_IDENTITY = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_PROFESSIONAL_IDENTITY = false;') fail('Professional identities are off: creator-config.js must set window.SERCLE_PROFESSIONAL_IDENTITY = false; until the Owner authorizes it');
+  if (!conn.includes("window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient(")) fail('My Sercle may create the professional identity client only behind the explicit switch');
+  if (/getProfessionalIdentities|updateProfessionalIdentities/.test(vendor)) fail('Client 1.5.0 must stay unchanged: identities use the add-on client');
   if (!vercel.includes('"source": "/account/:section"') || !/"source": "\/account\/:section",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/<section> to /account (cleanUrls: the .html path does not exist on Vercel)');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
@@ -193,4 +206,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 14 sections, Commerce off).`);
+console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 15 sections, Commerce off, Creator Center off, professional identities off).`);

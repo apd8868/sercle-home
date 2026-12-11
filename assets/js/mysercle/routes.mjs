@@ -22,9 +22,16 @@ export const RETURN_ORIGINS = Object.freeze({
 export function slugFromPath(pathname) {
   const p = String(pathname || '').replace(/\/+$/, '');
   if (p === BASE_PATH || p === BASE_PATH + '.html' || p === '') return 'overview';
-  const m = p.match(/^\/account\/([a-z-]{2,40})$/);
+  const m = p.match(/^\/account\/([a-z-]{2,40})(?:\/([a-z-]{2,40}))?$/);
   if (!m) return null;
+  if (m[2] && m[1] !== 'creator') return null;           // only Creator Center has sub-areas (MY-ACCOUNT-006)
   return section(m[1]) ? m[1] : null;
+}
+
+/** Creator Center sub-area from a pathname (/account/creator/<area>), or null for the Creator Center home. */
+export function areaFromPath(pathname) {
+  const m = String(pathname || '').replace(/\/+$/, '').match(/^\/account\/creator\/([a-z-]{2,40})$/);
+  return m ? m[1] : null;
 }
 
 /**
@@ -59,8 +66,8 @@ export function readResume(raw, now = Date.now()) {
 }
 
 /** The path (with the safe return link, if any) to show for a section. */
-export function sectionHref(slug, returnHref) {
-  const path = slug === 'overview' ? BASE_PATH : BASE_PATH + '/' + slug;
+export function sectionHref(slug, returnHref, area) {
+  const path = (slug === 'overview' ? BASE_PATH : BASE_PATH + '/' + slug) + (slug === 'creator' && area && /^[a-z-]{2,40}$/.test(area) ? '/' + area : '');
   const ret = safeReturn(returnHref);
   return ret ? path + '?return_to=' + encodeURIComponent(ret.href) : path;
 }
