@@ -145,4 +145,32 @@ for (const p of rasters) {
     if (!/media-src 'self'/.test(home)) fail("Video enabled but index.html CSP has no media-src 'self'");
   }
 }
+// ---- SERCLE-WEB-005: Sercle Account connection (prepared, OFF until the sercle-web client is approved) ----
+{
+  const { createHash } = await import('node:crypto');
+  const acct = await read('account.html');
+  const vendor = (await read('assets/vendor/sercle-account-client-1.5.0.mjs')).replace(/\r\n/g, '\n');   // hash of the LF form (core.autocrlf checkouts)
+  const conn = (await read('assets/js/pages/account-connect.mjs')).replace(/\r\n/g, '\n');
+  const ac = await read('assets/js/account-config.js');
+  const vercel = await read('vercel.json');
+  if (createHash('sha256').update(vendor).digest('hex') !== 'd7b6c90a5ca1e149deb018ed4a95332fe919c61b810129252ed7158735dbcb3d') fail('Account client must be the unmodified official sercle-account-client 1.5.0');
+  if (!acct.includes('src="assets/js/account-config.js"') || !acct.includes('type="module" src="assets/js/pages/account-connect.mjs"')) fail('account.html must load the Account config and connection');
+  if (/localStorage|sessionStorage|indexedDB|document\.cookie|<iframe|innerHTML|insertAdjacentHTML/.test(conn)) fail('Account connection must not store Account values, use markup injection or embed Account');
+  if (!conn.includes("'Sign out of Sercle on all devices', async () => {\n          try { await client.signOutEverywhere()")) fail('signOutEverywhere must be labelled "Sign out of Sercle on all devices"');
+  if (!conn.includes('if (cfg.createAccount === true)')) fail('Create account must stay behind an explicit createAccount switch');
+  if (/<form|<input/i.test(acct)) fail('account.html must not collect credentials (sign-in happens on Sercle Account)');
+  const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
+  if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
+  if (line === 'window.SERCLE_ACCOUNT = null;') {
+    if (!acct.includes("connect-src 'none'") || !acct.includes('Placeholder · not connected to Sercle Account')) fail('Account is off: account.html must keep the placeholder and connect-src none');
+  } else {
+    if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
+    if (!/connect-src https:\/\/accounts\.sercle\.com;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com');
+    if (!/connect-src[^;"]*https:\/\/accounts\.sercle\.com/.test(vercel)) fail('Account on: vercel.json CSP connect-src must allow https://accounts.sercle.com');
+    if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
+    const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
+    if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);
+  }
+}
+
 console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off).`);
