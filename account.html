@@ -2,31 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://accounts.sercle.com; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<base href="/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://accounts.sercle.com; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sign in — Sercle Account placeholder</title>
-<link rel="icon" href="assets/brand/sercle-favicon-official.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/functional.css">
-<script src="assets/js/worlds-data.js"></script>
-<script src="assets/js/components.js"></script>
+<title>My Sercle — Sercle</title>
+<link rel="icon" href="/assets/brand/sercle-favicon-official.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/functional.css">
+<link rel="stylesheet" href="/assets/css/mysercle.css">
+<script src="/assets/js/worlds-data.js"></script>
+<script src="/assets/js/components.js"></script>
 </head>
 <body class="theme-functional">
 <div id="chrome-top" data-header="false"></div>
-<script src="assets/js/chrome-boot.js"></script>
+<script src="/assets/js/chrome-boot.js"></script>
 <div class="auth">
   <figure class="auth-brand theme-cinematic" aria-hidden="true">
-    <picture class="space"><source type="image/webp" srcset="assets/img/space-background-960.webp"><img src="assets/img/space-background-960.jpg" alt="" width="960" height="600"></picture>
-    <picture class="earth-pic"><source type="image/webp" srcset="assets/img/earth-hero-720.webp 720w, assets/img/earth-hero-1100.webp 1100w" sizes="46vw"><img class="earth" src="assets/img/earth-hero-720.png" alt="" width="720" height="840"></picture>
+    <picture class="space"><source type="image/webp" srcset="/assets/img/space-background-960.webp"><img src="/assets/img/space-background-960.jpg" alt="" width="960" height="600"></picture>
+    <picture class="earth-pic"><source type="image/webp" srcset="/assets/img/earth-hero-720.webp 720w, /assets/img/earth-hero-1100.webp 1100w" sizes="46vw"><img class="earth" src="/assets/img/earth-hero-720.png" alt="" width="720" height="840"></picture>
     <blockquote>Every world<br>begins with curiosity.</blockquote>
   </figure>
   <div class="auth-panel">
     <header>
       <div class="acct-bar">
-        <a class="brand" href="index.html" aria-label="Sercle home"><span id="logo-slot"></span><span class="wordmark">SERCLE</span></a>
-        <span class="acct-label">Account</span>
+        <a class="brand" href="/" aria-label="Sercle home"><span id="logo-slot"></span><span class="wordmark">SERCLE</span></a>
+        <span class="acct-label">My Sercle</span>
       </div>
       <p class="env">Placeholder · not connected to Sercle Account · nothing is sent or stored</p>
     </header>
@@ -40,17 +42,29 @@
           <dt>Planned route</dt><dd><code id="acct-route">/sign-in</code> <span class="acct-note">(not available yet)</span></dd>
           <dt>Connection</dt><dd>Not available yet</dd>
         </dl>
-        <p class="acct-actions"><a class="btn btn-primary" href="index.html">Back to home</a><a class="btn btn-ghost" href="worlds.html">Explore worlds</a></p>
-        <div class="form-links"><a href="account.html#recovery">Account recovery</a><a href="not-in-prototype.html#create-account">Create account</a><a href="credits.html">Image credits</a></div>
+        <p class="acct-actions"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="/worlds.html">Explore worlds</a></p>
+        <div class="form-links"><a href="/account.html#recovery">Account recovery</a><a href="/not-in-prototype.html#create-account">Create account</a><a href="/credits.html">Image credits</a></div>
         <p class="methods">No sign-in method is offered on this page. Sign-in, registration and recovery are planned for Sercle Account.</p>
       </div>
       <div class="form-wrap" id="acct-live" hidden></div>
-      <p class="acct-note" id="acct-status" role="status"></p>
     </main>
   </div>
 </div>
-<script src="assets/js/pages/account.js"></script>
-<script src="assets/js/account-config.js"></script>
-<script type="module" src="assets/js/pages/account-connect.mjs"></script>
+<div class="app ms-app" id="ms-app" hidden>
+  <nav class="rail" id="ms-rail" aria-label="My Sercle"></nav>
+  <div class="ms-main">
+    <header class="ws-top">
+      <a class="ms-back-link" id="ms-back" href="/account" data-ms="overview" hidden>‹ My Sercle</a>
+      <h1 id="ms-title" tabindex="-1">My Sercle</h1>
+      <div class="right"><a class="btn btn-ghost ms-return" id="ms-return" href="/" hidden>Back</a><sercle-user-menu id="ms-user-menu"></sercle-user-menu></div>
+    </header>
+    <main class="ws-content ms-content" id="ms-content" tabindex="-1"></main>
+  </div>
+</div>
+<p class="acct-note ms-status" id="acct-status" role="status"></p>
+<script src="/assets/js/pages/account.js"></script>
+<script src="/assets/js/account-config.js"></script>
+<script src="/assets/js/commerce-config.js"></script>
+<script type="module" src="/assets/js/mysercle/app.mjs"></script>
 </body>
 </html>

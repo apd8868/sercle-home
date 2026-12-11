@@ -145,20 +145,39 @@ for (const p of rasters) {
     if (!/media-src 'self'/.test(home)) fail("Video enabled but index.html CSP has no media-src 'self'");
   }
 }
-// ---- SERCLE-WEB-005: Sercle Account connection (prepared, OFF until the sercle-web client is approved) ----
+// ---- SERCLE-WEB-005 + SERCLE-MY-ACCOUNT-001/002: Sercle Account connection and My Sercle ----
 {
   const { createHash } = await import('node:crypto');
   const acct = await read('account.html');
   const vendor = (await read('assets/vendor/sercle-account-client-1.5.0.mjs')).replace(/\r\n/g, '\n');   // hash of the LF form (core.autocrlf checkouts)
-  const conn = (await read('assets/js/pages/account-connect.mjs')).replace(/\r\n/g, '\n');
+  const ms = {};
+  for (const f of ['app', 'sections', 'routes', 'commerce', 'ui', 'user-menu']) ms[f] = (await read(`assets/js/mysercle/${f}.mjs`)).replace(/\r\n/g, '\n');
+  const conn = ms.app, allMs = Object.values(ms).join('\n');
   const ac = await read('assets/js/account-config.js');
+  const cc = await read('assets/js/commerce-config.js');
   const vercel = await read('vercel.json');
   if (createHash('sha256').update(vendor).digest('hex') !== 'd7b6c90a5ca1e149deb018ed4a95332fe919c61b810129252ed7158735dbcb3d') fail('Account client must be the unmodified official sercle-account-client 1.5.0');
-  if (!acct.includes('src="assets/js/account-config.js"') || !acct.includes('type="module" src="assets/js/pages/account-connect.mjs"')) fail('account.html must load the Account config and connection');
-  if (/localStorage|sessionStorage|indexedDB|document\.cookie|<iframe|innerHTML|insertAdjacentHTML/.test(conn)) fail('Account connection must not store Account values, use markup injection or embed Account');
-  if (!conn.includes("'Sign out of Sercle on all devices', async () => {\n          try { await client.signOutEverywhere()")) fail('signOutEverywhere must be labelled "Sign out of Sercle on all devices"');
+  if (!acct.includes('src="/assets/js/account-config.js"') || !acct.includes('src="/assets/js/commerce-config.js"') || !acct.includes('type="module" src="/assets/js/mysercle/app.mjs"')) fail('account.html must load the Account and Commerce config and My Sercle');
+  if (!acct.includes('<base href="/">') || !acct.includes("base-uri 'self'")) fail('account.html serves /account/<section>: it needs <base href="/"> and base-uri self');
+  // Nothing from Account is kept by the browser: only the requested section and a validated return link, in this tab's sessionStorage.
+  if (/localStorage|indexedDB|document\.cookie|<iframe|innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/.test(allMs)) fail('My Sercle must not store Account values, inject markup or embed Account');
+  const ss = allMs.match(/sessionStorage\.\w+\([^,)]*/g) || [];
+  if (ss.some((c) => !/\((RESUME_KEY|RETURN_KEY)$/.test(c))) fail(`My Sercle may only keep the resume note and the return link in sessionStorage (${ss.join(' | ')})`);
+  if (!/RETURN_ORIGINS = Object\.freeze\(\{/.test(ms.routes) || !ms.routes.includes("u.protocol !== 'https:' || u.username || u.password || u.port") || !ms.routes.includes('RETURN_ORIGINS[u.origin]') || /https?:\/\/[^'"\s]*\*/.test(ms.routes)) fail('return_to must be limited to an exact https allowlist (no wildcards)');
+  if (!conn.includes("'Sign out of Sercle on all devices', async () => {") || !conn.includes('await this.client.signOutEverywhere()')) fail('signOutEverywhere must be labelled "Sign out of Sercle on all devices" and confirmed');
+  if (!conn.includes("typed: 'DELETE'")) fail('Account deletion must require typing DELETE');
   if (!conn.includes('if (cfg.createAccount === true)')) fail('Create account must stay behind an explicit createAccount switch');
-  if (/<form|<input/i.test(acct)) fail('account.html must not collect credentials (sign-in happens on Sercle Account)');
+  if (/type:\s*'password'|type="password"|autocomplete:\s*'(current|new)-password'/.test(allMs) || /<form|<input/i.test(acct)) fail('My Sercle must not collect credentials (sign-in happens on Sercle Account)');
+  if (!conn.includes("['Two-step verification', 'Not available yet']") || /enable (two-step|MFA)|link (another|an?) (identity|account|sign-in)|admin/i.test(allMs)) fail('MFA, identity linking and admin must not be shown as available');
+  // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.
+  if (cc.match(/^window\.SERCLE_COMMERCE = .*$/m)?.[0] !== 'window.SERCLE_COMMERCE = null;') fail('Sercle Commerce is not connected: commerce-config.js must be window.SERCLE_COMMERCE = null; until the Owner authorizes it');
+  if (!ms.commerce.includes("cfg.localSynthetic === true && isLocalHost()") || !ms.commerce.includes("return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';")) fail('Synthetic commerce data must only ever be possible on a local host');
+  if (/method:\s*'(POST|PUT|PATCH|DELETE)'/.test(ms.commerce)) fail('My Sercle may only read from Sercle Commerce (no purchases, charges or payouts)');
+  if (/amountMinor:\s*\d|last4:\s*'\d|\$\d/.test(allMs + acct)) fail('Shipped My Sercle files must not contain transaction, balance or card values');
+  if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
+  const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
+  if (slugs.length !== 19 || new Set(slugs).size !== 19) fail(`My Sercle needs 14 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  if (!vercel.includes('"source": "/account/:section([a-z-]{2,40})"') || !vercel.includes('"destination": "/account.html"')) fail('vercel.json must route /account/<section> to account.html');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
   if (line === 'window.SERCLE_ACCOUNT = null;') {
@@ -173,4 +192,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off).`);
+console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 14 sections, Commerce off).`);

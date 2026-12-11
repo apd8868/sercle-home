@@ -1,0 +1,66 @@
+// My Sercle routing: stable section links, safe return to the platform the person came from, and resuming the
+// requested section after sign-in. Pure functions (no DOM) so they can be tested on their own.
+import { BASE_PATH, section } from './sections.mjs';
+
+// The only places "Back to …" may lead. Exact https origins of Sercle properties; anything else is ignored.
+export const RETURN_ORIGINS = Object.freeze({
+  'https://sercle.com': 'Sercle',
+  'https://aeon.sercle.com': 'Aeon',
+  'https://atmos.sercle.com': 'Atmos',
+  'https://loop.sercle.com': 'Loop',
+  'https://narrative.sercle.com': 'Narrative',
+  'https://cast.sercle.com': 'Cast',
+  'https://audio.sercle.com': 'Audio',
+  'https://forge.sercle.com': 'Forge',
+  'https://lens.sercle.com': 'Lens',
+  'https://render.sercle.com': 'Render',
+  'https://stage.sercle.com': 'Stage',
+  'https://cinema.sercle.com': 'Cinema'
+});
+
+/** Section slug from a pathname: /account, /account/, /account.html → overview; /account/<slug> → slug; unknown → null. */
+export function slugFromPath(pathname) {
+  const p = String(pathname || '').replace(/\/+$/, '');
+  if (p === BASE_PATH || p === BASE_PATH + '.html' || p === '') return 'overview';
+  const m = p.match(/^\/account\/([a-z-]{2,40})$/);
+  if (!m) return null;
+  return section(m[1]) ? m[1] : null;
+}
+
+/**
+ * A return link is accepted only if it is an absolute https URL on one of RETURN_ORIGINS, with no credentials,
+ * no explicit port and at most 2048 characters. Returns { href, label } or null. Never throws.
+ */
+export function safeReturn(value) {
+  if (typeof value !== 'string' || !value || value.length > 2048) return null;
+  let u;
+  try { u = new URL(value); } catch { return null; }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+  const label = RETURN_ORIGINS[u.origin];
+  if (!label) return null;
+  if (/[\u0000-\u001f\u007f\\]/.test(value)) return null;
+  return { href: u.href, label };
+}
+
+// Sign-in resume: Sercle Account always returns to https://sercle.com/account (its registered return address).
+// Before leaving, the page notes which section was requested (and the safe return link) in sessionStorage of this tab.
+// Nothing from Sercle Account is stored; the note expires after 15 minutes and is read once.
+export const RESUME_KEY = 'mysercle.resume';
+const RESUME_TTL_MS = 15 * 60 * 1000;
+export function makeResume(slug, returnHref, now = Date.now()) {
+  return JSON.stringify({ v: 1, slug: section(slug) ? slug : 'overview', ret: safeReturn(returnHref)?.href || null, at: now });
+}
+export function readResume(raw, now = Date.now()) {
+  try {
+    const r = JSON.parse(raw);
+    if (!r || r.v !== 1 || typeof r.at !== 'number' || now - r.at > RESUME_TTL_MS || now < r.at - 60000) return null;
+    return { slug: section(r.slug) ? r.slug : 'overview', ret: safeReturn(r.ret)?.href || null };
+  } catch { return null; }
+}
+
+/** The path (with the safe return link, if any) to show for a section. */
+export function sectionHref(slug, returnHref) {
+  const path = slug === 'overview' ? BASE_PATH : BASE_PATH + '/' + slug;
+  const ret = safeReturn(returnHref);
+  return ret ? path + '?return_to=' + encodeURIComponent(ret.href) : path;
+}
