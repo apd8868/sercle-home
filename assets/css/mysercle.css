@@ -73,6 +73,7 @@ sercle-user-menu{--sercle-menu-font:500 14px/1.4 var(--font-body);--sercle-menu-
 .ms-id-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ms-id-ctl select{min-height:40px;width:auto}
 .ms-id-prim{display:inline-flex;align-items:center;gap:4px;font-size:14px;min-height:40px;padding:0 6px}
+.ms-start .meta{white-space:normal}
 .ms-btn-s{min-height:40px;padding:0 10px}
 .ms-pub-name{font-size:17px}
 @media (max-width:1199px){.ms-content{grid-template-columns:1fr}}

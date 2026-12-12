@@ -56,7 +56,8 @@ const AREA = new Map(CREATOR_AREAS.map((a) => [a.id, a]));
 export const creatorArea = (id) => AREA.get(id) || null;
 
 /** Is the area suggested to this person? Only presentation: every area stays reachable by its link. */
-export function suggested(area, { types, sellerStatus }) {
+export function suggested(area, { types, sellerStatus, hasWorks }) {
+  if (area.id === 'works' && hasWorks) return true;   // works show for everyone who has them, identity or not
   if (area.sellerShows && sellerStatus && sellerStatus !== 'none') return true;
   if (!types.size) return false;
   return area.for === '*' || area.for.some((t) => types.has(t));

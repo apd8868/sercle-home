@@ -34,6 +34,7 @@ const MESSAGES = {
   HANDLE_UNAVAILABLE: 'That handle is taken. Please choose another.',
   PROFILE_INVALID: 'Please check the profile details.',
   CONFLICT: 'Your profile changed somewhere else. It has been reloaded; please try again.',
+  IDENTITY_CONFLICT: 'Your identities were changed in another window or device. The latest version is shown now; please make your change again.',
   CSRF_REJECTED: 'Please reload the page and try again.',
   IDENTITY_PRIMARY_HIDDEN: 'Your primary identity must be public. Make it public or choose another primary.',
   IDENTITY_PRIMARY_MULTIPLE: 'Choose only one primary identity.',
@@ -435,7 +436,7 @@ class App {
     return [notAvailable(s.title, s.summary, 'Not available yet. Planned: ' + plans.join(', ') + '.', { wide: true })];
   }
 
-  // ---------- Professional identity (MY-ACCOUNT-006; Account profile extension, proposed) ----------
+  // ---------- Professional identity (MY-ACCOUNT-006/008/009; Sercle Account extension) ----------
   identityList() { return (this.identities && this.identities.identities) || []; }
   identitySummary() {
     if (!this.identity.available) return 'Not available yet';
@@ -455,6 +456,13 @@ class App {
     return el('p', { class: 'hint ms-id-note' }, 'A professional identity is a label on your profile. It does not give you publishing, selling or payout rights or any Sercle staff role, and it does not change how you sign in. Those are granted separately by each platform and by Sercle Commerce.');
   }
 
+  // Who can see what, in words: the person always knows which identities are marked public. Today nobody else can read any (D5 open).
+  identityAudience(list) {
+    const names = (v) => list.filter((x) => x.visibility === v).map((x) => identityLabel(x.type)).join(', ') || 'None';
+    return el('div', { class: 'ms-id-audience' }, facts([['Public', names('public')], ['Hidden (only you)', names('hidden')]]),
+      el('p', { class: 'hint' }, 'Sercle does not show your identities to anyone today. Public marks the ones that may be shown if Sercle opens public profiles; hidden ones are never shown. You can change this at any time.'));
+  }
+
   identityPanel() {
     const box = el('div', { id: 'identity' });
     if (!this.identity.available) {
@@ -468,23 +476,30 @@ class App {
         return;
       }
       box.replaceChildren(this.identityPills(list),
-        facts(list.map((x) => [identityLabel(x.type), [VISIBILITY[x.visibility], x.primary ? 'primary' : '', VERIFICATION[x.verification?.state || 'none']].filter(Boolean).join(' · ')])),
+        this.identityAudience(list), el('p', { class: 'hint' }, 'All identities are self-declared. Sercle has not verified them.'),
         el('p', { class: 'acct-actions' }, button('Manage identities', () => { box.replaceChildren(this.identityEditor(box, draw)); }, true)),
         this.identityRightsNote());
     };
     draw();
-    return panel('Professional identity', [box], { hint: 'Optional and free, with or without a membership. Hidden identities are visible only to you; public ones can be shown to others when Sercle profiles open.' });
+    return panel('Professional identity', [box], { hint: 'Optional and free, with or without a membership. You choose which identities are public.' });
   }
 
   identityEditor(box, done) {
-    let draft = this.identityList().map((x) => ({ type: x.type, visibility: x.visibility, primary: x.primary === true, verification: x.verification }));
+    const current = () => this.identityList().map((x) => ({ type: x.type, visibility: x.visibility, primary: x.primary === true, verification: x.verification }));
+    let draft = current();
+    const audience = el('div', { class: 'ms-id-preview', 'aria-live': 'polite' });
     const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
     const rows = el('ol', { class: 'list ms-id-edit', 'aria-label': 'Your identities, in display order' });
     const addSel = el('select', { id: 'ms-id-add', 'aria-label': 'Identity to add' });
+    // New identities start hidden: nothing becomes public unless the person says so.
+    const visOptions = (v) => [['hidden', 'Hidden (only you)'], ['public', 'Public']].map(([k, l]) => el('option', { value: k, ...(k === v ? { selected: '' } : {}) }, l));
+    const addVis = el('select', { 'aria-label': 'Visibility of the new identity' }, ...visOptions('hidden'));
+    const hideAll = button('Hide all', () => { draft.forEach((x) => { x.visibility = 'hidden'; x.primary = false; }); draw(); });
     const draw = () => {
+      const focused = rows.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
       rows.replaceChildren(...draft.map((x, i) => {
-        const vis = el('select', { 'aria-label': 'Visibility of ' + identityLabel(x.type) }, ...Object.entries(VISIBILITY).map(([v, l]) => el('option', { value: v, ...(v === x.visibility ? { selected: '' } : {}) }, l)));
-        vis.addEventListener('change', () => { x.visibility = vis.value; if (x.visibility === 'hidden' && x.primary) { x.primary = false; const next = draft.find((y) => y.visibility === 'public'); if (next) next.primary = true; } draw(); });
+        const vis = el('select', { 'aria-label': 'Visibility of ' + identityLabel(x.type) }, ...visOptions(x.visibility));
+        vis.addEventListener('change', () => { x.visibility = vis.value; if (x.visibility === 'hidden') x.primary = false; draw(); }); // another identity never becomes primary by itself
         const prim = el('input', { type: 'radio', name: 'ms-id-primary', 'aria-label': 'Make ' + identityLabel(x.type) + ' primary', ...(x.primary ? { checked: '' } : {}), ...(x.visibility === 'hidden' ? { disabled: '' } : {}) });
         prim.addEventListener('change', () => { draft.forEach((y) => { y.primary = y === x; }); draw(); });
         const move = (d) => () => { const j = i + d; if (j < 0 || j >= draft.length) return; [draft[i], draft[j]] = [draft[j], draft[i]]; draw(); };
@@ -493,15 +508,23 @@ class App {
           el('span', {}, el('strong', {}, identityLabel(x.type)), el('small', { class: 'meta ms-block' }, VERIFICATION[x.verification?.state || 'none'])),
           el('span', { class: 'ms-id-ctl' }, el('label', { class: 'ms-id-prim' }, prim, ' Primary'), vis,
             small('↑', move(-1), 'Move ' + identityLabel(x.type) + ' up', i === 0), small('↓', move(1), 'Move ' + identityLabel(x.type) + ' down', i === draft.length - 1),
-            small('Remove', () => { const wasPrimary = x.primary; draft = draft.filter((y) => y !== x); if (wasPrimary) { const n = draft.find((y) => y.visibility === 'public'); if (n) n.primary = true; } draw(); }, 'Remove ' + identityLabel(x.type))));
+            small('Remove', () => { draft = draft.filter((y) => y !== x); draw(); if (!addSel.disabled) addSel.focus(); },'Remove ' + identityLabel(x.type))));
       }));
       const left = IDENTITY_TYPES.filter((t) => !draft.some((x) => x.type === t.id));
       addSel.replaceChildren(el('option', { value: '' }, left.length ? 'Choose an identity…' : 'All identities added'), ...left.map((t) => el('option', { value: t.id }, t.label + ' — ' + t.group)));
       addSel.disabled = !left.length;
+      audience.replaceChildren(el('h3', { class: 'ms-h3' }, 'After you save'), this.identityAudience(draft),
+        el('p', { class: 'hint' }, draft.some((x) => x.primary) ? 'Primary: ' + identityLabel(draft.find((x) => x.primary).type) + '.' : draft.some((x) => x.visibility === 'public') ? 'No primary identity. Choose one if you like.' : 'Only a public identity can be primary.'));
+      if (focused) { // rows are redrawn: keep keyboard focus on the same control (or its row when it became disabled)
+        const all = [...rows.querySelectorAll('[aria-label]')], same = all.find((n) => n.getAttribute('aria-label') === focused);
+        const target = same && same.disabled ? same.closest('li').querySelector('button:not([disabled])') : same;
+        if (target) target.focus();
+      }
     };
     const add = button('Add', () => {
       if (!addSel.value) return;
-      draft.push({ type: addSel.value, visibility: 'public', primary: !draft.some((x) => x.primary), verification: { state: 'none' } });
+      draft.push({ type: addSel.value, visibility: addVis.value, primary: addVis.value === 'public' && !draft.some((x) => x.primary), verification: { state: 'none' } });
+      addVis.value = 'hidden';
       draw();
     });
     draw();
@@ -512,23 +535,26 @@ class App {
         this.identities = await this.identity.save(draft, this.identities && this.identities.revision);
         say('Professional identity saved.'); done();
       } catch (e) {
-        if (e.code === 'CONFLICT') { try { this.identities = await this.identity.get(); } catch { /* keep */ } }
-        err.textContent = message(e.code); err.hidden = false;
+        if (e.code === 'CONFLICT') { // never overwrite the other change: show the saved version and let the person redo theirs
+          try { this.identities = await this.identity.get(); draft = current(); draw(); } catch { /* keep the draft */ }
+        }
+        err.textContent = message(e.code === 'CONFLICT' ? 'IDENTITY_CONFLICT' : e.code); err.hidden = false;
       } finally { save.disabled = false; }
     });
     return el('div', { class: 'ms-form ms-id-form' },
-      el('p', {}, 'Add the identities that describe your work. Choose one primary identity, the order they appear in, and whether each is public.'),
+      el('p', {}, 'Add the identities that describe your work, as many as you need. A new identity stays hidden unless you choose Public. Nothing changes until you save.'),
       rows,
-      el('div', { class: 'field ms-id-addrow' }, el('label', { for: 'ms-id-add' }, 'Add an identity'), el('div', { class: 'ms-id-ctl' }, addSel, add)),
+      el('div', { class: 'field ms-id-addrow' }, el('label', { for: 'ms-id-add' }, 'Add an identity'), el('div', { class: 'ms-id-ctl' }, addSel, addVis, add)),
+      audience,
       this.identityRightsNote(), err,
-      el('p', { class: 'acct-actions' }, save, button('Cancel', () => done())));
+      el('p', { class: 'acct-actions' }, save, hideAll, button('Cancel', () => done())));
   }
 
   // ---------- Creator Center (MY-ACCOUNT-006) ----------
   async creatorContext() {
     const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
-    return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, identityAvailable: this.identity.available };
+    return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, hasWorks: w.status === 'OK' && w.data.works.length > 0, identityAvailable: this.identity.available };
   }
   statePill(state) {
     return el('span', { class: 'pill ' + (state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, STATE_LABELS[state]);
@@ -552,15 +578,21 @@ class App {
           el('p', { class: 'hint' }, p ? identityLabel(p.type) + ' on Sercle' : list.length ? 'No primary identity chosen' : 'No professional identity'))),
       list.length ? this.identityPills(list) : '',
       !ctx.identityAvailable ? el('p', {}, 'Professional identities are not available yet.')
-        : !list.length ? el('div', {}, el('p', {}, 'Creator Center is for people who make, publish or sell on Sercle. You do not need it to use Sercle.'),
+        : !list.length ? el('div', {}, el('p', {}, 'Creator Center is for people who make, publish or sell on Sercle. You do not need it, or a professional identity, to use Sercle.'),
           el('p', { class: 'acct-actions' }, this.link('personal-information', 'Add a professional identity', { class: 'btn btn-primary' })))
           : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-ghost' })),
-      this.identityRightsNote());
+      list.length || !ctx.identityAvailable ? this.identityRightsNote() : '');
     out.push(head);
+    if (ctx.identityAvailable && !list.length && !ctx.hasWorks && (!ctx.sellerStatus || ctx.sellerStatus === 'none')) {
+      out.push(panel('If you make something on Sercle', [el('ul', { class: 'list ms-start' },
+        el('li', {}, el('span', {}, el('strong', {}, 'Say what you do'), el('small', { class: 'meta ms-block' }, 'Add one or more identities, such as Author or Musician. They are free, stay hidden until you make them public, and can be removed at any time.'))),
+        el('li', {}, el('span', {}, el('strong', {}, 'Your works appear here'), el('small', { class: 'meta ms-block' }, 'You make and edit works on each Sercle platform. When a connected platform reports yours, they are listed here. There is nothing to upload.'))),
+        el('li', {}, el('span', {}, el('strong', {}, 'Selling is separate'), el('small', { class: 'meta ms-block' }, 'Selling needs a seller account, approved in Sercle Commerce. An identity does not give you one.'))))], { wide: true }));
+    }
     const mine = CREATOR_AREAS.filter((a) => suggested(a, ctx)), other = CREATOR_AREAS.filter((a) => !suggested(a, ctx));
     const card = (a) => el('li', {}, this.link('creator', [el('span', { class: 't' }, el('strong', {}, a.title), el('small', {}, a.summary), this.statePill(areaState(a, ctx)))], { class: 'tile ms-card' }, a.id));
     if (mine.length) out.push(el('section', { class: 'panel wide' }, el('div', { class: 'panel-head' }, el('div', {}, el('h2', {}, 'Your creator areas'), el('p', { class: 'hint' }, 'Suggested from your identities and your Sercle Commerce seller account. Data comes from each platform and from Sercle Commerce.'))), el('ul', { class: 'ms-cards' }, ...mine.map(card))));
-    out.push(el('section', { class: 'panel wide' }, el('details', { class: 'ms-more', ...(mine.length ? {} : { open: '' }) }, el('summary', {}, mine.length ? 'Other areas' : 'All Creator Center areas'), el('ul', { class: 'ms-cards' }, ...other.map(card)))));
+    out.push(el('section', { class: 'panel wide' }, el('details', { class: 'ms-more' }, el('summary', {}, mine.length ? 'Other areas' : 'All Creator Center areas'), el('ul', { class: 'ms-cards' }, ...other.map(card)))));
     out.push(this.platformPanel(ctx));
     out.push(panel('Bought, not made', [el('p', {}, 'Works you bought or are licensed to use are in ', this.link('library', 'My Library'), '. Creator Center only lists works you created or hold rights to.'),
       el('p', {}, 'Selling, earnings and payouts are handled by Sercle Commerce in ', this.link('seller', 'Seller Center'), '.')]));
@@ -593,7 +625,7 @@ class App {
       const pub = publicIdentities(list);
       return [panel('How others see you', [el('p', { class: 'ms-pub-name' }, el('strong', {}, this.displayName()), this.profile ? el('span', { class: 'meta' }, ' @' + this.profile.handle) : ''),
         pub.length ? this.identityPills(list, { publicOnly: true }) : el('p', { class: 'hint' }, 'No public identity. Others would see only your name and handle.'),
-        el('p', { class: 'hint' }, 'Public Sercle profiles are not open yet. When they open, others will see only your public identities, in this order. Hidden identities are visible only to you.')], { wide: true }),
+        el('p', { class: 'hint' }, 'This is a preview. Public Sercle profiles are not open, so nobody else sees this today. Hidden identities are never included.')], { wide: true }),
       panel('Your identities', [list.length ? facts(list.map((x) => [identityLabel(x.type), [VISIBILITY[x.visibility], x.primary ? 'primary' : '', VERIFICATION[x.verification?.state || 'none']].filter(Boolean).join(' · ')])) : el('p', {}, 'None.'),
         el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-primary' })), this.identityRightsNote()]),
       panel('Verification', [el('p', {}, 'Verified identities are not available yet. When they are, Sercle Account will verify an identity; you cannot mark yourself verified.')])];
