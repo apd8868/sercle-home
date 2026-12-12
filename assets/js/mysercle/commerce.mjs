@@ -3,12 +3,13 @@
 // commercial data is never put into Account. My Sercle only displays what Commerce returns for the signed-in person.
 //
 // Production: window.SERCLE_COMMERCE is null → every area answers { status: 'NOT_AVAILABLE' } and the page shows "Not available yet".
-// Nothing here can grant a right, charge, refund, pay out or invent a value: the client only reads, and only from Commerce.
+// Nothing here can grant a right, charge, refund, pay out or invent a value: the client reads, and the one thing it can ask for is a change
+// of the person's own membership plan (MASTER-026). Commerce decides and prices it; payment happens on the payment provider's own page.
 //
 // When Commerce exists, set window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' } and allow that origin in connect-src of BOTH account.html and vercel.json; the site check requires all of it together.
 // Each read is GET {baseUrl}/v1/me/<area>[?cursor=…] with credentials, answering the envelope documented in
 // docs/my-sercle/commerce-interface.md: { status: 'OK', data, nextCursor? } | { status: 'NOT_AVAILABLE' } | { status: 'ERROR', code }.
-export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'purchases', 'billing', 'library', 'seller']);
+export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'purchases', 'billing', 'library', 'seller', 'plans']);
 
 // Item kinds the Library and Purchases views understand (the reading platform's kinds included; new kinds fall back to "Item").
 export const ITEM_KINDS = Object.freeze({
@@ -51,6 +52,24 @@ export function createCommerce(cfg) {
         return { status: 'ERROR', code: (body && body.code) || 'COMMERCE_UNAVAILABLE' };
       } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
     },
+    // Asks Commerce to change the plan (exactly the figures the person confirmed), or to withdraw the open change (no argument).
+    async changePlan(wanted) {
+      if (!root) return NOT_AVAILABLE;
+      const body = JSON.stringify(wanted ? { planId: wanted.planId, effective: wanted.effective, dueMinor: wanted.due.amountMinor, priceMinor: wanted.price.amountMinor } : {});
+      const send = () => fetch(new URL(wanted ? '/v1/me/plan-change' : '/v1/me/plan-change/withdraw', root), { method: 'POST', credentials: 'include', redirect: 'error',
+        headers: { 'content-type': 'application/json', ...(csrf ? { 'x-sercle-csrf': csrf } : {}), ...(person ? { 'x-sercle-person': person } : {}) }, body });
+      try {
+        let r = await send();
+        if (r.status === 403 && person && await this.renewToken()) r = await send();   // another tab has started this person's session anew
+        const out = await r.json();
+        return out && (out.status === 'OK' || out.status === 'NOT_AVAILABLE') ? out : { status: 'ERROR', code: (out && out.code) || 'COMMERCE_UNAVAILABLE' };
+      } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+    },
+    async renewToken() {
+      const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
+      if (g.ok) csrf = (await g.json())?.data?.csrf ?? null;
+      return g.ok;
+    },
     // Starts the person's Commerce session from their Sercle Account sign-in with Account's one-time platform ticket
     // (Account docs/access-package/web.md): Commerce creates and keeps the binding, Account issues a ticket bound to it,
     // Commerce redeems it on its server. The page never sees an Account session or any Commerce secret.
@@ -79,10 +98,7 @@ export function createCommerce(cfg) {
       await again;
       const end = () => fetch(new URL('/v1/session', root), { method: 'DELETE', credentials: 'include', redirect: 'error', headers: csrf ? { 'x-sercle-csrf': csrf } : {} });
       try {
-        if ((await end()).status === 403 && person) {   // another tab has started this person's session anew: ask for its token
-          const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
-          if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; await end(); }
-        }
+        if ((await end()).status === 403 && person && await this.renewToken()) await end();   // another tab has started this person's session anew
       } catch { /* best effort */ }
       csrf = null;
     }

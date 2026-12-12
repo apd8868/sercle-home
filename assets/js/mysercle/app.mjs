@@ -763,7 +763,41 @@ class App {
   }
 
   async membership() {
-    const r = await this.commerceArea('membership');
+    const [r, p] = await Promise.all([this.commerceArea('membership'), this.commerceArea('plans')]);
+    const out = this.membershipList(r);
+    return r.status === 'OK' && p.status === 'OK' && p.data.current ? [...out, ...this.planPanels(p.data)] : out;
+  }
+  // Every price, date and credit comes from Commerce; the person confirms exactly what is shown, and Commerce refuses anything else.
+  planPanels(d) {
+    const per = (x) => formatMoney(x.price) + (x.interval === 'year' ? ' per year' : ' per month'), term = (x) => x.name + (x.interval === 'year' ? ', yearly' : ', monthly');
+    const ask = async (wanted) => {
+      const r = await commerce.changePlan(wanted);
+      if (r.status !== 'OK') { await this.show('membership'); say(PLAN_MESSAGES[r.code] || 'Your plan was not changed. Please try again later.'); return; }
+      const url = wanted && r.data.open && payPage(r.data.open.payUrl);
+      if (url) { location.assign(url); return; }
+      await this.show('membership'); say(wanted ? 'Your plan change is saved.' : 'The plan change was withdrawn. Your plan stays as it is.');
+    };
+    if (d.open) {
+      const o = d.open, url = payPage(o.payUrl), later = o.status === 'scheduled';
+      return [panel('Plan change', [facts([['New plan', term(o)], ['Price', per(o)], later ? ['Starts', day(o.effectiveAt)] : ['To pay now', formatMoney(o.due)], ['Status', later ? 'Scheduled' : 'Waiting for payment']]),
+        el('p', { class: 'hint' }, later ? 'You keep ' + d.current.name + ' until then.' : 'Your plan changes when the payment is confirmed. If you have just paid, this can take a few minutes. If you do not pay, nothing changes.'),
+        el('p', { class: 'acct-actions ms-plan-actions' }, !later && url ? el('a', { href: url, class: 'btn btn-primary' }, 'Continue to payment') : '', button('Withdraw change', () => ask(null)))], { wide: true })];
+    }
+    if (!d.plans.length) { const why = PLAN_MESSAGES[String(d.reason || '').toUpperCase()]; return why ? [panel('Change plan', [el('p', { class: 'hint' }, why)], { wide: true })] : []; }
+    const rows = d.plans.map((q) => {
+      const choose = button('Choose', async () => {
+        const body = q.effective === 'now'
+          ? 'You pay ' + formatMoney(q.due) + ' now: ' + formatMoney(q.price) + ' less ' + formatMoney(q.credit) + ' for the unused part of your current period. A new period starts when the payment is confirmed, then it is ' + per(q) + '. Your remaining ' + num(q.creditsReplaced) + ' monthly credits are replaced by ' + num(q.monthlyCredits) + '.'
+          : 'You keep ' + d.current.name + ' until ' + day(q.effectiveAt) + '. After that it is ' + term(q) + ', ' + per(q) + '. You pay nothing today, and the current period is not refunded.';
+        if (await confirmDialog({ title: 'Change to ' + term(q) + '?', body, confirm: q.effective === 'now' ? 'Continue to payment' : 'Schedule change' })) await ask(q);
+      });
+      choose.setAttribute('aria-label', 'Choose ' + term(q));
+      return [el('span', { class: 'ms-plan' }, el('strong', {}, term(q)), el('small', { class: 'meta ms-block' }, per(q) + ' · ' + num(q.monthlyCredits) + ' credits each month'),
+        el('small', { class: 'meta ms-block' }, q.effective === 'now' ? 'Starts now · you pay ' + formatMoney(q.due) + ' today' : 'Starts ' + day(q.effectiveAt) + ' · nothing to pay today')), choose];
+    });
+    return [panel('Change plan', [list(rows)], { wide: true, hint: 'Your plan is ' + term(d.current) + ', ' + per(d.current) + '. The current period ends ' + day(d.current.periodEndsAt) + '.' })];
+  }
+  membershipList(r) {
     return this.commerceShell('membership', r, (d) => (d.memberships || []).length ? [panel('Your memberships', [list(d.memberships.map((m) => [
       el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta' }, ' ' + (m.platform || 'All Sercle platforms'))),
       el('span', { class: 'meta' }, statusLabel(m.status) + (m.renewsAt ? ' · renews ' + day(m.renewsAt) : m.endsAt ? ' · ends ' + day(m.endsAt) : ''))]))], { wide: true })] : [], 'You have no memberships.');
@@ -842,6 +876,11 @@ class App {
 function field(id, label, control, help) {
   return el('div', { class: 'field' }, el('label', { for: id }, label), help ? el('span', { class: 'help', id: id + '-h' }, help) : '', control);
 }
+const PLAN_MESSAGES = { QUOTE_CHANGED: 'The price changed while you were looking. Please check the new figures.', CHANGE_ALREADY_OPEN: 'A plan change is already open.', NO_OPEN_CHANGE: 'There is no open plan change.',
+  MEMBERSHIP_IS_ENDING: 'This membership is ending, so its plan cannot be changed.', MEMBERSHIP_NOT_ACTIVE: 'This membership is not active, so its plan cannot be changed.', TRY_AGAIN: 'Your plan has just changed. Please reload the page in a moment to see the other plans.',
+  CHANGES_CLOSED: 'Plan changes are not open right now.', SESSION_INVALID: 'Your session has ended. Please reload the page and sign in again.' };
+// the payment provider's page, as Commerce names it: https only (a local layout check may use its own http page)
+function payPage(v) { try { const u = new URL(v); return u.protocol === 'https:' || (commerce.synthetic && u.origin === location.origin) ? u.href : null; } catch { return null; } }
 function list(rows) { return el('ul', { class: 'list' }, ...rows.map((r) => el('li', {}, ...r))); }
 function table(head, rows) {
   return el('div', { class: 'ms-table-wrap' }, el('table', { class: 'ms-table' }, el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))),
