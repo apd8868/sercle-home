@@ -40,6 +40,7 @@ hr{border:0;border-top:1px solid var(--sercle-menu-line,#d9d5cc);margin:6px 0}
 let SHEET = null;
 class SercleUserMenu extends HTMLElement {
   #client = null; #state = 'LOADING'; #profile = null; #open = false; #confirming = false;
+  #drawn = null; #pressed = false; #waiting = false; #release = null;   // a refresh never replaces a button between press and release: the click would be lost
   constructor() { super(); this.attachShadow({ mode: 'open' }); SHEET ||= (() => { const c = new CSSStyleSheet(); c.replaceSync(CSS); return c; })(); this.shadowRoot.adoptedStyleSheets = [SHEET]; }
   get platform() { return this.getAttribute('platform') || 'this platform'; }
   set platform(v) { this.setAttribute('platform', v); this.#render(); }
@@ -47,8 +48,13 @@ class SercleUserMenu extends HTMLElement {
   set myAccountOrigin(v) { this.setAttribute('my-account-origin', v); this.#render(); }
   set client(c) { this.#client = c; this.refresh(); }
   get state() { return this.#state; }
-  connectedCallback() { this.#render(); document.addEventListener('keydown', this.#onKey); document.addEventListener('click', this.#onOutside); }
-  disconnectedCallback() { document.removeEventListener('keydown', this.#onKey); document.removeEventListener('click', this.#onOutside); }
+  connectedCallback() { this.#render(); document.addEventListener('keydown', this.#onKey); document.addEventListener('click', this.#onOutside);
+    this.addEventListener('pointerdown', this.#onPress); for (const x of ['pointerup', 'pointercancel']) window.addEventListener(x, this.#onRelease); }
+  disconnectedCallback() { document.removeEventListener('keydown', this.#onKey); document.removeEventListener('click', this.#onOutside);
+    this.removeEventListener('pointerdown', this.#onPress); for (const x of ['pointerup', 'pointercancel']) window.removeEventListener(x, this.#onRelease); this.#settle(); }
+  #onPress = () => { clearTimeout(this.#release); this.#pressed = true; this.#release = setTimeout(this.#settle, 2000); };   // never held longer than 2 s
+  #onRelease = () => { if (!this.#pressed) return; clearTimeout(this.#release); this.#release = setTimeout(this.#settle, 50); };   // after the click that follows the release
+  #settle = () => { clearTimeout(this.#release); this.#pressed = false; if (this.#waiting) this.#render(); };
   #onKey = (e) => { if (e.key === 'Escape' && this.#open) { this.#toggle(false); this.shadowRoot.querySelector('.trigger')?.focus(); } };
   #onOutside = (e) => { if (this.#open && !e.composedPath().includes(this)) this.#toggle(false); };
 
@@ -59,7 +65,7 @@ class SercleUserMenu extends HTMLElement {
       this.#state = s.state === 'AUTHENTICATED' ? 'SIGNED_IN' : s.state === 'AUTHORITY_UNAVAILABLE' ? 'UNKNOWN' : 'SIGNED_OUT';
       if (this.#state === 'SIGNED_IN') { try { this.#profile = await this.#client.getCurrentProfile(); } catch { this.#profile = null; } }
     } catch { this.#state = 'UNKNOWN'; }   // AUTHORITY_UNAVAILABLE: no decision, never shown as signed in or out
-    this.#render();
+    if (this.#pressed) this.#waiting = true; else this.#render();
   }
 
   #link(slug) {
@@ -71,6 +77,10 @@ class SercleUserMenu extends HTMLElement {
 
   #render() {
     const r = this.shadowRoot; if (!r) return;
+    this.#waiting = false;
+    const now = JSON.stringify([this.#state, this.#profile?.displayName, this.#profile?.handle, this.#open, this.#confirming, this.platform, this.getAttribute('signout-label'), this.myAccountOrigin, location.href]);   // everything drawn below
+    if (now === this.#drawn) return;
+    this.#drawn = now;
     const t = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) n.setAttribute(k, v); n.append(...kids.filter((k) => k != null && k !== '')); return n; };
     const name = (this.#profile && (this.#profile.displayName || this.#profile.handle)) || '';
     const ini = (name.trim().split(/\s+/).map((x) => x[0]).join('').slice(0, 2) || 'S').toUpperCase();
