@@ -135,7 +135,7 @@ export function createWorks(cfg) {
   return {
     connected: !!root, synthetic: !base && !!local,
     /** At every sign-out, wherever it was chosen. */
-    async disconnect() { if (!root || !client || !ready) return; ready = null; try { await call('DELETE', '/v1/session'); } catch { /* it ends by itself: Account no longer knows the sign-in */ } },
+    async disconnect() { if (!root || !client || !ready) return; const running = ready; ready = null; await running; try { await call('DELETE', '/v1/session'); } catch { /* it ends by itself: Account no longer knows the sign-in */ } },
     async read() {
       if (!root) return { status: 'NOT_AVAILABLE' };
       try {

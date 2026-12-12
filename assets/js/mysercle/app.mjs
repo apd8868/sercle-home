@@ -600,7 +600,14 @@ class App {
   }
 
   // ---------- Creator Center (MY-ACCOUNT-006) ----------
+  /** Another tab may have signed in someone else since this page was built: then the page starts again, for that person. */
+  async samePerson() {
+    if (!works.connected || works.synthetic) return true;
+    if ((await this.client.getCurrentAccount()).account_id === this.account.account_id) return true;
+    location.reload(); return false;
+  }
   async creatorContext() {
+    if (!await this.samePerson()) await new Promise(() => {});   // the page is being replaced
     const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
     this.worksSeen = JSON.stringify(w);
@@ -608,6 +615,7 @@ class App {
   }
   async refreshWorks() {
     if (this.slug !== 'creator' || !this.worksSeen) return;
+    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); return; }
     const seen = this.worksSeen, now = await works.read();
     if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
