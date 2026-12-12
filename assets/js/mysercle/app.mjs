@@ -12,7 +12,7 @@ import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeRe
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
-import { CREATOR_AREAS, creatorArea, suggested, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, createWorks } from './creator.mjs';
+import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
 const cfg = window.SERCLE_ACCOUNT;
@@ -574,15 +574,16 @@ class App {
         el('div', {}, el('h2', {}, this.displayName()),
           el('p', { class: 'hint' }, p ? identityLabel(p.type) + ' on Sercle' : list.length ? 'No primary identity chosen' : 'No professional identity'))),
       list.length ? this.identityPills(list) : '',
+      !list.length ? el('p', {}, 'Creator Center is open to everyone with a Sercle Account. It is for people who make, publish or sell on Sercle. You do not need it, a professional identity or a membership to use Sercle.') : '',
       !ctx.identityAvailable ? el('p', {}, 'Professional identities are not available yet.')
-        : !list.length ? el('div', {}, el('p', {}, 'Creator Center is for people who make, publish or sell on Sercle. You do not need it, or a professional identity, to use Sercle.'),
-          el('p', { class: 'acct-actions' }, this.link('personal-information', 'Add a professional identity', { class: 'btn btn-primary' })))
+        : !list.length ? el('p', { class: 'acct-actions' }, this.link('personal-information', 'Add a professional identity', { class: 'btn btn-primary' }))
           : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-ghost' })),
-      list.length || !ctx.identityAvailable ? this.identityRightsNote() : '');
+      list.length ? this.identityRightsNote() : '');
     out.push(head);
-    if (ctx.identityAvailable && !list.length && !ctx.hasWorks && (!ctx.sellerStatus || ctx.sellerStatus === 'none')) {
+    // The creator start is for everyone without an identity, works or a seller account, whether or not identities are switched on (D4).
+    if (creatorStart(ctx)) {
       out.push(panel('If you make something on Sercle', [el('ul', { class: 'list ms-start' },
-        el('li', {}, el('span', {}, el('strong', {}, 'Say what you do'), el('small', { class: 'meta ms-block' }, 'Add one or more identities, such as Author or Musician. They are free, stay hidden until you make them public, and can be removed at any time.'))),
+        !ctx.identityAvailable ? '' : el('li', {}, el('span', {}, el('strong', {}, 'Say what you do'), el('small', { class: 'meta ms-block' }, 'Add one or more identities, such as Author or Musician. They are free, stay hidden until you make them public, and can be removed at any time.'))),
         el('li', {}, el('span', {}, el('strong', {}, 'Your works appear here'), el('small', { class: 'meta ms-block' }, 'You make and edit works on each Sercle platform. When a connected platform reports yours, they are listed here. There is nothing to upload.'))),
         el('li', {}, el('span', {}, el('strong', {}, 'Selling is separate'), el('small', { class: 'meta ms-block' }, 'Selling needs a seller account, approved in Sercle Commerce. An identity does not give you one.'))))], { wide: true }));
     }

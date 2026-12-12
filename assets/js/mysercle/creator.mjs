@@ -55,6 +55,9 @@ export const CREATOR_AREAS = Object.freeze([
 const AREA = new Map(CREATOR_AREAS.map((a) => [a.id, a]));
 export const creatorArea = (id) => AREA.get(id) || null;
 
+/** Show the creator start? Everyone with a Sercle Account can open Creator Center (Owner D4); the start is for people with nothing in it yet. */
+export const creatorStart = ({ types, hasWorks, sellerStatus }) => !types.size && !hasWorks && (!sellerStatus || sellerStatus === 'none');
+
 /** Is the area suggested to this person? Only presentation: every area stays reachable by its link. */
 export function suggested(area, { types, sellerStatus, hasWorks }) {
   if (area.id === 'works' && hasWorks) return true;   // works show for everyone who has them, identity or not

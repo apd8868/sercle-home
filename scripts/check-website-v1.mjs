@@ -191,6 +191,15 @@ for (const p of rasters) {
   if (crc.match(/^window\.SERCLE_PROFESSIONAL_IDENTITY = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_PROFESSIONAL_IDENTITY = false;') fail('Professional identities are off: creator-config.js must set window.SERCLE_PROFESSIONAL_IDENTITY = false; until the Owner authorizes it');
   if (!conn.includes("window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient(")) fail('My Sercle may create the professional identity client only behind the explicit switch');
   if (/getProfessionalIdentities|updateProfessionalIdentities/.test(vendor)) fail('Client 1.5.0 must stay unchanged: identities use the add-on client');
+  // MY-ACCOUNT-011 (Owner D4): Creator Center is open to every signed-in person; no identity, works, membership or switch hides the entry.
+  {
+    const S = await import(new URL('assets/js/mysercle/sections.mjs', root).href), C = await import(new URL('assets/js/mysercle/creator.mjs', root).href);
+    const entry = S.SECTIONS.find((x) => x.slug === 'creator');
+    if (!entry || entry.group !== 'account' || /SECTIONS\.filter\([^)]*creator/.test(conn)) fail('Creator Center must stay in the My Sercle menu for every signed-in person');
+    const none = { types: new Set(), hasWorks: false, sellerStatus: null };
+    if (!C.creatorStart(none) || C.creatorStart({ ...none, hasWorks: true }) || C.creatorStart({ ...none, types: new Set(['author']) }) || C.creatorStart({ ...none, sellerStatus: 'active' })) fail('The creator start is for people with no identity, works or seller account');
+    if (!conn.includes('if (creatorStart(ctx))')) fail('The creator start must not depend on whether identities are switched on');
+  }
   // MY-ACCOUNT-009: publishing an identity is always the person's own choice.
   {
     const I = await import(new URL('assets/js/mysercle/identity.mjs', root).href);
