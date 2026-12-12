@@ -13,7 +13,7 @@ import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeRe
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
-import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, madeLabel, createWorks } from './creator.mjs';
+import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
 const cfg = window.SERCLE_ACCOUNT;
@@ -656,25 +656,25 @@ class App {
     const w = ctx.works;
     if (w && w.status === 'ERROR') return panel('Platforms', [el('p', {}, 'Your works are unavailable right now. Please try again later. Nothing has changed on the platforms.')], { hint: 'Each platform stays the authority for its own works.' });
     if (!w || w.status !== 'OK') return panel('Platforms', [el('p', {}, 'Not connected. No Sercle platform reports works to My Sercle yet, so no works are shown.')], { hint: 'Each platform stays the authority for its own works.' });
-    return panel('Platforms', [list(w.data.platforms.map((x) => [el('strong', {}, PLATFORMS[x.platformId] || x.platformId), el('span', { class: 'pill ' + (x.state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, (PLATFORM_STATES[x.state] || 'Not connected') + (x.partial ? ' · some works not shown' : ''))]))],
+    return panel('Platforms', [list(w.data.platforms.map((x) => [el('strong', {}, labelOf(PLATFORMS, x.platformId, x.platformId)), el('span', { class: 'pill ' + (x.state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, labelOf(PLATFORM_STATES, x.state, 'Not connected') + (x.partial ? ' · some works not shown' : ''))]))],
       { hint: 'Each platform stays the authority for its own works. Creator Center only shows what a connected platform reports.' });
   }
 
   /** Says when the list may be missing something: a platform that did not answer, or one that could not send everything. */
   worksGaps(w) {
-    const names = (f) => w.data.platforms.filter(f).map((x) => PLATFORMS[x.platformId] || x.platformId).join(', ');
+    const names = (f) => w.data.platforms.filter(f).map((x) => labelOf(PLATFORMS, x.platformId, x.platformId)).join(', ');
     const down = names((x) => x.state === 'unavailable'), part = names((x) => x.state === 'connected' && x.partial);
     return [down ? el('p', { class: 'hint', role: 'note' }, 'Unavailable right now: ' + down + '. Works there are not shown until it answers again.') : '',
       part ? el('p', { class: 'hint', role: 'note' }, 'Not every work from ' + part + ' is shown here. See them all on the platform.') : ''].filter(Boolean);
   }
 
   worksTable(rows) {
-    const pf = (w) => PLATFORMS[w.platformId] || w.platformId;
+    const pf = (w) => labelOf(PLATFORMS, w.platformId, w.platformId);
     return table(['Work', 'Type', 'Platform', 'Made by you', 'Your rights', 'Contributors', 'Status', 'Manage'], rows.map((w) => [
       el('span', {}, el('strong', {}, w.title), w.restricted ? el('small', { class: 'meta ms-block' }, 'Hidden on ' + pf(w) + ' by its moderators. See ' + pf(w) + ' for the reason.') : w.visibility === 'private' ? el('small', { class: 'meta ms-block' }, 'Private on ' + pf(w)) : '',
         w.visibility === 'public' && !w.publicDisplay ? el('small', { class: 'meta ms-block' }, 'Not shown on your public profile') : ''),
-      WORK_TYPES[w.workType] || 'Work', pf(w), madeLabel(w), RELATIONSHIPS[w.relationship],
-      w.contributors.map((a) => a.displayName + (a.role ? ' (' + a.role + ')' : '')).join(', ') || '—', WORK_STATUS[w.status] || '—',
+      labelOf(WORK_TYPES, w.workType, 'Work'), pf(w), madeLabel(w), labelOf(RELATIONSHIPS, w.relationship, 'Not recorded'),
+      w.contributors.map((a) => a.displayName + (a.role ? ' (' + a.role + ')' : '')).join(', ') || '—', labelOf(WORK_STATUS, w.status, '—'),
       w.manageUrl ? el('a', { href: w.manageUrl, rel: 'noopener' }, 'On ' + pf(w)) : '—']));
   }
 
@@ -721,9 +721,9 @@ class App {
     const rows = a.filter ? w.data.works.filter(a.filter) : w.data.works;
     const out = [], gaps = this.worksGaps(w);
     if (a.id === 'rights') {
-      const by = {};
-      for (const x of w.data.works) (by[x.relationship] ||= []).push(x);
-      out.push(panel('Your rights in your works', Object.keys(by).length ? Object.entries(by).map(([rel, ws]) => el('div', {}, el('h3', { class: 'ms-h3' }, RELATIONSHIPS[rel] + ' — ' + ws.length), this.worksTable(ws)))
+      const by = new Map();
+      for (const x of w.data.works) by.set(x.relationship, [...(by.get(x.relationship) || []), x]);
+      out.push(panel('Your rights in your works', by.size ? [...by].map(([rel, ws]) => el('div', {}, el('h3', { class: 'ms-h3' }, labelOf(RELATIONSHIPS, rel) + ' — ' + ws.length), this.worksTable(ws)))
         : [el('p', { class: 'empty' }, 'No works reported by connected platforms.')], { wide: true, hint: 'As each platform records it. “Not recorded” means the platform keeps no record of who holds the rights. Your identity never changes a rights relationship.' }));
       if (gaps.length) out.push(panel('Not shown', gaps));
       out.push(panel('Licences you offer', [this.statePill('not-connected'), el('p', { class: 'hint' }, 'Not connected. Licences are sold through Sercle Commerce listings; My Sercle cannot read your listings yet. Licensing terms and fees are set by Sercle.')]));

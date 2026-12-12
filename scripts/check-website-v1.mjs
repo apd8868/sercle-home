@@ -208,7 +208,25 @@ for (const p of rasters) {
     if (!C.creatorStart(none) || C.creatorStart({ ...none, hasWorks: true }) || C.creatorStart({ ...none, types: new Set(['author']) }) || C.creatorStart({ ...none, sellerStatus: 'active' })) fail('The creator start is for people with no identity, works or seller account');
     // MY-ACCOUNT-011 (D8): what a platform does not record is said as such, never as ownership or authorship; hidden works are never public.
     if (C.RELATIONSHIPS['not-recorded'] !== 'Not recorded' || C.madeLabel({ created: null }) !== 'Not recorded' || C.madeLabel({ created: false }) !== 'No' || C.madeLabel({ created: true }) !== 'Yes') fail('Unrecorded authorship and rights must be shown as not recorded');
-    if (!cr.includes("w.publicDisplay === true && w.visibility === 'public' && w.restricted !== true")) fail('A private or hidden work must never be marked for public display');
+    const work = (o = {}) => ({ ref: 'sercle:work:loop:v1', platformId: 'loop', workId: 'v1', workType: 'video', title: 'T', contributors: [], created: null, relationship: 'not-recorded', status: 'published', visibility: 'public', publicDisplay: true,
+      manageUrl: 'https://loop.sercle.com/manage/v1', publicUrl: 'https://loop.sercle.com/v/v1', ...o });
+    const good = C.cleanWork(work()), portfolio = C.creatorArea('portfolio').filter;
+    if (!good || good.manageUrl !== 'https://loop.sercle.com/manage/v1' || good.publicUrl !== 'https://loop.sercle.com/v/v1' || !portfolio(good)) fail('A public work must keep its links on its own platform and may be in the portfolio');
+    for (const o of [{ status: 'draft' }, { visibility: 'private' }, { restricted: true }, { visibility: 'PUBLIC' }]) {
+      const w = C.cleanWork(work(o)); if (!w || w.visibility !== 'private' || w.publicDisplay || w.publicUrl !== null || portfolio(w)) fail('A draft, private or hidden work must never be public or in the portfolio: ' + JSON.stringify(o));
+    }
+    // MY-ACCOUNT-011 review W1: links only to the platform's own address.
+    const R = await import(new URL('assets/js/mysercle/routes.mjs', root).href);
+    for (const [id, o] of Object.entries(C.PLATFORM_ORIGINS)) if (!R.RETURN_ORIGINS[o] || !C.PLATFORMS[id].startsWith(R.RETURN_ORIGINS[o])) fail(`Platform address and RETURN_ORIGINS disagree: ${id}`);
+    for (const u of ['https://audio.sercle.com/x', 'https://sercle.com/x', 'https://loop.sercle.com.evil.example/x', 'https://evil.example/loop.sercle.com', 'https://loop.sercle.com@evil.example/', 'https://u:p@loop.sercle.com/', 'https://loop.sercle.com:8443/', 'http://loop.sercle.com/', 'javascript:alert(1)', '//loop.sercle.com/x', 'https://loop.sercle.com\\@evil.example/', 'https://loop.sercle.com/a\nb', ['https://loop.sercle.com/'], null]) {
+      const w = C.cleanWork(work({ manageUrl: u, publicUrl: u })); if (w.manageUrl !== null || w.publicUrl !== null) fail('A work may link only to its own platform: ' + String(u));
+    }
+    for (const id of ['constructor', '__proto__', 'reading', undefined]) if (C.cleanWork(work({ platformId: id })).manageUrl !== null) fail('A platform without an address gets no link: ' + id);
+    // Review W2: inherited names are not values.
+    for (const r of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'purchased', undefined, null, ['owner']]) if (C.cleanWork(work({ relationship: r })) !== null) fail('Only a known relationship is a work reference: ' + String(r));
+    if (/\b(?:RELATIONSHIPS|WORK_TYPES|WORK_STATUS|PLATFORM_STATES)\[|by\[x\.relationship\]/.test(conn)) fail('Creator Center must look up platform values with labelOf (own entries only)');
+    if (C.labelOf(C.WORK_STATUS, 'constructor', '—') !== '—' || C.labelOf(C.PLATFORMS, 'toString', 'x') !== 'x') fail('labelOf must use own entries only');
+    if (!cr.includes('b.data.works.map((w) => cleanWork(w, origins)).filter(Boolean)')) fail('Every work must pass cleanWork');
     if (C.areaState({ source: 'works' }, { works: { status: 'OK', data: { platforms: [{ platformId: 'loop', state: 'unavailable' }], works: [] } } }) !== 'unavailable') fail('A platform that does not answer is unavailable, not "Not connected"');
     if (!conn.includes('if (creatorStart(ctx))')) fail('The creator start must not depend on whether identities are switched on');
   }

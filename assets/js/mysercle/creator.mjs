@@ -28,6 +28,25 @@ export const PLATFORMS = Object.freeze({
   narrative: 'Narrative (Story)', stage: 'Stage (Studio)', cinema: 'Cinema (Studio · Flow)', loop: 'Loop', audio: 'Audio', cast: 'Cast',
   lens: 'Lens', render: 'Render', forge: 'Forge', aeon: 'Aeon', atmos: 'Atmos', studio: 'Studio', reading: 'Reading'
 });
+/** The label for a value that came from a platform. Own entries only: "constructor" and the like are not labels. */
+export const labelOf = (labels, key, fallback = null) => (typeof key === 'string' && Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : fallback);
+// Each platform's own address. A work may link only there, so a wrong or hostile answer can never send a person anywhere else.
+// The same addresses as RETURN_ORIGINS in routes.mjs (checked). A platform without an address here gets no link.
+export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', 'stage', 'cinema', 'loop', 'audio', 'cast', 'lens', 'render', 'forge', 'aeon', 'atmos'].map((id) => [id, 'https://' + id + '.sercle.com'])));
+export function ownLink(value, platformId, origins = PLATFORM_ORIGINS) {
+  if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(value)) return null;
+  let u; try { u = new URL(value); } catch { return null; }
+  return !u.username && !u.password && u.origin === labelOf(origins, platformId) ? u.href : null;
+}
+/** A platform's work reference as My Sercle uses it, or null when it is not one. Defence in depth: the index has validated it already. */
+export function cleanWork(w, origins = PLATFORM_ORIGINS) {
+  // a purchase is never a work reference; anything without a known relationship is dropped
+  if (!w || typeof w !== 'object' || !labelOf(RELATIONSHIPS, w.relationship)) return null;
+  // a work that is not plainly public is treated as private everywhere; so is a draft, which only its own person sees, here in Creator Center
+  const open = w.visibility === 'public' && w.restricted !== true && w.status !== 'draft';
+  return { ...w, created: typeof w.created === 'boolean' ? w.created : null, restricted: w.restricted === true, visibility: open ? 'public' : 'private', publicDisplay: open && w.publicDisplay === true,
+    contributors: Array.isArray(w.contributors) ? w.contributors : [], manageUrl: ownLink(w.manageUrl, w.platformId, origins), publicUrl: open ? ownLink(w.publicUrl, w.platformId, origins) : null };
+}
 /** "Yes" / "No" / "Not recorded": did the person make it, as the platform records it. */
 export const madeLabel = (w) => (w.created === true ? 'Yes' : w.created === false ? 'No' : 'Not recorded');
 export const PLATFORM_STATES = Object.freeze({ connected: 'Connected', not_connected: 'Not connected', unavailable: 'Unavailable right now' });
@@ -97,6 +116,7 @@ export function createWorks(cfg) {
   const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;
   const local = cfg && cfg.localSynthetic === true && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const root = base || (local ? cfg.localBaseUrl : null);
+  const origins = !base && local && cfg.localPlatformOrigins ? cfg.localPlatformOrigins : PLATFORM_ORIGINS;   // synthetic platforms: only on this computer
   return {
     connected: !!root, synthetic: !base && !!local,
     async read() {
@@ -106,13 +126,7 @@ export function createWorks(cfg) {
         if (r.status === 404 || r.status === 501) return { status: 'NOT_AVAILABLE' };
         const b = await r.json();
         if (b && b.status === 'OK' && b.data && Array.isArray(b.data.works) && Array.isArray(b.data.platforms)) {
-          // defence in depth: a purchase is never a work reference; anything without a known relationship is dropped
-          b.data.works = b.data.works.filter((w) => w && RELATIONSHIPS[w.relationship])
-            .map((w) => ({ ...w, created: typeof w.created === 'boolean' ? w.created : null, restricted: w.restricted === true,
-              // a work that is not plainly public is treated as private everywhere
-              visibility: w.visibility === 'public' && w.restricted !== true ? 'public' : 'private', publicDisplay: w.publicDisplay === true && w.visibility === 'public' && w.restricted !== true,
-              contributors: Array.isArray(w.contributors) ? w.contributors : [],
-              manageUrl: typeof w.manageUrl === 'string' && /^https:\/\/[a-z0-9.-]+(\/|$)/i.test(w.manageUrl) ? w.manageUrl : null }));
+          b.data.works = b.data.works.map((w) => cleanWork(w, origins)).filter(Boolean);
           return b;
         }
         return b && b.status === 'NOT_AVAILABLE' ? b : { status: 'ERROR', code: 'WORKS_UNAVAILABLE' };
