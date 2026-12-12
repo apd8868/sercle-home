@@ -12,6 +12,8 @@
 // (created null, relationship not-recorded; Loop, MY-ACCOUNT-011) and it is shown as not recorded, never as ownership. Bought works are NOT here: they are in My Library
 // (Commerce). A work reference never has a "purchased" relationship, and buying something never gives rights to it.
 
+import { platformTicket } from './commerce.mjs';
+
 export const WORK_TYPES = Object.freeze({
   novel: 'Novel', 'short-story': 'Short story', series: 'Series', ebook: 'E-book', audiobook: 'Audiobook', article: 'Article', script: 'Script',
   film: 'Film', 'short-film': 'Short film', episode: 'Episode', video: 'Video', 'music-track': 'Music track', album: 'Album', podcast: 'Podcast',
@@ -112,17 +114,34 @@ export const STATE_LABELS = Object.freeze({ connected: 'Connected', 'not-connect
  * Work references read client. Production: window.SERCLE_CREATOR is null → { status: 'NOT_AVAILABLE' } (nothing is shown as a work).
  * Envelope as Commerce: { status: 'OK', data: { platforms: [{ platformId, state }], works: [WorkReference] }, nextCursor }.
  */
+// MY-ACCOUNT-012: the works index keeps its own sign-in, started with Account's one-time ticket (as Commerce does). Every page load signs in again before the
+// first read, so a list can never belong to the person who used this browser before. A read that finds the sign-in ended signs in once more.
 export function createWorks(cfg) {
   const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;
   const local = cfg && cfg.localSynthetic === true && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const root = base || (local ? cfg.localBaseUrl : null);
   const origins = !base && local && cfg.localPlatformOrigins ? cfg.localPlatformOrigins : PLATFORM_ORIGINS;   // synthetic platforms: only on this computer
+  const client = cfg && /^[a-z0-9-]{1,32}$/.test(cfg.clientId || '') ? cfg.clientId : null;   // Account's own entry for the works index on this site; null: a local page without a sign-in step
+  const call = (method, path, body) => fetch(new URL(path, root), { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  let ready = null;   // this page's sign-in: null, or a promise that answers true or false
+  const signIn = async () => {
+    try {
+      const b = await call('POST', '/v1/session/begin'); if (!b.ok) return false;
+      const ticket = await platformTicket({ baseUrl: (window.SERCLE_ACCOUNT || {}).baseUrl, clientId: client }, (await b.json())?.data?.binding, null);
+      return !!ticket && (await call('POST', '/v1/session', { ticket })).ok;
+    } catch { return false; }
+  };
+  const enter = async () => { const mine = (ready ??= signIn()); const ok = await mine; if (!ok && ready === mine) ready = null; return ok; };
   return {
     connected: !!root, synthetic: !base && !!local,
+    /** At every sign-out, wherever it was chosen. */
+    async disconnect() { if (!root || !client || !ready) return; ready = null; try { await call('DELETE', '/v1/session'); } catch { /* it ends by itself: Account no longer knows the sign-in */ } },
     async read() {
       if (!root) return { status: 'NOT_AVAILABLE' };
       try {
-        const r = await fetch(new URL('/v1/me/works', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json' } });
+        if (client && !await enter()) return { status: 'ERROR', code: 'WORKS_UNAVAILABLE' };
+        const used = ready; let r = await call('GET', '/v1/me/works');
+        if (client && r.status === 401) { if (ready === used) ready = null; if (!await enter()) return { status: 'ERROR', code: 'WORKS_UNAVAILABLE' }; r = await call('GET', '/v1/me/works'); }
         if (r.status === 404 || r.status === 501) return { status: 'NOT_AVAILABLE' };
         const b = await r.json();
         if (b && b.status === 'OK' && b.data && Array.isArray(b.data.works) && Array.isArray(b.data.platforms)) {

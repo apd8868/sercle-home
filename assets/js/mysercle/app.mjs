@@ -108,6 +108,7 @@ function beginSignIn(client, slug, begin) {
 }
 
 function signedOut(client, slug) {
+  commerce.disconnect(); works.disconnect();   // every way of signing out ends the other Sercle services' sign-ins too
   const live = $('acct-live'), placeholder = document.querySelector('.form-wrap');
   $('ms-app').hidden = true; document.querySelector('.auth').hidden = false;
   placeholder.hidden = true; live.hidden = false;
@@ -153,7 +154,7 @@ class App {
     menu.setAttribute('signout-label', 'Sign out on this browser'); menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = this.client;
     menu.addEventListener('sercle-signout', async (ev) => {
       ev.preventDefault();
-      try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+      try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
     });
     menu.addEventListener('sercle-signed-out-everywhere', () => { say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); });
     document.addEventListener('click', (ev) => {
@@ -358,12 +359,12 @@ class App {
       facts([['Two-step verification', 'Not available yet']]),
       el('p', { class: 'acct-actions' },
         button('Sign out on this browser', async () => {
-          try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }),
         button('Sign out of Sercle on all devices', async () => {
           const ok = await confirmDialog({ title: 'Sign out of Sercle on all devices?', body: 'This ends every Sercle session you have, on every platform and device, including this one.', confirm: 'Sign out everywhere' });
           if (!ok) return;
-          try { await this.client.signOutEverywhere(); await commerce.disconnect(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOutEverywhere(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }))], { hint: 'Sessions are managed by Sercle Account.' });
     let del = null;
     try { del = await this.client.getDeletionStatus(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; }

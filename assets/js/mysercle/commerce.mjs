@@ -70,7 +70,7 @@ export function createCommerce(cfg) {
 }
 
 // POST {account}/v1/{clientId}/platform-ticket {binding} with the CSRF header Account requires; answers { ticket }.
-async function platformTicket(account, binding, localTicketUrl) {
+export async function platformTicket(account, binding, localTicketUrl) {
   if (typeof binding !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(binding)) return null;
   if (localTicketUrl) { // local layout checks only (isLocalHost), never on sercle.com
     const r = await fetch(localTicketUrl, { method: 'POST', body: JSON.stringify({ binding }) });
