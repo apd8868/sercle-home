@@ -12,7 +12,7 @@ import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeRe
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
-import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, createWorks } from './creator.mjs';
+import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
 const cfg = window.SERCLE_ACCOUNT;
@@ -157,6 +157,8 @@ class App {
       this.show(a.dataset.ms, true);
     });
     addEventListener('popstate', () => this.show(slugFromPath(location.pathname) ?? 'not-found', true));
+    // Works change on their platform, not here: coming back to this tab reads them again, so a deleted, hidden or revoked work does not stay on screen.
+    if (works.connected) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.refreshWorks(); });
   }
 
   link(slug, label, attrs = {}, area) {
@@ -188,7 +190,7 @@ class App {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     this.area = slug === 'creator' ? areaFromPath(location.pathname) : null;   // Creator Center sub-area, read back from the path
-    const ca = this.area ? creatorArea(this.area) : null;
+    const ca = this.area ? creatorArea(this.area) : null, area = this.area;
     const title = s ? (ca ? ca.title : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
@@ -206,7 +208,7 @@ class App {
       // only a coded error from Sercle Account is reported as one; anything else is this page's own failure
       nodes = [panel('Something went wrong', [el('p', { class: 'error-box', role: 'alert' }, e && e.code ? message(e.code) : 'This page could not be shown. Please reload and try again.')], { wide: true })];
     }
-    if (this.slug !== slug) return;   // a later navigation won
+    if (this.slug !== slug || this.area !== area) return;   // a later navigation won
     content.replaceChildren(...nodes);
     if (focus) $('ms-title').focus();
   }
@@ -551,7 +553,13 @@ class App {
   async creatorContext() {
     const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
+    this.worksSeen = JSON.stringify(w);
     return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, hasWorks: w.status === 'OK' && w.data.works.length > 0, identityAvailable: this.identity.available };
+  }
+  async refreshWorks() {
+    if (this.slug !== 'creator' || !this.worksSeen) return;
+    const seen = this.worksSeen, now = await works.read();
+    if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
   statePill(state) {
     return el('span', { class: 'pill ' + (state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, STATE_LABELS[state]);
@@ -592,24 +600,33 @@ class App {
     if (mine.length) out.push(el('section', { class: 'panel wide' }, el('div', { class: 'panel-head' }, el('div', {}, el('h2', {}, 'Your creator areas'), el('p', { class: 'hint' }, 'Suggested from your identities and your Sercle Commerce seller account. Data comes from each platform and from Sercle Commerce.'))), el('ul', { class: 'ms-cards' }, ...mine.map(card))));
     out.push(el('section', { class: 'panel wide' }, el('details', { class: 'ms-more' }, el('summary', {}, mine.length ? 'Other areas' : 'All Creator Center areas'), el('ul', { class: 'ms-cards' }, ...other.map(card)))));
     out.push(this.platformPanel(ctx));
-    out.push(panel('Bought, not made', [el('p', {}, 'Works you bought or are licensed to use are in ', this.link('library', 'My Library'), '. Creator Center only lists works you created or hold rights to.'),
+    out.push(panel('Bought, not made', [el('p', {}, 'Works you bought or are licensed to use are in ', this.link('library', 'My Library'), '. Creator Center only lists works you made, uploaded or hold rights to.'),
       el('p', {}, 'Selling, earnings and payouts are handled by Sercle Commerce in ', this.link('seller', 'Seller Center'), '.')]));
     return out;
   }
 
   platformPanel(ctx) {
     const w = ctx.works;
+    if (w && w.status === 'ERROR') return panel('Platforms', [el('p', {}, 'Your works are unavailable right now. Please try again later. Nothing has changed on the platforms.')], { hint: 'Each platform stays the authority for its own works.' });
     if (!w || w.status !== 'OK') return panel('Platforms', [el('p', {}, 'Not connected. No Sercle platform reports works to My Sercle yet, so no works are shown.')], { hint: 'Each platform stays the authority for its own works.' });
-    return panel('Platforms', [list(w.data.platforms.map((x) => [el('strong', {}, PLATFORMS[x.platformId] || x.platformId), el('span', { class: 'pill ' + (x.state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, PLATFORM_STATES[x.state] || 'Not connected')]))],
+    return panel('Platforms', [list(w.data.platforms.map((x) => [el('strong', {}, PLATFORMS[x.platformId] || x.platformId), el('span', { class: 'pill ' + (x.state === 'connected' ? 'ms-pill-ok' : 'ms-pill-na') }, (PLATFORM_STATES[x.state] || 'Not connected') + (x.partial ? ' · some works not shown' : ''))]))],
       { hint: 'Each platform stays the authority for its own works. Creator Center only shows what a connected platform reports.' });
+  }
+
+  /** Says when the list may be missing something: a platform that did not answer, or one that could not send everything. */
+  worksGaps(w) {
+    const names = (f) => w.data.platforms.filter(f).map((x) => PLATFORMS[x.platformId] || x.platformId).join(', ');
+    const down = names((x) => x.state === 'unavailable'), part = names((x) => x.state === 'connected' && x.partial);
+    return [down ? el('p', { class: 'hint', role: 'note' }, 'Unavailable right now: ' + down + '. Works there are not shown until it answers again.') : '',
+      part ? el('p', { class: 'hint', role: 'note' }, 'Not every work from ' + part + ' is shown here. See them all on the platform.') : ''].filter(Boolean);
   }
 
   worksTable(rows) {
     const pf = (w) => PLATFORMS[w.platformId] || w.platformId;
     return table(['Work', 'Type', 'Platform', 'Made by you', 'Your rights', 'Contributors', 'Status', 'Manage'], rows.map((w) => [
-      el('span', {}, el('strong', {}, w.title), w.visibility === 'private' ? el('small', { class: 'meta ms-block' }, 'Private on ' + pf(w)) : '',
+      el('span', {}, el('strong', {}, w.title), w.restricted ? el('small', { class: 'meta ms-block' }, 'Hidden on ' + pf(w) + ' by its moderators. See ' + pf(w) + ' for the reason.') : w.visibility === 'private' ? el('small', { class: 'meta ms-block' }, 'Private on ' + pf(w)) : '',
         w.visibility === 'public' && !w.publicDisplay ? el('small', { class: 'meta ms-block' }, 'Not shown on your public profile') : ''),
-      WORK_TYPES[w.workType] || 'Work', pf(w), w.created ? 'Yes' : 'No', RELATIONSHIPS[w.relationship],
+      WORK_TYPES[w.workType] || 'Work', pf(w), madeLabel(w), RELATIONSHIPS[w.relationship],
       w.contributors.map((a) => a.displayName + (a.role ? ' (' + a.role + ')' : '')).join(', ') || '—', WORK_STATUS[w.status] || '—',
       w.manageUrl ? el('a', { href: w.manageUrl, rel: 'noopener' }, 'On ' + pf(w)) : '—']));
   }
@@ -652,19 +669,21 @@ class App {
     }
     // works-backed areas
     const w = ctx.works;
+    if (w && w.status === 'ERROR') return [panel(a.title, [el('div', { class: 'empty ms-na' }, this.statePill('unavailable'), el('p', {}, a.summary), el('p', { class: 'hint' }, 'Your works are unavailable right now. Please try again later.'))], { wide: true }), this.platformPanel(ctx)];
     if (!w || w.status !== 'OK') return [panel(a.title, [el('div', { class: 'empty ms-na' }, this.statePill('not-connected'), el('p', {}, a.summary), el('p', { class: 'hint' }, 'Not connected. No Sercle platform reports works to My Sercle yet, so no works are shown.'))], { wide: true }), this.platformPanel(ctx)];
     const rows = a.filter ? w.data.works.filter(a.filter) : w.data.works;
-    const out = [];
+    const out = [], gaps = this.worksGaps(w);
     if (a.id === 'rights') {
       const by = {};
       for (const x of w.data.works) (by[x.relationship] ||= []).push(x);
       out.push(panel('Your rights in your works', Object.keys(by).length ? Object.entries(by).map(([rel, ws]) => el('div', {}, el('h3', { class: 'ms-h3' }, RELATIONSHIPS[rel] + ' — ' + ws.length), this.worksTable(ws)))
-        : [el('p', { class: 'empty' }, 'No works reported by connected platforms.')], { wide: true, hint: 'As each platform records it. Your identity never changes a rights relationship.' }));
+        : [el('p', { class: 'empty' }, 'No works reported by connected platforms.')], { wide: true, hint: 'As each platform records it. “Not recorded” means the platform keeps no record of who holds the rights. Your identity never changes a rights relationship.' }));
+      if (gaps.length) out.push(panel('Not shown', gaps));
       out.push(panel('Licences you offer', [this.statePill('not-connected'), el('p', { class: 'hint' }, 'Not connected. Licences are sold through Sercle Commerce listings; My Sercle cannot read your listings yet. Licensing terms and fees are set by Sercle.')]));
       out.push(panel('Licences you hold', [el('p', {}, 'Licences you bought are in ', this.link('library', 'My Library'), '.')]));
     } else {
-      out.push(panel(a.title, rows.length ? [this.worksTable(rows)] : [el('p', { class: 'empty' }, 'No works of this kind reported by connected platforms.')],
-        { wide: true, hint: a.id === 'works' ? 'Works you made or hold rights to, as each platform records them. Making a work and holding its rights are shown separately. Bought works are in My Library; buying never gives rights.' : a.summary }));
+      out.push(panel(a.title, [rows.length ? this.worksTable(rows) : el('p', { class: 'empty' }, 'No works of this kind reported by connected platforms.'), ...gaps],
+        { wide: true, hint: a.id === 'works' ? 'Works you made, uploaded or hold rights to, as each platform records them. Making a work and holding its rights are shown separately; “Not recorded” means the platform keeps no such record. Works you delete on a platform leave this list. Bought works are in My Library; buying never gives rights.' : a.summary }));
     }
     out.push(this.platformPanel(ctx));
     return out;

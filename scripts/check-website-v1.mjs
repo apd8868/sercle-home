@@ -198,6 +198,10 @@ for (const p of rasters) {
     if (!entry || entry.group !== 'account' || /SECTIONS\.filter\([^)]*creator/.test(conn)) fail('Creator Center must stay in the My Sercle menu for every signed-in person');
     const none = { types: new Set(), hasWorks: false, sellerStatus: null };
     if (!C.creatorStart(none) || C.creatorStart({ ...none, hasWorks: true }) || C.creatorStart({ ...none, types: new Set(['author']) }) || C.creatorStart({ ...none, sellerStatus: 'active' })) fail('The creator start is for people with no identity, works or seller account');
+    // MY-ACCOUNT-011 (D8): what a platform does not record is said as such, never as ownership or authorship; hidden works are never public.
+    if (C.RELATIONSHIPS['not-recorded'] !== 'Not recorded' || C.madeLabel({ created: null }) !== 'Not recorded' || C.madeLabel({ created: false }) !== 'No' || C.madeLabel({ created: true }) !== 'Yes') fail('Unrecorded authorship and rights must be shown as not recorded');
+    if (!cr.includes("w.publicDisplay === true && w.visibility === 'public' && w.restricted !== true")) fail('A private or hidden work must never be marked for public display');
+    if (C.areaState({ source: 'works' }, { works: { status: 'OK', data: { platforms: [{ platformId: 'loop', state: 'unavailable' }], works: [] } } }) !== 'unavailable') fail('A platform that does not answer is unavailable, not "Not connected"');
     if (!conn.includes('if (creatorStart(ctx))')) fail('The creator start must not depend on whether identities are switched on');
   }
   // MY-ACCOUNT-009: publishing an identity is always the person's own choice.

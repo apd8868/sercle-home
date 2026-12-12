@@ -8,7 +8,8 @@
 //   - an identity only decides which areas are SUGGESTED. Whether an area shows real data depends on the authority that
 //     holds it (a platform, or Commerce). No identity ever unlocks data, rights or money.
 // Two separate facts per work, both as the PLATFORM records them: `created` (the person made or co-made it) and `relationship`
-// (their rights: owner, co-owner, publisher, licensee, or credited = no rights). Bought works are NOT here: they are in My Library
+// (their rights: owner, co-owner, publisher, licensee, or credited = no rights). A platform that keeps no such record says so
+// (created null, relationship not-recorded; Loop, MY-ACCOUNT-011) and it is shown as not recorded, never as ownership. Bought works are NOT here: they are in My Library
 // (Commerce). A work reference never has a "purchased" relationship, and buying something never gives rights to it.
 
 export const WORK_TYPES = Object.freeze({
@@ -19,7 +20,7 @@ export const WORK_TYPES = Object.freeze({
 // The person's ACTUAL rights relationship to the work, as the platform records it (never inferred from an identity).
 export const RELATIONSHIPS = Object.freeze({
   owner: 'Owner (rights holder)', 'co-owner': 'Co-owner', publisher: 'Publisher (licensed to publish)',
-  licensee: 'Licensee (licensed to use or adapt)', credited: 'No rights (credited only)'
+  licensee: 'Licensee (licensed to use or adapt)', credited: 'No rights (credited only)', 'not-recorded': 'Not recorded'
 });
 export const WORK_STATUS = Object.freeze({ draft: 'Draft', 'in-production': 'In production', published: 'Published', released: 'Released', archived: 'Archived' });
 // Platform ids = Commerce PLATFORM_IDS (Sercle Commerce identity.mjs). `studio` and `reading` are added when each platform exists (D9).
@@ -27,6 +28,8 @@ export const PLATFORMS = Object.freeze({
   narrative: 'Narrative (Story)', stage: 'Stage (Studio)', cinema: 'Cinema (Studio · Flow)', loop: 'Loop', audio: 'Audio', cast: 'Cast',
   lens: 'Lens', render: 'Render', forge: 'Forge', aeon: 'Aeon', atmos: 'Atmos', studio: 'Studio', reading: 'Reading'
 });
+/** "Yes" / "No" / "Not recorded": did the person make it, as the platform records it. */
+export const madeLabel = (w) => (w.created === true ? 'Yes' : w.created === false ? 'No' : 'Not recorded');
 export const PLATFORM_STATES = Object.freeze({ connected: 'Connected', not_connected: 'Not connected', unavailable: 'Unavailable right now' });
 
 const WRITTEN = ['novel', 'short-story', 'series', 'ebook', 'audiobook', 'article', 'script'];
@@ -38,7 +41,7 @@ const CONTENT = ['video', 'music-track', 'album', 'podcast'];
 // for: the identities that make an area SUGGESTED ('*' = any identity). sellerShows: also suggested when Commerce has a seller record.
 export const CREATOR_AREAS = Object.freeze([
   { id: 'profile', title: 'Professional Profile', source: 'identity', for: '*', summary: 'Your professional identities and how others see them.' },
-  { id: 'works', title: 'My Works', source: 'works', for: '*', summary: 'Works you created or hold rights to, on every Sercle platform.' },
+  { id: 'works', title: 'My Works', source: 'works', for: '*', summary: 'Works you made, uploaded or hold rights to, on every Sercle platform.' },
   { id: 'portfolio', title: 'Portfolio', source: 'works', for: ['artist', 'designer', 'content-creator', 'musician', 'developer'], filter: (w) => w.visibility === 'public' && w.publicDisplay === true, summary: 'Your public works that the platform lets you show, as a showcase.' },
   { id: 'publications', title: 'Publications', source: 'works', for: ['author', 'screenwriter', 'publisher'], filter: (w) => WRITTEN.includes(w.workType), summary: 'Books, stories, series and scripts.' },
   { id: 'productions', title: 'Productions', source: 'works', for: ['director', 'producer', 'screenwriter'], filter: (w) => PRODUCED.includes(w.workType), summary: 'Films, episodes and short films.' },
@@ -73,14 +76,18 @@ export function suggested(area, { types, sellerStatus, hasWorks }) {
 export function areaState(area, { identityAvailable, works, seller }) {
   if (area.source === 'identity') return identityAvailable ? 'connected' : 'not-available';
   if (area.source === 'none') return 'not-connected';
-  if (area.source === 'works') return works && works.status === 'OK' && (works.data.platforms || []).some((p) => p.state === 'connected') ? 'connected' : 'not-connected';
+  if (area.source === 'works') {
+    if (works && works.status === 'ERROR') return 'unavailable';
+    const states = works && works.status === 'OK' ? (works.data.platforms || []).map((p) => p.state) : [];
+    return states.includes('connected') ? 'connected' : states.includes('unavailable') ? 'unavailable' : 'not-connected';
+  }
   if (area.source === 'seller' || area.source === 'link') {
     if (!seller || seller.status !== 'OK') return 'not-available';
     return seller.data.status === 'active' ? 'connected' : 'needs-seller';
   }
   return 'not-connected';
 }
-export const STATE_LABELS = Object.freeze({ connected: 'Connected', 'not-connected': 'Not connected', 'needs-seller': 'No active seller account', 'not-available': 'Not available yet' });
+export const STATE_LABELS = Object.freeze({ connected: 'Connected', 'not-connected': 'Not connected', 'needs-seller': 'No active seller account', 'not-available': 'Not available yet', unavailable: 'Unavailable right now' });
 
 /**
  * Work references read client. Production: window.SERCLE_CREATOR is null → { status: 'NOT_AVAILABLE' } (nothing is shown as a work).
@@ -101,7 +108,10 @@ export function createWorks(cfg) {
         if (b && b.status === 'OK' && b.data && Array.isArray(b.data.works) && Array.isArray(b.data.platforms)) {
           // defence in depth: a purchase is never a work reference; anything without a known relationship is dropped
           b.data.works = b.data.works.filter((w) => w && RELATIONSHIPS[w.relationship])
-            .map((w) => ({ ...w, created: w.created === true, publicDisplay: w.publicDisplay === true, contributors: Array.isArray(w.contributors) ? w.contributors : [],
+            .map((w) => ({ ...w, created: typeof w.created === 'boolean' ? w.created : null, restricted: w.restricted === true,
+              // a work that is not plainly public is treated as private everywhere
+              visibility: w.visibility === 'public' && w.restricted !== true ? 'public' : 'private', publicDisplay: w.publicDisplay === true && w.visibility === 'public' && w.restricted !== true,
+              contributors: Array.isArray(w.contributors) ? w.contributors : [],
               manageUrl: typeof w.manageUrl === 'string' && /^https:\/\/[a-z0-9.-]+(\/|$)/i.test(w.manageUrl) ? w.manageUrl : null }));
           return b;
         }
