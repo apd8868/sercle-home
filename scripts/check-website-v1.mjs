@@ -218,7 +218,7 @@ for (const p of rasters) {
     // MY-ACCOUNT-011 review W1: links only to the platform's own address.
     const R = await import(new URL('assets/js/mysercle/routes.mjs', root).href);
     for (const [id, o] of Object.entries(C.PLATFORM_ORIGINS)) if (!R.RETURN_ORIGINS[o] || !C.PLATFORMS[id].startsWith(R.RETURN_ORIGINS[o])) fail(`Platform address and RETURN_ORIGINS disagree: ${id}`);
-    for (const u of ['https://audio.sercle.com/x', 'https://sercle.com/x', 'https://loop.sercle.com.evil.example/x', 'https://evil.example/loop.sercle.com', 'https://loop.sercle.com@evil.example/', 'https://u:p@loop.sercle.com/', 'https://loop.sercle.com:8443/', 'http://loop.sercle.com/', 'javascript:alert(1)', '//loop.sercle.com/x', 'https://loop.sercle.com\\@evil.example/', 'https://loop.sercle.com/a\nb', ['https://loop.sercle.com/'], null]) {
+    for (const u of ['https://audio.sercle.com/x', 'blob:https://loop.sercle.com/x', 'https://sercle.com/x', 'https://loop.sercle.com.evil.example/x', 'https://evil.example/loop.sercle.com', 'https://loop.sercle.com@evil.example/', 'https://u:p@loop.sercle.com/', 'https://loop.sercle.com:8443/', 'http://loop.sercle.com/', 'javascript:alert(1)', '//loop.sercle.com/x', 'https://loop.sercle.com\\@evil.example/', 'https://loop.sercle.com/a\nb', ['https://loop.sercle.com/'], null]) {
       const w = C.cleanWork(work({ manageUrl: u, publicUrl: u })); if (w.manageUrl !== null || w.publicUrl !== null) fail('A work may link only to its own platform: ' + String(u));
     }
     for (const id of ['constructor', '__proto__', 'reading', undefined]) if (C.cleanWork(work({ platformId: id })).manageUrl !== null) fail('A platform without an address gets no link: ' + id);

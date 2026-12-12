@@ -445,7 +445,7 @@ class App {
       box.replaceChildren(
         el('p', {}, pub.length ? 'Public now: ' + pub.map((x) => x.label).join(', ') + '.' : 'You have no public identity now, so there is nothing to read. ', pub.length ? '' : this.link('personal-information', 'Manage identities')),
         v.platforms.length ? el('ul', { class: 'list ms-share' }, ...v.platforms.map((x) => {
-          const name = PLATFORMS[x.platform] || x.platform;
+          const name = labelOf(PLATFORMS, x.platform, x.platform);
           const state = (x.shared ? 'Allowed since ' + day(x.since) : 'Not allowed') + (x.offered ? '' : ' · cannot read identities now') + (x.lastSharedAt ? ' · last read ' + day(x.lastSharedAt) : '');
           const b = x.shared || !x.offered
             ? button('Stop', () => change(x.platform, () => this.sharing.withdraw(x.platform), name + ' can no longer read your public identities.'))

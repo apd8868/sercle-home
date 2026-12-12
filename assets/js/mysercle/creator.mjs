@@ -36,7 +36,7 @@ export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', '
 export function ownLink(value, platformId, origins = PLATFORM_ORIGINS) {
   if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(value)) return null;
   let u; try { u = new URL(value); } catch { return null; }
-  return !u.username && !u.password && u.origin === labelOf(origins, platformId) ? u.href : null;
+  return u.protocol === 'https:' && !u.username && !u.password && u.origin === labelOf(origins, platformId) ? u.href : null;
 }
 /** A platform's work reference as My Sercle uses it, or null when it is not one. Defence in depth: the index has validated it already. */
 export function cleanWork(w, origins = PLATFORM_ORIGINS) {
