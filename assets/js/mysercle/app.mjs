@@ -615,7 +615,7 @@ class App {
   }
   async refreshWorks() {
     if (this.slug !== 'creator' || !this.worksSeen) return;
-    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); return; }
+    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); else if (this.slug === 'creator') await this.show('creator'); return; }   // no answer: say so, and do not leave an old list standing
     const seen = this.worksSeen, now = await works.read();
     if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
