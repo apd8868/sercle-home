@@ -27,6 +27,7 @@ export function createCommerce(cfg) {
   const local = cfg && cfg.localSynthetic === true && isLocalHost();   // layout checks on a developer machine only, never on sercle.com
   const root = base || (local ? cfg.localBaseUrl : null);
   let person = null; // the Account ID this page was made for: Commerce refuses when this browser's Commerce session is someone else's
+  let account = null, again = null; // the sign-in this page was made with, and one new try that parallel reads share
   let csrf = null; // this page's Commerce session CSRF token (memory only); needed to end the session
   return {
     connected: !!root,
@@ -37,7 +38,12 @@ export function createCommerce(cfg) {
       const url = new URL('/v1/me/' + area, root);
       if (cursor) url.searchParams.set('cursor', String(cursor).slice(0, 200));
       try {
-        const r = await fetch(url, { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}) } });
+        const get = () => fetch(url, { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}) } });
+        let r = await get();
+        if (r.status === 401 && account && person) {   // the Commerce session is over, the person is still signed in: start a new one, once
+          again ??= this.connect(account, person).finally(() => { again = null; });
+          if (await again) r = await get();
+        }
         if (r.status === 404 || r.status === 501) return NOT_AVAILABLE;
         const body = await r.json();
         if (body && (body.status === 'OK' || body.status === 'NOT_AVAILABLE')) return body;
@@ -48,16 +54,16 @@ export function createCommerce(cfg) {
     // (Account docs/access-package/web.md): Commerce creates and keeps the binding, Account issues a ticket bound to it,
     // Commerce redeems it on its server. The page never sees an Account session or any Commerce secret.
     // A page of the same person first goes on with the session this browser already has, so not every page load needs a ticket.
-    async connect(account, accountId) {
+    async connect(signIn, accountId) {
       if (!root) return false;
-      person = accountId || null;
+      account = signIn; person = accountId || null;
       try {
         if (person) { const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
           if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; return true; } if (g.status === 503) return false; }
         const b = await fetch(new URL('/v1/session/begin', root), { method: 'POST', credentials: 'include', redirect: 'error' });
         if (!b.ok) return false;
         const binding = (await b.json())?.data?.binding;
-        const ticket = await platformTicket(account, binding, local ? cfg.localTicketUrl : null);
+        const ticket = await platformTicket(signIn, binding, local ? cfg.localTicketUrl : null);
         if (!ticket) return false;
         const s = await fetch(new URL('/v1/session', root), { method: 'POST', credentials: 'include', redirect: 'error',
           headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ticket }) });
@@ -68,7 +74,15 @@ export function createCommerce(cfg) {
     },
     async disconnect() {
       if (!root) return;
-      try { await fetch(new URL('/v1/session', root), { method: 'DELETE', credentials: 'include', redirect: 'error', headers: csrf ? { 'x-sercle-csrf': csrf } : {} }); } catch { /* best effort */ }
+      account = null;   // nothing on this page may sign in again
+      await again;
+      const end = () => fetch(new URL('/v1/session', root), { method: 'DELETE', credentials: 'include', redirect: 'error', headers: csrf ? { 'x-sercle-csrf': csrf } : {} });
+      try {
+        if ((await end()).status === 403 && person) {   // another tab has started this person's session anew: ask for its token
+          const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
+          if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; await end(); }
+        }
+      } catch { /* best effort */ }
       csrf = null;
     }
   };
