@@ -56,6 +56,16 @@ export function createCommerce(cfg) {
     async get(path) { return call('GET', path); },
     async post(path, body) { return call('POST', path, JSON.stringify(body || {}), 'application/json'); },
     async upload(file, name) { return call('POST', '/fulfillment/media?name=' + encodeURIComponent(String(name || 'file').slice(0, 80)), file, 'application/octet-stream'); },
+    // FULFILLMENT-002: a label or packing slip. It holds an address: read with the person's session, kept in memory, never a public link.
+    async file(path, body) {
+      if (!root) return NOT_AVAILABLE;
+      try {
+        const r = await fetch(new URL('/v1/me' + path, root), { method: body ? 'POST' : 'GET', credentials: 'include', redirect: 'error', headers: body ? { 'content-type': 'application/json', 'x-sercle-csrf': csrf || '' } : {}, body: body ? JSON.stringify(body) : undefined });
+        if (!r.ok) { const j = await r.json(); return { status: 'ERROR', code: j.code || 'COMMERCE_UNAVAILABLE' }; }
+        const type = (r.headers.get('content-type') || '').split(';')[0], end = { 'application/pdf': 'pdf', 'image/svg+xml': 'svg' }[type] || 'zpl';
+        return { status: 'OK', url: URL.createObjectURL(await r.blob()), name: (body && body.paper === 'slips' ? 'packing-slips.' : 'labels.') + end };
+      } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+    },
     async media(id) { // a private picture: read with the person's session and shown from memory, never by a public link
       if (!root || !/^med_[\w-]{10,20}$/.test(id)) return null;
       try { const r = await fetch(new URL('/v1/me/fulfillment/media/' + id, root), { credentials: 'include', redirect: 'error' }); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; }

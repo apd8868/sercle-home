@@ -224,3 +224,39 @@ section.ff-ask{border:2px solid var(--text)}
 .ff-changes li>.meta:last-child{flex:none}
 .ff-page .acct-actions,section.ff-ask .acct-actions{margin-top:var(--space-3)}
 @media (max-width:600px){.ff-tabs{gap:0}.ff-tabs button{flex:1 0 auto;padding:0 10px}.ff-step.ff-active{display:block}.ff-step.ff-active>.meta{display:block}.ff-date strong{font-size:18px}.ff-changes li{align-items:flex-start}}
+/* SERCLE-COMMERCE-FULFILLMENT-002: Shipping Center and the shared parcel view */
+.ff-live{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-muted)}
+.ff-live i{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.ff-live.ff-lost i{background:var(--danger)}
+.ff-cards{display:grid;gap:8px;margin:var(--space-3) 0}
+.ff-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-m);cursor:pointer}
+.ff-card:has(input:checked){border:2px solid var(--text);padding:11px 13px}
+.ff-card.ff-off{opacity:.6;cursor:default}
+.ff-card input{margin-top:4px}
+.ff-card .ff-chip{margin-left:8px;font-size:12px;padding:2px 8px}
+.ff-card-r{font-weight:700;white-space:nowrap}
+.ff-size{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:var(--space-3);margin:var(--space-3) 0}
+.ff-size .field{margin:0;min-width:0}
+.ff-size input,.ff-size select{width:100%;min-width:0}
+.ff-item{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:6px}
+.ff-addr{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-3);padding:12px 14px;background:var(--bg-band);border-radius:var(--radius-m)}
+.ff-batch{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.ff-batch .acct-actions{margin:0}
+.ff-batch .field{margin:8px 0 0}
+.ff-label{align-items:flex-start}
+.ff-label>input{margin-top:5px}
+.ff-label .ff-row-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ff-label details{margin-top:6px;font-size:14px}
+.ff-label .ms-btn-s{margin-top:6px}
+.ff-paper img{width:min(100%,360px);height:auto;border:1px solid var(--line-strong);background:#fff}
+.ff-state{margin:0 0 var(--space-3)}
+.ff-eta{margin:var(--space-3) 0;padding:12px 14px;border:1px solid var(--text);border-radius:var(--radius-m)}
+.ff-eta .l{display:block;font-size:13px;color:var(--text-muted)}
+.ff-eta strong{font-size:20px;line-height:1.35;margin-right:12px}
+.ff-way{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:var(--space-3) 0;padding:0;font-size:12px;text-align:center;color:var(--text-muted)}
+.ff-way i{display:block;height:8px;border-radius:4px;margin-bottom:6px;background:var(--bg-band);border:1px solid var(--line-strong)}
+.ff-way .ff-past i{background:var(--success);border-color:var(--success)}
+.ff-way .ff-here i{background:var(--text);border-color:var(--text)}
+.ff-way .ff-said i{background:transparent;border:2px dashed var(--text)}
+.ff-way .ff-here span,.ff-way .ff-said span{color:var(--text);font-weight:700}
+.ff-only{border:1px solid var(--line);border-radius:var(--radius-m);padding:10px 14px;margin:var(--space-3) 0 0}

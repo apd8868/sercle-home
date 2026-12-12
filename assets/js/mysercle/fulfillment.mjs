@@ -3,6 +3,7 @@
 // Two rules of the screen: the original promise is always shown next to the current estimate, and every fact says who reported it.
 import { el, button, panel, facts, confirmDialog } from './ui.mjs';
 import { formatMoney } from './commerce.mjs';
+import { createShipping, SHIPPING_WORDS } from './shipping.mjs';
 
 const DAY = 86400000;
 const date = (v, year) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }) : '—');
@@ -19,7 +20,7 @@ const WORDS = {
   ISSUE_ALREADY_OPEN: 'There is already an open request for this item.', ISSUE_CLOSED: 'This request is closed.', UNSUPPORTED_FILE: 'Use a JPEG, PNG or WebP photo, an MP4 or WebM video, a PDF or a ZIP file.', FILE_TOO_LARGE: 'This file is too large: photos up to 3 MB, videos and files up to 8 MB.',
   INVALID_STAGE_DAYS: 'Use whole days from 0 to 365.', INVALID_STAGE_WEIGHT: 'Use whole numbers from 0 to 100, and at least one above 0.', INVALID_OWN_STEPS: 'Please check your own steps: a name of 2 to 40 letters, days and weight.', INVALID_CAPACITY: 'Use whole numbers from 1 to 1,000.', CANNOT_GO_BACK: 'The work cannot go back to that step.', INVALID_SHIP_DAYS: 'Check the delivery days: the first number cannot be larger than the second.'
 };
-const words = (r) => WORDS[r && r.code] || 'This did not work. Nothing was changed. Please try again.';
+const words = (r) => WORDS[r && r.code] || SHIPPING_WORDS[r && r.code] || 'This did not work. Nothing was changed. Please try again.';
 
 // ---------- small pieces ----------
 // what Commerce calls the buyer is "you" on the buyer's own pages
@@ -35,7 +36,7 @@ function input(f) {
   if (f.type === 'select') return el('select', { id: f.id }, ...f.options.map(([v, t]) => { const o = el('option', { value: v }, t); if (v === f.value) o.selected = true; return o; }));
   if (f.type === 'textarea') { const t = el('textarea', { id: f.id, rows: '3', maxlength: f.max || '1000' }); t.value = f.value || ''; return t; }
   if (f.type === 'files') return el('input', { id: f.id, type: 'file', multiple: '', accept: f.accept || 'image/*,video/mp4,video/webm' });
-  return el('input', { id: f.id, type: f.type || 'text', value: f.value ?? '', min: f.min, max: f.max, maxlength: f.type === 'number' || f.type === 'date' ? null : f.max || '200', inputmode: f.type === 'number' ? 'numeric' : null });
+  return el('input', { id: f.id, type: f.type || 'text', value: f.value ?? '', min: f.min, max: f.type === 'number' || f.type === 'date' ? f.max : null, maxlength: f.type === 'number' || f.type === 'date' ? null : f.max || '200', inputmode: f.type === 'number' ? 'numeric' : null });
 }
 /** A question with fields in a native <dialog>. Resolves { name: value } or null. `send(values)` may return a text to show and keep the dialog open. */
 function ask({ title, body, fields = [], confirm, danger, send }) {
@@ -105,11 +106,15 @@ export function createFulfillment({ commerce, say, link, section }) {
     if (r.code === 'CAPACITY_RISK' || r.code === 'TIME_RISK') {
       const d = r.detail || {}, text = r.code === 'CAPACITY_RISK'
         ? 'You set a limit of ' + d.limit + (d.limit === 1 ? ' piece' : ' pieces') + ' at the same time. With this order you would have up to ' + d.most + ', on ' + days(d.days) + '. Being late is likely. Your decision is recorded.'
+        : d.what === 'ship' ? 'You plan at most ' + days(d.promised_days) + ' on the way. 8 of 10 of your last ' + d.orders + ' parcels needed up to ' + days(d.real_days) + '. Buyers would get a date that carriers have not kept so far. Your decision is recorded.'
         : 'You plan ' + days(d.promised_days) + ' of work. Your last ' + d.orders + ' finished orders took ' + days(d.real_days) + ' on average. Buyers would get a date you have not kept so far. Your decision is recorded.';
       return await confirmDialog({ title: r.code === 'CAPACITY_RISK' ? 'This is more than your capacity' : 'This is shorter than your real time', body: text, confirm: r.code === 'CAPACITY_RISK' ? 'Accept anyway' : 'Save anyway', danger: true }) ? send(path, { ...body, accept_risk: true, acceptRisk: true }, done, message) : null;
     }
     return words(r);
   }
+  const shipping = createShipping({ commerce, say, link, tools: { ask, chip, meta, date, when, days, words, send, input, source, choices: () => choices } });
+  // an open page asks now and then whether something changed, and reads again only then
+  const follow = (host, path, fill) => shipping.live(host, async () => { const r = await commerce.get(path); if (r.status === 'OK') fill(r.data); return r.status === 'OK'; });
   const act = (base, fill) => async (action, body, message) => { const p = await send(base + '/' + action, body, fill, message); if (p) say(p); return p; };
   /** A dialog whose files are uploaded first and whose answer then goes to one action. */
   const form = (go, action, message, spec, fixed = {}) => ask({ ...spec, send: async (v) => {
@@ -163,15 +168,12 @@ export function createFulfillment({ commerce, say, link, section }) {
     const seen = rows.filter((r) => r.days); // moved by hours within one day: nothing to tell
     return seen.length ? panel('Changes of the delivery date', [el('ul', { class: 'list ff-changes' }, ...seen.reverse().map((r) => el('li', {}, el('span', {}, el('strong', {}, date(r.from) + ' → ' + date(r.to)), ' (' + (r.days > 0 ? '+' : '') + r.days + ')', meta(reasonOf(r, seller) + (r.note ? ' — “' + r.note + '”' : ''))), el('span', { class: 'meta' }, source(r.by, seller), ' ' + date(r.at)))))], { hint: 'Original promise: ' + date(j.promise.deliverBy, true) + '. Every change stays here.' }) : '';
   }
-  function parcels(j, seller, note) {
-    return j.shipments.map((s) => panel('Parcel with ' + s.carrier, [
-      facts([['Tracking number', s.tracking || 'None'], ['State', chip(s.stateName, s.problem ? 'bad' : s.deliveredAt ? 'ok' : '')], s.eta && !s.deliveredAt && ['Carrier expects', date(s.eta)], s.items > 1 && ['In this parcel', s.items + ' items of the order']]),
-      s.sellerSaysDeliveredAt && !s.deliveredAt && !j.deliveredAt ? el('p', { class: 'hint' }, 'The seller says it was delivered. There is no scan from a carrier.') : '',
-      el('ol', { class: 'ff-events' }, ...s.events.slice().reverse().map((e) => el('li', {}, el('span', {}, el('strong', {}, e.text), e.place ? ' · ' + e.place : '', e.detail ? meta(e.detail) : ''), el('span', { class: 'meta' }, source(e.source, seller), ' ' + when(e.at))))),
-      note && !s.automatic && !j.deliveredAt ? el('p', { class: 'acct-actions' }, button('Add what you know', () => note(s))) : ''
-    ], { hint: s.automatic ? 'Updated from the carrier (simulated).' : 'Entered by the seller. Sercle does not follow this carrier.' }));
+  // the parcel itself is drawn by shipping.mjs: buyer and seller get the same picture of it
+  function parcels(j, seller, note, again) {
+    const back = (j.returns || []).slice().reverse().map((s) => shipping.parcel(s, { seller, closed: true, actions: seller || !again ? [] : shipping.returnActions(s, again) }));
+    return [...back, ...j.shipments.slice().reverse().map((s) => shipping.parcel(s, { seller, note, closed: !!j.deliveredAt, actions: seller && again && !s.replaced && ['lost', 'back_at_sender'].includes(s.state) && !j.deliveredAt ? [button('Send it again', () => shipping.sendAgain(s, again), true)] : [] }))];
   }
-  const EVENTS = { stage_done: (e) => (e.data && e.data.name) + ': done', stage_again: (e) => (e.data && e.data.name) + ': has to be done again', materials: (e) => 'Materials: ' + (choices.materials[e.data.state] || e.data.state), expected: (e) => 'New expected end of this step: ' + date(e.data.expected_end), update: () => 'News from the maker', design: (e) => 'Design version ' + e.data.version, preview: () => 'The finished piece', design_approved: (e) => 'Design version ' + e.data.version + ' confirmed', design_changes: (e) => 'Changes asked for design version ' + e.data.version, acceptance_approved: () => 'Finished piece accepted', acceptance_changes: () => 'Changes asked on the finished piece', parcel: (e) => 'Parcel entered: ' + e.data.carrier, delivered: () => 'Delivered', issue: () => 'Help asked', issue_to_sercle: () => 'Sercle was asked to decide', issue_decided: () => 'Sercle has decided', issue_closed: () => 'Request closed', explained: (e) => 'Reason for the later date: ' + (choices.reasons[e.data.reason] || ''), files: () => 'Files delivered', hold: () => 'On hold', hold_end: () => 'Hold ended', refunded: () => 'Refunded' };
+  const EVENTS = { stage_done: (e) => (e.data && e.data.name) + ': done', stage_again: (e) => (e.data && e.data.name) + ': has to be done again', materials: (e) => 'Materials: ' + (choices.materials[e.data.state] || e.data.state), expected: (e) => 'New expected end of this step: ' + date(e.data.expected_end), update: () => 'News from the maker', design: (e) => 'Design version ' + e.data.version, preview: () => 'The finished piece', design_approved: (e) => 'Design version ' + e.data.version + ' confirmed', design_changes: (e) => 'Changes asked for design version ' + e.data.version, acceptance_approved: () => 'Finished piece accepted', acceptance_changes: () => 'Changes asked on the finished piece', parcel: (e) => 'Parcel entered: ' + e.data.carrier, delivered: () => 'Delivered', issue: () => 'Help asked', issue_to_sercle: () => 'Sercle was asked to decide', issue_decided: () => 'Sercle has decided', issue_closed: () => 'Request closed', explained: (e) => 'Reason for the later date: ' + (choices.reasons[e.data.reason] || ''), files: () => 'Files delivered', label_cancelled: () => 'Label cancelled', handed_over: () => 'Handed over to the carrier, not scanned yet', pickup_booked: () => 'Pickup booked', return_label: () => 'Return label made', return_handed: () => 'Return handed over, not scanned yet', return_cancelled: () => 'Return label cancelled', send_again: () => 'It is sent again', hold: () => 'On hold', hold_end: () => 'Hold ended', refunded: () => 'Refunded' };
   function news(j, seller) {
     const list = j.events.filter((e) => EVENTS[e.type]).slice().reverse(), item = (e) => el('li', {}, el('div', { class: 'ff-news-h' }, el('strong', {}, EVENTS[e.type](e)), el('span', { class: 'meta' }, source(e.source, seller), ' ' + when(e.at))), e.text ? el('p', { class: 'ff-quote' }, '“' + e.text + '”') : '', gallery(e.media));
     return list.length ? panel(j.madeToOrder ? 'News from the workshop' : 'What happened', [el('ul', { class: 'ff-news' }, ...list.slice(0, 5).map(item)), list.length > 5 ? el('details', {}, el('summary', {}, 'Earlier (' + (list.length - 5) + ')'), el('ul', { class: 'ff-news' }, ...list.slice(5).map(item))) : '']) : '';
@@ -215,12 +217,13 @@ export function createFulfillment({ commerce, say, link, section }) {
   async function purchase(id) {
     await load(); const r = await commerce.get('/fulfillment/jobs/' + id); if (r.status !== 'OK') return failed('purchases', r);
     const { host, fill } = page((j, again) => {
+      const refresh = async () => { const n = await commerce.get('/fulfillment/jobs/' + id); if (n.status === 'OK') again(n.data); };
       const go = act('/fulfillment/jobs/' + id, again), open = j.issues.some((x) => ['open', 'answered', 'with_sercle'].includes(x.state)), a = j.shipTo;
-      return [head(j), decision(j, go), ...(open ? issues(j, go, false) : []), j.madeToOrder ? makingPanel(j) : '', timeline(j), ...(open ? [] : issues(j, go, false)), j.files.length ? panel('Your files', [gallery(j.files)], { hint: 'Delivered ' + date(j.deliveredAt) }) : '', ...parcels(j), news(j), ...versions(j), changesPanel(j), messages(j, go, false),
+      return [head(j), decision(j, go), ...(open ? issues(j, go, false) : []), j.madeToOrder ? makingPanel(j) : '', timeline(j), ...(open ? [] : issues(j, go, false)), j.files.length ? panel('Your files', [gallery(j.files)], { hint: 'Delivered ' + date(j.deliveredAt) }) : '', ...parcels(j, false, null, refresh), news(j), ...versions(j), changesPanel(j), messages(j, go, false),
         panel('Help, refund or dispute', [el('p', {}, open ? 'Your request is open; see above.' : 'Late, damaged, not what you ordered, or you want to cancel? Start here. It reaches the seller, and Sercle if you cannot agree.'), el('p', { class: 'acct-actions' }, open ? '' : button('Something is wrong', () => issue(j, go)), j.shipments.length && !j.moreParcels && !j.deliveredAt && j.status !== 'confirm_receipt' && j.status !== 'stopped' ? button('I have received it', async () => { if (await confirmDialog({ title: 'You have this item?', body: 'Only confirm when it is really in your hands. It is kept as proof of delivery.', confirm: 'Yes, I have it' })) await go('received', {}, 'Delivery is confirmed.'); }) : '')]),
         panel('Order details', [facts([['Price', formatMoney(j.amount)], ['Order', j.orderId], ['Seller', j.seller], j.note && ['Your note', '“' + j.note + '”'], a && ['Goes to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.proof && ['Proof of delivery', { carrier: 'Scan of the carrier', buyer: 'Confirmed by you', sercle: 'Files handed over on Sercle' }[j.proof.source] + (j.proof.scans[0] && j.proof.scans[0].place ? ', ' + j.proof.scans[0].place : '') + ', ' + when(j.proof.at)]])])];
     });
-    fill(r.data); return [host];
+    fill(r.data); return [follow(host, '/fulfillment/jobs/' + id, fill), host];
   }
 
   // ---------- Fulfillment Studio ----------
@@ -252,7 +255,7 @@ export function createFulfillment({ commerce, say, link, section }) {
       const bad = r.data.results.filter((x) => !x.ok).length, good = r.data.results.length - bad; use.forEach((l, i) => { const x = r.data.results[i]; l.out.textContent = x.ok ? 'Entered.' : words({ code: String(x.error).toUpperCase() }); l.out.className = 'ff-line-out ' + (x.ok ? 'ff-okt' : 'ff-badt'); });
       say(good + (good === 1 ? ' parcel' : ' parcels') + ' entered' + (bad ? ', ' + bad + ' not' : '') + '.'); if (!bad) { const n = await commerce.get('/studio'); if (n.status === 'OK') again(n.data); }
     };
-    return panel('Ship several orders at once', [el('ul', { class: 'ff-lines' }, ...lines.map((l) => l.el)), el('p', { class: 'acct-actions' }, button('Enter these parcels', go, true))], { wide: true, hint: 'One line is one parcel. “Shipped” is shown to buyers only when the carrier has scanned it.' });
+    return panel('Labels bought elsewhere', [el('ul', { class: 'ff-lines' }, ...lines.map((l) => l.el)), el('p', { class: 'acct-actions' }, button('Enter these parcels', go, true))], { wide: true, hint: 'You have your own label already? Enter its number here. One line is one parcel. “Shipped” is shown to buyers only when the carrier has scanned it.' });
   }
   function schedule(d) {
     const jobs = d.jobs.filter((j) => j.workFrom).sort((a, b) => (a.workFrom < b.workFrom ? -1 : 1)), first = +new Date(d.schedule[0].day), span = d.schedule.length * DAY, most = Math.max(d.capacity.jobsAtOnce, ...d.schedule.map((x) => x.jobs)), cols = el('div', { class: 'ff-cols', role: 'img', 'aria-label': 'Pieces in work per day for 4 weeks. Limit ' + d.capacity.jobsAtOnce + '. Highest ' + Math.max(...d.schedule.map((x) => x.jobs)) + '.' });
@@ -293,17 +296,24 @@ export function createFulfillment({ commerce, say, link, section }) {
       return panel(l.title, [el('p', {}, chip(l.typeName), ' ' + formatMoney(l.price), el('br'), l.taking ? 'A new order is promised by day ' + l.deliverDays[1] + (l.queueDays ? ', with ' + days(l.queueDays) + ' of waiting for a free place' : '') : el('span', { class: 'ff-badt' }, { seller_paused: 'New orders are paused', seller_full: 'Full: no new orders' }[l.reason] || 'Not on sale')), host]);
     });
   }
+  // the Shipping Center is a part of the studio with data of its own; it is read when it is opened
+  function shippingTab(d, again) {
+    const reload = async () => { const [a, b] = await Promise.all([commerce.get('/studio/shipping'), commerce.get('/studio')]); if (a.status !== 'OK' || b.status !== 'OK') { say(words(a.status === 'OK' ? b : a)); return false; } hosts.center = a.data; again(b.data); return true; };
+    if (!hosts.center) { reload(); return [panel('Shipping Center', [el('p', { class: 'hint' }, 'Loading…')], { wide: true })]; }
+    return shipping.center(hosts.center, () => again(d), reload);
+  }
   async function studio() {
     await load(); const r = await commerce.get('/studio'); if (r.status !== 'OK') return failed('seller', r);
     if (r.data.noSeller) return [panel('Fulfillment Studio', [el('p', {}, 'The studio is for sellers. You are not a seller yet.')], { wide: true })];
-    const TABS = [['orders', 'Orders', orders], ['schedule', 'Schedule', schedule], ['products', 'Products', products], ['capacity', 'Capacity', capacity]];
+    const TABS = [['orders', 'Orders', orders], ['shipping', 'Shipping', shippingTab], ['schedule', 'Schedule', schedule], ['products', 'Products', products], ['capacity', 'Capacity', capacity]];
     const { host, fill } = page((d, again) => {
       const n = (f) => d.jobs.filter(FILTERS.find((x) => x[0] === f)[2]).length, tabs = el('div', { class: 'ff-tabs', role: 'tablist', 'aria-label': 'Fulfillment Studio' }, ...TABS.map(([k, t]) => { const b = el('button', { type: 'button', role: 'tab', 'aria-selected': String(hosts.tab === k) }, t); b.addEventListener('click', () => { hosts.tab = k; again(d); host.querySelector('[aria-selected=true]').focus(); }); return b; }));
       const tile = (label, count, f, tone) => { const b = el('button', { type: 'button', class: 'ff-tile' + (count && tone ? ' ff-' + tone : '') }, el('strong', {}, String(count)), el('span', {}, label)); b.addEventListener('click', () => { hosts.tab = 'orders'; hosts.filter = f; again(d); }); return b; };
       return [el('section', { class: 'panel wide' }, el('div', { class: 'panel-head' }, el('div', {}, el('h2', {}, d.shop || 'Your studio'), el('p', { class: 'hint' }, (choices.kinds[d.kind] || '') + ' · ' + d.capacity.workingOn + ' of ' + d.capacity.jobsAtOnce + ' pieces in work')), d.capacity.paused || d.capacity.pausedBySercle ? chip('New orders paused', 'bad') : d.capacity.overload ? chip('Above your capacity', 'bad') : chip('Open for orders', 'ok')),
         el('div', { class: 'ff-tiles' }, tile('to confirm', n('new'), 'new', 'ask'), tile('waiting for materials', n('materials'), 'materials'), tile('in work', n('making'), 'making'), tile('to pack and ship', n('ship'), 'ship', 'ask'), tile('need care', n('care'), 'care', 'bad'))), tabs, ...[].concat(TABS.find((t) => t[0] === hosts.tab)[2](d, again))];
     });
-    fill(r.data); return [host];
+    hosts.center = null; fill(r.data);
+    return [shipping.live(host, async () => { const [a, b] = await Promise.all([commerce.get('/studio'), hosts.tab === 'shipping' ? commerce.get('/studio/shipping') : null]); if (a.status !== 'OK' || (b && b.status !== 'OK')) return false; hosts.center = b ? b.data : null; fill(a.data); return true; }), host];
   }
   // what the seller can do now, for exactly this step
   function work(j, go) {
@@ -319,18 +329,22 @@ export function createFulfillment({ commerce, say, link, section }) {
     if (s.key === 'design') { const w = j.designs[j.designs.length - 1]; return w && w.state === 'waiting' ? box('Waiting for the buyer', 'Version ' + w.version + ' was sent on ' + date(w.sentAt) + '. Their time does not count against you.', explain) : box(w ? 'The buyer asks for changes' : 'Send the design', w ? '“' + w.answer + '”' : 'Work starts after the buyer has confirmed it.', button('Send version ' + (j.designs.length + 1), () => form(go, 'design', 'Sent. The buyer decides.', { title: 'Design version ' + (j.designs.length + 1), fields: [FILES, { name: 'text', label: 'What the buyer should know', type: 'textarea' }], confirm: 'Send to the buyer' }), true), explain); }
     if (s.key === 'acceptance') { const w = j.previews[j.previews.length - 1]; return w && w.state === 'waiting' ? box('Waiting for the buyer', 'The finished piece was shown on ' + date(w.sentAt) + '.', explain) : box(w ? 'The buyer asks for changes' : 'Show the finished piece', w ? '“' + w.answer + '”' : 'At least one photo. It is packed after the buyer accepts it.', button('Show it', () => form(go, 'preview', 'Sent. The buyer decides.', { title: 'The finished piece', fields: [{ ...FILES, required: true }, NOTE], confirm: 'Send to the buyer' }), true), again, explain); }
     if (s.key === 'delivered' && !j.physical) return box('Deliver the files', 'They stay with the order. Sercle records the delivery.', button('Deliver', () => form(go, 'deliver-files', 'Delivered.', { title: 'Deliver the files', fields: [{ name: 'files', label: 'Files', type: 'files', required: true, accept: 'image/*,video/mp4,video/webm,application/pdf,.zip' }, NOTE], confirm: 'Deliver' }), true));
-    if (s.key === 'shipped' && !j.shipments.length) return box('Ready to ship', 'Enter the parcel in the studio: one or many orders at once.', link('seller', 'Go to shipping', { class: 'btn btn-primary' }, 'fulfillment'), explain);
+    const toCenter = (view, label) => { const l = link('seller', label, { class: 'btn btn-primary' }, 'fulfillment'); l.addEventListener('click', () => { hosts.tab = 'shipping'; hosts.center = null; shipping.show(view); }, true); return l; };
+    if (j.status === 'ready_to_ship') return box('Ready to ship', 'Compare carriers and make the label in the Shipping Center.', toCenter('ship', 'Go to the Shipping Center'), explain);
+    if (j.status === 'label_created' && j.waitingFor === 'seller') return box('Print the label and hand it over', 'The buyer sees that the carrier does not have the parcel yet.', toCenter('labels', 'Labels and hand-over'), explain);
     if (s.part === 'delivery') return explain ? box('The date moved', '', explain) : '';
     return box('Now: ' + s.name, 'Expected end ' + date(s.expectedEnd) + '.', button('This step is done', () => form(go, 'finish', 'Saved. The buyer was told.', { title: s.name + ' is done', body: 'Only when it is really done: the time is recorded and cannot be changed.', fields: [FILES, NOTE], confirm: 'It is done' }), true), update, later, again, explain);
   }
+  const returnPanel = (j, refresh) => (j.physical && j.shipments.some((s) => s.handedOverAt || s.sellerSaysDeliveredAt) && !(j.returns || []).some((s) => !s.deliveredAt && !s.replaced) ? panel('Return', [el('p', {}, 'If this item has to come back, make a label for the buyer. A refund stays a separate decision.'), el('p', { class: 'acct-actions' }, button('Make a return label', () => shipping.makeReturn(j, refresh)))]) : '');
   async function studioJob(id) {
     await load(); const r = await commerce.get('/studio/jobs/' + id); if (r.status !== 'OK') return failed('seller', r);
     const { host, fill } = page((j, again) => {
+      const refresh = async () => { const n = await commerce.get('/studio/jobs/' + id); if (n.status === 'OK') again(n.data); };
       const go = act('/studio/jobs/' + id, again), a = j.shipTo, note = (s) => ask({ title: 'What do you know about this parcel?', body: 'It is shown as “Seller says”. Only the buyer or a carrier can confirm a delivery.', fields: [{ name: 'code', label: 'State', type: 'select', options: [['in_transit', 'In transit'], ['out_for_delivery', 'Out for delivery'], ['delivered', 'Delivered, as far as I know'], ['attempted', 'Delivery was tried'], ['delayed', 'Delayed'], ['address_problem', 'Address problem'], ['damaged', 'Damaged'], ['lost', 'Lost'], ['returned', 'Coming back']] }, { name: 'note', label: 'Note (optional)', max: '160' }], confirm: 'Save', send: async (v) => { const x = await commerce.post('/studio/shipments/' + s.id + '/note', v); if (x.status !== 'OK') return words(x); const n = await commerce.get('/studio/jobs/' + id); if (n.status === 'OK') again(n.data); say('Saved.'); return null; } });
       return [head(j, true), work(j, go), ...issues(j, go, true), j.madeToOrder ? makingPanel(j, true) : '', timeline(j, true),
-        panel('What was ordered', [facts([['Item', j.title], ['Price', formatMoney(j.amount)], j.note && ['Buyer’s note', '“' + j.note + '”'], a && ['Send to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.risk && ['Accepted above capacity', 'on ' + date(j.risk.at) + ', limit ' + j.risk.limit]])], { hint: a ? 'Use the address for this parcel only. It is hidden after delivery.' : null }), ...versions(j, true), news(j, true), ...parcels(j, true, note), changesPanel(j, true), messages(j, go, true)];
+        panel('What was ordered', [facts([['Item', j.title], ['Price', formatMoney(j.amount)], j.note && ['Buyer’s note', '“' + j.note + '”'], a && ['Send to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.risk && ['Accepted above capacity', 'on ' + date(j.risk.at) + ', limit ' + j.risk.limit]])], { hint: a ? 'Use the address for this parcel only. It is hidden after delivery.' : null }), ...versions(j, true), news(j, true), ...parcels(j, true, note, refresh), returnPanel(j, refresh), changesPanel(j, true), messages(j, go, true)];
     });
-    fill(r.data); return [host];
+    fill(r.data); return [follow(host, '/studio/jobs/' + id, fill), host];
   }
 
   // ---------- notifications ----------
