@@ -7,11 +7,12 @@
 //  - new-account registration stays closed (createAccount must be exactly true to offer it).
 import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
+import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
 import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
 import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
-import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
+import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
@@ -41,7 +42,9 @@ const MESSAGES = {
   IDENTITY_DUPLICATE: 'Each identity can be added once.',
   IDENTITY_UNKNOWN_TYPE: 'That identity is not available.',
   IDENTITIES_TOO_MANY: 'You have added the maximum number of identities.',
-  IDENTITIES_INVALID: 'Please check your professional identities.'
+  IDENTITIES_INVALID: 'Please check your professional identities.',
+  SHARING_PLATFORM_UNAVAILABLE: 'This platform cannot read identities now.',
+  SHARING_TEXT_CHANGED: 'The text about sharing has changed. Please reload the page and read it again.'
 };
 const message = (code) => MESSAGES[code] || MESSAGES.AUTHORITY_UNAVAILABLE;
 
@@ -84,7 +87,9 @@ async function start() {
   commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null); // when it fails, the commerce areas show "unavailable" as today
   // MY-ACCOUNT-008: professional identities through the separate Account add-on client, only when switched on (off in production).
   const pi = window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
-  const app = new App(client, pi);
+  // MY-ACCOUNT-011: letting a platform read public identities has its own switch; it needs professional identities too.
+  const sharing = pi && window.SERCLE_IDENTITY_SHARING === true ? createIdentitySharingClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
+  const app = new App(client, pi, sharing);
   try { await app.load(); } catch (e) {
     if (e.code === 'SESSION_INVALID') return signedOut(client, slug);
     say(message(e.code)); return;
@@ -131,7 +136,7 @@ function membershipSummary(r) {
 }
 
 class App {
-  constructor(client, pi) { this.client = client; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; }
+  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; }
 
   async load() {
     this.account = await this.client.getCurrentAccount();
@@ -414,8 +419,49 @@ class App {
       panel('How your data is handled', [el('ul', { class: 'ms-links' },
         el('li', {}, el('a', { href: '/privacy' }, 'Sercle Privacy Policy')), el('li', {}, el('a', { href: '/terms' }, 'Sercle Terms')),
         el('li', {}, this.link('security', 'Deactivate or delete your account')), el('li', {}, el('a', { href: 'mailto:privacy@sercle.com' }, 'privacy@sercle.com')))]),
-      notAvailable('Privacy choices', 'Choices such as personalisation and data sharing across platforms will be managed here.', 'Not available yet.')
+      ...(this.sharing && this.identity.available ? [this.sharingPanel()] : []),
+      notAvailable('Privacy choices', this.sharing && this.identity.available ? 'Choices such as personalisation will be managed here.' : 'Choices such as personalisation and data sharing across platforms will be managed here.', 'Not available yet.')
     ];
+  }
+
+  // MY-ACCOUNT-011 (Owner D5): which platforms may read the person's PUBLIC identities. Off for each platform until the person allows it here.
+  sharingPanel() {
+    const box = el('div', { id: 'identity-sharing', 'aria-live': 'polite' }, el('p', { class: 'hint' }, 'Loading…'));
+    const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
+    const day = (v) => new Date(v).toLocaleDateString(undefined, { dateStyle: 'medium' });
+    const unknown = () => box.replaceChildren(el('p', { class: 'error-box', role: 'alert' }, 'Your choices cannot be shown right now. Please try again later.'));
+    const change = async (p, work, done) => {
+      err.hidden = true;
+      try { draw(await work()); say(done); const b = box.querySelector('[data-share="' + p + '"]'); if (b) b.focus(); }
+      catch (e) {
+        if (e.code === 'SESSION_INVALID') { signedOut(this.client, 'privacy'); say(message('SESSION_INVALID')); return; }
+        // the change may or may not have reached Account: show what Account says now, never the old state as if it were certain
+        await this.sharing.getIdentitySharing().then(draw, unknown);
+        err.textContent = message(e.code); err.hidden = false;
+      }
+    };
+    const draw = (v) => {
+      const pub = publicIdentities(this.identityList());
+      box.replaceChildren(
+        el('p', {}, pub.length ? 'Public now: ' + pub.map((x) => x.label).join(', ') + '.' : 'You have no public identity now, so there is nothing to read. ', pub.length ? '' : this.link('personal-information', 'Manage identities')),
+        v.platforms.length ? el('ul', { class: 'list ms-share' }, ...v.platforms.map((x) => {
+          const name = PLATFORMS[x.platform] || x.platform;
+          const state = (x.shared ? 'Allowed since ' + day(x.since) : 'Not allowed') + (x.offered ? '' : ' · cannot read identities now') + (x.lastSharedAt ? ' · last read ' + day(x.lastSharedAt) : '');
+          const b = x.shared || !x.offered
+            ? button('Stop', () => change(x.platform, () => this.sharing.withdraw(x.platform), name + ' can no longer read your public identities.'))
+            : button('Allow', async () => {
+              if (await confirmDialog({ title: 'Let ' + name + ' read your public identities?', body: SHARING_TEXT.body(name), confirm: 'Allow ' + name }))
+                await change(x.platform, () => this.sharing.allow(x.platform, SHARING_TEXT.version), name + ' can now read your public identities.');
+            });
+          b.dataset.share = x.platform; b.setAttribute('aria-label', (x.shared || !x.offered ? 'Stop ' : 'Allow ') + name);
+          return el('li', {}, el('span', {}, el('strong', {}, name), el('small', { class: 'meta ms-block' }, state)), b);
+        })) : el('p', { class: 'hint' }, 'No platform can read identities yet.'), err);
+    };
+    this.sharing.getIdentitySharing().then(draw, (e) => {   // no answer is never shown as "not allowed"
+      if (e.code === 'SESSION_INVALID') { signedOut(this.client, 'privacy'); say(message('SESSION_INVALID')); return; }
+      unknown();
+    });
+    return panel('Share your public identities', [box], { hint: 'You choose for each platform. Marking an identity Public does not share it by itself.' });
   }
 
   help() {
@@ -458,10 +504,11 @@ class App {
     return el('p', { class: 'hint ms-id-note' }, 'A professional identity is a label on your profile. It does not give you publishing, selling or payout rights or any Sercle staff role, and it does not change how you sign in. Those are granted separately by each platform and by Sercle Commerce.');
   }
 
-  // Who can see what, in words: the person always knows which identities are marked public. Today nobody else can read any (D5 open).
+  // Who can see what, in words: the person always knows which identities are marked public. While sharing is off, nobody else can read any.
   identityAudience(list) {
     const names = (v) => list.filter((x) => x.visibility === v).map((x) => identityLabel(x.type)).join(', ') || 'None';
     return el('div', { class: 'ms-id-audience' }, facts([['Public', names('public')], ['Hidden (only you)', names('hidden')]]),
+      this.sharing ? el('p', { class: 'hint' }, 'A platform can read your public identities only after you allow it in ', this.link('privacy', 'Privacy & Data'), '. Hidden ones are never sent. You can change this at any time.') :
       el('p', { class: 'hint' }, 'Sercle does not show your identities to anyone today. Public marks the ones that may be shown if Sercle opens public profiles; hidden ones are never shown. You can change this at any time.'));
   }
 
@@ -640,7 +687,7 @@ class App {
       const pub = publicIdentities(list);
       return [panel('How others see you', [el('p', { class: 'ms-pub-name' }, el('strong', {}, this.displayName()), this.profile ? el('span', { class: 'meta' }, ' @' + this.profile.handle) : ''),
         pub.length ? this.identityPills(list, { publicOnly: true }) : el('p', { class: 'hint' }, 'No public identity. Others would see only your name and handle.'),
-        el('p', { class: 'hint' }, 'This is a preview. Public Sercle profiles are not open, so nobody else sees this today. Hidden identities are never included.')], { wide: true }),
+        el('p', { class: 'hint' }, 'This is a preview. Public Sercle profiles are not open' + (this.sharing ? '. A platform sees your public identities only if you allowed it in Privacy & Data.' : ', so nobody else sees this today.') + ' Hidden identities are never included.')], { wide: true }),
       panel('Your identities', [list.length ? facts(list.map((x) => [identityLabel(x.type), [VISIBILITY[x.visibility], x.primary ? 'primary' : '', VERIFICATION[x.verification?.state || 'none']].filter(Boolean).join(' · ')])) : el('p', {}, 'None.'),
         el('p', { class: 'acct-actions' }, this.link('personal-information', 'Manage identities', { class: 'btn btn-primary' })), this.identityRightsNote()]),
       panel('Verification', [el('p', {}, 'Verified identities are not available yet. When they are, Sercle Account will verify an identity; you cannot mark yourself verified.')])];

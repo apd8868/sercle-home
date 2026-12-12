@@ -98,6 +98,15 @@ export const primaryIdentity = (list) => (list || []).find((x) => x.primary === 
  * Wraps the Account professional-identity client (sercle-professional-identity-client 1.0.0). null client → available=false.
  * get() → { identities: [...], revision, registryVersion, types } ; save(list, revision) → same shape (CONFLICT when stale).
  */
+// MY-ACCOUNT-011 (Owner D5): what a person agrees to when they let a platform read their public identities. Sercle Account records the version with
+// the consent and refuses another one. Changing a word here needs a new version here and in Account (SHARING_TEXT_VERSION); people are then asked again.
+export const SHARING_TEXT = Object.freeze({
+  version: '2026-12.v1',
+  body: (platform) => platform + ' may then read the professional identities you marked Public, and which one is your primary, while you are signed in there. '
+    + 'Hidden identities are never sent. Your identities are your own statement: they give you no rights on ' + platform + '. '
+    + 'You can stop this here at any time. ' + platform + ' may keep showing what it already read for up to 5 minutes.'
+});
+
 export function createIdentityStore(client) {
   const available = !!client && typeof client.getProfessionalIdentities === 'function' && typeof client.updateProfessionalIdentities === 'function';
   const keep = (v) => { useServedTypes(v && v.types); return v; };

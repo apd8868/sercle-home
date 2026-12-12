@@ -190,6 +190,14 @@ for (const p of rasters) {
   if (createHash('sha256').update(piv).digest('hex') !== '17e378ebc9cf85b89157a13d46f2785ebb78a9a2a27e998435d3d8e22565cf90') fail('Professional identity client must be the unmodified sercle-professional-identity-client 1.0.0');
   if (crc.match(/^window\.SERCLE_PROFESSIONAL_IDENTITY = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_PROFESSIONAL_IDENTITY = false;') fail('Professional identities are off: creator-config.js must set window.SERCLE_PROFESSIONAL_IDENTITY = false; until the Owner authorizes it');
   if (!conn.includes("window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient(")) fail('My Sercle may create the professional identity client only behind the explicit switch');
+  // MY-ACCOUNT-011 (Owner D5): sharing public identities has its own switch, its own pinned client, and one exact consent text per version.
+  const shv = (await read('assets/vendor/sercle-identity-sharing-client-1.0.0.mjs')).replace(/\r\n/g, '\n');
+  if (createHash('sha256').update(shv).digest('hex') !== 'b31660517136e3e5acde6c02584d8d7269042508f0d11dab453cec1b8ee01bd9') fail('Identity sharing client must be the unmodified sercle-identity-sharing-client 1.0.0');
+  if (crc.match(/^window\.SERCLE_IDENTITY_SHARING = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_IDENTITY_SHARING = false;') fail('Identity sharing is off: creator-config.js must set window.SERCLE_IDENTITY_SHARING = false; until the Owner authorizes it');
+  if (!conn.includes("pi && window.SERCLE_IDENTITY_SHARING === true ? createIdentitySharingClient(")) fail('My Sercle may create the identity sharing client only behind its own switch');
+  const { SHARING_TEXT } = await import(new URL('assets/js/mysercle/identity.mjs', root).href);
+  if (SHARING_TEXT.version + ':' + createHash('sha256').update(SHARING_TEXT.body('X')).digest('hex') !== '2026-12.v1:0a51e840125362ff529741317e266688f7667454edff174ff62979de92c8c0f9') fail('The sharing consent text changed: give it a new version here and in Sercle Account (SHARING_TEXT_VERSION), then update this check');
+  if ((conn.match(/this\.sharing\.allow\(/g) || []).length !== 1 || !/if \(await confirmDialog\(\{ title: 'Let '[^\n]*SHARING_TEXT\.body\(name\)[^\n]*\)\)\n\s*await change\([^\n]*this\.sharing\.allow\(/.test(conn)) fail('Sharing may be allowed only by the person, after the consent text');
   if (/getProfessionalIdentities|updateProfessionalIdentities/.test(vendor)) fail('Client 1.5.0 must stay unchanged: identities use the add-on client');
   // MY-ACCOUNT-011 (Owner D4): Creator Center is open to every signed-in person; no identity, works, membership or switch hides the entry.
   {
