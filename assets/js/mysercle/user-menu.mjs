@@ -49,11 +49,11 @@ class SercleUserMenu extends HTMLElement {
   set client(c) { this.#client = c; this.refresh(); }
   get state() { return this.#state; }
   connectedCallback() { this.#render(); document.addEventListener('keydown', this.#onKey); document.addEventListener('click', this.#onOutside);
-    this.addEventListener('pointerdown', this.#onPress); for (const x of ['pointerup', 'pointercancel']) window.addEventListener(x, this.#onRelease); }
+    for (const x of ['pointerdown', 'keydown']) this.addEventListener(x, this.#onPress); for (const x of ['pointerup', 'pointercancel', 'keyup']) window.addEventListener(x, this.#onRelease); }
   disconnectedCallback() { document.removeEventListener('keydown', this.#onKey); document.removeEventListener('click', this.#onOutside);
-    this.removeEventListener('pointerdown', this.#onPress); for (const x of ['pointerup', 'pointercancel']) window.removeEventListener(x, this.#onRelease); this.#settle(); }
-  #onPress = () => { clearTimeout(this.#release); this.#pressed = true; this.#release = setTimeout(this.#settle, 2000); };   // never held longer than 2 s
-  #onRelease = () => { if (!this.#pressed) return; clearTimeout(this.#release); this.#release = setTimeout(this.#settle, 50); };   // after the click that follows the release
+    for (const x of ['pointerdown', 'keydown']) this.removeEventListener(x, this.#onPress); for (const x of ['pointerup', 'pointercancel', 'keyup']) window.removeEventListener(x, this.#onRelease); this.#settle(); }
+  #onPress = (e) => { if (e.type === 'keydown' && (e.key !== ' ' || e.repeat)) return; clearTimeout(this.#release); this.#pressed = true; this.#release = setTimeout(this.#settle, 2000); };   // never held longer than 2 s
+  #onRelease = (e) => { if (!this.#pressed || (e.type === 'keyup' && e.key !== ' ')) return; clearTimeout(this.#release); this.#release = setTimeout(this.#settle, 50); };   // after the click that follows the release
   #settle = () => { clearTimeout(this.#release); this.#pressed = false; if (this.#waiting) this.#render(); };
   #onKey = (e) => { if (e.key === 'Escape' && this.#open) { this.#toggle(false); this.shadowRoot.querySelector('.trigger')?.focus(); } };
   #onOutside = (e) => { if (this.#open && !e.composedPath().includes(this)) this.#toggle(false); };
