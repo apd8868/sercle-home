@@ -876,7 +876,7 @@ class App {
 function field(id, label, control, help) {
   return el('div', { class: 'field' }, el('label', { for: id }, label), help ? el('span', { class: 'help', id: id + '-h' }, help) : '', control);
 }
-const PLAN_MESSAGES = { QUOTE_CHANGED: 'The price changed while you were looking. Please check the new figures.', CHANGE_ALREADY_OPEN: 'A plan change is already open.', NO_OPEN_CHANGE: 'There is no open plan change.',
+const PLAN_MESSAGES = { QUOTE_CHANGED: 'The price changed while you were looking. Please check the new figures.', CHANGE_ALREADY_OPEN: 'A plan change is already open.', NO_OPEN_CHANGE: 'There is no open plan change.', TOO_MANY_CHANGES: 'You have asked for many plan changes today. Please try again tomorrow. Your plan has not changed.',
   MEMBERSHIP_IS_ENDING: 'This membership is ending, so its plan cannot be changed.', MEMBERSHIP_NOT_ACTIVE: 'This membership is not active, so its plan cannot be changed.', TRY_AGAIN: 'Your plan has just changed. Please reload the page in a moment to see the other plans.',
   CHANGES_CLOSED: 'Plan changes are not open right now.', SESSION_INVALID: 'Your session has ended. Please reload the page and sign in again.' };
 // the payment provider's page, as Commerce names it: https only (a local layout check may use its own http page)

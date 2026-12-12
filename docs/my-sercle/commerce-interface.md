@@ -79,7 +79,7 @@ My Library filters by kind. A publishing licence uses `scope: "license"` and `ex
 | Request | Body | Answer |
 |---|---|---|
 | `GET /v1/me/plans` | – | `current {planId, name, interval, price, monthlyCredits, periodEndsAt, ending}\|null`, `open {…change, status (scheduled\|awaiting-payment), payUrl\|null, payBefore\|null}\|null`, `plans[]` (changes the person can choose now), `reason\|null` |
-| `POST /v1/me/plan-change` | `{planId, effective, dueMinor, priceMinor}`: exactly what the person confirmed | as above, or `409 QUOTE_CHANGED`, `CHANGE_ALREADY_OPEN`, … |
+| `POST /v1/me/plan-change` | `{planId, effective, dueMinor, priceMinor}`: exactly what the person confirmed | as above, or `409 QUOTE_CHANGED`, `CHANGE_ALREADY_OPEN`, `TOO_MANY_CHANGES` (ten new changes a day), … |
 | `POST /v1/me/plan-change/withdraw` | `{}` | as above, or `409 NO_OPEN_CHANGE` |
 
 A change: `planId, name, interval, price, monthlyCredits, kind (upgrade\|downgrade\|interval), effective (now\|period-end), effectiveAt, credit, due, creditsReplaced`.
