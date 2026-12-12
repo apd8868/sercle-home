@@ -43,6 +43,7 @@ export function createCommerce(cfg) {
         if (r.status === 401 && account && person) {   // the Commerce session is over, the person is still signed in: start a new one, once
           again ??= this.connect(account, person).finally(() => { again = null; });
           if (await again) r = await get();
+          if (r.status === 401) account = null;   // this browser now belongs to someone else: leave their session alone until this page is loaded again
         }
         if (r.status === 404 || r.status === 501) return NOT_AVAILABLE;
         const body = await r.json();

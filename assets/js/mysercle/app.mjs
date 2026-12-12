@@ -607,6 +607,7 @@ class App {
     location.reload(); return false;
   }
   async creatorContext() {
+    this.worksSeen = 'no answer';   // until the list is here: a page that shows an error is drawn again at the next look
     if (!await this.samePerson()) await new Promise(() => {});   // the page is being replaced
     const [w, sel] = await Promise.all([works.read(this.account.account_id), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
@@ -615,7 +616,7 @@ class App {
   }
   async refreshWorks() {
     if (this.slug !== 'creator' || !this.worksSeen) return;
-    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); else if (this.slug === 'creator') { this.worksSeen = 'no answer'; await this.show('creator'); } return; }   // no answer: say so, and do not leave an old list standing
+    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); else if (this.slug === 'creator') await this.show('creator'); return; }   // no answer: say so, and do not leave an old list standing
     const seen = this.worksSeen, now = await works.read(this.account.account_id);
     if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
