@@ -84,7 +84,6 @@ async function start() {
     if (resume.ret) sessionStorage.setItem(RETURN_KEY, resume.ret);
     history.replaceState(null, '', sectionHref(slug, resume.ret));
   }
-  commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null); // when it fails, the commerce areas show "unavailable" as today
   // MY-ACCOUNT-008: professional identities through the separate Account add-on client, only when switched on (off in production).
   const pi = window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
   // MY-ACCOUNT-011: letting a platform read public identities has its own switch; it needs professional identities too.
@@ -143,6 +142,7 @@ class App {
 
   async load() {
     this.account = await this.client.getCurrentAccount();
+    commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null, this.account.account_id); // when it fails, the commerce areas show "unavailable" as today
     try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
     if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
@@ -608,7 +608,7 @@ class App {
   }
   async creatorContext() {
     if (!await this.samePerson()) await new Promise(() => {});   // the page is being replaced
-    const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
+    const [w, sel] = await Promise.all([works.read(this.account.account_id), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
     this.worksSeen = JSON.stringify(w);
     return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, hasWorks: w.status === 'OK' && w.data.works.length > 0, identityAvailable: this.identity.available };
@@ -616,7 +616,7 @@ class App {
   async refreshWorks() {
     if (this.slug !== 'creator' || !this.worksSeen) return;
     try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); else if (this.slug === 'creator') await this.show('creator'); return; }   // no answer: say so, and do not leave an old list standing
-    const seen = this.worksSeen, now = await works.read();
+    const seen = this.worksSeen, now = await works.read(this.account.account_id);
     if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
   statePill(state) {

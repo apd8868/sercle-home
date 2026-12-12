@@ -122,7 +122,7 @@ export function createWorks(cfg) {
   const root = base || (local ? cfg.localBaseUrl : null);
   const origins = !base && local && cfg.localPlatformOrigins ? cfg.localPlatformOrigins : PLATFORM_ORIGINS;   // synthetic platforms: only on this computer
   const client = cfg && /^[a-z0-9-]{1,32}$/.test(cfg.clientId || '') ? cfg.clientId : null;   // Account's own entry for the works index on this site; null: a local page without a sign-in step
-  const call = (method, path, body) => fetch(new URL(path, root), { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const call = (method, path, body, person) => fetch(new URL(path, root), { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   let ready = null;   // this page's sign-in: null, or a promise that answers true or false
   const signIn = async () => {
     try {
@@ -131,17 +131,16 @@ export function createWorks(cfg) {
       return !!ticket && (await call('POST', '/v1/session', { ticket })).ok;
     } catch { return false; }
   };
-  const enter = async () => { const mine = (ready ??= signIn()); const ok = await mine; if (!ok && ready === mine) ready = null; return ok; };
   return {
     connected: !!root, synthetic: !base && !!local,
     /** At every sign-out, wherever it was chosen. */
-    async disconnect() { if (!root || !client || !ready) return; const running = ready; ready = null; await running; try { await call('DELETE', '/v1/session'); } catch { /* it ends by itself: Account no longer knows the sign-in */ } },
-    async read() {
+    async disconnect() { if (!root || !client) return; const running = ready; ready = null; await running; try { await call('DELETE', '/v1/session'); } catch { /* it ends by itself: Account no longer knows the sign-in */ } },
+    /** person: the Account ID this page was made for. Someone else's session on this browser then counts as none. */
+    async read(person) {
       if (!root) return { status: 'NOT_AVAILABLE' };
       try {
-        if (client && !await enter()) return { status: 'ERROR', code: 'WORKS_UNAVAILABLE' };
-        const used = ready; let r = await call('GET', '/v1/me/works');
-        if (client && r.status === 401) { if (ready === used) ready = null; if (!await enter()) return { status: 'ERROR', code: 'WORKS_UNAVAILABLE' }; r = await call('GET', '/v1/me/works'); }
+        const used = ready; await used; let r = await call('GET', '/v1/me/works', null, person);   // a session from an earlier page goes on; a ticket is only asked for when there is none
+        if (client && r.status === 401) { if (ready === used) ready = signIn(); if (!await ready) return { status: 'ERROR', code: 'WORKS_UNAVAILABLE' }; r = await call('GET', '/v1/me/works', null, person); }
         if (r.status === 404 || r.status === 501) return { status: 'NOT_AVAILABLE' };
         const b = await r.json();
         if (b && b.status === 'OK' && b.data && Array.isArray(b.data.works) && Array.isArray(b.data.platforms)) {

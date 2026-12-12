@@ -26,6 +26,7 @@ export function createCommerce(cfg) {
   const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;
   const local = cfg && cfg.localSynthetic === true && isLocalHost();   // layout checks on a developer machine only, never on sercle.com
   const root = base || (local ? cfg.localBaseUrl : null);
+  let person = null; // the Account ID this page was made for: Commerce refuses when this browser's Commerce session is someone else's
   let csrf = null; // this page's Commerce session CSRF token (memory only); needed to end the session
   return {
     connected: !!root,
@@ -36,7 +37,7 @@ export function createCommerce(cfg) {
       const url = new URL('/v1/me/' + area, root);
       if (cursor) url.searchParams.set('cursor', String(cursor).slice(0, 200));
       try {
-        const r = await fetch(url, { credentials: 'include', redirect: 'error', headers: { accept: 'application/json' } });
+        const r = await fetch(url, { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}) } });
         if (r.status === 404 || r.status === 501) return NOT_AVAILABLE;
         const body = await r.json();
         if (body && (body.status === 'OK' || body.status === 'NOT_AVAILABLE')) return body;
@@ -46,9 +47,13 @@ export function createCommerce(cfg) {
     // Starts the person's Commerce session from their Sercle Account sign-in with Account's one-time platform ticket
     // (Account docs/access-package/web.md): Commerce creates and keeps the binding, Account issues a ticket bound to it,
     // Commerce redeems it on its server. The page never sees an Account session or any Commerce secret.
-    async connect(account) {
+    // A page of the same person first goes on with the session this browser already has, so not every page load needs a ticket.
+    async connect(account, accountId) {
       if (!root) return false;
+      person = accountId || null;
       try {
+        if (person) { const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
+          if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; return true; } if (g.status === 503) return false; }
         const b = await fetch(new URL('/v1/session/begin', root), { method: 'POST', credentials: 'include', redirect: 'error' });
         if (!b.ok) return false;
         const binding = (await b.json())?.data?.binding;
