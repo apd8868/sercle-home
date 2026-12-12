@@ -9,8 +9,9 @@ import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mj
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
 import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
-import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
+import { slugFromPath, subFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
+import { createFulfillment } from './fulfillment.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
@@ -50,7 +51,11 @@ const message = (code) => MESSAGES[code] || MESSAGES.AUTHORITY_UNAVAILABLE;
 
 const $ = (id) => document.getElementById(id);
 const status = $('acct-status');
-const say = (text) => { status.textContent = ''; requestAnimationFrame(() => { status.textContent = text; }); };
+// A message is read out once by screen readers (role="status") and then leaves the screen by itself: 6 seconds, longer for a longer text.
+// It stays while the pointer is on it. Removing it is silent; problems that need an answer are shown in the page or dialog itself.
+let sayTimer = 0;
+const hush = (ms) => { clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (status.matches(':hover')) hush(1500); else status.textContent = ''; }, ms); };
+const say = (text) => { clearTimeout(sayTimer); status.textContent = ''; requestAnimationFrame(() => { status.textContent = text; if (text) hush(Math.min(15000, Math.max(6000, String(text).length * 90))); }); };
 
 if (cfg) start();
 
@@ -138,7 +143,7 @@ function membershipSummary(r) {
 }
 
 class App {
-  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; }
+  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); }
 
   async load() {
     this.account = await this.client.getCurrentAccount();
@@ -196,15 +201,16 @@ class App {
     for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
-    this.area = slug === 'creator' ? areaFromPath(location.pathname) : null;   // Creator Center sub-area, read back from the path
-    const ca = this.area ? creatorArea(this.area) : null, area = this.area;
-    const title = s ? (ca ? ca.title : s.title) : 'Page not found';
+    this.area = slugFromPath(location.pathname) === slug ? subFromPath(location.pathname) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
+    const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
+    const up = !area || slug === 'creator' ? null : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
+    const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
     const back = $('ms-back');
     back.hidden = slug === 'overview';
-    back.setAttribute('href', sectionHref(ca ? 'creator' : 'overview', currentReturn()?.href)); back.dataset.ms = ca ? 'creator' : 'overview';
-    back.textContent = ca ? '‹ Creator Center' : '‹ My Sercle';
+    const to = ca ? ['', 'creator', null, 'Creator Center'] : up || ['', 'overview', null, 'My Sercle'];
+    back.setAttribute('href', sectionHref(to[1], currentReturn()?.href, to[2])); back.dataset.ms = to[1]; back.textContent = '‹ ' + to[3];
     const ret = currentReturn(), topRet = $('ms-return');
     topRet.hidden = !ret; if (ret) { topRet.href = ret.href; topRet.textContent = 'Back to ' + ret.label; }
     const content = $('ms-content');
@@ -217,7 +223,7 @@ class App {
     }
     if (this.slug !== slug || this.area !== area) return;   // a later navigation won
     content.replaceChildren(...nodes);
-    if (focus) $('ms-title').focus();
+    if (focus) { window.scrollTo(0, 0); $('ms-title').focus(); }
   }
 
   async render(slug) {
@@ -226,7 +232,7 @@ class App {
     const R = {
       overview: () => this.overview(), 'personal-information': () => this.personal(), security: () => this.security(),
       privacy: () => this.privacy(), help: () => this.help(), preferences: () => this.reserved('preferences'),
-      notifications: () => this.reserved('notifications'), membership: () => this.membership(), 'products-access': () => this.access(),
+      notifications: () => (commerceLive ? this.fulfillment.notifications() : this.reserved('notifications')), membership: () => this.membership(), 'products-access': () => this.access(),
       'usage-credits': () => this.usage(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
       seller: () => this.seller(), creator: () => this.creator()
     };
@@ -785,9 +791,11 @@ class App {
   }
 
   async purchases() {
+    if (commerceLive && this.area) return this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
-    return this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Orders', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
-      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), o.platform || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true })] : [], 'You have no purchases.');
+    const history = this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Purchase history', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
+      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), o.platform || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
+    return commerceLive && r.status === 'OK' ? this.fulfillment.purchases(history.filter((n) => !n.classList.contains('ms-synthetic'))) : history;
   }
 
   async billing() {
@@ -820,8 +828,9 @@ class App {
   }
 
   async seller() {
+    if (commerceLive && this.area) return this.area === 'fulfillment' ? this.fulfillment.studio() : this.fulfillment.studioJob(this.area);
     const r = await this.commerceArea('seller');
-    return this.commerceShell('seller', r, (d) => d.status ? [panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
+    return this.commerceShell('seller', r, (d) => d.status ? [d.status === 'active' ? panel('Fulfillment Studio', [el('p', {}, 'Orders to make, pack and send: queue, schedule, materials, parcels and capacity.'), el('p', { class: 'acct-actions' }, this.link('seller', 'Open Fulfillment Studio', { class: 'btn btn-primary' }, 'fulfillment'))], { wide: true }) : '', panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
       ['Pending earnings', formatMoney(d.balances && d.balances.pending)], ['Available earnings', formatMoney(d.balances && d.balances.available)]]),
     el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
     el('p', { class: 'hint' }, 'Payouts are not available yet.')], { wide: true })] : [], 'You are not a seller yet.');

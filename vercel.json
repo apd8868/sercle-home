@@ -43,6 +43,14 @@
       "destination": "/account"
     },
     {
+      "source": "/account/purchases/:item",
+      "destination": "/account"
+    },
+    {
+      "source": "/account/seller/:item",
+      "destination": "/account"
+    },
+    {
       "source": "/platforms",
       "destination": "/platforms.html"
     },

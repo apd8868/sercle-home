@@ -3,7 +3,8 @@
 // commercial data is never put into Account. My Sercle only displays what Commerce returns for the signed-in person.
 //
 // Production: window.SERCLE_COMMERCE is null → every area answers { status: 'NOT_AVAILABLE' } and the page shows "Not available yet".
-// Nothing here can grant a right, charge, refund, pay out or invent a value: the client only reads, and only from Commerce.
+// Nothing here can grant a right, charge, refund, pay out or invent a value: the client reads from Commerce, and (FULFILLMENT-001) sends
+// what a buyer or seller decides about a delivery. Commerce checks every one of these again.
 //
 // When Commerce exists, set window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' } and allow that origin in connect-src of BOTH account.html and vercel.json; the site check requires all of it together.
 // Each read is GET {baseUrl}/v1/me/<area>[?cursor=…] with credentials, answering the envelope documented in
@@ -14,7 +15,8 @@ export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'purc
 export const ITEM_KINDS = Object.freeze({
   ebook: 'E-book', audiobook: 'Audiobook', 'reading-membership': 'Reading membership', 'author-work': 'Author work',
   'publishing-license': 'Publishing licence', membership: 'Membership', credits: 'Credits', 'digital-asset': 'Digital asset',
-  model: 'Model', video: 'Video', music: 'Music', 'world-access': 'World access', other: 'Item'
+  model: 'Model', video: 'Video', music: 'Music', 'world-access': 'World access', other: 'Item',
+  'physical-good': 'Goods', handmade: 'Handmade', 'custom-made': 'Made for you', 'creative-service': 'Creative service'
 });
 // Where a right comes from, and what it allows (SERCLE-MY-ACCOUNT-001 §6).
 export const RIGHT_SOURCES = Object.freeze({ membership: 'Membership', purchase: 'Purchase', grant: 'Granted by Sercle', promotion: 'Promotion', included: 'Included with your account' });
@@ -27,6 +29,13 @@ export function createCommerce(cfg) {
   const local = cfg && cfg.localSynthetic === true && isLocalHost();   // layout checks on a developer machine only, never on sercle.com
   const root = base || (local ? cfg.localBaseUrl : null);
   let csrf = null; // this page's Commerce session CSRF token (memory only); needed to end the session
+  async function call(method, path, body, type) {
+    if (!root) return NOT_AVAILABLE;
+    try {
+      const r = await fetch(new URL('/v1/me' + path, root), { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(method === 'GET' ? {} : { 'content-type': type, 'x-sercle-csrf': csrf || '' }) }, body });
+      const j = await r.json(); return j && j.status ? j : { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' };
+    } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+  }
   return {
     connected: !!root,
     synthetic: !base && !!local,
@@ -42,6 +51,14 @@ export function createCommerce(cfg) {
         if (body && (body.status === 'OK' || body.status === 'NOT_AVAILABLE')) return body;
         return { status: 'ERROR', code: (body && body.code) || 'COMMERCE_UNAVAILABLE' };
       } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+    },
+    // FULFILLMENT-001: delivery, Fulfillment Studio and notifications (docs: Commerce docs/v1/FULFILLMENT-API.md). path starts below /v1/me.
+    async get(path) { return call('GET', path); },
+    async post(path, body) { return call('POST', path, JSON.stringify(body || {}), 'application/json'); },
+    async upload(file, name) { return call('POST', '/fulfillment/media?name=' + encodeURIComponent(String(name || 'file').slice(0, 80)), file, 'application/octet-stream'); },
+    async media(id) { // a private picture: read with the person's session and shown from memory, never by a public link
+      if (!root || !/^med_[\w-]{10,20}$/.test(id)) return null;
+      try { const r = await fetch(new URL('/v1/me/fulfillment/media/' + id, root), { credentials: 'include', redirect: 'error' }); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; }
     },
     // Starts the person's Commerce session from their Sercle Account sign-in with Account's one-time platform ticket
     // (Account docs/access-package/web.md): Commerce creates and keeps the binding, Account issues a ticket bound to it,
