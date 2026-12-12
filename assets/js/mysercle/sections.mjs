@@ -23,7 +23,7 @@ export const SECTIONS = [
   // MY-ACCOUNT-006: the one Creator Center entry. It only displays and aggregates: works stay on their platforms,
   // selling and money stay in Sercle Commerce (Seller Center below is reused, not duplicated).
   { slug: 'creator', title: 'Creator Center', group: 'account', source: 'creator', icon: 'spark',
-    summary: 'Your professional profile, works across Sercle and, where you have them, sales and earnings.' },
+    summary: 'One place for people who make, publish or sell on Sercle.' },
   { slug: 'membership', title: 'Membership', group: 'commerce', source: 'commerce', icon: 'badge',
     summary: 'Memberships and subscriptions, including reading memberships.' },
   { slug: 'products-access', title: 'Products & Access', group: 'commerce', source: 'commerce', icon: 'grid',

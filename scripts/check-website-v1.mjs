@@ -249,6 +249,8 @@ for (const p of rasters) {
     if (ed.length < 500 || !ed.includes('draft = draftAdd(draft, addSel.value)') || /draft\.push|\.(primary|visibility) = [^=]|primary: true/.test(ed)) fail('Professional identity editor must change the draft only through the draft functions in identity.mjs');
   }
   if (!vercel.includes('"source": "/account/:section"') || !/"source": "\/account\/:section",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/<section> to /account (cleanUrls: the .html path does not exist on Vercel)');
+  if (!/"source": "\/account\/creator\/:area",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/creator/<area> to /account, or reloading a Creator Center page is a 404');
+  if (!conn.includes("(s.source === 'creator' && !creatorLive())")) fail('Creator Center must carry "not available yet" while nothing behind it is switched on');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
   if (line === 'window.SERCLE_ACCOUNT = null;') {

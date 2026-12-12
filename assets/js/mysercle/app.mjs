@@ -128,7 +128,9 @@ function signedOut(client, slug) {
 }
 
 // A section is "not available yet" when it is a planned extension, or Commerce-backed while no Commerce session exists.
-const notYet = (s) => s.source === 'reserved' || (s.source === 'commerce' && !commerceLive);
+// Creator Center opens for everyone (D4), but carries the mark while nothing behind it is switched on.
+const creatorLive = () => window.SERCLE_PROFESSIONAL_IDENTITY === true || works.connected || commerceLive;
+const notYet = (s) => s.source === 'reserved' || (s.source === 'commerce' && !commerceLive) || (s.source === 'creator' && !creatorLive());
 function membershipSummary(r) {
   if (!r || r.status !== 'OK') return 'Not available right now';
   const m = ((r.data && r.data.memberships) || []).find((x) => x.status === 'active' || x.status === 'trialing');
@@ -640,7 +642,7 @@ class App {
       out.push(panel('If you make something on Sercle', [el('ul', { class: 'list ms-start' },
         !ctx.identityAvailable ? '' : el('li', {}, el('span', {}, el('strong', {}, 'Say what you do'), el('small', { class: 'meta ms-block' }, 'Add one or more identities, such as Author or Musician. They are free, stay hidden until you make them public, and can be removed at any time.'))),
         el('li', {}, el('span', {}, el('strong', {}, 'Your works appear here'), el('small', { class: 'meta ms-block' }, 'You make and edit works on each Sercle platform. When a connected platform reports yours, they are listed here. There is nothing to upload.'))),
-        el('li', {}, el('span', {}, el('strong', {}, 'Selling is separate'), el('small', { class: 'meta ms-block' }, 'Selling needs a seller account, approved in Sercle Commerce. An identity does not give you one.'))))], { wide: true }));
+        el('li', {}, el('span', {}, el('strong', {}, 'Selling is separate'), el('small', { class: 'meta ms-block' }, commerceLive ? 'Selling needs a seller account, approved in Sercle Commerce. An identity does not give you one.' : 'Selling is not available yet. It will need a seller account, approved in Sercle Commerce. An identity will not give you one.'))))], { wide: true }));
     }
     const mine = CREATOR_AREAS.filter((a) => suggested(a, ctx)), other = CREATOR_AREAS.filter((a) => !suggested(a, ctx));
     const card = (a) => el('li', {}, this.link('creator', [el('span', { class: 't' }, el('strong', {}, a.title), el('small', {}, a.summary), this.statePill(areaState(a, ctx)))], { class: 'tile ms-card' }, a.id));
@@ -648,7 +650,7 @@ class App {
     out.push(el('section', { class: 'panel wide' }, el('details', { class: 'ms-more' }, el('summary', {}, mine.length ? 'Other areas' : 'All Creator Center areas'), el('ul', { class: 'ms-cards' }, ...other.map(card)))));
     out.push(this.platformPanel(ctx));
     out.push(panel('Bought, not made', [el('p', {}, 'Works you bought or are licensed to use are in ', this.link('library', 'My Library'), '. Creator Center only lists works you made, uploaded or hold rights to.'),
-      el('p', {}, 'Selling, earnings and payouts are handled by Sercle Commerce in ', this.link('seller', 'Seller Center'), '.')]));
+      el('p', {}, commerceLive ? 'Selling, earnings and payouts are handled by Sercle Commerce in ' : 'Selling, earnings and payouts are not available yet. They will be handled by Sercle Commerce in ', this.link('seller', 'Seller Center'), '.')]));
     return out;
   }
 
