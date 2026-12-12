@@ -5,7 +5,7 @@
 // Production: window.SERCLE_COMMERCE is null → every area answers { status: 'NOT_AVAILABLE' } and the page shows "Not available yet".
 // Nothing here can grant a right, charge, refund, pay out or invent a value: the client only reads, and only from Commerce.
 //
-// When Commerce exists, set window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' } (and allow it in connect-src).
+// When Commerce exists, set window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' } and allow that origin in connect-src of BOTH account.html and vercel.json; the site check requires all of it together.
 // Each read is GET {baseUrl}/v1/me/<area>[?cursor=…] with credentials, answering the envelope documented in
 // docs/my-sercle/commerce-interface.md: { status: 'OK', data, nextCursor? } | { status: 'NOT_AVAILABLE' } | { status: 'ERROR', code }.
 export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'purchases', 'billing', 'library', 'seller']);
@@ -26,6 +26,7 @@ export function createCommerce(cfg) {
   const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;
   const local = cfg && cfg.localSynthetic === true && isLocalHost();   // layout checks on a developer machine only, never on sercle.com
   const root = base || (local ? cfg.localBaseUrl : null);
+  let csrf = null; // this page's Commerce session CSRF token (memory only); needed to end the session
   return {
     connected: !!root,
     synthetic: !base && !!local,
@@ -41,8 +42,49 @@ export function createCommerce(cfg) {
         if (body && (body.status === 'OK' || body.status === 'NOT_AVAILABLE')) return body;
         return { status: 'ERROR', code: (body && body.code) || 'COMMERCE_UNAVAILABLE' };
       } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+    },
+    // Starts the person's Commerce session from their Sercle Account sign-in with Account's one-time platform ticket
+    // (Account docs/access-package/web.md): Commerce creates and keeps the binding, Account issues a ticket bound to it,
+    // Commerce redeems it on its server. The page never sees an Account session or any Commerce secret.
+    async connect(account) {
+      if (!root) return false;
+      try {
+        const b = await fetch(new URL('/v1/session/begin', root), { method: 'POST', credentials: 'include', redirect: 'error' });
+        if (!b.ok) return false;
+        const binding = (await b.json())?.data?.binding;
+        const ticket = await platformTicket(account, binding, local ? cfg.localTicketUrl : null);
+        if (!ticket) return false;
+        const s = await fetch(new URL('/v1/session', root), { method: 'POST', credentials: 'include', redirect: 'error',
+          headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ticket }) });
+        if (!s.ok) return false;
+        csrf = (await s.json())?.data?.csrf ?? null;
+        return true;
+      } catch { return false; }
+    },
+    async disconnect() {
+      if (!root) return;
+      try { await fetch(new URL('/v1/session', root), { method: 'DELETE', credentials: 'include', redirect: 'error', headers: csrf ? { 'x-sercle-csrf': csrf } : {} }); } catch { /* best effort */ }
+      csrf = null;
     }
   };
+}
+
+// POST {account}/v1/{clientId}/platform-ticket {binding} with the CSRF header Account requires; answers { ticket }.
+async function platformTicket(account, binding, localTicketUrl) {
+  if (typeof binding !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(binding)) return null;
+  if (localTicketUrl) { // local layout checks only (isLocalHost), never on sercle.com
+    const r = await fetch(localTicketUrl, { method: 'POST', body: JSON.stringify({ binding }) });
+    return r.ok ? (await r.json()).ticket ?? null : null;
+  }
+  const base = account && typeof account.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(account.baseUrl) ? account.baseUrl : null;
+  const client = account && /^[a-z0-9-]+$/.test(account.clientId || '') ? account.clientId : null;
+  if (!base || !client) return null;
+  const c = await fetch(`${base}/v1/${client}/csrf`, { credentials: 'include', redirect: 'error' });
+  if (!c.ok) return null;
+  const { csrf } = await c.json();
+  const r = await fetch(`${base}/v1/${client}/platform-ticket`, { method: 'POST', credentials: 'include', redirect: 'error',
+    headers: { 'content-type': 'application/json', 'x-sercle-csrf': csrf }, body: JSON.stringify({ binding }) });
+  return r.ok ? (await r.json()).ticket ?? null : null;
 }
 
 function isLocalHost() {

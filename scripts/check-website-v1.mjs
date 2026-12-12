@@ -172,24 +172,101 @@ for (const p of rasters) {
   // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.
   if (cc.match(/^window\.SERCLE_COMMERCE = .*$/m)?.[0] !== 'window.SERCLE_COMMERCE = null;') fail('Sercle Commerce is not connected: commerce-config.js must be window.SERCLE_COMMERCE = null; until the Owner authorizes it');
   if (!ms.commerce.includes("cfg.localSynthetic === true && isLocalHost()") || !ms.commerce.includes("return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';")) fail('Synthetic commerce data must only ever be possible on a local host');
-  if (/method:\s*'(POST|PUT|PATCH|DELETE)'/.test(ms.commerce)) fail('My Sercle may only read from Sercle Commerce (no purchases, charges or payouts)');
+  // Only the sign-in handshake may write: Commerce session begin/start/end and Account's one-time platform ticket.
+  if (ms.commerce.split('\n').some((l) => /method:\s*'(POST|PUT|PATCH|DELETE)'/.test(l) && !/'\/v1\/session(\/begin)?'|\/platform-ticket`|localTicketUrl/.test(l))) fail('My Sercle may only read from Sercle Commerce (no purchases, charges or payouts)');
   if (/amountMinor:\s*\d|last4:\s*'\d|\$\d/.test(allMs + acct)) fail('Shipped My Sercle files must not contain transaction, balance or card values');
   if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
   const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-  if (slugs.length !== 19 || new Set(slugs).size !== 19) fail(`My Sercle needs 14 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  if (slugs.length !== 20 || new Set(slugs).size !== 20) fail(`My Sercle needs 15 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  // MY-ACCOUNT-006: Creator Center reads only; works stay on their platforms; identities never grant rights.
+  const cr = (await read('assets/js/mysercle/creator.mjs')).replace(/\r\n/g, '\n'), idm = (await read('assets/js/mysercle/identity.mjs')).replace(/\r\n/g, '\n');
+  const crc = await read('assets/js/creator-config.js');
+  if (crc.match(/^window\.SERCLE_CREATOR = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_CREATOR = null;') fail('Creator Center work references are not connected: creator-config.js must be window.SERCLE_CREATOR = null; until the Owner authorizes it');
+  if (/method:\s*'(POST|PUT|PATCH|DELETE)'/.test(cr) || /fetch\(/.test(idm)) fail('Creator Center may only read work references; identities are written only through the Sercle Account client');
+  if (/localStorage|indexedDB|document\.cookie|innerHTML|insertAdjacentHTML|eval\(|new Function/.test(cr + idm)) fail('Creator Center must not store values or inject markup');
+  if (!acct.includes('src="/assets/js/creator-config.js"')) fail('account.html must load creator-config.js');
+  // MY-ACCOUNT-008: professional identities only through the separate, pinned Account add-on client; off until the Owner approves.
+  const piv = (await read('assets/vendor/sercle-professional-identity-client-1.0.0.mjs')).replace(/\r\n/g, '\n');
+  if (createHash('sha256').update(piv).digest('hex') !== '17e378ebc9cf85b89157a13d46f2785ebb78a9a2a27e998435d3d8e22565cf90') fail('Professional identity client must be the unmodified sercle-professional-identity-client 1.0.0');
+  if (crc.match(/^window\.SERCLE_PROFESSIONAL_IDENTITY = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_PROFESSIONAL_IDENTITY = false;') fail('Professional identities are off: creator-config.js must set window.SERCLE_PROFESSIONAL_IDENTITY = false; until the Owner authorizes it');
+  if (!conn.includes("window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient(")) fail('My Sercle may create the professional identity client only behind the explicit switch');
+  // MY-ACCOUNT-011 (Owner D5): sharing public identities has its own switch, its own pinned client, and one exact consent text per version.
+  const shv = (await read('assets/vendor/sercle-identity-sharing-client-1.0.0.mjs')).replace(/\r\n/g, '\n');
+  if (createHash('sha256').update(shv).digest('hex') !== 'b31660517136e3e5acde6c02584d8d7269042508f0d11dab453cec1b8ee01bd9') fail('Identity sharing client must be the unmodified sercle-identity-sharing-client 1.0.0');
+  if (crc.match(/^window\.SERCLE_IDENTITY_SHARING = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_IDENTITY_SHARING = false;') fail('Identity sharing is off: creator-config.js must set window.SERCLE_IDENTITY_SHARING = false; until the Owner authorizes it');
+  if (!conn.includes("pi && window.SERCLE_IDENTITY_SHARING === true ? createIdentitySharingClient(")) fail('My Sercle may create the identity sharing client only behind its own switch');
+  const { SHARING_TEXT } = await import(new URL('assets/js/mysercle/identity.mjs', root).href);
+  if (SHARING_TEXT.version + ':' + createHash('sha256').update(SHARING_TEXT.body('X')).digest('hex') !== '2026-12.v1:0a51e840125362ff529741317e266688f7667454edff174ff62979de92c8c0f9') fail('The sharing consent text changed: give it a new version here and in Sercle Account (SHARING_TEXT_VERSION), then update this check');
+  if ((conn.match(/this\.sharing\.allow\(/g) || []).length !== 1 || !/if \(await confirmDialog\(\{ title: 'Let '[^\n]*SHARING_TEXT\.body\(name\)[^\n]*\)\)\n\s*await change\([^\n]*this\.sharing\.allow\(/.test(conn)) fail('Sharing may be allowed only by the person, after the consent text');
+  if (/getProfessionalIdentities|updateProfessionalIdentities/.test(vendor)) fail('Client 1.5.0 must stay unchanged: identities use the add-on client');
+  // MY-ACCOUNT-011 (Owner D4): Creator Center is open to every signed-in person; no identity, works, membership or switch hides the entry.
+  {
+    const S = await import(new URL('assets/js/mysercle/sections.mjs', root).href), C = await import(new URL('assets/js/mysercle/creator.mjs', root).href);
+    const entry = S.SECTIONS.find((x) => x.slug === 'creator');
+    if (!entry || entry.group !== 'account' || /SECTIONS\.filter\([^)]*creator/.test(conn)) fail('Creator Center must stay in the My Sercle menu for every signed-in person');
+    const none = { types: new Set(), hasWorks: false, sellerStatus: null };
+    if (!C.creatorStart(none) || C.creatorStart({ ...none, hasWorks: true }) || C.creatorStart({ ...none, types: new Set(['author']) }) || C.creatorStart({ ...none, sellerStatus: 'active' })) fail('The creator start is for people with no identity, works or seller account');
+    // MY-ACCOUNT-011 (D8): what a platform does not record is said as such, never as ownership or authorship; hidden works are never public.
+    if (C.RELATIONSHIPS['not-recorded'] !== 'Not recorded' || C.madeLabel({ created: null }) !== 'Not recorded' || C.madeLabel({ created: false }) !== 'No' || C.madeLabel({ created: true }) !== 'Yes') fail('Unrecorded authorship and rights must be shown as not recorded');
+    const work = (o = {}) => ({ ref: 'sercle:work:loop:v1', platformId: 'loop', workId: 'v1', workType: 'video', title: 'T', contributors: [], created: null, relationship: 'not-recorded', status: 'published', visibility: 'public', publicDisplay: true,
+      manageUrl: 'https://loop.sercle.com/manage/v1', publicUrl: 'https://loop.sercle.com/v/v1', ...o });
+    const good = C.cleanWork(work()), portfolio = C.creatorArea('portfolio').filter;
+    if (!good || good.manageUrl !== 'https://loop.sercle.com/manage/v1' || good.publicUrl !== 'https://loop.sercle.com/v/v1' || !portfolio(good)) fail('A public work must keep its links on its own platform and may be in the portfolio');
+    for (const o of [{ status: 'draft' }, { visibility: 'private' }, { restricted: true }, { visibility: 'PUBLIC' }]) {
+      const w = C.cleanWork(work(o)); if (!w || w.visibility !== 'private' || w.publicDisplay || w.publicUrl !== null || portfolio(w)) fail('A draft, private or hidden work must never be public or in the portfolio: ' + JSON.stringify(o));
+    }
+    // MY-ACCOUNT-011 review W1: links only to the platform's own address.
+    const R = await import(new URL('assets/js/mysercle/routes.mjs', root).href);
+    for (const [id, o] of Object.entries(C.PLATFORM_ORIGINS)) if (!R.RETURN_ORIGINS[o] || !C.PLATFORMS[id].startsWith(R.RETURN_ORIGINS[o])) fail(`Platform address and RETURN_ORIGINS disagree: ${id}`);
+    for (const u of ['https://audio.sercle.com/x', 'blob:https://loop.sercle.com/x', 'https://sercle.com/x', 'https://loop.sercle.com.evil.example/x', 'https://evil.example/loop.sercle.com', 'https://loop.sercle.com@evil.example/', 'https://u:p@loop.sercle.com/', 'https://loop.sercle.com:8443/', 'http://loop.sercle.com/', 'javascript:alert(1)', '//loop.sercle.com/x', 'https://loop.sercle.com\\@evil.example/', 'https://loop.sercle.com/a\nb', ['https://loop.sercle.com/'], null]) {
+      const w = C.cleanWork(work({ manageUrl: u, publicUrl: u })); if (w.manageUrl !== null || w.publicUrl !== null) fail('A work may link only to its own platform: ' + String(u));
+    }
+    for (const id of ['constructor', '__proto__', 'reading', undefined]) if (C.cleanWork(work({ platformId: id })).manageUrl !== null) fail('A platform without an address gets no link: ' + id);
+    // Review W2: inherited names are not values.
+    for (const r of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'purchased', undefined, null, ['owner']]) if (C.cleanWork(work({ relationship: r })) !== null) fail('Only a known relationship is a work reference: ' + String(r));
+    if (/\b(?:RELATIONSHIPS|WORK_TYPES|WORK_STATUS|PLATFORM_STATES)\[|by\[x\.relationship\]/.test(conn)) fail('Creator Center must look up platform values with labelOf (own entries only)');
+    if (C.labelOf(C.WORK_STATUS, 'constructor', '—') !== '—' || C.labelOf(C.PLATFORMS, 'toString', 'x') !== 'x') fail('labelOf must use own entries only');
+    if (!cr.includes('b.data.works.map((w) => cleanWork(w, origins)).filter(Boolean)')) fail('Every work must pass cleanWork');
+    if (C.areaState({ source: 'works' }, { works: { status: 'OK', data: { platforms: [{ platformId: 'loop', state: 'unavailable' }], works: [] } } }) !== 'unavailable') fail('A platform that does not answer is unavailable, not "Not connected"');
+    if (!conn.includes('if (creatorStart(ctx))')) fail('The creator start must not depend on whether identities are switched on');
+  }
+  // MY-ACCOUNT-009: publishing an identity is always the person's own choice.
+  {
+    const I = await import(new URL('assets/js/mysercle/identity.mjs', root).href);
+    const show = (l) => l.map((x) => `${x.type}:${x.visibility}${x.primary ? ':primary' : ''}`).join(' ');
+    const is = (l, want, why) => { if (show(l) !== want) fail(`Professional identity editor: ${why} (got "${show(l)}")`); };
+    let d = I.draftAdd(I.draftAdd([], 'author'), 'musician');
+    is(d, 'author:hidden musician:hidden', 'a new identity must start hidden and not primary');
+    is(I.draftSetPrimary(d, 'author'), 'author:hidden musician:hidden', 'a hidden identity must not become primary');
+    d = I.draftSetVisibility(I.draftSetVisibility(d, 'author', 'public'), 'musician', 'public');
+    is(d, 'author:public musician:public', 'choosing Public must not choose a primary');
+    d = I.draftSetPrimary(d, 'author');
+    is(d, 'author:public:primary musician:public', 'the person can choose a public primary');
+    is(I.draftSetVisibility(d, 'author', 'hidden'), 'author:hidden musician:public', 'hiding the primary must not promote another identity');
+    is(I.draftRemove(d, 'author'), 'musician:public', 'removing the primary must not promote another identity');
+    is(I.draftHideAll(d), 'author:hidden musician:hidden', 'Hide all must hide everything and leave no primary');
+    const ed = conn.slice(conn.indexOf('  identityEditor(box, done) {'), conn.indexOf('  // ---------- Creator Center'));
+    if (ed.length < 500 || !ed.includes('draft = draftAdd(draft, addSel.value)') || /draft\.push|\.(primary|visibility) = [^=]|primary: true/.test(ed)) fail('Professional identity editor must change the draft only through the draft functions in identity.mjs');
+  }
   if (!vercel.includes('"source": "/account/:section"') || !/"source": "\/account\/:section",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/<section> to /account (cleanUrls: the .html path does not exist on Vercel)');
+  if (!/"source": "\/account\/creator\/:area",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/creator/<area> to /account, or reloading a Creator Center page is a 404');
+  if (!conn.includes("(s.source === 'creator' && !creatorLive())")) fail('Creator Center must carry "not available yet" while nothing behind it is switched on');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
   if (line === 'window.SERCLE_ACCOUNT = null;') {
     if (!acct.includes("connect-src 'none'") || !acct.includes('Placeholder · not connected to Sercle Account')) fail('Account is off: account.html must keep the placeholder and connect-src none');
   } else {
     if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
-    if (!/connect-src https:\/\/accounts\.sercle\.com;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com');
-    if (!/connect-src[^;"]*https:\/\/accounts\.sercle\.com/.test(vercel)) fail('Account on: vercel.json CSP connect-src must allow https://accounts.sercle.com');
+    // The page may reach exactly what is switched on. Commerce joins both CSPs only together with window.SERCLE_COMMERCE (MY-ACCOUNT-009).
+    const commerceOrigin = /^window\.SERCLE_COMMERCE = null;/m.test(cc) ? '' : ' https://commerce.sercle.com';
+    const connect = (text) => [...text.matchAll(/connect-src ([^;"]*)/g)].map((m) => m[1].trim());
+    const wantPage = 'https://accounts.sercle.com' + commerceOrigin, wantHost = "'self' https://accounts.sercle.com" + commerceOrigin;
+    if (connect(acct).join('|') !== wantPage) fail(`account.html CSP connect-src must be exactly "${wantPage}" for the current switches`);
+    if (!connect(vercel).length || connect(vercel).some((c) => c !== wantHost)) fail(`vercel.json CSP connect-src must be exactly "${wantHost}" for the current switches`);
     if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
     if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);
   }
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 14 sections, Commerce off).`);
+console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 15 sections, Commerce off, Creator Center off, professional identities off).`);

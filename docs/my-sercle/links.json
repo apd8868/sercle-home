@@ -32,6 +32,13 @@
       "available": true
     },
     {
+      "id": "creator",
+      "title": "Creator Center",
+      "url": "https://sercle.com/account/creator",
+      "owner": "sercle.com",
+      "available": false
+    },
+    {
       "id": "membership",
       "title": "Membership",
       "url": "https://sercle.com/account/membership",

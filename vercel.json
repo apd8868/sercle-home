@@ -39,6 +39,10 @@
       "destination": "/account"
     },
     {
+      "source": "/account/creator/:area",
+      "destination": "/account"
+    },
+    {
       "source": "/platforms",
       "destination": "/platforms.html"
     },
