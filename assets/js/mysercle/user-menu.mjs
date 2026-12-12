@@ -40,7 +40,7 @@ hr{border:0;border-top:1px solid var(--sercle-menu-line,#d9d5cc);margin:6px 0}
 let SHEET = null;
 class SercleUserMenu extends HTMLElement {
   #client = null; #state = 'LOADING'; #profile = null; #open = false; #confirming = false;
-  #drawn = null; #pressed = false; #waiting = 0; #release = null; #turn = 0;   // a refresh never replaces a button between press and release: the click would be lost
+  #drawn = null; #pressed = false; #waiting = 0; #release = null; #turn = 0; #answered = 0; #asked = 0;   // a refresh never replaces a button between press and release: the click would be lost
   constructor() { super(); this.attachShadow({ mode: 'open' }); SHEET ||= (() => { const c = new CSSStyleSheet(); c.replaceSync(CSS); return c; })(); this.shadowRoot.adoptedStyleSheets = [SHEET]; }
   get platform() { return this.getAttribute('platform') || 'this platform'; }
   set platform(v) { this.setAttribute('platform', v); this.#render(); }
@@ -58,7 +58,7 @@ class SercleUserMenu extends HTMLElement {
   #onKey = (e) => { if (e.key === 'Escape' && this.#open) { this.#toggle(false); this.shadowRoot.querySelector('.trigger')?.focus(); } };
   #onOutside = (e) => { if (this.#open && !e.composedPath().includes(this)) this.#toggle(false); };
 
-  #who() { return this.#state + '\n' + (this.#profile?.handle ?? ''); }
+  #who() { return this.#state + '\n' + JSON.stringify([this.#profile?.handle, this.#profile?.displayName]); }
 
   async refresh() {
     if (!this.#client) return;
@@ -69,7 +69,8 @@ class SercleUserMenu extends HTMLElement {
       state = s.state === 'AUTHENTICATED' ? 'SIGNED_IN' : s.state === 'AUTHORITY_UNAVAILABLE' ? 'UNKNOWN' : 'SIGNED_OUT';
       if (state === 'SIGNED_IN') { try { profile = await this.#client.getCurrentProfile(); } catch { profile = null; } }
     } catch { state = 'UNKNOWN'; }   // AUTHORITY_UNAVAILABLE: no decision, never shown as signed in or out
-    if (turn !== this.#turn) return;   // a newer refresh, or signing out everywhere, has answered since
+    if (turn < this.#answered) return;   // a newer refresh, or signing out everywhere, has answered since
+    this.#answered = turn;
     const was = this.#who(); this.#state = state; this.#profile = profile;
     if (was !== this.#who()) this.#confirming = false;   // a confirmation belongs to the person who started it
     if (this.#pressed) this.#waiting ||= performance.now(); else this.#render();
@@ -116,9 +117,9 @@ class SercleUserMenu extends HTMLElement {
     every.addEventListener('click', async (e) => {
       e.stopPropagation();
       if (shownTo !== this.#who()) { this.#render(); return; }   // someone else is signed in since this button was drawn
-      if (e.detail > 1) return;   // the second half of a double-click is not a confirmation
-      if (!this.#confirming) { this.#confirming = true; this.#render(); this.shadowRoot.querySelector('.danger')?.focus(); return; }
-      try { await this.#client.signOutEverywhere(); this.#turn++; this.#state = 'SIGNED_OUT'; this.#profile = null; this.#open = false; this.dispatchEvent(new CustomEvent('sercle-signed-out-everywhere', { bubbles: true, composed: true })); }
+      if (e.detail > 1 || (this.#confirming && performance.now() - this.#asked < 500)) return;   // the second half of a double-click or double tap is not a confirmation
+      if (!this.#confirming) { this.#confirming = true; this.#asked = performance.now(); this.#render(); this.shadowRoot.querySelector('.danger')?.focus(); return; }
+      try { await this.#client.signOutEverywhere(); this.#answered = ++this.#turn; this.#state = 'SIGNED_OUT'; this.#profile = null; this.#open = false; this.dispatchEvent(new CustomEvent('sercle-signed-out-everywhere', { bubbles: true, composed: true })); }
       catch { this.#confirming = false; }
       this.#render();
     });
