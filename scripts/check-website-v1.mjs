@@ -191,6 +191,24 @@ for (const p of rasters) {
   if (crc.match(/^window\.SERCLE_PROFESSIONAL_IDENTITY = .*$/m)?.[0]?.replace(/\s*\/\/.*$/, '') !== 'window.SERCLE_PROFESSIONAL_IDENTITY = false;') fail('Professional identities are off: creator-config.js must set window.SERCLE_PROFESSIONAL_IDENTITY = false; until the Owner authorizes it');
   if (!conn.includes("window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient(")) fail('My Sercle may create the professional identity client only behind the explicit switch');
   if (/getProfessionalIdentities|updateProfessionalIdentities/.test(vendor)) fail('Client 1.5.0 must stay unchanged: identities use the add-on client');
+  // MY-ACCOUNT-009: publishing an identity is always the person's own choice.
+  {
+    const I = await import(new URL('assets/js/mysercle/identity.mjs', root).href);
+    const show = (l) => l.map((x) => `${x.type}:${x.visibility}${x.primary ? ':primary' : ''}`).join(' ');
+    const is = (l, want, why) => { if (show(l) !== want) fail(`Professional identity editor: ${why} (got "${show(l)}")`); };
+    let d = I.draftAdd(I.draftAdd([], 'author'), 'musician');
+    is(d, 'author:hidden musician:hidden', 'a new identity must start hidden and not primary');
+    is(I.draftSetPrimary(d, 'author'), 'author:hidden musician:hidden', 'a hidden identity must not become primary');
+    d = I.draftSetVisibility(I.draftSetVisibility(d, 'author', 'public'), 'musician', 'public');
+    is(d, 'author:public musician:public', 'choosing Public must not choose a primary');
+    d = I.draftSetPrimary(d, 'author');
+    is(d, 'author:public:primary musician:public', 'the person can choose a public primary');
+    is(I.draftSetVisibility(d, 'author', 'hidden'), 'author:hidden musician:public', 'hiding the primary must not promote another identity');
+    is(I.draftRemove(d, 'author'), 'musician:public', 'removing the primary must not promote another identity');
+    is(I.draftHideAll(d), 'author:hidden musician:hidden', 'Hide all must hide everything and leave no primary');
+    const ed = conn.slice(conn.indexOf('  identityEditor(box, done) {'), conn.indexOf('  // ---------- Creator Center'));
+    if (ed.length < 500 || !ed.includes('draft = draftAdd(draft, addSel.value)') || /draft\.push|\.(primary|visibility) = [^=]|primary: true/.test(ed)) fail('Professional identity editor must change the draft only through the draft functions in identity.mjs');
+  }
   if (!vercel.includes('"source": "/account/:section"') || !/"source": "\/account\/:section",\s*"destination": "\/account"/.test(vercel)) fail('vercel.json must route /account/<section> to /account (cleanUrls: the .html path does not exist on Vercel)');
   const line = (ac.match(/^window\.SERCLE_ACCOUNT = .*$/m) || [''])[0];
   if (!line) fail('account-config.js must set window.SERCLE_ACCOUNT');
@@ -198,8 +216,12 @@ for (const p of rasters) {
     if (!acct.includes("connect-src 'none'") || !acct.includes('Placeholder · not connected to Sercle Account')) fail('Account is off: account.html must keep the placeholder and connect-src none');
   } else {
     if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
-    if (!/connect-src https:\/\/accounts\.sercle\.com( https:\/\/commerce\.sercle\.com)?;/.test(acct)) fail('Account on: account.html CSP connect-src must be exactly https://accounts.sercle.com (plus the Commerce origin)');
-    if (!/connect-src[^;"]*https:\/\/accounts\.sercle\.com/.test(vercel)) fail('Account on: vercel.json CSP connect-src must allow https://accounts.sercle.com');
+    // The page may reach exactly what is switched on. Commerce joins both CSPs only together with window.SERCLE_COMMERCE (MY-ACCOUNT-009).
+    const commerceOrigin = /^window\.SERCLE_COMMERCE = null;/m.test(cc) ? '' : ' https://commerce.sercle.com';
+    const connect = (text) => [...text.matchAll(/connect-src ([^;"]*)/g)].map((m) => m[1].trim());
+    const wantPage = 'https://accounts.sercle.com' + commerceOrigin, wantHost = "'self' https://accounts.sercle.com" + commerceOrigin;
+    if (connect(acct).join('|') !== wantPage) fail(`account.html CSP connect-src must be exactly "${wantPage}" for the current switches`);
+    if (!connect(vercel).length || connect(vercel).some((c) => c !== wantHost)) fail(`vercel.json CSP connect-src must be exactly "${wantHost}" for the current switches`);
     if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
     if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);

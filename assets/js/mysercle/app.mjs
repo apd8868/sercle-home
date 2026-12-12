@@ -11,7 +11,7 @@ import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.m
 import { slugFromPath, areaFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
-import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity } from './identity.mjs';
+import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
@@ -491,24 +491,22 @@ class App {
     const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
     const rows = el('ol', { class: 'list ms-id-edit', 'aria-label': 'Your identities, in display order' });
     const addSel = el('select', { id: 'ms-id-add', 'aria-label': 'Identity to add' });
-    // New identities start hidden: nothing becomes public unless the person says so.
     const visOptions = (v) => [['hidden', 'Hidden (only you)'], ['public', 'Public']].map(([k, l]) => el('option', { value: k, ...(k === v ? { selected: '' } : {}) }, l));
-    const addVis = el('select', { 'aria-label': 'Visibility of the new identity' }, ...visOptions('hidden'));
-    const hideAll = button('Hide all', () => { draft.forEach((x) => { x.visibility = 'hidden'; x.primary = false; }); draw(); });
+    const hideAll = button('Hide all', () => { draft = draftHideAll(draft); draw(); });
     const draw = () => {
       const focused = rows.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
       rows.replaceChildren(...draft.map((x, i) => {
         const vis = el('select', { 'aria-label': 'Visibility of ' + identityLabel(x.type) }, ...visOptions(x.visibility));
-        vis.addEventListener('change', () => { x.visibility = vis.value; if (x.visibility === 'hidden') x.primary = false; draw(); }); // another identity never becomes primary by itself
+        vis.addEventListener('change', () => { draft = draftSetVisibility(draft, x.type, vis.value); draw(); });
         const prim = el('input', { type: 'radio', name: 'ms-id-primary', 'aria-label': 'Make ' + identityLabel(x.type) + ' primary', ...(x.primary ? { checked: '' } : {}), ...(x.visibility === 'hidden' ? { disabled: '' } : {}) });
-        prim.addEventListener('change', () => { draft.forEach((y) => { y.primary = y === x; }); draw(); });
+        prim.addEventListener('change', () => { draft = draftSetPrimary(draft, x.type); draw(); });
         const move = (d) => () => { const j = i + d; if (j < 0 || j >= draft.length) return; [draft[i], draft[j]] = [draft[j], draft[i]]; draw(); };
         const small = (label, fn, aria, dis) => { const b = el('button', { type: 'button', class: 'btn btn-ghost ms-btn-s', 'aria-label': aria, ...(dis ? { disabled: '' } : {}) }, label); b.addEventListener('click', fn); return b; };
         return el('li', {},
           el('span', {}, el('strong', {}, identityLabel(x.type)), el('small', { class: 'meta ms-block' }, VERIFICATION[x.verification?.state || 'none'])),
           el('span', { class: 'ms-id-ctl' }, el('label', { class: 'ms-id-prim' }, prim, ' Primary'), vis,
             small('↑', move(-1), 'Move ' + identityLabel(x.type) + ' up', i === 0), small('↓', move(1), 'Move ' + identityLabel(x.type) + ' down', i === draft.length - 1),
-            small('Remove', () => { draft = draft.filter((y) => y !== x); draw(); if (!addSel.disabled) addSel.focus(); },'Remove ' + identityLabel(x.type))));
+            small('Remove', () => { draft = draftRemove(draft, x.type); draw(); if (!addSel.disabled) addSel.focus(); }, 'Remove ' + identityLabel(x.type))));
       }));
       const left = IDENTITY_TYPES.filter((t) => !draft.some((x) => x.type === t.id));
       addSel.replaceChildren(el('option', { value: '' }, left.length ? 'Choose an identity…' : 'All identities added'), ...left.map((t) => el('option', { value: t.id }, t.label + ' — ' + t.group)));
@@ -523,8 +521,7 @@ class App {
     };
     const add = button('Add', () => {
       if (!addSel.value) return;
-      draft.push({ type: addSel.value, visibility: addVis.value, primary: addVis.value === 'public' && !draft.some((x) => x.primary), verification: { state: 'none' } });
-      addVis.value = 'hidden';
+      draft = draftAdd(draft, addSel.value);   // starts hidden and not primary
       draw();
     });
     draw();
@@ -542,9 +539,9 @@ class App {
       } finally { save.disabled = false; }
     });
     return el('div', { class: 'ms-form ms-id-form' },
-      el('p', {}, 'Add the identities that describe your work, as many as you need. A new identity stays hidden unless you choose Public. Nothing changes until you save.'),
+      el('p', {}, 'Add the identities that describe your work, as many as you need. A new identity stays hidden until you choose Public for it, and only a public one can be your primary. Nothing changes until you save.'),
       rows,
-      el('div', { class: 'field ms-id-addrow' }, el('label', { for: 'ms-id-add' }, 'Add an identity'), el('div', { class: 'ms-id-ctl' }, addSel, addVis, add)),
+      el('div', { class: 'field ms-id-addrow' }, el('label', { for: 'ms-id-add' }, 'Add an identity'), el('div', { class: 'ms-id-ctl' }, addSel, add)),
       audience,
       this.identityRightsNote(), err,
       el('p', { class: 'acct-actions' }, save, hideAll, button('Cancel', () => done())));

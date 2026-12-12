@@ -72,6 +72,16 @@ export function validateIdentities(list) {
   return null;
 }
 
+// Editing a draft list (nothing is saved here). Publishing is always the person's own choice: a new identity starts hidden and not
+// primary, only a public one can be made primary, and hiding or removing the primary never promotes another identity.
+export const draftAdd = (list, type) => (!BY_ID.has(type) || list.some((x) => x.type === type) ? list
+  : [...list, { type, visibility: 'hidden', primary: false, verification: { state: 'none' } }]);
+export const draftRemove = (list, type) => list.filter((x) => x.type !== type);
+export const draftSetVisibility = (list, type, visibility) => list.map((x) => (x.type !== type ? x
+  : { ...x, visibility: visibility === 'public' ? 'public' : 'hidden', primary: visibility === 'public' && x.primary === true }));
+export const draftSetPrimary = (list, type) => (list.some((x) => x.type === type && x.visibility === 'public') ? list.map((x) => ({ ...x, primary: x.type === type })) : list);
+export const draftHideAll = (list) => list.map((x) => ({ ...x, visibility: 'hidden', primary: false }));
+
 /** Only what a person may send: type, visibility, primary, in display order. Everything else is the authority's. */
 export function toWrite(list) {
   return list.map((x) => ({ type: x.type, visibility: x.visibility, primary: x.primary === true }));
