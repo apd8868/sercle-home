@@ -3,7 +3,8 @@
 import { el, button, panel, confirmDialog } from './ui.mjs';
 import { formatMoney } from './commerce.mjs';
 import { ask, chip, meta, date, days, input, words as deliveryWords } from './fulfillment.mjs';
-import { licenceFacts, licenceLine } from './works.mjs';
+import { licenceFacts, licenceLine, licenceText } from './works.mjs';
+import { ownLink } from './creator.mjs';
 
 const PROBLEM = {
   unavailable: 'No longer on sale.', sold_out: 'Sold out.', not_enough_left: 'Fewer pieces are left than you want.', seller_full: 'The maker is full and takes no new orders now.', seller_paused: 'The seller takes no new orders now.',
@@ -60,7 +61,7 @@ export function createCart({ commerce, say, payPage, placeName, link }) {
         x.problem ? el('p', { class: 'ff-why ff-nowhy' }, PROBLEM[x.problem] || 'This cannot be bought now.', x.problem === 'not_enough_left' && x.maxQuantity ? ' ' : '', x.problem === 'not_enough_left' && x.maxQuantity ? button('Take ' + x.maxQuantity, () => change(at, { quantity: x.maxQuantity }), false, 'ct-text') : '', x.payUrl && payPage(x.payUrl) ? el('a', { class: 'ct-text', href: payPage(x.payUrl) }, ' Continue to payment') : '') : '',
         x.was ? el('p', { class: 'ct-info' }, 'The price has changed: it was ' + formatMoney(x.was) + '.') : '',
         !x.problem && x.left ? el('p', { class: 'ct-info' }, 'Only ' + x.left + ' left.') : '',
-        x.licence && !x.madeToOrder ? el('details', { class: 'qt-old lw-inline' }, el('summary', {}, licenceLine(x.licence)), licenceFacts(x.licence)) : '', x.problem === 'terms_changed' && !saved ? el('p', { class: 'acct-actions' }, button('I have read the new licence', () => change(at, { terms: x.licence.hash }, 'Saved.'))) : '',
+        x.licence && !x.madeToOrder ? el('details', { class: 'qt-old lw-inline' }, el('summary', {}, licenceLine(x.licence)), licenceFacts(x.licence, ownLink(x.licence.termsPage, x.platform)), licenceText(commerce, x.licence.baseText)) : '', x.problem === 'terms_changed' && !saved ? el('p', { class: 'acct-actions' }, button('I have read the new licence', () => change(at, { terms: x.licence.hash }, 'Saved.'))) : '',
         saved || x.problem ? '' : x.madeToOrder ? el('p', { class: 'ct-info' }, 'Made for you: about ' + days(x.makeDays) + ' of work' + (x.queueDays ? ', after ' + days(x.queueDays) + ' of waiting for a free place' : '') + '.') : '',
         saved || x.problem ? '' : when ? el('p', { class: 'ct-info' }, 'Expected ', el('strong', {}, when), x.delivery && x.delivery.amountMinor ? ' · delivery ' + formatMoney(x.delivery) : x.delivery ? ' · delivery included' : '') : el('p', { class: 'ct-info' }, 'In your Library right after the payment.'),
         el('div', { class: 'ct-do' }, saved || x.maxQuantity === 1 && x.quantity === 1 ? '' : el('div', { class: 'ct-q', role: 'group', 'aria-label': 'Quantity of ' + x.title }, less, el('span', { class: 'ct-n', tabindex: '-1', 'aria-live': 'polite' }, String(x.quantity)), more),
@@ -102,7 +103,7 @@ export function createCart({ commerce, say, payPage, placeName, link }) {
         el('p', { class: 'hint' }, 'You pay once' + (many ? ', also when ' + p.orders.length + ' sellers send separately' : '') + '. Nothing is ordered before the payment is confirmed.')], { wide: true })];
     }
     // the licences of the digital things: agreed to here, for exactly these terms
-    function agree(d) { const all = licences(d), i = el('input', { type: 'checkbox', id: 'ct-terms' }); i.checked = agreed === all.join(); i.addEventListener('change', () => { agreed = i.checked ? all.join() : null; }); return el('label', { class: 'ff-check lw-check', for: 'ct-terms' }, i, ' ', all.length === 1 ? 'I have read the licence and agree to it.' : 'I have read the ' + all.length + ' licences and agree to them.'); }
+    function agree(d) { const all = licences(d), i = el('input', { type: 'checkbox', id: 'ct-terms' }); i.checked = agreed === all.join(); i.addEventListener('change', () => { agreed = i.checked ? all.join() : null; }); return el('label', { class: 'ff-check lw-check', for: 'ct-terms' }, i, ' ', all.length === 1 ? 'I have read the licence and its licence text, and I agree.' : 'I have read the ' + all.length + ' licences and their licence text, and I agree.'); }
     let poll = 0;
     function draw(d) {
       clearTimeout(poll);
