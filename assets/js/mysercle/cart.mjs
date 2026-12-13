@@ -11,7 +11,7 @@ const PROBLEM = {
 const WORDS = {
   CART_CHANGED: 'Something in your cart has changed: a price, a date or what is left. Please look again, then continue.', PURCHASE_OPEN: 'A payment is still open. Finish it, or change the cart.', CART_EMPTY: 'Your cart is empty.', CART_FULL: 'Your cart is full. Please buy or remove something first.',
   ADDRESS_REQUIRED: 'Please enter the address for the delivery.', INVALID_ADDRESS: 'Check the address: name, street, town and country are needed.', CART_HAS_PROBLEMS: 'Please change or remove the items that cannot be bought now.', CHECKOUT_NOT_OPEN: 'Buying is not open yet.', CHECKOUT_CLOSED: 'Buying is not open yet.',
-  IDEMPOTENCY_CONFLICT: 'Your cart was changed in another window. Please look again, then continue.', INVALID_QUANTITY: 'This number of pieces is not possible.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.', UNKNOWN_LINE: 'This item is no longer in your cart.',
+  IDEMPOTENCY_CONFLICT: 'Your cart was changed in another window. Please look again, then continue.', INVALID_QUANTITY: 'This number of pieces is not possible.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.', UNKNOWN_LINE: 'This item is no longer in your cart.', INVALID_NOTE: 'This wish is too long.', MIXED_CURRENCY: 'The items have different currencies. Please buy them separately.',
   SOLD_OUT: PROBLEM.sold_out, NOT_ENOUGH_LEFT: PROBLEM.not_enough_left, SELLER_FULL: PROBLEM.seller_full, SELLER_PAUSED: PROBLEM.seller_paused, UNAVAILABLE: PROBLEM.unavailable, NOT_OPEN: PROBLEM.not_open, TOO_MANY_AT_ONCE: PROBLEM.too_many_at_once
 };
 const words = (r) => WORDS[r && r.code] || deliveryWords(r);
@@ -88,8 +88,8 @@ export function createCart({ commerce, say, payPage }) {
       return [panel('Check and pay', [el('ul', { class: 'ct-orders' }, ...p.orders.map((o) => el('li', {}, el('div', {}, el('strong', {}, o.seller), meta(o.deliverBy ? 'Expected ' + range(o.deliverFrom, o.deliverBy) : 'In your Library right after the payment')), el('div', { class: 'ct-p' }, el('strong', {}, formatMoney(o.total)), o.delivery && o.delivery.amountMinor ? meta('with ' + formatMoney(o.delivery) + ' delivery') : '')))),
         mine ? el('p', { class: 'ct-info' }, 'Goes to ' + addressLine(mine)) : '',
         sum([['Goods', formatMoney(p.goods)], ['Delivery', p.delivery.amountMinor ? formatMoney(p.delivery) : 'included'], p.discount && p.discount.amountMinor ? ['Discount', '− ' + formatMoney(p.discount)] : null, ['Tax', p.tax ? formatMoney(p.tax) : 'shown on the payment page'], ['Total', formatMoney(p.total), true]]),
-        el('p', { class: 'acct-actions' }, url ? el('a', { class: 'btn btn-primary', href: url }, 'Pay ' + formatMoney(p.total)) : el('span', { class: 'hint' }, p.status === 'canceling' ? 'The payment page is being closed…' : 'The payment page is being prepared…'),
-          p.status === 'canceling' ? '' : button('Change the cart', async () => { const x = await commerce.post('/cart/purchases/' + p.id + '/cancel', {}); keys.body = null; if (x.status !== 'OK') say(words(x)); await reload(); })),
+        el('p', { class: 'acct-actions' }, url ? el('a', { class: 'btn btn-primary', href: url }, 'Pay ' + formatMoney(p.total)) : el('span', { class: 'hint' }, { canceling: 'The payment page is being closed…', processing: 'Your payment is being confirmed. There is nothing more to do.' }[p.status] || 'The payment page is being prepared…'),
+          p.status !== 'awaiting-payment' ? '' : button('Change the cart', async () => { const x = await commerce.post('/cart/purchases/' + p.id + '/cancel', {}); keys.body = null; if (x.status !== 'OK') say(words(x)); await reload(); })),
         el('p', { class: 'hint' }, 'You pay once' + (many ? ', also when ' + p.orders.length + ' sellers send separately' : '') + '. Nothing is ordered before the payment is confirmed.')], { wide: true })];
     }
     let poll = 0;
@@ -97,9 +97,9 @@ export function createCart({ commerce, say, payPage }) {
       clearTimeout(poll);
       if (d.open) { if (!d.open.payUrl) poll = setTimeout(() => { if (host.isConnected) reload(); }, 1500); return [...summary(d.open), savedPanel(d)]; }
       if (!d.groups.length) return [panel('Your cart is empty', [el('p', {}, 'Put things from any Sercle platform in here and pay for all of them at once.')], { wide: true }), savedPanel(d)];
-      const form = d.needsAddress ? addressPanel() : null, t = d.totals, bad = d.groups.some((g) => g.lines.some((x) => x.problem)), sellers = d.groups.length, go = button('Continue', () => next(form), true); if (bad) go.disabled = true;
+      const form = d.needsAddress ? addressPanel() : null, t = d.totals, bad = d.problems.length > 0 || d.groups.some((g) => g.lines.some((x) => x.problem)), sellers = d.groups.length, go = button('Continue', () => next(form), true); if (bad) go.disabled = true;
       return [...d.groups.map(group), form && !bad ? form.node : '', panel('Total', [sum([['Goods', formatMoney(t.goods)], ['Delivery', t.delivery.amountMinor ? formatMoney(t.delivery) : 'included'], t.discount && t.discount.amountMinor ? ['Discount', '− ' + formatMoney(t.discount)] : null, ['Tax', t.tax ? formatMoney(t.tax) : 'at the next step'], [t.tax ? 'Total' : 'Total before tax', formatMoney(t.total), true]]),
-        bad ? el('p', { class: 'ff-why ff-nowhy' }, WORDS.CART_HAS_PROBLEMS) : '', el('p', { class: 'acct-actions' }, go), el('p', { class: 'hint' }, 'Next you see the final total. Nothing is ordered yet.')], { wide: true, hint: pieces(d.count) + (sellers > 1 ? ' from ' + sellers + ' sellers, one payment' : '') }), savedPanel(d)];
+        bad ? el('p', { class: 'ff-why ff-nowhy' }, WORDS[(d.problems.find((c) => !PROBLEM[String(c).toLowerCase()]) || '').toString().toUpperCase()] || WORDS.CART_HAS_PROBLEMS) : '', el('p', { class: 'acct-actions' }, go), el('p', { class: 'hint' }, 'Next you see the final total. Nothing is ordered yet.')], { wide: true, hint: pieces(d.count) + (sellers > 1 ? ' from ' + sellers + ' sellers, one payment' : '') }), savedPanel(d)];
     }
     fill(r.data); return [host];
   }
