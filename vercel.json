@@ -51,6 +51,22 @@
       "destination": "/account"
     },
     {
+      "source": "/account/creator/:area",
+      "destination": "/account"
+    },
+    {
+      "source": "/account/purchases/:item",
+      "destination": "/account"
+    },
+    {
+      "source": "/account/library/:item",
+      "destination": "/account"
+    },
+    {
+      "source": "/account/seller/:item",
+      "destination": "/account"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },
