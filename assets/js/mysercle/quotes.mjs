@@ -9,7 +9,7 @@ const WORDS = {
   QUOTE_CHANGED: 'There is something newer here. The latest version is shown now.', QUOTE_LOCKED: 'An accepted version is locked. The seller can only send a new version.', QUOTE_CLOSED: 'This request is closed.', QUOTE_EXPIRED: 'This quote is no longer valid. The seller can send a new version.',
   QUOTES_NOT_AVAILABLE: 'Custom requests are not open yet.', UNKNOWN_QUOTE: 'This request was not found.', PAYMENT_IN_PROGRESS: 'A payment for this is open in the cart. Finish it, or change the cart first.', INVALID_PRICE: 'Check the price, or the price of each part.',
   GROUP_ALREADY_ACCEPTED: 'You have accepted another workshop for this. Cancel that one first.', GROUP_ALREADY_ORDERED: 'You have already ordered this from another workshop.',
-  COUNTRY_NEEDED: 'Enter the country this is delivered to.', TOO_MANY_REQUESTS_OPEN: 'You have many open requests. Close one before you send another.', SELLER_NOT_ACTIVE: 'This seller takes no requests now.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.',
+  COUNTRY_NEEDED: 'Enter the country this is delivered to.', TOO_MANY_REQUESTS_OPEN: 'You have many open requests. Close one before you send another.', SELLER_NOT_ACTIVE: 'This workshop takes no requests and no orders now.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.',
   INVALID_REQUEST: 'Check the fields: something is missing, too long or not possible.', INVALID_MEDIA: 'One of the files cannot be used here. Please add it again.', TOO_MANY_ENTRIES: 'This request has too many entries. Please start a new one.', INVALID_FULFILLMENT: 'Check the steps and the days.'
 };
 const words = (r) => WORDS[r && r.code] || deliveryWords(r);

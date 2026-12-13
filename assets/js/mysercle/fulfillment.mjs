@@ -10,6 +10,8 @@ export const date = (v, year) => (v ? new Date(v).toLocaleDateString('en-GB', { 
 const when = (v) => (v ? date(v) + ', ' + new Date(v).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) : '—');
 export const days = (n) => n + (n === 1 ? ' day' : ' days');
 const SOURCE = { seller: 'Seller says', carrier: 'Carrier scan', buyer: 'You', sercle: 'Sercle' };
+// The words Loop uses for crafts (COMMERCE-QUOTATION-001). The workshop chooses them; Sercle does not certify a craft.
+const CRAFTS = { ceramics: 'Handmade Ceramics', tailoring: 'Custom Tailoring', jewelry: 'Handmade Jewelry', leather: 'Leathercraft', wood: 'Woodcraft', art: 'Art & Sculpture', textile: 'Textile & Embroidery', gifts: 'Personalized Gifts', designers: 'Independent Designers' };
 const TONE = { delivery_problem: 'bad', waiting_for_buyer: 'ask', confirm_receipt: 'ask', on_hold: 'bad', stopped: 'off', delivered: 'ok' };
 const WORDS = {
   SESSION_INVALID: 'Your session has ended. Reload the page to sign in again.', COMMERCE_UNAVAILABLE: 'Sercle Commerce is not available right now. Nothing was changed.', CSRF: 'Reload the page and try again.',
@@ -281,8 +283,23 @@ export function createFulfillment({ commerce, say, link, section, agreed = () =>
       panel('Capacity', [body], { hint: 'Buyers get a date that fits this. An order above it needs your explicit yes.' }),
       panel('How it goes', [facts([['Delivered', String(p.delivered)], ['Within the promise', p.on_time_percent === null ? 'No deliveries yet' : p.on_time_percent + '%'], ['Late now', String(p.late_now)], ['Own delays', p.delays + (p.delays_without_reason ? ' (' + p.delays_without_reason + ' without a reason)' : '')], ['Requests for help', String(p.issues)]])], { hint: 'Time a buyer needs for a decision, and delays of a carrier, are not counted against you.' })];
   }
+  // A workshop can take custom work on a platform without any product on sale there.
+  function customWork(d, again) {
+    if (!d.custom) return '';
+    const c = d.custom.find((x) => x.platform === 'loop'), on = c && c.open, host = el('div', {});
+    const save = async (custom, text) => { const r = await commerce.post('/studio/profile', { custom: { platform: 'loop', ...custom } }); if (r.status !== 'OK') return { ABOUT_REQUIRED: 'Please write a few words about your workshop.', INVALID_CRAFTS: 'Choose at least one craft, and no more than 8.' }[r.code] || words(r); const n = await commerce.get('/studio'); if (n.status === 'OK') again(n.data); say(text); return null; };
+    const edit = () => {
+      const about = input({ id: 'ff-about', type: 'textarea', value: (c && c.about) || '', max: '1000' }), err = el('p', { class: 'error-box', role: 'alert', hidden: '' }), boxes = Object.entries(CRAFTS).map(([k, t]) => { const i = el('input', { type: 'checkbox', value: k }); i.checked = !!c && c.crafts.includes(k); return el('label', { class: 'ff-check' }, i, ' ' + t); });
+      const f = el('form', { novalidate: '' }, el('div', { class: 'field' }, el('label', { for: 'ff-about' }, 'About your workshop'), about), el('fieldset', { class: 'ff-crafts' }, el('legend', {}, 'Your crafts (1 to 8)'), ...boxes), el('p', { class: 'hint' }, 'These are your own words. They are not a certificate from Sercle.'), err,
+        el('p', { class: 'acct-actions' }, el('button', { type: 'submit', class: 'btn btn-primary' }, on ? 'Save' : 'Take custom work on Loop'), button('Close', show)));
+      f.addEventListener('submit', async (e) => { e.preventDefault(); err.hidden = true; const p = await save({ about: about.value.trim(), crafts: boxes.map((b) => b.querySelector('input')).filter((i) => i.checked).map((i) => i.value) }, on ? 'Saved.' : 'Buyers on Loop can now ask you for a quote.'); if (p) { err.textContent = p; err.hidden = false; } });
+      host.replaceChildren(f); about.focus();
+    };
+    const show = () => host.replaceChildren(...(on ? [facts([['On Loop', 'Open for requests'], ['About', c.about], ['Crafts, in your own words', c.crafts.map((k) => CRAFTS[k] || k).join(', ')]]), el('p', { class: 'acct-actions' }, button('Change', edit), button('Stop taking requests', async () => { const p = await save({ open: false }, 'No new requests from Loop. Running ones go on.'); if (p) say(p); }))] : [el('p', {}, 'Buyers on Loop can ask you for a quote, also when you have nothing on sale.'), el('p', { class: 'acct-actions' }, button('Take custom work', edit, true))]));
+    show(); return panel('Custom work', [host], { wide: true, hint: 'You make only what you have quoted, and only after it is paid.' });
+  }
   function products(d, again) {
-    return d.listings.map((l) => {
+    return [customWork(d, again), ...d.listings.map((l) => {
       const ship = l.choice.ship_days || [2, 5], open = button('Change steps and times', () => edit());
       const host = el('div', {}), show = () => host.replaceChildren(el('ol', { class: 'ff-plan' }, ...l.stages.filter((s) => s.part === 'production' && s.key !== 'confirmed' || s.key === 'confirmed').map((s) => el('li', {}, el('span', {}, s.name, s.own ? ' ' : '', s.own ? chip('Own step') : ''), el('span', { class: 'meta' }, s.part === 'delivery' ? '' : days(s.days) + (s.weight ? ' · ' + s.weight : ''))))), el('p', { class: 'acct-actions' }, open));
       const edit = () => {
@@ -311,7 +328,7 @@ export function createFulfillment({ commerce, say, link, section, agreed = () =>
         } })))] : [];
       show();
       return panel(l.title, [el('p', {}, chip(l.typeName), ' ' + formatMoney(l.price), el('br'), l.taking ? 'A new order is promised by day ' + l.deliverDays[1] + (l.queueDays ? ', with ' + days(l.queueDays) + ' of waiting for a free place' : '') : el('span', { class: 'ff-badt' }, { seller_paused: 'New orders are paused', seller_full: 'Full: no new orders' }[l.reason] || 'Not on sale')), ...terms, host]);
-    });
+    })];
   }
   // the Shipping Center is a part of the studio with data of its own; it is read when it is opened
   function shippingTab(d, again) {
