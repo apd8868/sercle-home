@@ -9,7 +9,7 @@ const PROBLEM = {
   not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', payment_in_progress: 'A payment for this is still open or being confirmed. You do not need to buy it again.'
 };
 const WORDS = {
-  ALREADY_OWNED: PROBLEM.already_owned, PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress,
+  ALREADY_OWNED: PROBLEM.already_owned, PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress, ITEM_TWICE: 'The same item is in this order twice.',
   CART_CHANGED: 'Something in your cart has changed: a price, a date or what is left. Please look again, then continue.', PURCHASE_OPEN: 'A payment is still open. Finish it, or change the cart.', CART_EMPTY: 'Your cart is empty.', CART_FULL: 'Your cart is full. Please buy or remove something first.',
   ADDRESS_REQUIRED: 'Please enter the address for the delivery.', INVALID_ADDRESS: 'Check the address: name, street, town and country are needed.', CART_HAS_PROBLEMS: 'Please change or remove the items that cannot be bought now.', CHECKOUT_NOT_OPEN: 'Buying is not open yet.', CHECKOUT_CLOSED: 'Buying is not open yet.',
   IDEMPOTENCY_CONFLICT: 'Your cart was changed in another window. Please look again, then continue.', INVALID_QUANTITY: 'This number of pieces is not possible.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.', UNKNOWN_LINE: 'This item is no longer in your cart.', INVALID_NOTE: 'This wish is too long.', MIXED_CURRENCY: 'The items have different currencies. Please buy them separately.',
@@ -53,7 +53,7 @@ export function createCart({ commerce, say, payPage, placeName }) {
       return el('li', { class: 'ct-line' + (x.problem ? ' ct-bad' : ''), 'data-line': x.id },
         el('div', { class: 'ct-main' }, el('div', { class: 'ct-t' }, el('strong', {}, x.title), meta([x.typeName, 'on ' + placeName(x.platform), saved ? x.seller : null].filter(Boolean).join(' · ')),
           x.note ? meta('Your wish: “' + x.note + '”') : ''), el('div', { class: 'ct-p' }, el('strong', {}, formatMoney(x.amount)), x.quantity > 1 ? meta(formatMoney(x.unitPrice) + ' each') : '')),
-        x.problem ? el('p', { class: 'ff-why ff-nowhy' }, PROBLEM[x.problem] || 'This cannot be bought now.', x.problem === 'not_enough_left' && x.maxQuantity ? ' ' : '', x.problem === 'not_enough_left' && x.maxQuantity ? button('Take ' + x.maxQuantity, () => change(at, { quantity: x.maxQuantity }), false, 'ct-text') : '') : '',
+        x.problem ? el('p', { class: 'ff-why ff-nowhy' }, PROBLEM[x.problem] || 'This cannot be bought now.', x.problem === 'not_enough_left' && x.maxQuantity ? ' ' : '', x.problem === 'not_enough_left' && x.maxQuantity ? button('Take ' + x.maxQuantity, () => change(at, { quantity: x.maxQuantity }), false, 'ct-text') : '', x.payUrl && payPage(x.payUrl) ? el('a', { class: 'ct-text', href: payPage(x.payUrl) }, ' Continue to payment') : '') : '',
         x.was ? el('p', { class: 'ct-info' }, 'The price has changed: it was ' + formatMoney(x.was) + '.') : '',
         !x.problem && x.left ? el('p', { class: 'ct-info' }, 'Only ' + x.left + ' left.') : '',
         saved || x.problem ? '' : x.madeToOrder ? el('p', { class: 'ct-info' }, 'Made for you: about ' + days(x.makeDays) + ' of work' + (x.queueDays ? ', after ' + days(x.queueDays) + ' of waiting for a free place' : '') + '.') : '',
