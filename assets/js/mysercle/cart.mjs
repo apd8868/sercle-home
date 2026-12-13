@@ -6,7 +6,7 @@ import { ask, chip, meta, date, days, input, words as deliveryWords } from './fu
 
 const PROBLEM = {
   unavailable: 'No longer on sale.', sold_out: 'Sold out.', not_enough_left: 'Fewer pieces are left than you want.', seller_full: 'The maker is full and takes no new orders now.', seller_paused: 'The seller takes no new orders now.',
-  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', payment_in_progress: 'A payment for this is still open or being confirmed. You do not need to buy it again.'
+  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', payment_in_progress: 'There is already a payment for this. It is open, or the bank is confirming it.'
 };
 const WORDS = {
   ALREADY_OWNED: PROBLEM.already_owned, PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress, ITEM_TWICE: 'The same item is in this order twice.',

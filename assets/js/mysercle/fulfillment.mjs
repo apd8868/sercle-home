@@ -202,7 +202,7 @@ export function createFulfillment({ commerce, say, link, section }) {
   const together = (orders) => { const out = []; for (const o of orders) { const l = o.purchaseId && out.find((x) => x[0].purchaseId === o.purchaseId); if (l) l.push(o); else out.push([o]); } return out; };
   const rows = (o) => el('ul', { class: 'ff-rows' }, ...o.items.map((i) => row(i, 'purchases')));
   const paid = (o) => ({ ...o.total, amountMinor: o.total.amountMinor + (o.tax ? o.tax.amountMinor : 0) });   // what left the buyer's card for this order
-  const about = (o) => ['Total ' + formatMoney(paid(o)) + (o.tax && o.tax.amountMinor ? ' with ' + formatMoney(o.tax) + ' tax' : ''), o.refunded ? 'refunded ' + formatMoney(o.refunded) : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ');
+  const about = (o) => ['Total ' + formatMoney(paid(o)) + (o.tax && o.tax.amountMinor ? ' with ' + formatMoney(o.tax) + ' tax' : ''), o.refunded ? 'refunded ' + formatMoney(o.refunded) + (o.tax && o.tax.amountMinor ? ' and the tax on it' : '') : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ');
   async function purchases(history) {
     const r = await commerce.get('/fulfillment/orders'); if (r.status !== 'OK') return history;
     const ask1 = r.data.orders.flatMap((o) => o.items).filter((i) => i.waitingFor === 'buyer');
