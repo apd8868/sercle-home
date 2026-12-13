@@ -6,9 +6,9 @@ import { formatMoney } from './commerce.mjs';
 import { createShipping, SHIPPING_WORDS } from './shipping.mjs';
 
 const DAY = 86400000;
-const date = (v, year) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }) : '—');
+export const date = (v, year) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }) : '—');
 const when = (v) => (v ? date(v) + ', ' + new Date(v).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) : '—');
-const days = (n) => n + (n === 1 ? ' day' : ' days');
+export const days = (n) => n + (n === 1 ? ' day' : ' days');
 const SOURCE = { seller: 'Seller says', carrier: 'Carrier scan', buyer: 'You', sercle: 'Sercle' };
 const TONE = { delivery_problem: 'bad', waiting_for_buyer: 'ask', confirm_receipt: 'ask', on_hold: 'bad', stopped: 'off', delivered: 'ok' };
 const WORDS = {
@@ -20,26 +20,26 @@ const WORDS = {
   ISSUE_ALREADY_OPEN: 'There is already an open request for this item.', ISSUE_CLOSED: 'This request is closed.', UNSUPPORTED_FILE: 'Use a JPEG, PNG or WebP photo, an MP4 or WebM video, a PDF or a ZIP file.', FILE_TOO_LARGE: 'This file is too large: photos up to 3 MB, videos and files up to 8 MB.',
   INVALID_STAGE_DAYS: 'Use whole days from 0 to 365.', INVALID_STAGE_WEIGHT: 'Use whole numbers from 0 to 100, and at least one above 0.', INVALID_OWN_STEPS: 'Please check your own steps: a name of 2 to 40 letters, days and weight.', INVALID_CAPACITY: 'Use whole numbers from 1 to 1,000.', CANNOT_GO_BACK: 'The work cannot go back to that step.', INVALID_SHIP_DAYS: 'Check the delivery days: the first number cannot be larger than the second.'
 };
-const words = (r) => WORDS[r && r.code] || SHIPPING_WORDS[r && r.code] || 'This did not work. Nothing was changed. Please try again.';
+export const words = (r) => WORDS[r && r.code] || SHIPPING_WORDS[r && r.code] || 'This did not work. Nothing was changed. Please try again.';
 
 // ---------- small pieces ----------
 // what Commerce calls the buyer is "you" on the buyer's own pages
 const stateName = (j, seller) => (seller ? j.statusName : { waiting_for_buyer: 'Waiting for you', confirm_receipt: 'Did it arrive?' }[j.status] || j.statusName);
-const chip = (text, tone) => el('span', { class: 'pill ff-chip' + (tone ? ' ff-' + tone : '') }, text);
+export const chip = (text, tone) => el('span', { class: 'pill ff-chip' + (tone ? ' ff-' + tone : '') }, text);
 const source = (s, seller) => el('span', { class: 'ff-src' }, (seller ? { ...SOURCE, seller: 'You', buyer: 'Buyer' } : SOURCE)[s] || s);
-const meta = (...t) => el('small', { class: 'meta ms-block' }, ...t);
+export const meta = (...t) => el('small', { class: 'meta ms-block' }, ...t);
 function bar(percent, label) {
   const i = el('i'); i.style.width = Math.max(0, Math.min(100, percent)) + '%';
   return el('div', { class: 'ff-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(percent), 'aria-label': label }, i);
 }
-function input(f) {
+export function input(f) {
   if (f.type === 'select') return el('select', { id: f.id }, ...f.options.map(([v, t]) => { const o = el('option', { value: v }, t); if (v === f.value) o.selected = true; return o; }));
   if (f.type === 'textarea') { const t = el('textarea', { id: f.id, rows: '3', maxlength: f.max || '1000' }); t.value = f.value || ''; return t; }
   if (f.type === 'files') return el('input', { id: f.id, type: 'file', multiple: '', accept: f.accept || 'image/*,video/mp4,video/webm' });
   return el('input', { id: f.id, type: f.type || 'text', value: f.value ?? '', min: f.min, max: f.type === 'number' || f.type === 'date' ? f.max : null, maxlength: f.type === 'number' || f.type === 'date' ? null : f.max || '200', inputmode: f.type === 'number' ? 'numeric' : null });
 }
 /** A question with fields in a native <dialog>. Resolves { name: value } or null. `send(values)` may return a text to show and keep the dialog open. */
-function ask({ title, body, fields = [], confirm, danger, send }) {
+export function ask({ title, body, fields = [], confirm, danger, send }) {
   return new Promise((resolve) => {
     const id = 'f-' + Math.random().toString(36).slice(2, 8), controls = {};
     const err = el('p', { class: 'error-box', role: 'alert', hidden: '' });
@@ -198,12 +198,16 @@ export function createFulfillment({ commerce, say, link, section }) {
   // ---------- buyer ----------
   const row = (j, slug, right) => el('li', { class: 'ff-row' }, el('div', { class: 'ff-row-t' }, j.id.startsWith('job_') ? link(slug, j.title, { class: 'ff-link' }, j.id) : el('strong', {}, j.title), meta([j.typeName, right ? null : j.seller].filter(Boolean).join(' · ')), j.progress !== null && !j.deliveredAt && j.status !== 'stopped' ? el('div', { class: 'ff-row-b' }, bar(j.progress, 'Making progress'), el('span', { class: 'meta' }, 'Made ' + j.progress + '%')) : ''),
     el('div', { class: 'ff-row-s' }, chip(stateName(j, right), TONE[j.status]), j.deliveredAt ? meta((j.type === 'digital' ? 'Since ' : 'Delivered ') + date(j.deliveredAt)) : j.estimate ? meta('Expected ' + date(j.estimate) + ' · ' + days(j.daysLeft) + ' left') : j.noDate ? meta(j.noDate + ': no date now') : '', !j.deliveredAt && j.estimate && j.estimate.slice(0, 10) > j.promisedBy.slice(0, 10) ? meta('Promised ' + date(j.promisedBy)) : '', j.type === 'digital' ? link('library', 'Open My Library', { class: 'ff-small' }) : ''));
+  // orders that were paid together in one cart stand together; each stays an order of its own, with its own delivery and help
+  const together = (orders) => { const out = []; for (const o of orders) { const l = o.purchaseId && out.find((x) => x[0].purchaseId === o.purchaseId); if (l) l.push(o); else out.push([o]); } return out; };
+  const rows = (o) => el('ul', { class: 'ff-rows' }, ...o.items.map((i) => row(i, 'purchases')));
+  const about = (o) => ['Total ' + formatMoney(o.total), o.refunded ? 'refunded ' + formatMoney(o.refunded) : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ');
   async function purchases(history) {
     const r = await commerce.get('/fulfillment/orders'); if (r.status !== 'OK') return history;
     const ask1 = r.data.orders.flatMap((o) => o.items).filter((i) => i.waitingFor === 'buyer');
     return [...banner(),
       ask1.length ? el('section', { class: 'panel wide ff-ask' }, el('h2', {}, ask1.length === 1 ? 'One thing needs you' : ask1.length + ' things need you'), el('ul', { class: 'list' }, ...ask1.map((i) => el('li', {}, link('purchases', i.title, {}, i.id), el('span', {}, i.status === 'confirm_receipt' ? 'Did it arrive?' : 'Please check and decide'))))) : '',
-      ...(r.data.orders.length ? r.data.orders.map((o) => panel('Order of ' + date(o.orderedAt, true), [el('ul', { class: 'ff-rows' }, ...o.items.map((i) => row(i, 'purchases')))], { wide: true, hint: ['Total ' + formatMoney(o.total), o.refunded ? 'refunded ' + formatMoney(o.refunded) : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ') })) : []),
+      ...together(r.data.orders).map((l) => (l.length === 1 ? panel('Order of ' + date(l[0].orderedAt, true), [rows(l[0])], { wide: true, hint: about(l[0]) }) : panel('Purchase of ' + date(l[0].orderedAt, true), l.map((o) => el('div', { class: 'ct-group' }, el('p', { class: 'ct-order' }, el('strong', {}, o.items[0].seller), ' · ' + about(o)), rows(o))), { wide: true, hint: 'Paid once: ' + formatMoney({ ...l[0].total, amountMinor: l.reduce((n, o) => n + o.total.amountMinor, 0) }) + ' · ' + l.length + ' sellers, each sends separately' }))),
       ...history].filter(Boolean);
   }
   function decision(j, go) {
@@ -292,8 +296,19 @@ export function createFulfillment({ commerce, say, link, section }) {
         }, true);
         host.replaceChildren(list, own.length || (choices.types[l.type] || {}).made ? el('h3', { class: 'ms-h3' }, 'Own steps') : '', extra, (choices.types[l.type] || {}).made ? add : '', l.shipDays[1] ? el('div', { class: 'ff-shipdays' }, el('span', {}, 'On the way, days from'), a, el('span', {}, 'to'), b) : '', el('p', { class: 'hint' }, 'Materials are always a step of their own. A change applies to new orders only.'), el('p', { class: 'acct-actions' }, save, button('Cancel', show)));
       };
+      // what a buyer pays for the delivery, and how many pieces there are; both count for new orders only
+      const terms = l.shipDays[1] && l.deliveryFee !== undefined ? [facts([['Delivery price', l.deliveryFee && l.deliveryFee.amountMinor ? formatMoney(l.deliveryFee) + ' for each order' : 'Included in the price'], l.type === 'stock' ? ['Pieces in stock', l.stock ? l.stock.onHand + (l.stock.held ? ' (' + l.stock.held + ' held for open payments)' : '') : 'Not counted'] : null]), el('p', { class: 'acct-actions' }, button(l.type === 'stock' ? 'Change stock and delivery price' : 'Change delivery price', () => ask({
+        title: l.title, body: 'For new orders. Items that are already sold keep their terms.', confirm: 'Save',
+        fields: [l.type === 'stock' ? { name: 'onHand', label: 'Pieces in stock (leave empty if you do not count them)', value: l.stock ? String(l.stock.onHand) : '', max: '6' } : null, { name: 'fee', label: 'Delivery price in ' + l.price.currency + ' (0 = included in the price)', value: ((l.deliveryFee ? l.deliveryFee.amountMinor : 0) / 100).toFixed(2), max: '9' }].filter(Boolean),
+        send: async (v) => {
+          if (v.onHand !== undefined && !/^\d*$/.test(v.onHand)) return 'Use a whole number of pieces, or leave it empty.'; const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(v.fee || '0'); if (!m) return 'Enter the delivery price like 6.90.';
+          const fee = Number(m[1]) * 100 + Number((m[2] || '').padEnd(2, '0')), onHand = v.onHand === '' ? null : Number(v.onHand), asks = [];
+          if (fee !== (l.deliveryFee ? l.deliveryFee.amountMinor : 0)) asks.push(['/delivery', { choice: l.choice, deliveryFeeMinor: fee }]); if (v.onHand !== undefined && onHand !== (l.stock ? l.stock.onHand : null)) asks.push(['/stock', { onHand }]);
+          for (const [p, b] of asks) { const r = await commerce.post('/studio/listings/' + l.id + p, b); if (r.status !== 'OK') return words(r); }
+          const n = await commerce.get('/studio'); if (n.status === 'OK') again(n.data); say('Saved.'); return null;
+        } })))] : [];
       show();
-      return panel(l.title, [el('p', {}, chip(l.typeName), ' ' + formatMoney(l.price), el('br'), l.taking ? 'A new order is promised by day ' + l.deliverDays[1] + (l.queueDays ? ', with ' + days(l.queueDays) + ' of waiting for a free place' : '') : el('span', { class: 'ff-badt' }, { seller_paused: 'New orders are paused', seller_full: 'Full: no new orders' }[l.reason] || 'Not on sale')), host]);
+      return panel(l.title, [el('p', {}, chip(l.typeName), ' ' + formatMoney(l.price), el('br'), l.taking ? 'A new order is promised by day ' + l.deliverDays[1] + (l.queueDays ? ', with ' + days(l.queueDays) + ' of waiting for a free place' : '') : el('span', { class: 'ff-badt' }, { seller_paused: 'New orders are paused', seller_full: 'Full: no new orders' }[l.reason] || 'Not on sale')), ...terms, host]);
     });
   }
   // the Shipping Center is a part of the studio with data of its own; it is read when it is opened

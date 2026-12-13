@@ -1,5 +1,5 @@
 // My Sercle: the one user management centre for every Sercle platform (SERCLE-MY-ACCOUNT-001/002).
-// This registry is the single source for the 14 sections, their stable links and what backs them.
+// This registry is the single source for the sections, their stable links and what backs them.
 // source: 'account'  = live Sercle Account capability (identity, profile, age, sessions, lifecycle, export)
 //         'commerce' = Sercle Commerce (membership, purchases, payments, credits, assets, sales): not connected yet
 //         'site'     = static information on sercle.com
@@ -30,6 +30,9 @@ export const SECTIONS = [
     summary: 'Which Sercle platforms and products you can use, and why.' },
   { slug: 'usage-credits', title: 'Usage & Credits', group: 'commerce', source: 'commerce', icon: 'gauge',
     summary: 'AI usage and resource credits across Sercle.' },
+  // COMMERCE-CART-001: one cart for every platform. Shown only while Commerce answers with a cart.
+  { slug: 'cart', title: 'Cart', group: 'commerce', source: 'commerce', icon: 'cart',
+    summary: 'Everything you want to buy, from every Sercle platform.' },
   { slug: 'purchases', title: 'Purchases', group: 'commerce', source: 'commerce', icon: 'bag',
     summary: 'Track your orders, and your purchase history.' },
   { slug: 'billing', title: 'Billing & Payments', group: 'commerce', source: 'commerce', icon: 'card',

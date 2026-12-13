@@ -12,6 +12,7 @@ import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.m
 import { slugFromPath, subFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { createFulfillment } from './fulfillment.mjs';
+import { createCart } from './cart.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
@@ -143,7 +144,7 @@ function membershipSummary(r) {
 }
 
 class App {
-  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); }
+  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); }
 
   async load() {
     this.account = await this.client.getCurrentAccount();
@@ -152,8 +153,10 @@ class App {
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
     if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
     this.membershipLabel = commerceLive ? membershipSummary(await commerce.read('membership')) : 'Not available yet';
+    if (commerceLive) await this.cart.load();
     document.querySelector('.auth').hidden = true;
     $('ms-app').hidden = false;
+    this.cart.onCount = (n) => this.cartSign(n);
     this.renderRail();
     const menu = $('ms-user-menu');
     menu.setAttribute('signout-label', 'Sign out on this browser'); menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = this.client;
@@ -174,6 +177,14 @@ class App {
     if (works.connected) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.refreshWorks(); });
   }
 
+  // the cart and how many things are in it; without a cart in Commerce there is no sign of one
+  hidden(s) { return s.slug === 'cart' && this.cart.count === null; }
+  cartSign(n) {
+    const a = $('ms-cart'); a.hidden = n === null; if (n === null) return;
+    a.replaceChildren(ICONS('cart'), n ? el('span', { class: 'ct-badge', 'aria-hidden': 'true' }, n > 99 ? '99+' : String(n)) : '');
+    a.setAttribute('aria-label', n ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart, empty');
+  }
+
   link(slug, label, attrs = {}, area) {
     return el('a', { href: sectionHref(slug, currentReturn()?.href, area), 'data-ms': slug, ...attrs }, ...[].concat(label));
   }
@@ -184,7 +195,7 @@ class App {
     rail.append(el('p', { class: 'ms-rail-title' }, 'My Sercle'));
     for (const g of GROUPS) {
       const ul = el('ul', {});
-      for (const s of SECTIONS.filter((x) => x.group === g.id)) {
+      for (const s of SECTIONS.filter((x) => x.group === g.id && !this.hidden(x))) {
         ul.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', {}, s.title), notYet(s) ? el('span', { class: 'ms-na-dot', title: 'Not available yet' }, el('span', { class: 'visually-hidden' }, ' (not available yet)')) : ''])));
       }
       rail.append(el('p', { class: 'ms-group' }, g.label), ul);
@@ -234,7 +245,7 @@ class App {
       overview: () => this.overview(), 'personal-information': () => this.personal(), security: () => this.security(),
       privacy: () => this.privacy(), help: () => this.help(), preferences: () => this.reserved('preferences'),
       notifications: () => (commerceLive ? this.fulfillment.notifications() : this.reserved('notifications')), membership: () => this.membership(), 'products-access': () => this.access(),
-      'usage-credits': () => this.usage(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
+      'usage-credits': () => this.usage(), cart: () => this.cart.page(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
       seller: () => this.seller(), creator: () => this.creator()
     };
     return R[slug]();
@@ -266,7 +277,7 @@ class App {
       ]),
       this.profile ? '' : el('p', { class: 'acct-actions' }, this.link('personal-information', 'Create your profile', { class: 'btn btn-primary' })));
     const cards = el('ul', { class: 'ms-cards' });
-    for (const s of SECTIONS.filter((x) => x.slug !== 'overview')) {
+    for (const s of SECTIONS.filter((x) => x.slug !== 'overview' && !this.hidden(x))) {
       const na = notYet(s);
       cards.append(el('li', {}, this.link(s.slug, [ICONS(s.icon), el('span', { class: 't' }, el('strong', {}, s.title), el('small', {}, s.summary),
         na ? el('span', { class: 'pill ms-pill-na' }, 'Not available yet') : '')], { class: 'tile ms-card' })));

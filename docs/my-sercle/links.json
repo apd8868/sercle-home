@@ -60,6 +60,13 @@
       "available": false
     },
     {
+      "id": "cart",
+      "title": "Cart",
+      "url": "https://sercle.com/account/cart",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
       "id": "purchases",
       "title": "Purchases",
       "url": "https://sercle.com/account/purchases",
