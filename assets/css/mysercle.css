@@ -41,6 +41,8 @@
 .ms-avatars label.opt:has(input:checked){border-color:var(--text);font-weight:600}
 .ms-links{margin:0;padding-left:18px;line-height:2}
 .ms-block{display:block}
+.ms-plan-actions{margin-top:var(--space-4)}
+.ms-plan .meta{white-space:normal}.ms-plan+.btn{flex:none}
 .ms-meter{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:160px}
 .ms-meter meter{width:160px;height:10px}
 .ms-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-3)}

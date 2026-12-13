@@ -89,7 +89,6 @@ async function start() {
     if (resume.ret) sessionStorage.setItem(RETURN_KEY, resume.ret);
     history.replaceState(null, '', sectionHref(slug, resume.ret));
   }
-  commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null); // when it fails, the commerce areas show "unavailable" as today
   // MY-ACCOUNT-008: professional identities through the separate Account add-on client, only when switched on (off in production).
   const pi = window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
   // MY-ACCOUNT-011: letting a platform read public identities has its own switch; it needs professional identities too.
@@ -113,6 +112,7 @@ function beginSignIn(client, slug, begin) {
 }
 
 function signedOut(client, slug) {
+  commerce.disconnect(); works.disconnect();   // every way of signing out ends the other Sercle services' sign-ins too
   const live = $('acct-live'), placeholder = document.querySelector('.form-wrap');
   $('ms-app').hidden = true; document.querySelector('.auth').hidden = false;
   placeholder.hidden = true; live.hidden = false;
@@ -147,6 +147,7 @@ class App {
 
   async load() {
     this.account = await this.client.getCurrentAccount();
+    commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null, this.account.account_id); // when it fails, the commerce areas show "unavailable" as today
     try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
     if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
@@ -158,7 +159,7 @@ class App {
     menu.setAttribute('signout-label', 'Sign out on this browser'); menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = this.client;
     menu.addEventListener('sercle-signout', async (ev) => {
       ev.preventDefault();
-      try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+      try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
     });
     menu.addEventListener('sercle-signed-out-everywhere', () => { say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); });
     document.addEventListener('click', (ev) => {
@@ -364,12 +365,12 @@ class App {
       facts([['Two-step verification', 'Not available yet']]),
       el('p', { class: 'acct-actions' },
         button('Sign out on this browser', async () => {
-          try { await this.client.signOut(); await commerce.disconnect(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOut(); say('Signed out on this browser.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }),
         button('Sign out of Sercle on all devices', async () => {
           const ok = await confirmDialog({ title: 'Sign out of Sercle on all devices?', body: 'This ends every Sercle session you have, on every platform and device, including this one.', confirm: 'Sign out everywhere' });
           if (!ok) return;
-          try { await this.client.signOutEverywhere(); await commerce.disconnect(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
+          try { await this.client.signOutEverywhere(); say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); } catch (e) { say(message(e.code)); }
         }))], { hint: 'Sessions are managed by Sercle Account.' });
     let del = null;
     try { del = await this.client.getDeletionStatus(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; }
@@ -605,15 +606,24 @@ class App {
   }
 
   // ---------- Creator Center (MY-ACCOUNT-006) ----------
+  /** Another tab may have signed in someone else since this page was built: then the page starts again, for that person. */
+  async samePerson() {
+    if (!works.connected || works.synthetic) return true;
+    if ((await this.client.getCurrentAccount()).account_id === this.account.account_id) return true;
+    location.reload(); return false;
+  }
   async creatorContext() {
-    const [w, sel] = await Promise.all([works.read(), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
+    this.worksSeen = 'no answer';   // until the list is here: a page that shows an error is drawn again at the next look
+    if (!await this.samePerson()) await new Promise(() => {});   // the page is being replaced
+    const [w, sel] = await Promise.all([works.read(this.account.account_id), commerceLive ? commerce.read('seller') : Promise.resolve({ status: 'NOT_AVAILABLE' })]);
     const list = this.identityList();
     this.worksSeen = JSON.stringify(w);
     return { works: w, seller: sel, list, types: new Set(list.map((x) => x.type)), sellerStatus: sel.status === 'OK' ? sel.data.status : null, hasWorks: w.status === 'OK' && w.data.works.length > 0, identityAvailable: this.identity.available };
   }
   async refreshWorks() {
     if (this.slug !== 'creator' || !this.worksSeen) return;
-    const seen = this.worksSeen, now = await works.read();
+    try { if (!await this.samePerson()) return; } catch (e) { if (e.code === 'SESSION_INVALID') signedOut(this.client, 'creator'); else if (this.slug === 'creator') await this.show('creator'); return; }   // no answer: say so, and do not leave an old list standing
+    const seen = this.worksSeen, now = await works.read(this.account.account_id);
     if (this.slug === 'creator' && this.worksSeen === seen && JSON.stringify(now) !== seen) await this.show('creator');
   }
   statePill(state) {
@@ -759,7 +769,41 @@ class App {
   }
 
   async membership() {
-    const r = await this.commerceArea('membership');
+    const [r, p] = await Promise.all([this.commerceArea('membership'), this.commerceArea('plans')]);
+    const out = this.membershipList(r);
+    return r.status === 'OK' && p.status === 'OK' && p.data.current ? [...out, ...this.planPanels(p.data)] : out;
+  }
+  // Every price, date and credit comes from Commerce; the person confirms exactly what is shown, and Commerce refuses anything else.
+  planPanels(d) {
+    const per = (x) => formatMoney(x.price) + (x.interval === 'year' ? ' per year' : ' per month'), term = (x) => x.name + (x.interval === 'year' ? ', yearly' : ', monthly');
+    const ask = async (wanted) => {
+      const r = await commerce.changePlan(wanted);
+      if (r.status !== 'OK') { await this.show('membership'); say(PLAN_MESSAGES[r.code] || 'Your plan was not changed. Please try again later.'); return; }
+      const url = wanted && r.data.open && payPage(r.data.open.payUrl);
+      if (url) { location.assign(url); return; }
+      await this.show('membership'); say(wanted ? 'Your plan change is saved.' : 'The plan change was withdrawn. Your plan stays as it is.');
+    };
+    if (d.open) {
+      const o = d.open, url = payPage(o.payUrl), later = o.status === 'scheduled';
+      return [panel('Plan change', [facts([['New plan', term(o)], ['Price', per(o)], later ? ['Starts', day(o.effectiveAt)] : ['To pay now', formatMoney(o.due)], ['Status', later ? 'Scheduled' : 'Waiting for payment']]),
+        el('p', { class: 'hint' }, later ? 'You keep ' + d.current.name + ' until then.' : 'Your plan changes when the payment is confirmed. If you have just paid, this can take a few minutes. If you do not pay, nothing changes.'),
+        el('p', { class: 'acct-actions ms-plan-actions' }, !later && url ? el('a', { href: url, class: 'btn btn-primary' }, 'Continue to payment') : '', button('Withdraw change', () => ask(null)))], { wide: true })];
+    }
+    if (!d.plans.length) { const why = PLAN_MESSAGES[String(d.reason || '').toUpperCase()]; return why ? [panel('Change plan', [el('p', { class: 'hint' }, why)], { wide: true })] : []; }
+    const rows = d.plans.map((q) => {
+      const choose = button('Choose', async () => {
+        const body = q.effective === 'now'
+          ? 'You pay ' + formatMoney(q.due) + ' now: ' + formatMoney(q.price) + ' less ' + formatMoney(q.credit) + ' for the unused part of your current period. A new period starts when the payment is confirmed, then it is ' + per(q) + '. Your remaining ' + num(q.creditsReplaced) + ' monthly credits are replaced by ' + num(q.monthlyCredits) + '.'
+          : 'You keep ' + d.current.name + ' until ' + day(q.effectiveAt) + '. After that it is ' + term(q) + ', ' + per(q) + '. You pay nothing today, and the current period is not refunded.';
+        if (await confirmDialog({ title: 'Change to ' + term(q) + '?', body, confirm: q.effective === 'now' ? 'Continue to payment' : 'Schedule change' })) await ask(q);
+      });
+      choose.setAttribute('aria-label', 'Choose ' + term(q));
+      return [el('span', { class: 'ms-plan' }, el('strong', {}, term(q)), el('small', { class: 'meta ms-block' }, per(q) + ' · ' + num(q.monthlyCredits) + ' credits each month'),
+        el('small', { class: 'meta ms-block' }, q.effective === 'now' ? 'Starts now · you pay ' + formatMoney(q.due) + ' today' : 'Starts ' + day(q.effectiveAt) + ' · nothing to pay today')), choose];
+    });
+    return [panel('Change plan', [list(rows)], { wide: true, hint: 'Your plan is ' + term(d.current) + ', ' + per(d.current) + '. The current period ends ' + day(d.current.periodEndsAt) + '.' })];
+  }
+  membershipList(r) {
     return this.commerceShell('membership', r, (d) => (d.memberships || []).length ? [panel('Your memberships', [list(d.memberships.map((m) => [
       el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta' }, ' ' + (m.platform || 'All Sercle platforms'))),
       el('span', { class: 'meta' }, statusLabel(m.status) + (m.renewsAt ? ' · renews ' + day(m.renewsAt) : m.endsAt ? ' · ends ' + day(m.endsAt) : ''))]))], { wide: true })] : [], 'You have no memberships.');
@@ -841,6 +885,11 @@ class App {
 function field(id, label, control, help) {
   return el('div', { class: 'field' }, el('label', { for: id }, label), help ? el('span', { class: 'help', id: id + '-h' }, help) : '', control);
 }
+const PLAN_MESSAGES = { QUOTE_CHANGED: 'The price changed while you were looking. Please check the new figures.', CHANGE_ALREADY_OPEN: 'A plan change is already open.', NO_OPEN_CHANGE: 'There is no open plan change.', TOO_MANY_CHANGES: 'You have asked for many plan changes today. Please try again tomorrow. Your plan has not changed.',
+  MEMBERSHIP_IS_ENDING: 'This membership is ending, so its plan cannot be changed.', MEMBERSHIP_NOT_ACTIVE: 'This membership is not active, so its plan cannot be changed.', TRY_AGAIN: 'Your plan has just changed. Please reload the page in a moment to see the other plans.',
+  CHANGES_CLOSED: 'Plan changes are not open right now.', SESSION_INVALID: 'Your session has ended. Please reload the page and sign in again.' };
+// the payment provider's page, as Commerce names it: https only (a local layout check may use its own http page)
+function payPage(v) { try { const u = new URL(v); return u.protocol === 'https:' || (commerce.synthetic && u.origin === location.origin) ? u.href : null; } catch { return null; } }
 function list(rows) { return el('ul', { class: 'list' }, ...rows.map((r) => el('li', {}, ...r))); }
 function table(head, rows) {
   return el('div', { class: 'ms-table-wrap' }, el('table', { class: 'ms-table' }, el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))),
