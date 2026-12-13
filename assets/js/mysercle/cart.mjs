@@ -19,7 +19,7 @@ const pieces = (n) => n + (n === 1 ? ' item' : ' items');
 const range = (a, b) => (!b ? null : a && a.slice(0, 10) !== b.slice(0, 10) ? date(a) + ' – ' + date(b) : 'by ' + date(b));
 const FIELDS = [['name', 'Full name', 'name', 120, true], ['line1', 'Street and number', 'address-line1', 120, true], ['line2', 'Apartment, floor (optional)', 'address-line2', 120], ['city', 'Town or city', 'address-level2', 80, true], ['region', 'State or region', 'address-level1', 60], ['postal', 'Postcode', 'postal-code', 20], ['country', 'Country, two letters (for example US)', 'country', 2, true]];
 
-export function createCart({ commerce, say, payPage }) {
+export function createCart({ commerce, say, payPage, placeName }) {
   let count = null, address = {}, review = null, onCount = () => {}; const keys = { body: null, key: null };
   const seen = (d) => { count = d.count; onCount(count); return d; };
   const sum = (rows) => el('dl', { class: 'ct-sum' }, ...rows.filter(Boolean).flatMap(([k, v, strong]) => [el('dt', strong ? { class: 'ct-strong' } : {}, k), el('dd', strong ? { class: 'ct-strong' } : {}, v)]));
@@ -50,7 +50,7 @@ export function createCart({ commerce, say, payPage }) {
       const less = step(x.quantity - 1, '−', 'One less'), more = step(x.quantity + 1, '+', 'One more'); less.disabled = x.quantity <= 1; more.disabled = x.maxQuantity !== null && x.maxQuantity !== undefined && x.quantity >= x.maxQuantity;
       const when = range(x.deliverFrom, x.deliverBy), small = (t, f) => { const b = button(t, f, false, 'ct-text'); b.setAttribute('aria-label', t + ': ' + x.title); return b; };
       return el('li', { class: 'ct-line' + (x.problem ? ' ct-bad' : ''), 'data-line': x.id },
-        el('div', { class: 'ct-main' }, el('div', { class: 'ct-t' }, el('strong', {}, x.title), meta([x.typeName, 'on ' + x.platformName, saved ? x.seller : null].filter(Boolean).join(' · ')),
+        el('div', { class: 'ct-main' }, el('div', { class: 'ct-t' }, el('strong', {}, x.title), meta([x.typeName, 'on ' + placeName(x.platform), saved ? x.seller : null].filter(Boolean).join(' · ')),
           x.note ? meta('Your wish: “' + x.note + '”') : ''), el('div', { class: 'ct-p' }, el('strong', {}, formatMoney(x.amount)), x.quantity > 1 ? meta(formatMoney(x.unitPrice) + ' each') : '')),
         x.problem ? el('p', { class: 'ff-why ff-nowhy' }, PROBLEM[x.problem] || 'This cannot be bought now.', x.problem === 'not_enough_left' && x.maxQuantity ? ' ' : '', x.problem === 'not_enough_left' && x.maxQuantity ? button('Take ' + x.maxQuantity, () => change(at, { quantity: x.maxQuantity }), false, 'ct-text') : '') : '',
         x.was ? el('p', { class: 'ct-info' }, 'The price has changed: it was ' + formatMoney(x.was) + '.') : '',
@@ -78,7 +78,7 @@ export function createCart({ commerce, say, payPage }) {
         if (keys.body !== same) { keys.body = same; keys.key = 'cart-' + crypto.randomUUID(); }
         const r = await commerce.post('/cart/checkout', { ...body, idempotencyKey: keys.key });
         if (r.status !== 'OK') { say(words(r)); if (r.code !== 'COMMERCE_UNAVAILABLE') { keys.body = null; await reload(); } return; }
-        review = { id: r.data.id, shipTo }; await reload(); if (data.open) { window.scrollTo(0, 0); host.querySelector('h2')?.setAttribute('tabindex', '-1'); host.querySelector('h2')?.focus(); }
+        review = { id: r.data.id, shipTo }; say(''); await reload(); if (data.open) { window.scrollTo(0, 0); host.querySelector('h2')?.setAttribute('tabindex', '-1'); host.querySelector('h2')?.focus(); }
       } finally { busy = false; }
     }
 
