@@ -828,7 +828,8 @@ class App {
 
   async usage() {
     const r = await this.commerceArea('usage');
-    return this.commerceShell('usage-credits', r, (d) => (d.meters || []).length ? [panel('This period', [list(d.meters.map((m) => [
+    const left = (d) => (d.credits && Number.isFinite(d.credits.balance) && (d.credits.balance > 0 || (d.meters || []).length) ? [panel('Your credits', [facts([['Left to use', num(d.credits.balance) + (d.credits.balance === 1 ? ' credit' : ' credits')], d.credits.expiresAt && ['Next ones end', day(d.credits.expiresAt)]])], { wide: true, hint: 'For AI work on every Sercle platform. Credits from your membership and credits you bought are added together.' })] : []);
+    return this.commerceShell('usage-credits', r, (d) => (d.meters || []).length || left(d).length ? [...left(d), !(d.meters || []).length ? panel('This period', [el('p', { class: 'hint' }, 'Nothing used yet.')], { wide: true }) : panel('This period', [list(d.meters.map((m) => [
       el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta ms-block' }, day(m.period && m.period.start) + ' – ' + day(m.period && m.period.end))),
       el('span', { class: 'ms-meter' }, el('meter', { min: '0', max: String(m.included || 1), value: String(Math.min(m.used || 0, m.included || 1)), 'aria-label': m.name }),
         el('span', { class: 'meta' }, num(m.used) + ' / ' + num(m.included) + ' ' + (m.unit || '')))]))], { wide: true })] : [], 'No usage yet.');
