@@ -17,6 +17,7 @@ import { createQuotes } from './quotes.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
+import { createLicences } from './works.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
@@ -148,6 +149,7 @@ function membershipSummary(r) {
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
     this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
+    this.licences = createLicences({ commerce, say, placeName, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } });
     this.quotes = createQuotes({ commerce, say, placeName, tools: this.fulfillment.tools, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } }); }
 
   async load() {
@@ -220,7 +222,7 @@ class App {
     $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
     this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? quoteFromSearch(location.search) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
-    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
+    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : slug === 'library' ? (area === 'browse' ? ['On sale', 'library', null, 'My Library'] : area.startsWith('lst_') ? ['On sale', 'library', 'browse', 'On sale'] : ['Your licence', 'library', null, 'My Library']) : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
     const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
@@ -735,6 +737,7 @@ class App {
         state === 'needs-seller' ? el('p', {}, 'Choosing the Seller identity does not create a seller account. A seller account is opened and approved in Sercle Commerce.') : '',
         el('p', { class: 'acct-actions' }, this.link('seller', 'Open Seller Center', { class: 'btn btn-primary' }))])];
     }
+    if (a.source === 'sales' || a.id === 'consents') return commerceLive ? (a.id === 'consents' ? this.licences.consents() : this.licences.selling()) : [notAvailable(a.title, a.summary, 'Not available yet. This shows your information from Sercle Commerce when it opens.', { wide: true })];
     if (a.source === 'income') {
       if (state === 'not-available') return [notAvailable(a.title, a.summary, 'Not available yet. This shows your information from Sercle Commerce when it opens.', { wide: true })];
       return a.id === 'royalties' ? this.earnings.shared() : a.id === 'payouts' ? this.earnings.earnings() : this.earnings.income();
@@ -751,7 +754,7 @@ class App {
       out.push(panel('Your rights in your works', by.size ? [...by].map(([rel, ws]) => el('div', {}, el('h3', { class: 'ms-h3' }, labelOf(RELATIONSHIPS, rel) + ' — ' + ws.length), this.worksTable(ws)))
         : [el('p', { class: 'empty' }, 'No works reported by connected platforms.')], { wide: true, hint: 'As each platform records it. “Not recorded” means the platform keeps no record of who holds the rights. Your identity never changes a rights relationship.' }));
       if (gaps.length) out.push(panel('Not shown', gaps));
-      out.push(panel('Licences you offer', [this.statePill('not-connected'), el('p', { class: 'hint' }, 'Not connected. Licences are sold through Sercle Commerce listings; My Sercle cannot read your listings yet. Licensing terms and fees are set by Sercle.')]));
+      out.push(panel('Licences you offer', commerceLive ? [el('p', {}, this.link('creator', 'Works on sale', {}, 'licences'), ' has the licence of everything you sell. ', this.link('creator', 'Voice and likeness', {}, 'consents'), ' has the consents.')] : [this.statePill('not-connected'), el('p', { class: 'hint' }, 'Not connected. Licences are sold through Sercle Commerce, which is not open yet.')]));
       out.push(panel('Licences you hold', [el('p', {}, 'Licences you bought are in ', this.link('library', 'My Library'), '.')]));
     } else {
       out.push(panel(a.title, [rows.length ? this.worksTable(rows) : el('p', { class: 'empty' }, 'No works of this kind reported by connected platforms.'), ...gaps],
@@ -862,6 +865,7 @@ class App {
   }
 
   async library() {
+    if (commerceLive) return this.area ? this.licences.page(this.area) : this.licences.library();
     const r = await this.commerceArea('library');
     return this.commerceShell('library', r, (d) => {
       const items = d.items || [];

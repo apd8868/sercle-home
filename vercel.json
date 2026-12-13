@@ -47,6 +47,10 @@
       "destination": "/account"
     },
     {
+      "source": "/account/library/:item",
+      "destination": "/account"
+    },
+    {
       "source": "/account/seller/:item",
       "destination": "/account"
     },

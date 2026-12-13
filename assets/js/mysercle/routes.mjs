@@ -15,11 +15,13 @@ export const RETURN_ORIGINS = Object.freeze({
   'https://lens.sercle.com': 'Lens',
   'https://render.sercle.com': 'Render',
   'https://stage.sercle.com': 'Stage',
-  'https://cinema.sercle.com': 'Cinema'
+  'https://cinema.sercle.com': 'Cinema',
+  'https://books.sercle.com': 'Books'
 });
 
 // What may follow a section: an area of Creator Center (MY-ACCOUNT-006), one purchase, the Fulfillment Studio or one of its orders (FULFILLMENT-001).
-const SUB = { creator: /^[a-z-]{2,40}$/, purchases: /^job_[\w-]{10,20}$/, seller: /^(fulfillment|earnings|fees|job_[\w-]{10,20})$/ };
+const SUB = { creator: /^[a-z-]{2,40}$/, purchases: /^job_[\w-]{10,20}$/, seller: /^(fulfillment|earnings|fees|job_[\w-]{10,20})$/,
+  library: /^(browse|lib_[\w-]{10,36}|lst_[\w-]{10,20})$/ };   // what is on sale, one bought licence, one work (DIGITAL-LICENSING-001)
 const subOk = (slug, sub) => Object.hasOwn(SUB, slug) && SUB[slug].test(sub);
 /** The part after the section ("job_…", "fulfillment", a Creator Center area), or null. */
 export function subFromPath(pathname) {

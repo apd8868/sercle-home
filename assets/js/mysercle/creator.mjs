@@ -28,13 +28,13 @@ export const WORK_STATUS = Object.freeze({ draft: 'Draft', 'in-production': 'In 
 // Platform ids = Commerce PLATFORM_IDS (Sercle Commerce identity.mjs). `studio` and `reading` are added when each platform exists (D9).
 export const PLATFORMS = Object.freeze({
   narrative: 'Narrative (Story)', stage: 'Stage (Studio)', cinema: 'Cinema (Studio · Flow)', loop: 'Loop', audio: 'Audio', cast: 'Cast',
-  lens: 'Lens', render: 'Render', forge: 'Forge', aeon: 'Aeon', atmos: 'Atmos', studio: 'Studio', reading: 'Reading'
+  lens: 'Lens', render: 'Render', forge: 'Forge', aeon: 'Aeon', atmos: 'Atmos', books: 'Books', studio: 'Studio', reading: 'Reading'
 });
 /** The label for a value that came from a platform. Own entries only: "constructor" and the like are not labels. */
 export const labelOf = (labels, key, fallback = null) => (typeof key === 'string' && Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : fallback);
 // Each platform's own address. A work may link only there, so a wrong or hostile answer can never send a person anywhere else.
 // The same addresses as RETURN_ORIGINS in routes.mjs (checked). A platform without an address here gets no link.
-export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', 'stage', 'cinema', 'loop', 'audio', 'cast', 'lens', 'render', 'forge', 'aeon', 'atmos'].map((id) => [id, 'https://' + id + '.sercle.com'])));
+export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', 'stage', 'cinema', 'loop', 'audio', 'cast', 'lens', 'render', 'forge', 'aeon', 'atmos', 'books'].map((id) => [id, 'https://' + id + '.sercle.com'])));
 export function ownLink(value, platformId, origins = PLATFORM_ORIGINS) {
   if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(value)) return null;
   let u; try { u = new URL(value); } catch { return null; }
@@ -68,6 +68,8 @@ export const CREATOR_AREAS = Object.freeze([
   { id: 'productions', title: 'Productions', source: 'works', for: ['director', 'producer', 'screenwriter'], filter: (w) => PRODUCED.includes(w.workType), summary: 'Films, episodes and short films.' },
   { id: 'content', title: 'Content', source: 'works', for: ['content-creator', 'musician', 'artist'], filter: (w) => CONTENT.includes(w.workType), summary: 'Videos, music and other published content.' },
   { id: 'rights', title: 'Copyright & Licensing', source: 'works', for: '*', summary: 'Your rights relationship to each work. Licence sales go through Sercle Commerce.' },
+  { id: 'licences', title: 'Works on sale', source: 'sales', for: ['seller', 'author', 'publisher', 'musician', 'artist', 'designer', 'developer'], sellerShows: true, summary: 'Price, licence and files of the digital works you sell.' },
+  { id: 'consents', title: 'Voice and likeness', source: 'income', for: '*', sellerShows: true, summary: 'Who may use your voice or your picture, and what you have asked others for.' },
   { id: 'collaborations', title: 'Collaborations', source: 'works', for: '*', filter: (w) => (w.contributors || []).filter((c) => !c.self).length > 0 || w.relationship === 'co-owner', summary: 'Works you made with other people.' },
   { id: 'audience', title: 'Audience', source: 'none', for: '*', summary: 'Followers, readers and viewers across Sercle.' },
   { id: 'performance', title: 'Performance', source: 'none', for: '*', summary: 'Views, reads and plays of your works.' },
@@ -103,7 +105,7 @@ export function areaState(area, { identityAvailable, works, seller }) {
     return states.includes('connected') ? 'connected' : states.includes('unavailable') ? 'unavailable' : 'not-connected';
   }
   if (area.source === 'income') return seller && seller.status === 'OK' ? 'connected' : 'not-available';   // a partner with a share needs no seller account
-  if (area.source === 'link') {
+  if (area.source === 'sales' || area.source === 'link') {
     if (!seller || seller.status !== 'OK') return 'not-available';
     return seller.data.status === 'active' ? 'connected' : 'needs-seller';
   }

@@ -17,6 +17,7 @@ export const ITEM_KINDS = Object.freeze({
   ebook: 'E-book', audiobook: 'Audiobook', 'reading-membership': 'Reading membership', 'author-work': 'Author work',
   'publishing-license': 'Publishing licence', membership: 'Membership', credits: 'Credits', 'digital-asset': 'Digital asset',
   model: 'Model', video: 'Video', music: 'Music', 'world-access': 'World access', other: 'Item',
+  'voice-license': 'Voice licence', 'digital-person': 'Digital person', material: 'Creative material', 'software-template': 'Software template',
   'physical-good': 'Goods', handmade: 'Handmade', 'custom-made': 'Made for you', 'creative-service': 'Creative service'
 });
 // Where a right comes from, and what it allows (SERCLE-MY-ACCOUNT-001 §6).
@@ -73,6 +74,28 @@ export function createCommerce(cfg) {
     async get(path) { return call('GET', path); },
     async post(path, body) { return call('POST', path, JSON.stringify(body || {}), 'application/json'); },
     async upload(file, name) { return call('POST', '/fulfillment/media?name=' + encodeURIComponent(String(name || 'file').slice(0, 80)), file, 'application/octet-stream'); },
+    // DIGITAL-LICENSING-001: a file or cover of a work, what is on sale (no sign-in needed), and a bought file.
+    async put(path, file, name) { return call('POST', path + '?name=' + encodeURIComponent(String(name || 'file').slice(0, 100)), file, 'application/octet-stream'); },
+    async pub(path) {
+      if (!root) return NOT_AVAILABLE;
+      try { const r = await fetch(new URL('/v1' + path, root), { credentials: 'omit', redirect: 'error', headers: { accept: 'application/json' } }), j = await r.json(); return j && j.status ? j : { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+    },
+    async cover(id) { if (!root || !/^lst_[\w-]{10,20}$/.test(id)) return null; try { const r = await fetch(new URL('/v1/works/' + id + '/cover', root), { credentials: 'omit', redirect: 'error' }); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; } },
+    // The pass goes in a header, never in an address. A connection that breaks goes on where it stopped, as often as Commerce allows.
+    async download(id, pass, tries, progress) {
+      if (!root || !/^dwn_[\w-]{10,24}$/.test(id)) return NOT_AVAILABLE; const parts = []; let have = 0, all = null;
+      for (let n = 0; n < tries; n++) {
+        if (n) await new Promise((ok) => setTimeout(ok, 800 * n));
+        try {
+          const r = await fetch(new URL('/v1/me/downloads/' + id, root), { credentials: 'include', redirect: 'error', cache: 'no-store', headers: { 'x-sercle-pass': pass, ...(person ? { 'x-sercle-person': person } : {}), ...(have ? { range: 'bytes=' + have + '-' } : {}) } });
+          if (r.status >= 400 && r.status < 500) return { status: 'ERROR', code: (await r.json().catch(() => null))?.code || 'COMMERCE_UNAVAILABLE' };
+          if (!r.ok) continue; if (have && r.status !== 206) { parts.length = 0; have = 0; } all ??= Number(r.headers.get('content-length')) || null;
+          for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); have += value.length; progress?.(have); }
+          if (all === null || have >= all) return { status: 'OK', bytes: await new Blob(parts).arrayBuffer() };
+        } catch { /* broken off: once more */ }
+      }
+      return { status: 'ERROR', code: 'DOWNLOAD_BROKEN' };
+    },
     // FULFILLMENT-002: a label or packing slip. It holds an address: read with the person's session, kept in memory, never a public link.
     async file(path, body) {
       if (!root) return NOT_AVAILABLE;

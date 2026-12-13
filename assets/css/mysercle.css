@@ -345,3 +345,39 @@ section.ff-ask{border:2px solid var(--text)}
 select[id^=ea-]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:var(--bg-raised);color:var(--text);font:inherit}
 @media(max-width:560px){.ea-fees .qt-grid{grid-template-columns:1fr}}
 .ea-code{letter-spacing:.06em;user-select:all}
+/* SERCLE-COMMERCE-DIGITAL-LICENSING-001: library, licences, works on sale, consents */
+.lw-list,.lw-files,.lw-cards{list-style:none;margin:0;padding:0}
+.lw-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);width:100%;min-height:var(--target-min);padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.lw-list>li:first-child>.lw-row{border-top:0}
+.lw-row:hover strong,.lw-card:hover strong{text-decoration:underline;text-underline-offset:3px}
+.lw-row .ff-chip,.lw-head .ff-chip{flex:none}
+.lw-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.lw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-4);margin-top:var(--space-4)}
+.lw-card{display:flex;gap:var(--space-3);height:100%;padding:12px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--bg-raised);color:var(--text);text-decoration:none}
+.lw-cover{flex:none;width:72px;height:72px;border-radius:var(--radius-m);background:var(--bg-band);overflow:hidden}
+.lw-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lw-big{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:1;margin-bottom:var(--space-3)}
+.lw-price{font-weight:700;font-variant-numeric:tabular-nums}
+.lw-card .lw-price{display:block;margin-top:6px}
+.lw-buy{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-4);margin:var(--space-4) 0}
+.lw-buy .lw-price{font-size:24px}
+.lw-find input{width:100%}
+.lw-version+.lw-version{margin-top:var(--space-4)}
+.lw-file{display:flex;align-items:center;gap:var(--space-3);padding:10px 0;border-top:1px solid var(--line)}
+.lw-file progress{display:block;width:100%;height:6px;margin-top:8px;accent-color:var(--text)}
+.lw-file progress[hidden]{display:none}
+.lw-get{flex:none}
+.lw-log{display:flex;justify-content:space-between;gap:var(--space-4);padding:8px 0}
+.lw-log small{flex:none}
+.lw-sha{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.lw-terms{max-height:260px;overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--bg-band);font-size:15px}
+.lw-consent{padding:var(--space-4) 0;border-top:1px solid var(--line)}
+.lw-consent:first-child{border-top:0;padding-top:0}
+.lw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4)}
+.lw-check{display:flex;align-items:center;gap:10px;min-height:var(--target-min);cursor:pointer}
+.lw-check input{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--text)}
+.qt-form input.lw-none,.qt-form .lw-check input{width:20px}
+.lw-inline{border-top:0;margin-top:4px;font-size:15px}
+.ms-dialog .ms-facts{margin:0 0 var(--space-3)}
+.qt-form .field[hidden]{display:none}
+@media(max-width:480px){.lw-file{flex-wrap:wrap}.lw-file .lw-get{width:100%}}
