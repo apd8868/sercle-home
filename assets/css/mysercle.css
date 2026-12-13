@@ -382,3 +382,13 @@ select[id^=ea-]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(-
 .qt-form .field[hidden]{display:none}
 .lw-inline>summary{flex-wrap:nowrap}
 @media(max-width:480px){.lw-facts{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.lw-file{flex-wrap:wrap}.lw-file .lw-get{width:100%}}
+.ff-sound{display:grid;gap:6px;width:100%;max-width:420px;min-width:0;padding:12px;border:1px solid var(--line-strong);border-radius:var(--radius-m);overflow-wrap:anywhere}
+.ff-sound audio{width:100%;min-width:0}
+.ff-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.ff-version{min-width:0;padding:var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-m)}
+.ff-version h3{margin:0}
+.ff-legend{margin:0 0 4px;font-weight:600}
+.ff-whose{display:grid;gap:4px}
+.ff-whose .ff-check{display:flex;align-items:flex-start;gap:10px;min-height:var(--target-min);padding:8px 0;cursor:pointer}
+.ff-whose .ff-sub{margin-left:30px}
+.ms-dialog .ff-whose input{flex:none;width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--text)}

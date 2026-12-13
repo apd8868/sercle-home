@@ -106,9 +106,12 @@ export function createCommerce(cfg) {
         return { status: 'OK', url: URL.createObjectURL(await r.blob()), name: (body && body.paper === 'slips' ? 'packing-slips.' : 'labels.') + end };
       } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
     },
-    async media(id) { // a private picture: read with the person's session and shown from memory, never by a public link
+    // A private picture or sound: read with the person's session and shown from memory, never by a public link. With its SHA-256 it is compared first.
+    async media(id, sha256) {
       if (!root || !/^med_[\w-]{10,20}$/.test(id)) return null;
-      try { const r = await send('GET', new URL('/v1/me/fulfillment/media/' + id, root), undefined, undefined, null); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; }
+      try { const r = await send('GET', new URL('/v1/me/fulfillment/media/' + id, root), undefined, undefined, null); if (!r.ok) return null; const b = await r.blob();
+        if (sha256) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); if ([...h].map((x) => x.toString(16).padStart(2, '0')).join('') !== sha256) return null; }
+        return URL.createObjectURL(b); } catch { return null; }
     },
     // Asks Commerce to change the plan (exactly the figures the person confirmed), or to withdraw the open change (no argument).
     async changePlan(wanted) {
