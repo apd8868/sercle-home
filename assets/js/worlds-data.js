@@ -5,7 +5,7 @@ window.SERCLE_WORLDS = [
   { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'dev' },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'dev' },
   { id:'forge',     name:'Forge',     copy:'Build the assets and structures of worlds.',         status:'dev' },
-  { id:'lens',      name:'Lens',      copy:'Camera, optics, attention, and visual language.',    status:'dev' },
+  { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'dev' },
   { id:'render',    name:'Render',    copy:'Turn worlds into rendered reality.',                 status:'dev' },
   { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
@@ -19,7 +19,7 @@ window.SERCLE_STATUS = {
   future: { label:'Future',         cls:'s-future', help:'Planned for later.' }
 };
 window.worldImage = function (id) { return 'assets/img/worlds-hd/world-' + id + '-portrait-720.jpg'; };
-window.WORLD_FOCUS = { aeon: '50% 30%', atmos: '50% 25%', narrative: '50% 45%', cast: '62% 32%', audio: '70% 40%', forge: '50% 50%', lens: '42% 50%', render: '40% 40%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
+window.WORLD_FOCUS = { aeon: '50% 30%', atmos: '50% 25%', narrative: '50% 45%', cast: '62% 32%', audio: '70% 40%', forge: '50% 50%', books: '50% 50%', render: '40% 40%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
 window.WORLD_D2 = ['atmos', 'cast', 'loop', 'forge', 'stage', 'cinema'];
 window.worldDisclosure = function (id) { return window.WORLD_D2.indexOf(id) < 0 ? '' : '<figcaption class="ai-note">AI-generated illustration. The people shown are not intended to depict real persons.</figcaption>'; };
 window.worldPicture = function (id, sizes, kind, eager) {

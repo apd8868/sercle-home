@@ -83,7 +83,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .world-bg-cast{background-color:var(--world-cast)}.media img.fp-cast{object-position:62% 32%}
 .world-bg-audio{background-color:var(--world-audio)}.media img.fp-audio{object-position:70% 40%}
 .world-bg-forge{background-color:var(--world-forge)}.media img.fp-forge{object-position:50% 50%}
-.world-bg-lens{background-color:var(--world-lens)}.media img.fp-lens{object-position:42% 50%}
+.world-bg-books{background-color:var(--world-books)}.media img.fp-books{object-position:50% 50%}
 .world-bg-render{background-color:var(--world-render)}.media img.fp-render{object-position:40% 40%}
 .world-bg-stage{background-color:var(--world-stage)}.media img.fp-stage{object-position:50% 50%}
 .world-bg-cinema{background-color:var(--world-cinema)}.media img.fp-cinema{object-position:50% 40%}
