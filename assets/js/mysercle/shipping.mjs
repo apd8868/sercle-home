@@ -222,7 +222,8 @@ export function createShipping({ commerce, say, link, tools }) {
   function live(host, reload) {
     let version = null, at = null, busy = false; const word = el('span', { role: 'status' }, 'Updates by itself'), clock = el('span', { 'aria-hidden': 'true' }), line = el('p', { class: 'ff-live' }, el('i', { 'aria-hidden': 'true' }), word, clock); // only a change of the connection is read aloud, not every check
     const tell = (ok) => { const t = ok ? 'Updates by itself' : 'No connection. Trying again…'; line.classList.toggle('ff-lost', !ok); if (word.textContent !== t) word.textContent = t; clock.textContent = ok ? '· checked ' + new Date().toLocaleTimeString('en-GB') : ''; };
-    const free = () => !document.querySelector('dialog[open]') && !(host.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox' && document.activeElement.type !== 'radio');
+    const free = () => !document.querySelector('dialog[open]') && !host.querySelector(':active') && // never redrawn under a finger or an open window
+      !(host.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox' && document.activeElement.type !== 'radio');
     const tick = async () => {
       if (!host.isConnected) { if (at) clearInterval(timer); return; } at = true; if (document.hidden || busy) return; busy = true;
       try { const r = await commerce.get('/fulfillment/pulse'); tell(r.status === 'OK'); if (r.status === 'OK') { if (version === null) version = r.data.version; else if (version !== r.data.version && free()) { if (await reload()) version = r.data.version; } } } finally { busy = false; }
