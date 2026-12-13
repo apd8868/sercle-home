@@ -1,4 +1,6 @@
 window.SERCLE_WORLDS = [
+  { id:'loop',      name:'Loop',      copy:'A social world for discovering and sharing video.',  status:'live',   publicUrl:'https://loop.sercle.com',
+    notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' },
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
   { id:'atmos',     name:'Atmos',     copy:'A digital home for presence and ambience.',          status:'live',   publicUrl:'https://atmos.sercle.com' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
@@ -8,9 +10,7 @@ window.SERCLE_WORLDS = [
   { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'dev' },
   { id:'render',    name:'Render',    copy:'Turn worlds into rendered reality.',                 status:'dev' },
   { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
-  { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
-  { id:'loop',      name:'Loop',      copy:'A social world for discovering and sharing video.',  status:'live',   publicUrl:'https://loop.sercle.com',
-    notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' }
+  { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' }
 ];
 window.SERCLE_STATUS = {
   live:   { label:'Live',           cls:'s-live',   help:'Open to the public today.' },
