@@ -1,7 +1,7 @@
 window.SERCLE_WORLDS = [
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
   { id:'atmos',     name:'Atmos',     copy:'A digital home for presence and ambience.',          status:'live',   publicUrl:'https://atmos.sercle.com' },
-  { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'soon' },
+  { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
   { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'dev' },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'dev' },
   { id:'forge',     name:'Forge',     copy:'Build the assets and structures of worlds.',         status:'dev' },

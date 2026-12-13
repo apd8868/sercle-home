@@ -19,9 +19,7 @@ if (!(home + site).includes('https://atmos.sercle.com') || !platforms.includes('
 for (const stale of ['myuvo.sercle.com', 'story.sercle.com', 'iaudio.sercle.com']) {
   if ((home + site).includes(stale) || platforms.includes(stale)) throw new Error(`Stale public host: ${stale}`);
 }
-for (const unresolved of ['narrative.sercle.com']) {
-  if ((home + site).includes(unresolved) || platforms.includes(unresolved)) throw new Error(`Unresolved public host: ${unresolved}`);
-}
+if (!(home + site).includes('https://narrative.sercle.com') || !platforms.includes('https://narrative.sercle.com')) throw new Error('Missing Narrative public URL');
 
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
 if (!Array.isArray(config.headers) || !Array.isArray(config.rewrites)) throw new Error('Invalid Vercel configuration');
