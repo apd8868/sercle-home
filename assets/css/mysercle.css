@@ -342,4 +342,6 @@ section.ff-ask{border:2px solid var(--text)}
 .ea-out .ct-sum{margin-top:var(--space-3)}
 .ff-rows .ea-rate{flex-direction:row;align-items:center}
 .ea-pct{font-size:18px;font-variant-numeric:tabular-nums}
+select[id^=ea-]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:var(--bg-raised);color:var(--text);font:inherit}
+@media(max-width:560px){.ea-fees .qt-grid{grid-template-columns:1fr}}
 .ea-code{letter-spacing:.06em;user-select:all}
