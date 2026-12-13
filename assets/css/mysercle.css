@@ -301,4 +301,4 @@ section.ff-ask{border:2px solid var(--text)}
 .ct-address .ct-f-postal,.ct-address .ct-f-country{grid-column:span 3}
 .ct-page[aria-busy=true] .ct-lines{opacity:.6}
 .ct-order{margin:var(--space-4) 0 0;font-size:15px}
-@media (max-width:599px){.ct-address .ct-f-city,.ct-address .ct-f-region,.ct-address .ct-f-country{grid-column:span 6}}
+@media (max-width:599px){.ct-sign.ct-quiet:not([hidden]){display:none}.ct-address .ct-f-city,.ct-address .ct-f-region,.ct-address .ct-f-country{grid-column:span 6}}

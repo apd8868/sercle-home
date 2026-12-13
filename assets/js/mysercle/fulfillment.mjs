@@ -201,13 +201,14 @@ export function createFulfillment({ commerce, say, link, section }) {
   // orders that were paid together in one cart stand together; each stays an order of its own, with its own delivery and help
   const together = (orders) => { const out = []; for (const o of orders) { const l = o.purchaseId && out.find((x) => x[0].purchaseId === o.purchaseId); if (l) l.push(o); else out.push([o]); } return out; };
   const rows = (o) => el('ul', { class: 'ff-rows' }, ...o.items.map((i) => row(i, 'purchases')));
-  const about = (o) => ['Total ' + formatMoney(o.total), o.refunded ? 'refunded ' + formatMoney(o.refunded) : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ');
+  const paid = (o) => ({ ...o.total, amountMinor: o.total.amountMinor + (o.tax ? o.tax.amountMinor : 0) });   // what left the buyer's card for this order
+  const about = (o) => ['Total ' + formatMoney(paid(o)) + (o.tax && o.tax.amountMinor ? ' with ' + formatMoney(o.tax) + ' tax' : ''), o.refunded ? 'refunded ' + formatMoney(o.refunded) : null, o.items.length > 1 ? o.items.length + ' items' : null, o.parcels > 1 ? o.parcels + ' parcels' : null].filter(Boolean).join(' · ');
   async function purchases(history) {
     const r = await commerce.get('/fulfillment/orders'); if (r.status !== 'OK') return history;
     const ask1 = r.data.orders.flatMap((o) => o.items).filter((i) => i.waitingFor === 'buyer');
     return [...banner(),
       ask1.length ? el('section', { class: 'panel wide ff-ask' }, el('h2', {}, ask1.length === 1 ? 'One thing needs you' : ask1.length + ' things need you'), el('ul', { class: 'list' }, ...ask1.map((i) => el('li', {}, link('purchases', i.title, {}, i.id), el('span', {}, i.status === 'confirm_receipt' ? 'Did it arrive?' : 'Please check and decide'))))) : '',
-      ...together(r.data.orders).map((l) => (l.length === 1 ? panel('Order of ' + date(l[0].orderedAt, true), [rows(l[0])], { wide: true, hint: about(l[0]) }) : panel('Purchase of ' + date(l[0].orderedAt, true), l.map((o) => el('div', { class: 'ct-group' }, el('p', { class: 'ct-order' }, el('strong', {}, o.items[0].seller), ' · ' + about(o)), rows(o))), { wide: true, hint: 'Paid once: ' + formatMoney({ ...l[0].total, amountMinor: l.reduce((n, o) => n + o.total.amountMinor, 0) }) + ' · ' + l.length + ' sellers, each sends separately' }))),
+      ...together(r.data.orders).map((l) => (l.length === 1 ? panel('Order of ' + date(l[0].orderedAt, true), [rows(l[0])], { wide: true, hint: about(l[0]) }) : panel('Purchase of ' + date(l[0].orderedAt, true), l.map((o) => el('div', { class: 'ct-group' }, el('p', { class: 'ct-order' }, el('strong', {}, o.items[0].seller), ' · ' + about(o)), rows(o))), { wide: true, hint: 'Paid once: ' + formatMoney({ ...l[0].total, amountMinor: l.reduce((n, o) => n + paid(o).amountMinor, 0) }) + ' · ' + l.length + ' sellers, each sends separately' }))),
       ...history].filter(Boolean);
   }
   function decision(j, go) {

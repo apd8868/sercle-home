@@ -213,6 +213,7 @@ class App {
     for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
+    $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
     this.area = slugFromPath(location.pathname) === slug ? subFromPath(location.pathname) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
     const up = !area || slug === 'creator' ? null : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
