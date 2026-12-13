@@ -6,7 +6,7 @@ import { ask, chip, meta, date, days, input, words as deliveryWords } from './fu
 
 const PROBLEM = {
   unavailable: 'No longer on sale.', sold_out: 'Sold out.', not_enough_left: 'Fewer pieces are left than you want.', seller_full: 'The maker is full and takes no new orders now.', seller_paused: 'The seller takes no new orders now.',
-  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.'
+  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.'
 };
 const WORDS = {
   CART_CHANGED: 'Something in your cart has changed: a price, a date or what is left. Please look again, then continue.', PURCHASE_OPEN: 'A payment is still open. Finish it, or change the cart.', CART_EMPTY: 'Your cart is empty.', CART_FULL: 'Your cart is full. Please buy or remove something first.',
