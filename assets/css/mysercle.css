@@ -248,6 +248,8 @@ section.ff-ask{border:2px solid var(--text)}
 .ff-label .ff-row-t{flex:1;min-width:0;overflow-wrap:anywhere}
 .ff-label details{margin-top:6px;font-size:14px}
 .ff-label .ms-btn-s{margin-top:6px}
+.ff-paper .acct-actions{margin-top:var(--space-3)}
+.ff-why+.facts,.ff-why+dl{margin-top:var(--space-3)}
 .ff-paper img{width:min(100%,360px);height:auto;border:1px solid var(--line-strong);background:#fff}
 .ff-state{margin:0 0 var(--space-3)}
 .ff-eta{margin:var(--space-3) 0;padding:12px 14px;border:1px solid var(--text);border-radius:var(--radius-m)}
