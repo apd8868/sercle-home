@@ -330,3 +330,16 @@ section.ff-ask{border:2px solid var(--text)}
 .ff-crafts{margin:var(--space-3) 0;padding:0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 var(--space-4)}
 .ff-crafts legend{font:600 14px/1.3 var(--font-body);margin-bottom:6px;padding:0}
 .ff-crafts .ff-check{min-height:var(--target-min);display:flex;align-items:center;gap:8px}
+/* SERCLE-COMMERCE-PROFITABILITY-001: earnings, fees and shared income */
+.ea-tiles{list-style:none;margin:0 0 var(--space-4);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-3)}
+.ea-tile{padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--bg-band);min-width:0}
+.ea-tile strong{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}
+.ea-sum{margin-top:var(--space-3)}
+.ea-sum dd{font-variant-numeric:tabular-nums}
+.ea-sale>summary{flex-wrap:nowrap;padding:10px 0}
+.ea-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ea-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;max-width:46%}
+.ea-out .ct-sum{margin-top:var(--space-3)}
+.ff-rows .ea-rate{flex-direction:row;align-items:center}
+.ea-pct{font-size:18px;font-variant-numeric:tabular-nums}
+.ea-code{letter-spacing:.06em;user-select:all}

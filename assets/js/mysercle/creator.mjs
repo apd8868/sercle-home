@@ -71,10 +71,10 @@ export const CREATOR_AREAS = Object.freeze([
   { id: 'collaborations', title: 'Collaborations', source: 'works', for: '*', filter: (w) => (w.contributors || []).filter((c) => !c.self).length > 0 || w.relationship === 'co-owner', summary: 'Works you made with other people.' },
   { id: 'audience', title: 'Audience', source: 'none', for: '*', summary: 'Followers, readers and viewers across Sercle.' },
   { id: 'performance', title: 'Performance', source: 'none', for: '*', summary: 'Views, reads and plays of your works.' },
-  { id: 'earnings', title: 'Earnings', source: 'seller', for: ['seller', 'author', 'publisher', 'musician', 'artist', 'designer', 'developer'], sellerShows: true, summary: 'What you earned from sales on Sercle, from Sercle Commerce.' },
-  { id: 'royalties', title: 'Royalties', source: 'none', for: ['author', 'screenwriter', 'publisher', 'musician', 'producer'], summary: 'Royalties and revenue shares on works you hold rights to.' },
+  { id: 'earnings', title: 'Earnings', source: 'income', for: ['seller', 'author', 'publisher', 'musician', 'artist', 'designer', 'developer'], sellerShows: true, summary: 'What you earned from sales on Sercle, from Sercle Commerce.' },
+  { id: 'royalties', title: 'Shared income', source: 'income', for: '*', sellerShows: true, summary: 'Income that you divide with the people you made a work with.' },
   { id: 'seller', title: 'Seller Center', source: 'link', link: 'seller', for: ['seller'], sellerShows: true, summary: 'Your seller account in Sercle Commerce.' },
-  { id: 'payouts', title: 'Payouts', source: 'seller', for: ['seller'], sellerShows: true, summary: 'Money paid out to you, from Sercle Commerce.' }
+  { id: 'payouts', title: 'Payouts', source: 'income', for: ['seller'], sellerShows: true, summary: 'Money paid out to you, from Sercle Commerce.' }
 ]);
 const AREA = new Map(CREATOR_AREAS.map((a) => [a.id, a]));
 export const creatorArea = (id) => AREA.get(id) || null;
@@ -102,7 +102,8 @@ export function areaState(area, { identityAvailable, works, seller }) {
     const states = works && works.status === 'OK' ? (works.data.platforms || []).map((p) => p.state) : [];
     return states.includes('connected') ? 'connected' : states.includes('unavailable') ? 'unavailable' : 'not-connected';
   }
-  if (area.source === 'seller' || area.source === 'link') {
+  if (area.source === 'income') return seller && seller.status === 'OK' ? 'connected' : 'not-available';   // a partner with a share needs no seller account
+  if (area.source === 'link') {
     if (!seller || seller.status !== 'OK') return 'not-available';
     return seller.data.status === 'active' ? 'connected' : 'needs-seller';
   }

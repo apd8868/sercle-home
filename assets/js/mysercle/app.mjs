@@ -16,6 +16,7 @@ import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
+import { createEarnings } from './earnings.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
 
@@ -146,6 +147,7 @@ function membershipSummary(r) {
 
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
+    this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.quotes = createQuotes({ commerce, say, placeName, tools: this.fulfillment.tools, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } }); }
 
   async load() {
@@ -218,7 +220,7 @@ class App {
     $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
     this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? quoteFromSearch(location.search) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
-    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
+    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
     const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
@@ -726,25 +728,16 @@ class App {
     }
     if (a.source === 'none') {
       return [panel(a.title, [el('div', { class: 'empty ms-na' }, this.statePill('not-connected'), el('p', {}, a.summary),
-        el('p', { class: 'hint' }, a.id === 'royalties'
-          ? 'Not connected. Royalties and revenue shares will be calculated and paid only by Sercle Commerce, under terms Sercle sets. Nothing is estimated here.'
-          : 'Not connected. No Sercle platform reports this yet, so nothing is shown. Sercle never estimates followers, readers, views or plays.'))], { wide: true })];
+        el('p', { class: 'hint' }, 'Not connected. No Sercle platform reports this yet, so nothing is shown. Sercle never estimates followers, readers, views or plays.'))], { wide: true })];
     }
     if (a.source === 'link') {
       return [head([facts([['Seller account (Sercle Commerce)', sellerLabel(ctx.sellerStatus)]]),
         state === 'needs-seller' ? el('p', {}, 'Choosing the Seller identity does not create a seller account. A seller account is opened and approved in Sercle Commerce.') : '',
         el('p', { class: 'acct-actions' }, this.link('seller', 'Open Seller Center', { class: 'btn btn-primary' }))])];
     }
-    if (a.source === 'seller') {
+    if (a.source === 'income') {
       if (state === 'not-available') return [notAvailable(a.title, a.summary, 'Not available yet. This shows your information from Sercle Commerce when it opens.', { wide: true })];
-      const d = ctx.seller.data;
-      if (state === 'needs-seller') return [head([facts([['Seller account (Sercle Commerce)', sellerLabel(d.status)]]),
-        el('p', {}, 'Sercle Commerce has no active seller account for you, so there is nothing to show. Earnings appear only from real sales through Sercle Commerce; a professional identity never creates earnings or a seller account.'),
-        el('p', { class: 'acct-actions' }, this.link('seller', 'Open Seller Center', { class: 'btn btn-ghost' }))])];
-      if (a.id === 'earnings') return [head([facts([['Pending (in hold period)', formatMoney(d.balances && d.balances.pending)], ['Available', formatMoney(d.balances && d.balances.available)], ['Active listings', num(d.listings)]]),
-        el('p', { class: 'hint' }, 'From Sercle Commerce (authoritative). Per-sale statements: not connected yet. Fees and revenue splits are set by Sercle.')])];
-      return [head([facts([['Payouts', d.payoutsEnabled ? 'Enabled' : 'Not available']]), el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
-        el('p', { class: 'hint' }, 'Payouts are not available yet. Payout policy, timing and fees are decided by Sercle and handled only by Sercle Commerce.')])];
+      return a.id === 'royalties' ? this.earnings.shared() : a.id === 'payouts' ? this.earnings.earnings() : this.earnings.income();
     }
     // works-backed areas
     const w = ctx.works;
@@ -887,11 +880,11 @@ class App {
   }
 
   async seller() {
-    if (commerceLive && this.area) return this.area === 'fulfillment' ? this.fulfillment.studio() : this.fulfillment.studioJob(this.area);
+    if (commerceLive && this.area) return this.area === 'fulfillment' ? this.fulfillment.studio() : this.area === 'earnings' ? this.earnings.earnings() : this.area === 'fees' ? this.earnings.fees() : this.fulfillment.studioJob(this.area);
     const r = await this.commerceArea('seller');
     return this.commerceShell('seller', r, (d) => d.status ? [d.status === 'active' ? panel('Fulfillment Studio', [el('p', {}, 'Orders to make, pack and send: queue, schedule, materials, parcels and capacity.'), el('p', { class: 'acct-actions' }, this.link('seller', 'Open Fulfillment Studio', { class: 'btn btn-primary' }, 'fulfillment'))], { wide: true }) : '', this.quotes.count === null ? '' : panel('Requests and quotes', [el('p', {}, 'Buyers ask for something of their own; you answer with a quote.'), el('p', { class: 'acct-actions' }, this.link('quotes', 'Open requests', { class: 'btn btn-ghost' }))], { wide: true }), panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
       ['Pending earnings', formatMoney(d.balances && d.balances.pending)], ['Available earnings', formatMoney(d.balances && d.balances.available)]]),
-    el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
+    el('p', { class: 'acct-actions' }, this.link('seller', 'Earnings and settlements', { class: 'btn btn-primary' }, 'earnings'), this.link('seller', 'Fees before a sale', { class: 'btn btn-ghost' }, 'fees')),
     el('p', { class: 'hint' }, 'Payouts are not available yet.')], { wide: true })] : [], 'You are not a seller yet.');
   }
 }
