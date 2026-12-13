@@ -302,3 +302,24 @@ section.ff-ask{border:2px solid var(--text)}
 .ct-page[aria-busy=true] .ct-lines{opacity:.6}
 .ct-order{margin:var(--space-4) 0 0;font-size:15px}
 @media (max-width:599px){.ct-sign.ct-quiet:not([hidden]){display:none}.ct-address .ct-f-city,.ct-address .ct-f-region,.ct-address .ct-f-country{grid-column:span 6}}
+/* SERCLE-COMMERCE-QUOTATION-001: custom requests and quotes */
+.ct-link{display:inline-flex;align-items:center}
+.qt-now{margin:var(--space-3) 0 0}
+.qt-text{white-space:pre-line;overflow-wrap:anywhere}
+.qt-diff{margin:var(--space-3) 0;padding:12px 14px;border-left:3px solid var(--text);background:var(--bg-band);border-radius:var(--radius-m)}
+.qt-diff ul{margin:6px 0 0;padding-left:18px}
+.qt-diff li{overflow-wrap:anywhere}
+.qt-diff s{color:var(--text-muted)}
+.qt-steps{margin-top:var(--space-3)}
+.qt-steps summary,.qt-old>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:var(--target-min);cursor:pointer}
+.qt-steps summary::before,.qt-old>summary::before{content:'›';font-size:20px;line-height:1}
+.qt-steps[open] summary::before,.qt-old[open]>summary::before{transform:rotate(90deg)}
+.qt-old{border-top:1px solid var(--line)}
+.qt-old[open]{padding-bottom:var(--space-3)}
+.panel-head+.qt-old{border-top:0}
+.qt-form .field{margin-bottom:var(--space-3)}
+.qt-form input:not([type=checkbox]):not([type=file]),.qt-form textarea,.qt-form select{width:100%;min-width:0}
+.qt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-4);align-items:end}
+.qt-grid[hidden]{display:none}
+.qt-part{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center;margin-bottom:8px}
+.qt-total{font-weight:700;margin:var(--space-3) 0}

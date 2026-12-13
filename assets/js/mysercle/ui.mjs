@@ -6,6 +6,7 @@ const P = {
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   gauge: 'M4 18a8 8 0 1 1 16 0M12 18l4-6',
   cart: 'M3 4h2l2.4 11h10.4L20 7H6M9 20h.01M17 20h.01',
+  quote: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5',
   bag: 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
   card: 'M3 6h18v12H3zM3 10h18M7 15h4',
   book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',

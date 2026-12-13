@@ -27,6 +27,10 @@ export function subFromPath(pathname) {
   return m && subOk(m[1], m[2]) ? m[2] : null;
 }
 
+/** One request is named in the query (/account/quotes?id=qrq_…): this is the link Commerce gives to every platform. */
+const QUOTE = /^qrq_[\w-]{10,24}$/;
+export function quoteFromSearch(search) { const id = new URLSearchParams(search || '').get('id'); return id && QUOTE.test(id) ? id : null; }
+
 /** Section slug from a pathname: /account, /account/, /account.html → overview; /account/<slug> → slug; unknown → null. */
 export function slugFromPath(pathname) {
   const p = String(pathname || '').replace(/\/+$/, '');
@@ -77,6 +81,6 @@ export function readResume(raw, now = Date.now()) {
 /** The path (with the safe return link, if any) to show for a section. */
 export function sectionHref(slug, returnHref, area) {
   const path = (slug === 'overview' ? BASE_PATH : BASE_PATH + '/' + slug) + (area && subOk(slug, area) ? '/' + area : '');
-  const ret = safeReturn(returnHref);
-  return ret ? path + '?return_to=' + encodeURIComponent(ret.href) : path;
+  const ret = safeReturn(returnHref), query = [slug === 'quotes' && QUOTE.test(area || '') ? 'id=' + area : '', ret ? 'return_to=' + encodeURIComponent(ret.href) : ''].filter(Boolean).join('&');
+  return query ? path + '?' + query : path;
 }

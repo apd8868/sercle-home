@@ -67,6 +67,13 @@
       "available": false
     },
     {
+      "id": "quotes",
+      "title": "Quotes",
+      "url": "https://sercle.com/account/quotes",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
       "id": "purchases",
       "title": "Purchases",
       "url": "https://sercle.com/account/purchases",

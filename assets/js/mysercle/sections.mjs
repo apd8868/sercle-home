@@ -33,6 +33,9 @@ export const SECTIONS = [
   // COMMERCE-CART-001: one cart for every platform. Shown only while Commerce answers with a cart.
   { slug: 'cart', title: 'Cart', group: 'commerce', source: 'commerce', icon: 'cart',
     summary: 'Everything you want to buy, from every Sercle platform.' },
+  // COMMERCE-QUOTATION-001: custom requests and their quotes, for buyer and seller. Shown only while Commerce offers them or the person has one.
+  { slug: 'quotes', title: 'Quotes', group: 'commerce', source: 'commerce', icon: 'quote',
+    summary: 'Things made the way you want: ask, read the quote, accept it.' },
   { slug: 'purchases', title: 'Purchases', group: 'commerce', source: 'commerce', icon: 'bag',
     summary: 'Track your orders, and your purchase history.' },
   { slug: 'billing', title: 'Billing & Payments', group: 'commerce', source: 'commerce', icon: 'card',

@@ -154,7 +154,7 @@ for (const p of rasters) {
   const acct = await read('account.html');
   const vendor = (await read('assets/vendor/sercle-account-client-1.5.0.mjs')).replace(/\r\n/g, '\n');   // hash of the LF form (core.autocrlf checkouts)
   const ms = {};
-  for (const f of ['app', 'sections', 'routes', 'commerce', 'ui', 'user-menu', 'cart']) ms[f] = (await read(`assets/js/mysercle/${f}.mjs`)).replace(/\r\n/g, '\n');
+  for (const f of ['app', 'sections', 'routes', 'commerce', 'ui', 'user-menu', 'cart', 'quotes']) ms[f] = (await read(`assets/js/mysercle/${f}.mjs`)).replace(/\r\n/g, '\n');
   const conn = ms.app, allMs = Object.values(ms).join('\n');
   const ac = await read('assets/js/account-config.js');
   const cc = await read('assets/js/commerce-config.js');
@@ -181,7 +181,7 @@ for (const p of rasters) {
   if (/amountMinor:\s*\d|last4:\s*'\d|\$\d/.test(allMs + acct)) fail('Shipped My Sercle files must not contain transaction, balance or card values');
   if (/\b\d{13,19}\b/.test(allMs)) fail('No card numbers in My Sercle');
   const slugs = [...ms.sections.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-  if (slugs.length !== 21 || new Set(slugs).size !== 21) fail(`My Sercle needs 16 sections + 5 reserved extensions with unique routes (${slugs.length})`);
+  if (slugs.length !== 22 || new Set(slugs).size !== 22) fail(`My Sercle needs 17 sections + 5 reserved extensions with unique routes (${slugs.length})`);
   // MY-ACCOUNT-006: Creator Center reads only; works stay on their platforms; identities never grant rights.
   const cr = (await read('assets/js/mysercle/creator.mjs')).replace(/\r\n/g, '\n'), idm = (await read('assets/js/mysercle/identity.mjs')).replace(/\r\n/g, '\n');
   const crc = await read('assets/js/creator-config.js');
@@ -273,4 +273,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 16 sections, Commerce off, Creator Center off, professional identities off).`);
+console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce off, Creator Center off, professional identities off).`);

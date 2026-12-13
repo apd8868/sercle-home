@@ -9,10 +9,11 @@ import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mj
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
 import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
-import { slugFromPath, subFromPath, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
+import { slugFromPath, subFromPath, quoteFromSearch, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { createFulfillment } from './fulfillment.mjs';
 import { createCart } from './cart.mjs';
+import { createQuotes } from './quotes.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
@@ -144,7 +145,8 @@ function membershipSummary(r) {
 }
 
 class App {
-  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); }
+  constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
+    this.quotes = createQuotes({ commerce, say, placeName, tools: this.fulfillment.tools, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } }); }
 
   async load() {
     this.account = await this.client.getCurrentAccount();
@@ -153,7 +155,7 @@ class App {
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
     if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
     this.membershipLabel = commerceLive ? membershipSummary(await commerce.read('membership')) : 'Not available yet';
-    if (commerceLive) await this.cart.load();
+    if (commerceLive) await Promise.all([this.cart.load(), this.quotes.load()]);
     document.querySelector('.auth').hidden = true;
     $('ms-app').hidden = false;
     this.cart.onCount = (n) => this.cartSign(n);
@@ -178,7 +180,7 @@ class App {
   }
 
   // the cart and how many things are in it; without a cart in Commerce there is no sign of one
-  hidden(s) { return s.slug === 'cart' && this.cart.count === null; }
+  hidden(s) { return (s.slug === 'cart' && this.cart.count === null) || (s.slug === 'quotes' && this.quotes.count === null); }
   cartSign(n) {
     const a = $('ms-cart'); a.hidden = n === null; if (n === null) return;
     a.replaceChildren(ICONS('cart'), n ? el('span', { class: 'ct-badge', 'aria-hidden': 'true' }, n > 99 ? '99+' : String(n)) : '');
@@ -214,9 +216,9 @@ class App {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
-    this.area = slugFromPath(location.pathname) === slug ? subFromPath(location.pathname) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
+    this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? quoteFromSearch(location.search) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
-    const up = !area || slug === 'creator' ? null : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
+    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
     const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
@@ -246,7 +248,7 @@ class App {
       overview: () => this.overview(), 'personal-information': () => this.personal(), security: () => this.security(),
       privacy: () => this.privacy(), help: () => this.help(), preferences: () => this.reserved('preferences'),
       notifications: () => (commerceLive ? this.fulfillment.notifications() : this.reserved('notifications')), membership: () => this.membership(), 'products-access': () => this.access(),
-      'usage-credits': () => this.usage(), cart: () => this.cart.page(), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
+      'usage-credits': () => this.usage(), cart: () => this.cart.page(), quotes: () => (!commerceLive ? this.reserved('quotes') : this.area ? this.quotes.one(this.area) : this.quotes.page()), purchases: () => this.purchases(), billing: () => this.billing(), library: () => this.library(),
       seller: () => this.seller(), creator: () => this.creator()
     };
     return R[slug]();
@@ -887,7 +889,7 @@ class App {
   async seller() {
     if (commerceLive && this.area) return this.area === 'fulfillment' ? this.fulfillment.studio() : this.fulfillment.studioJob(this.area);
     const r = await this.commerceArea('seller');
-    return this.commerceShell('seller', r, (d) => d.status ? [d.status === 'active' ? panel('Fulfillment Studio', [el('p', {}, 'Orders to make, pack and send: queue, schedule, materials, parcels and capacity.'), el('p', { class: 'acct-actions' }, this.link('seller', 'Open Fulfillment Studio', { class: 'btn btn-primary' }, 'fulfillment'))], { wide: true }) : '', panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
+    return this.commerceShell('seller', r, (d) => d.status ? [d.status === 'active' ? panel('Fulfillment Studio', [el('p', {}, 'Orders to make, pack and send: queue, schedule, materials, parcels and capacity.'), el('p', { class: 'acct-actions' }, this.link('seller', 'Open Fulfillment Studio', { class: 'btn btn-primary' }, 'fulfillment'))], { wide: true }) : '', this.quotes.count === null ? '' : panel('Requests and quotes', [el('p', {}, 'Buyers ask for something of their own; you answer with a quote.'), el('p', { class: 'acct-actions' }, this.link('quotes', 'Open requests', { class: 'btn btn-ghost' }))], { wide: true }), panel('Seller account', [facts([['Status', sellerLabel(d.status)], ['Listings', num(d.listings)],
       ['Pending earnings', formatMoney(d.balances && d.balances.pending)], ['Available earnings', formatMoney(d.balances && d.balances.available)]]),
     el('p', { class: 'acct-actions' }, el('button', { type: 'button', class: 'btn btn-ghost', disabled: '' }, 'Request payout')),
     el('p', { class: 'hint' }, 'Payouts are not available yet.')], { wide: true })] : [], 'You are not a seller yet.');

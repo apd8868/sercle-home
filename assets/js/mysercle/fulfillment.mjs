@@ -70,7 +70,7 @@ async function smaller(file) {
   } catch { return file; }
 }
 
-export function createFulfillment({ commerce, say, link, section }) {
+export function createFulfillment({ commerce, say, link, section, agreed = () => '' }) {
   let choices = null; const pictures = new Map(), hosts = { tab: 'orders', filter: 'open' };
   const load = async () => { if (!choices) { const r = await commerce.get('/fulfillment/choices'); choices = r.status === 'OK' ? r.data : { materials: {}, reasons: {}, issues: {}, wants: {}, kinds: {}, types: {}, stages: {} }; } return choices; };
   const opts = (o) => Object.entries(o);
@@ -96,21 +96,22 @@ export function createFulfillment({ commerce, say, link, section }) {
   }
   const REASON = () => [{ name: 'reason', label: 'Why does the date move?', type: 'select', options: [['', 'Choose a reason'], ...opts(choices.reasons)], required: true }, { name: 'reason_note', label: 'A few words for the buyer (optional)', type: 'text', max: '300' }];
   // Sends a change. When Commerce needs more (a reason for a later date, an accepted risk), it is asked for here and sent again; it is never skipped.
-  async function send(path, body, done, message) {
+  async function send(path, body, done, message, tell = words) {
     const r = await commerce.post(path, body);
     if (r.status === 'OK') { say(message); done(r.data); return null; }
     if (r.code === 'DELAY_REASON_REQUIRED') {
       const why = await ask({ title: 'The delivery date moves', body: (r.detail && r.detail.to ? 'From ' + date(r.detail.from * 1000) + ' to ' + date(r.detail.to * 1000) + '. ' : '') + 'The buyer will see the new date and your reason. The original promise stays on the order.', fields: REASON(), confirm: 'Save with this reason' });
-      return why ? send(path, { ...body, ...why }, done, message) : null;
+      return why ? send(path, { ...body, ...why }, done, message, tell) : null;
     }
     if (r.code === 'CAPACITY_RISK' || r.code === 'TIME_RISK') {
-      const d = r.detail || {}, text = r.code === 'CAPACITY_RISK'
+      const d = r.detail || {}, full = r.code === 'CAPACITY_RISK' || d.what === 'busy', text = r.code === 'CAPACITY_RISK'
         ? 'You set a limit of ' + d.limit + (d.limit === 1 ? ' piece' : ' pieces') + ' at the same time. With this order you would have up to ' + d.most + ', on ' + days(d.days) + '. Being late is likely. Your decision is recorded.'
+        : d.what === 'busy' ? 'You set a limit of ' + d.limit + (d.limit === 1 ? ' piece' : ' pieces') + ' at the same time. With this work you would have up to ' + d.jobs + ', on ' + days(d.days) + '. Being late is likely. Your decision is recorded.'
         : d.what === 'ship' ? 'You plan at most ' + days(d.promised_days) + ' on the way. 8 of 10 of your last ' + d.orders + ' parcels needed up to ' + days(d.real_days) + '. Buyers would get a date that carriers have not kept so far. Your decision is recorded.'
         : 'You plan ' + days(d.promised_days) + ' of work. Your last ' + d.orders + ' finished orders took ' + days(d.real_days) + ' on average. Buyers would get a date you have not kept so far. Your decision is recorded.';
-      return await confirmDialog({ title: r.code === 'CAPACITY_RISK' ? 'This is more than your capacity' : 'This is shorter than your real time', body: text, confirm: r.code === 'CAPACITY_RISK' ? 'Accept anyway' : 'Save anyway', danger: true }) ? send(path, { ...body, accept_risk: true, acceptRisk: true }, done, message) : null;
+      return await confirmDialog({ title: full ? 'This is more than your capacity' : 'This is shorter than your real time', body: text, confirm: r.code === 'CAPACITY_RISK' ? 'Accept anyway' : full ? 'Send anyway' : 'Save anyway', danger: true }) ? send(path, { ...body, accept_risk: true, acceptRisk: true }, done, message, tell) : null;
     }
-    return words(r);
+    return tell(r);
   }
   const shipping = createShipping({ commerce, say, link, tools: { ask, chip, meta, date, when, days, words, send, input, source, choices: () => choices } });
   // an open page asks now and then whether something changed, and reads again only then
@@ -224,7 +225,7 @@ export function createFulfillment({ commerce, say, link, section }) {
     const { host, fill } = page((j, again) => {
       const refresh = async () => { const n = await commerce.get('/fulfillment/jobs/' + id); if (n.status === 'OK') again(n.data); };
       const go = act('/fulfillment/jobs/' + id, again), open = j.issues.some((x) => ['open', 'answered', 'with_sercle'].includes(x.state)), a = j.shipTo;
-      return [head(j), decision(j, go), ...(open ? issues(j, go, false) : []), j.madeToOrder ? makingPanel(j) : '', timeline(j), ...(open ? [] : issues(j, go, false)), j.files.length ? panel('Your files', [gallery(j.files)], { hint: 'Delivered ' + date(j.deliveredAt) }) : '', ...parcels(j, false, null, refresh), news(j), ...versions(j), changesPanel(j), messages(j, go, false),
+      return [head(j), decision(j, go), ...(open ? issues(j, go, false) : []), j.madeToOrder ? makingPanel(j) : '', timeline(j), ...(open ? [] : issues(j, go, false)), j.files.length ? panel('Your files', [gallery(j.files)], { hint: 'Delivered ' + date(j.deliveredAt) }) : '', ...parcels(j, false, null, refresh), news(j), agreed(j.agreed), ...versions(j), changesPanel(j), messages(j, go, false),
         panel('Help, refund or dispute', [el('p', {}, open ? 'Your request is open; see above.' : 'Late, damaged, not what you ordered, or you want to cancel? Start here. It reaches the seller, and Sercle if you cannot agree.'), el('p', { class: 'acct-actions' }, open ? '' : button('Something is wrong', () => issue(j, go)), j.shipments.length && !j.moreParcels && !j.deliveredAt && j.status !== 'confirm_receipt' && j.status !== 'stopped' ? button('I have received it', async () => { if (await confirmDialog({ title: 'You have this item?', body: 'Only confirm when it is really in your hands. It is kept as proof of delivery.', confirm: 'Yes, I have it' })) await go('received', {}, 'Delivery is confirmed.'); }) : '')]),
         panel('Order details', [facts([['Price', formatMoney(j.amount)], ['Order', j.orderId], ['Seller', j.seller], j.note && ['Your note', '“' + j.note + '”'], a && ['Goes to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.proof && ['Proof of delivery', { carrier: 'Scan of the carrier', buyer: 'Confirmed by you', sercle: 'Files handed over on Sercle' }[j.proof.source] + (j.proof.scans[0] && j.proof.scans[0].place ? ', ' + j.proof.scans[0].place : '') + ', ' + when(j.proof.at)]])])];
     });
@@ -358,7 +359,7 @@ export function createFulfillment({ commerce, say, link, section }) {
       const refresh = async () => { const n = await commerce.get('/studio/jobs/' + id); if (n.status === 'OK') again(n.data); };
       const go = act('/studio/jobs/' + id, again), a = j.shipTo, note = (s) => ask({ title: 'What do you know about this parcel?', body: 'It is shown as “Seller says”. Only the buyer or a carrier can confirm a delivery.', fields: [{ name: 'code', label: 'State', type: 'select', options: [['in_transit', 'In transit'], ['out_for_delivery', 'Out for delivery'], ['delivered', 'Delivered, as far as I know'], ['attempted', 'Delivery was tried'], ['delayed', 'Delayed'], ['address_problem', 'Address problem'], ['damaged', 'Damaged'], ['lost', 'Lost'], ['returned', 'Coming back']] }, { name: 'note', label: 'Note (optional)', max: '160' }], confirm: 'Save', send: async (v) => { const x = await commerce.post('/studio/shipments/' + s.id + '/note', v); if (x.status !== 'OK') return words(x); const n = await commerce.get('/studio/jobs/' + id); if (n.status === 'OK') again(n.data); say('Saved.'); return null; } });
       return [head(j, true), work(j, go), ...issues(j, go, true), j.madeToOrder ? makingPanel(j, true) : '', timeline(j, true),
-        ...(j.shipments.length ? parcels(j, true, note, refresh) : []), panel('What was ordered', [facts([['Item', j.title], ['Price', formatMoney(j.amount)], j.note && ['Buyer’s note', '“' + j.note + '”'], a && ['Send to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.risk && ['Accepted above capacity', 'on ' + date(j.risk.at) + ', limit ' + j.risk.limit]])], { hint: a ? 'Use the address for this parcel only. It is hidden after delivery.' : null }), ...versions(j, true), news(j, true), returnPanel(j, refresh), changesPanel(j, true), messages(j, go, true)];
+        ...(j.shipments.length ? parcels(j, true, note, refresh) : []), panel('What was ordered', [facts([['Item', j.title], ['Price', formatMoney(j.amount)], j.note && ['Buyer’s note', '“' + j.note + '”'], a && ['Send to', [a.name, a.line1, a.line2, [a.postal, a.city].filter(Boolean).join(' '), a.region, a.country].filter(Boolean).join(', ')], j.risk && ['Accepted above capacity', 'on ' + date(j.risk.at) + ', limit ' + j.risk.limit]])], { hint: a ? 'Use the address for this parcel only. It is hidden after delivery.' : null }), agreed(j.agreed), ...versions(j, true), news(j, true), returnPanel(j, refresh), changesPanel(j, true), messages(j, go, true)];
     });
     fill(r.data); return [follow(host, '/studio/jobs/' + id, fill), host];
   }
@@ -366,9 +367,9 @@ export function createFulfillment({ commerce, say, link, section }) {
   // ---------- notifications ----------
   async function notifications() {
     const r = await commerce.get('/notifications'); if (r.status !== 'OK') return failed('notifications', r);
-    const { host, fill } = page((d) => [panel('Notifications', [d.notifications.length ? el('ul', { class: 'ff-rows' }, ...d.notifications.map((n) => el('li', { class: 'ff-row' + (n.read ? '' : ' ff-unread') }, el('div', { class: 'ff-row-t' }, n.link ? link(n.link.area === 'purchases' ? 'purchases' : 'seller', n.title, { class: 'ff-link' }, n.link.id) : el('strong', {}, n.title), meta(n.text)), el('div', { class: 'ff-row-s' }, n.needsAction && !n.read ? chip('Needs you', 'ask') : '', meta(when(n.at)))))) : el('p', { class: 'empty' }, 'No notifications yet.'),
+    const { host, fill } = page((d) => [panel('Notifications', [d.notifications.length ? el('ul', { class: 'ff-rows' }, ...d.notifications.map((n) => el('li', { class: 'ff-row' + (n.read ? '' : ' ff-unread') }, el('div', { class: 'ff-row-t' }, n.link ? link({ purchases: 'purchases', quotes: 'quotes', 'studio-quotes': 'quotes' }[n.link.area] || 'seller', n.title, { class: 'ff-link' }, n.link.id) : el('strong', {}, n.title), meta(n.text)), el('div', { class: 'ff-row-s' }, n.needsAction && !n.read ? chip('Needs you', 'ask') : '', meta(when(n.at)))))) : el('p', { class: 'empty' }, 'No notifications yet.'),
       d.unread ? el('p', { class: 'acct-actions' }, button('Mark all as read', async () => { const x = await commerce.post('/notifications/read', {}); if (x.status !== 'OK') { say(words(x)); return; } say('All read.'); fill({ unread: 0, notifications: d.notifications.map((n) => ({ ...n, read: true })) }); })) : ''], { wide: true, hint: d.unread ? d.unread + ' new' : 'Nothing new. Shown here only; Sercle does not send e-mail or push messages for this yet.' })]);
     fill(r.data); return [host];
   }
-  return { purchases, purchase, studio, studioJob, notifications };
+  return { purchases, purchase, studio, studioJob, notifications, tools: { send, form, upload, gallery, live: shipping.live } };
 }

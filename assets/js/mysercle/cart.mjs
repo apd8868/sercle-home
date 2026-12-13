@@ -6,10 +6,10 @@ import { ask, chip, meta, date, days, input, words as deliveryWords } from './fu
 
 const PROBLEM = {
   unavailable: 'No longer on sale.', sold_out: 'Sold out.', not_enough_left: 'Fewer pieces are left than you want.', seller_full: 'The maker is full and takes no new orders now.', seller_paused: 'The seller takes no new orders now.',
-  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', payment_in_progress: 'There is already a payment for this. It is open, or the bank is confirming it.'
+  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', quote_expired: 'This quote is no longer valid. The seller can send a new version.', payment_in_progress: 'There is already a payment for this. It is open, or the bank is confirming it.'
 };
 const WORDS = {
-  ALREADY_OWNED: PROBLEM.already_owned, PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress, ITEM_TWICE: 'The same item is in this order twice.',
+  ALREADY_OWNED: PROBLEM.already_owned, QUOTE_EXPIRED: PROBLEM.quote_expired, ADDRESS_NOT_QUOTED: 'One of your quotes includes the delivery to another country. Use an address there, or ask the seller for a new version.', PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress, ITEM_TWICE: 'The same item is in this order twice.',
   CART_CHANGED: 'Something in your cart has changed: a price, a date or what is left. Please look again, then continue.', PURCHASE_OPEN: 'A payment is still open. Finish it, or change the cart.', CART_EMPTY: 'Your cart is empty.', CART_FULL: 'Your cart is full. Please buy or remove something first.',
   ADDRESS_REQUIRED: 'Please enter the address for the delivery.', INVALID_ADDRESS: 'Check the address: name, street, town and country are needed.', CART_HAS_PROBLEMS: 'Please change or remove the items that cannot be bought now.', CHECKOUT_NOT_OPEN: 'Buying is not open yet.', CHECKOUT_CLOSED: 'Buying is not open yet.',
   IDEMPOTENCY_CONFLICT: 'Your cart was changed in another window. Please look again, then continue.', INVALID_QUANTITY: 'This number of pieces is not possible.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.', UNKNOWN_LINE: 'This item is no longer in your cart.', INVALID_NOTE: 'This wish is too long.', MIXED_CURRENCY: 'The items have different currencies. Please buy them separately.',
@@ -20,7 +20,7 @@ const pieces = (n) => n + (n === 1 ? ' item' : ' items');
 const range = (a, b) => (!b ? null : a && a.slice(0, 10) !== b.slice(0, 10) ? date(a) + ' – ' + date(b) : 'by ' + date(b));
 const FIELDS = [['name', 'Full name', 'name', 120, true], ['line1', 'Street and number', 'address-line1', 120, true], ['line2', 'Apartment, floor (optional)', 'address-line2', 120], ['city', 'Town or city', 'address-level2', 80, true], ['region', 'State or region', 'address-level1', 60], ['postal', 'Postcode', 'postal-code', 20], ['country', 'Country, two letters (for example US)', 'country', 2, true]];
 
-export function createCart({ commerce, say, payPage, placeName }) {
+export function createCart({ commerce, say, payPage, placeName, link }) {
   let count = null, address = {}, review = null, onCount = () => {}; const keys = { body: null, key: null };
   const seen = (d) => { count = d.count; onCount(count); return d; };
   const sum = (rows) => el('dl', { class: 'ct-sum' }, ...rows.filter(Boolean).flatMap(([k, v, strong]) => [el('dt', strong ? { class: 'ct-strong' } : {}, k), el('dd', strong ? { class: 'ct-strong' } : {}, v)]));
@@ -59,7 +59,7 @@ export function createCart({ commerce, say, payPage, placeName }) {
         saved || x.problem ? '' : x.madeToOrder ? el('p', { class: 'ct-info' }, 'Made for you: about ' + days(x.makeDays) + ' of work' + (x.queueDays ? ', after ' + days(x.queueDays) + ' of waiting for a free place' : '') + '.') : '',
         saved || x.problem ? '' : when ? el('p', { class: 'ct-info' }, 'Expected ', el('strong', {}, when), x.delivery && x.delivery.amountMinor ? ' · delivery ' + formatMoney(x.delivery) : x.delivery ? ' · delivery included' : '') : el('p', { class: 'ct-info' }, 'In your Library right after the payment.'),
         el('div', { class: 'ct-do' }, saved || x.maxQuantity === 1 && x.quantity === 1 ? '' : el('div', { class: 'ct-q', role: 'group', 'aria-label': 'Quantity of ' + x.title }, less, el('span', { class: 'ct-n', tabindex: '-1', 'aria-live': 'polite' }, String(x.quantity)), more),
-          !saved && x.madeToOrder ? small(x.note ? 'Change your wish' : 'Add a wish', async () => { const v = await ask({ title: 'Your wish for the maker', body: 'For example a colour, a size or a name. The maker reads it with the order.', fields: [{ name: 'note', label: 'Your wish', type: 'textarea', value: x.note || '', max: '500' }], confirm: 'Save' }); if (v) await change(at, { note: v.note || null }, 'Saved.'); }) : '',
+          x.quoteId ? link('quotes', 'See the quote', { class: 'ct-text ct-link' }, x.quoteId) : !saved && x.madeToOrder ? small(x.note ? 'Change your wish' : 'Add a wish', async () => { const v = await ask({ title: 'Your wish for the maker', body: 'For example a colour, a size or a name. The maker reads it with the order.', fields: [{ name: 'note', label: 'Your wish', type: 'textarea', value: x.note || '', max: '500' }], confirm: 'Save' }); if (v) await change(at, { note: v.note || null }, 'Saved.'); }) : '',
           small(saved ? 'Move to cart' : 'Save for later', () => change(at, { saved: !saved }, saved ? 'Moved to your cart.' : 'Saved for later.')), small('Remove', () => change(at + '/remove', {}, 'Removed.'))));
     }
     const group = (g) => panel(g.seller, [el('ul', { class: 'ct-lines' }, ...g.lines.map((x) => line(x))), sum([['Goods', formatMoney(g.goods)], g.deliverBy ? ['Delivery', g.delivery.amountMinor ? formatMoney(g.delivery) : 'included'] : null, ['From this seller', formatMoney(g.total), true]])], { wide: true, hint: g.deliverBy ? 'Expected ' + range(g.deliverFrom, g.deliverBy) : 'Digital' });
