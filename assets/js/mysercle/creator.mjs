@@ -117,12 +117,12 @@ export const STATE_LABELS = Object.freeze({ connected: 'Connected', 'not-connect
 // MY-ACCOUNT-012: the works index keeps its own sign-in, started with Account's one-time ticket (as Commerce does). Every page load signs in again before the
 // first read, so a list can never belong to the person who used this browser before. A read that finds the sign-in ended signs in once more.
 export function createWorks(cfg) {
-  const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;
+  const base = cfg && typeof cfg.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+(\/[a-z0-9-]+)?$/i.test(cfg.baseUrl) ? cfg.baseUrl : null;   // may live under one path of an address Sercle already has
   const local = cfg && cfg.localSynthetic === true && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const root = base || (local ? cfg.localBaseUrl : null);
   const origins = !base && local && cfg.localPlatformOrigins ? cfg.localPlatformOrigins : PLATFORM_ORIGINS;   // synthetic platforms: only on this computer
   const client = cfg && /^[a-z0-9-]{1,32}$/.test(cfg.clientId || '') ? cfg.clientId : null;   // Account's own entry for the works index on this site; null: a local page without a sign-in step
-  const call = (method, path, body, person) => fetch(new URL(path, root), { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const call = (method, path, body, person) => fetch(root + path, { method, credentials: 'include', redirect: 'error', headers: { accept: 'application/json', ...(person ? { 'x-sercle-person': person } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   let ready = null;   // this page's sign-in: null, or a promise that answers true or false
   const signIn = async () => {
     try {
