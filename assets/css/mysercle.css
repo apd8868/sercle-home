@@ -262,3 +262,9 @@ section.ff-ask{border:2px solid var(--text)}
 .ff-way .ff-said i{background:transparent;border:2px dashed var(--text)}
 .ff-way .ff-here span,.ff-way .ff-said span{color:var(--text);font-weight:700}
 .ff-only{border:1px solid var(--line);border-radius:var(--radius-m);padding:10px 14px;margin:var(--space-3) 0 0}
+@media (max-width:899px){
+  .ff-label{flex-direction:row;flex-wrap:wrap}
+  .ff-label .ff-row-t{flex:1 1 70%}
+  .ff-label .ff-row-s{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .ff-batch .acct-actions{width:100%}
+}
