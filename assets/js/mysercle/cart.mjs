@@ -6,9 +6,10 @@ import { ask, chip, meta, date, days, input, words as deliveryWords } from './fu
 
 const PROBLEM = {
   unavailable: 'No longer on sale.', sold_out: 'Sold out.', not_enough_left: 'Fewer pieces are left than you want.', seller_full: 'The maker is full and takes no new orders now.', seller_paused: 'The seller takes no new orders now.',
-  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.'
+  not_open: 'Buying this is not open yet.', too_many_at_once: 'This is more than the maker can make at the same time.', already_owned: 'You already own this. It is in your Library.', payment_in_progress: 'A payment for this is still open or being confirmed. You do not need to buy it again.'
 };
 const WORDS = {
+  ALREADY_OWNED: PROBLEM.already_owned, PAYMENT_IN_PROGRESS: PROBLEM.payment_in_progress,
   CART_CHANGED: 'Something in your cart has changed: a price, a date or what is left. Please look again, then continue.', PURCHASE_OPEN: 'A payment is still open. Finish it, or change the cart.', CART_EMPTY: 'Your cart is empty.', CART_FULL: 'Your cart is full. Please buy or remove something first.',
   ADDRESS_REQUIRED: 'Please enter the address for the delivery.', INVALID_ADDRESS: 'Check the address: name, street, town and country are needed.', CART_HAS_PROBLEMS: 'Please change or remove the items that cannot be bought now.', CHECKOUT_NOT_OPEN: 'Buying is not open yet.', CHECKOUT_CLOSED: 'Buying is not open yet.',
   IDEMPOTENCY_CONFLICT: 'Your cart was changed in another window. Please look again, then continue.', INVALID_QUANTITY: 'This number of pieces is not possible.', OWN_LISTING: 'This is your own item.', UNKNOWN_LISTING: 'This item is no longer on sale.', UNKNOWN_LINE: 'This item is no longer in your cart.', INVALID_NOTE: 'This wish is too long.', MIXED_CURRENCY: 'The items have different currencies. Please buy them separately.',
