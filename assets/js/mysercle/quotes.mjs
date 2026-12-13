@@ -42,7 +42,7 @@ const specsText = (list) => (list || []).map((x) => x.name + ': ' + x.value).joi
 export function changes(a, b) {
   const out = [], put = (label, x, y) => { if (!same(x, y)) out.push([label, x || 'nothing', y || 'nothing']); }, fee = (v) => (v.delivery.amountMinor ? formatMoney(v.delivery) : 'included');
   put('Total', formatMoney(a.total), formatMoney(b.total)); put('Delivery price', fee(a), fee(b));
-  put('With the buyer after the payment', span(...a.deliverDays), span(...b.deliverDays)); put('Work', days(a.makeDays), days(b.makeDays));
+  put('Arrives after the payment', span(...a.deliverDays), span(...b.deliverDays)); put('Work', days(a.makeDays), days(b.makeDays));
   put('Included', a.includes, b.includes); put('Materials', a.materials, b.materials);
   for (const n of new Set([...a.specs, ...b.specs].map((s) => s.name))) put(n, a.specs.find((s) => s.name === n)?.value, b.specs.find((s) => s.name === n)?.value);
   put('Delivered to', a.country, b.country);
@@ -143,7 +143,7 @@ export function createQuotes({ commerce, say, link, go: openPage, placeName, too
     if (v && r.status === 'changes' && v.answer) out.push(panel(buyer ? 'You asked for changes' : 'What should be different', [v.answer.text ? el('p', { class: 'ff-quote' }, '“' + v.answer.text + '”') : '', gallery(v.answer.media)], { wide: true, hint: 'About version ' + v.version }));
 
     if (!buyer && open) {
-      const spot = el('div'), close = () => { host.writing = false; spot.replaceChildren(bar); };
+      const spot = el('div'), close = async () => { const n = await commerce.get(at); host.writing = false; if (n.status === 'OK') fill(n.data); else spot.replaceChildren(bar); };
       const write = async () => { const f = await offer(r, v, close, (body) => send(at + '/send', body, (d) => { host.writing = false; fill(d); window.scrollTo(0, 0); }, 'Sent to the buyer.', words)); host.writing = true; spot.replaceChildren(f); f.querySelector('textarea').focus(); };
       const bar = el('p', { class: 'acct-actions' }, button(v ? 'Write version ' + (v.version + 1) : 'Write the quote', write, r.waitingFor === 'seller'),
         r.status === 'accepted' ? '' : button('I cannot do this', () => form(go, 'refuse', 'The buyer was told.', { title: 'Say no to this request?', body: 'This closes the request.', fields: [talk('text', 'A few words for the buyer (optional)')], confirm: 'Say no', danger: true })));
@@ -168,7 +168,7 @@ export function createQuotes({ commerce, say, link, go: openPage, placeName, too
   // ---------- the seller writes a version ----------
   // It starts from the version before, or from the listing the buyer came from, so that steps and days are not typed twice.
   async function startFrom(r, last) {
-    if (last) return last.choice;
+    if (last && last.choice) return last.choice;
     const s = r.listingId ? await commerce.get('/studio') : null, l = s && s.status === 'OK' ? s.data.listings.find((x) => x.id === r.listingId) : null;
     return l && TYPES.some((t) => t[0] === l.choice?.type) ? l.choice : { type: 'custom' };
   }
@@ -213,7 +213,7 @@ export function createQuotes({ commerce, say, link, go: openPage, placeName, too
       ok.disabled = true;
       try {
         const u = await upload([...ctl.files.files]); if (u.problem) return err.show(u.problem, ctl.files);
-        const p = await sendIt({ after: r.versions.length, includes: v('includes'), specs: specsOf(v('specs')), materials: v('materials') || null, ...(lines ? { lines } : { priceMinor: single }), currency: 'USD', deliveryFeeMinor: fee, country: files ? null : country, choice, validDays: n('validDays'), message: v('message') || null, media: u.ids });
+        const p = await sendIt({ after: r.versions.length, request: r.revision, includes: v('includes'), specs: specsOf(v('specs')), materials: v('materials') || null, ...(lines ? { lines } : { priceMinor: single }), currency: 'USD', deliveryFeeMinor: fee, country: files ? null : country, choice, validDays: n('validDays'), message: v('message') || null, media: u.ids });
         if (p) err.show(p === WORDS.QUOTE_CHANGED ? 'The buyer did something in the meantime. Press “Close” and read it before you send.' : p, ok);
       } finally { ok.disabled = false; }
     });

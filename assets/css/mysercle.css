@@ -323,3 +323,7 @@ section.ff-ask{border:2px solid var(--text)}
 .qt-grid[hidden]{display:none}
 .qt-part{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center;margin-bottom:8px}
 .qt-total{font-weight:700;margin:var(--space-3) 0}
+.qt-form textarea,.qt-part input{min-height:var(--target-min);padding:10px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-m);background:var(--bg-raised);color:var(--text);font:inherit}
+.qt-form textarea{min-height:88px;resize:vertical}
+.qt-form input[type=file]{padding:8px 10px;height:auto}
+.ct-sum+.ms-facts{margin-top:var(--space-3)}
