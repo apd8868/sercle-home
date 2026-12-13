@@ -15,7 +15,7 @@ const home = await request(canonical + '/', 'follow');
 assert.equal(home.status, 200, 'sercle.com must return HTTP 200');
 assertWebsiteV1Identity(await home.text());
 
-for (const path of ['/', '/platforms?monitor=1', '/about']) {
+for (const path of ['/', '/worlds?monitor=1', '/about']) {
   const wwwUrl = 'https://www.sercle.com' + path;
   const redirect = await request(wwwUrl);
   assert.equal(redirect.status, 308, wwwUrl + ' must use a permanent redirect');

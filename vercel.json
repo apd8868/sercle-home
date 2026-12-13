@@ -33,14 +33,22 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/platforms",
+      "destination": "/worlds",
+      "permanent": true
+    },
+    {
+      "source": "/platforms.html",
+      "destination": "/worlds",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/account/:section",
       "destination": "/account"
-    },
-    {
-      "source": "/platforms",
-      "destination": "/platforms.html"
     },
     {
       "source": "/about",
