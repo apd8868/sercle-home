@@ -107,11 +107,12 @@ export function createCommerce(cfg) {
       } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
     },
     // A private picture or sound: read with the person's session and shown from memory, never by a public link. With its SHA-256 it is compared first.
-    async media(id, sha256) {
+    // tell(why): 'refused' (Commerce does not give it out now), 'changed' (it did not arrive whole) or 'broken' (no connection).
+    async media(id, sha256, tell = () => {}) {
       if (!root || !/^med_[\w-]{10,20}$/.test(id)) return null;
-      try { const r = await send('GET', new URL('/v1/me/fulfillment/media/' + id, root), undefined, undefined, null); if (!r.ok) return null; const b = await r.blob();
-        if (sha256) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); if ([...h].map((x) => x.toString(16).padStart(2, '0')).join('') !== sha256) return null; }
-        return URL.createObjectURL(b); } catch { return null; }
+      try { const r = await send('GET', new URL('/v1/me/fulfillment/media/' + id, root), undefined, undefined, null); if (!r.ok) { tell(r.status < 500 ? 'refused' : 'broken'); return null; } const b = await r.blob();
+        if (sha256) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); if ([...h].map((x) => x.toString(16).padStart(2, '0')).join('') !== sha256) { tell('changed'); return null; } }
+        return URL.createObjectURL(b); } catch { tell('broken'); return null; }
     },
     // Asks Commerce to change the plan (exactly the figures the person confirmed), or to withdraw the open change (no argument).
     async changePlan(wanted) {
