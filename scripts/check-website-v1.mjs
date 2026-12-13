@@ -16,7 +16,7 @@ const na = await read('assets/js/pages/na.js');
 
 // Eleven Worlds, in order, with the three live public addresses.
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
-const expected = ['aeon', 'atmos', 'narrative', 'cast', 'audio', 'forge', 'lens', 'render', 'stage', 'cinema', 'loop'];
+const expected = ['aeon', 'atmos', 'narrative', 'cast', 'audio', 'forge', 'books', 'render', 'stage', 'cinema', 'loop'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
 for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['loop', 'https://loop.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
@@ -24,7 +24,7 @@ for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https:/
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
 if (!/id:'loop'[^}]*notice:'Loop is not accepting new members right now\. Existing members can sign in as usual\.'/.test(data)) fail('Loop new-member pause notice missing');
 if (!world.includes('w.notice')) fail('World page does not show the World notice');
-for (const host of ['narrative', 'cast', 'audio', 'forge', 'lens', 'render', 'stage', 'cinema']) {
+for (const host of ['narrative', 'cast', 'audio', 'forge', 'books', 'lens', 'render', 'stage', 'cinema']) {
   if ((data + world + Object.values(pages).join('')).includes(`${host}.sercle.com`)) fail(`Unresolved public host: ${host}.sercle.com`);
 }
 
@@ -94,6 +94,9 @@ for (const text of ['<h2>AI-generated imagery</h2>', 'Credit: NASA/NOAA.', 'NASA
 // Every raster under assets/ equals the Owner-approved manifest, by path and SHA-256; nothing extra.
 const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim().split('\n').map((l) => { const [h, p] = l.trim().split(/\s+/); return [p, h]; }));
 const rasters = (await readdir(new URL('assets/', root), { recursive: true })).map((p) => 'assets/' + p.replaceAll('\\', '/')).filter((p) => /\.(avif|webp|jpe?g|png|gif)$/i.test(p));
+// Every listed World ships the same picture set.
+const pictureSet = rasters.filter((p) => p.includes('/world-aeon-')).map((p) => p.replace('/world-aeon-', '/world-ID-'));
+for (const id of ids) for (const p of pictureSet) if (!rasters.includes(p.replace('ID', id))) fail(`World picture missing: ${p.replace('ID', id)}`);
 if (rasters.length !== manifest.size) fail(`Raster count ${rasters.length} != manifest ${manifest.size}`);
 for (const p of rasters) {
   const h = createHash('sha256').update(await readFile(new URL(p, root))).digest('hex');
