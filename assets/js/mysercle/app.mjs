@@ -819,7 +819,7 @@ class App {
     }
     const publicPanel = panel('Platform availability', [pub], { hint: 'Public availability of each platform — not a personal right.' });
     const rights = this.commerceShell('products-access', r, (d) => (d.rights || []).length ? [panel('Your rights', [list(d.rights.map((x) => [
-      el('span', {}, el('strong', {}, x.product), el('small', { class: 'meta ms-block' }, [x.platform, RIGHT_SCOPES[x.scope] || 'Use', 'from ' + (RIGHT_SOURCES[x.source] || 'Sercle')].filter(Boolean).join(' · ')),
+      el('span', {}, el('strong', {}, x.product), el('small', { class: 'meta ms-block' }, [placeName(x.platform), RIGHT_SCOPES[x.scope] || 'Use', 'from ' + (RIGHT_SOURCES[x.source] || 'Sercle')].filter(Boolean).join(' · ')),
         (x.restrictions || []).length ? el('small', { class: 'meta ms-block' }, 'Limits: ' + x.restrictions.map((q) => q.note || q.type).join('; ')) : ''),
       el('span', { class: 'meta' }, (x.startsAt ? 'from ' + day(x.startsAt) : '') + (x.endsAt ? ' · until ' + day(x.endsAt) : ' · no end date'))]))],
     { wide: true, hint: 'From Sercle Commerce (authoritative). This page cannot grant rights.' })] : [], 'You have no product rights yet.');
@@ -839,7 +839,7 @@ class App {
     if (commerceLive && this.area) return this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
     const history = this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Purchase history', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
-      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), o.platform || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
+      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
     return commerceLive && r.status === 'OK' ? this.fulfillment.purchases(history.filter((n) => !n.classList.contains('ms-synthetic'))) : history;
   }
 
@@ -862,7 +862,7 @@ class App {
       const kinds = [...new Set(items.map((i) => i.kind))];
       const listEl = el('ul', { class: 'list' });
       const draw = (k) => listEl.replaceChildren(...items.filter((i) => !k || i.kind === k).map((i) => el('li', {},
-        el('span', {}, el('strong', {}, i.title), el('small', { class: 'meta ms-block' }, [ITEM_KINDS[i.kind] || 'Item', i.creator, i.platform].filter(Boolean).join(' · '))),
+        el('span', {}, el('strong', {}, i.title), el('small', { class: 'meta ms-block' }, [ITEM_KINDS[i.kind] || 'Item', i.creator, placeName(i.platform)].filter(Boolean).join(' · '))),
         el('span', { class: 'meta' }, (RIGHT_SCOPES[i.scope] || 'Use') + (i.expiresAt ? ' · until ' + day(i.expiresAt) : '')))));
       const chips = el('div', { class: 'ms-chips', role: 'group', 'aria-label': 'Filter by kind' });
       const chip = (k, label) => { const b = el('button', { type: 'button', class: 'pill', 'aria-pressed': k ? 'false' : 'true' }, label); b.addEventListener('click', () => { chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(k); }); return b; };
@@ -897,6 +897,8 @@ function table(head, rows) {
     el('tbody', {}, ...rows.map((r) => el('tr', {}, ...r.map((c, i) => el('td', { 'data-label': head[i] }, c)))))));
 }
 const day = (v) => (v ? String(v).slice(0, 10) : '—');
+// Commerce sends platform ids; people read names
+const placeName = (p) => (p === 'sercle' ? 'Sercle' : labelOf(PLATFORMS, p, p));
 const num = (n) => (Number.isFinite(n) ? n.toLocaleString() : '—');
 const statusLabel = (s) => ({ active: 'Active', canceled: 'Cancelled', cancelled: 'Cancelled', expired: 'Expired', paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed', completed: 'Completed', trial: 'Trial' }[s] || (s ? String(s) : '—'));
 const sellerLabel = (s) => ({ active: 'Active', pending: 'Applied — waiting for approval', suspended: 'Suspended', none: 'No seller account' }[s] || 'Not available');
