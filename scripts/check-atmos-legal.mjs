@@ -49,4 +49,8 @@ for (const doc of expected) {
   if (!failed) throw new Error(`${doc.identity}: missing-route negative control did not fail`);
 }
 if (metadata.approvalStatus !== 'APPROVED' || metadata.documents.length !== 2) throw new Error('Atmos publication metadata invalid');
+// Superseded approved texts stay on record: each one must still match the hash it was approved under.
+for (const revision of metadata.contactRevisions) for (const doc of revision.documents) {
+  if (hash(await readFile(new URL(doc.previousText, root), 'utf8')) !== doc.previousContentSha256) throw new Error(`${doc.identity}: preserved earlier text does not match its hash`);
+}
 console.log('Atmos legal routes, exact-content hashes, required substance, metadata, and negative controls passed.');
