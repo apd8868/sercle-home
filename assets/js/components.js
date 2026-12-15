@@ -84,8 +84,8 @@
       if (!menu.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false);
     });
   }
-  window.statusChip = function (s) {
+  window.statusChip = function (s, label) {
     var st = window.SERCLE_STATUS[s];
-    return '<span class="status ' + st.cls + '">' + st.label + '</span>';
+    return '<span class="status ' + st.cls + '">' + (label || st.label) + '</span>';
   };
 })();
