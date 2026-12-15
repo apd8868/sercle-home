@@ -5,13 +5,13 @@
   "documents": [
     {
       "effectivePublicationRevision": "R1",
-      "contentSha256": "5ce66fa19fc56a980b2e129f619f33d3a7147b9df7570ec6970de7c3167791f5",
+      "contentSha256": "92ba32b715fad7ba7204fd43031e6c57e895b5b7f6d8176d1f4892dc930b4119",
       "route": "/atmos/privacy",
       "identity": "ATMOS-PRIVACY-2026-08-26-R0-DRAFT"
     },
     {
       "effectivePublicationRevision": "R1",
-      "contentSha256": "d1bf035d8df6d66bc09dac4043708372cdd82323b3d7c8c08300e18fb386d1fa",
+      "contentSha256": "ee7ec97e7d6ad1a841e5d9abea4931ef5d57a70435ce607bcd0b123e7ad51555",
       "route": "/atmos/terms",
       "identity": "ATMOS-TERMS-2026-08-26-R0-DRAFT"
     }
