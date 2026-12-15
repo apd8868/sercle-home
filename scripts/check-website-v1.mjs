@@ -14,24 +14,29 @@ const world = await read('assets/js/pages/world.js');
 const chrome = await read('assets/js/components.js');
 const na = await read('assets/js/pages/na.js');
 
-// Eleven Worlds, in order, with the four live public addresses.
+// Eleven Worlds, in order, with the live public addresses.
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
 const expected = ['loop', 'aeon', 'atmos', 'narrative', 'cast', 'audio', 'forge', 'books', 'render', 'stage', 'cinema'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com']]) {
+for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
 if (!/id:'loop'[^}]*notice:'Loop is not accepting new members right now\. Existing members can sign in as usual\.'/.test(data)) fail('Loop new-member pause notice missing');
 if (!world.includes('w.notice')) fail('World page does not show the World notice');
-for (const host of ['cast', 'audio', 'forge', 'books', 'lens', 'render', 'stage', 'cinema']) {
+for (const host of ['cast', 'forge', 'books', 'lens', 'render', 'stage', 'cinema']) {
   if ((data + world + Object.values(pages).join('')).includes(`${host}.sercle.com`)) fail(`Unresolved public host: ${host}.sercle.com`);
 }
 
+// Audio web is available; the desktop release is stated separately and must not follow the web release.
+if (!/id:'audio'[^}]*statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available'/.test(data)) fail('Audio web/desktop release state changed');
+if (!world.includes('<dt>Desktop version</dt>')) fail('World page does not show the desktop release state');
+
 // Live Worlds get a real Enter link; other Worlds keep a disabled button.
 for (const contract of [
-  `'<a class="btn btn-primary world-enter" href="' + w.publicUrl + '" rel="noopener">Enter ' + w.name`,
+  `'<a class="btn btn-primary world-enter" href="' + w.publicUrl + '" rel="noopener">' + enter`,
   '<span class="visually-hidden">, external site</span></a>',
+  "var enter = w.enterLabel || 'Enter ' + w.name;",
   'aria-disabled="true" aria-describedby="enter-note">Enter',
 ]) {
   if (!world.includes(contract)) fail(`Enter contract changed: ${contract}`);

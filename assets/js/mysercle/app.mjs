@@ -430,7 +430,7 @@ class App {
     for (const w of window.SERCLE_WORLDS || []) {
       const st = (window.SERCLE_STATUS || {})[w.status] || { label: w.status };
       pub.append(el('li', {}, el('span', {}, el('strong', {}, w.name), w.notice ? el('small', { class: 'meta ms-block' }, w.notice) : ''),
-        el('span', { class: 'meta' }, st.label + (w.publicUrl ? ' · ' : ''), w.publicUrl ? el('a', { href: w.publicUrl }, 'Open') : '')));
+        el('span', { class: 'meta' }, (w.statusLabel || st.label) + (w.publicUrl ? ' · ' : ''), w.publicUrl ? el('a', { href: w.publicUrl }, 'Open') : '')));
     }
     const publicPanel = panel('Platform availability', [pub], { hint: 'Public availability of each platform — not a personal right.' });
     const rights = this.commerceShell('products-access', r, (d) => (d.rights || []).length ? [panel('Your rights', [list(d.rights.map((x) => [
