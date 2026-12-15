@@ -336,7 +336,7 @@ class App {
         el('p', {}, 'Your account is paused and you are signed out everywhere. You can restore it later by signing in and choosing to restore it.'),
         el('p', { class: 'acct-actions' }, button('Deactivate account', () => this.lifecycle('deactivate'))),
         el('h3', { class: 'ms-h3' }, 'Delete account'),
-        el('p', {}, 'This deletes your Sercle Account. Data held by Sercle platforms is not currently deleted with it: delete it in each platform first, where possible, or email privacy@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
+        el('p', {}, 'This deletes your Sercle Account. Data held by Sercle platforms is not currently deleted with it: delete it in each platform first, where possible, or email support@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
         el('p', { class: 'acct-actions' }, button('Delete account…', () => this.lifecycle('delete'), false, 'btn btn-danger')));
     }
     return [sessions, panel('Account status', [facts([['Status', this.stateLabel()]]), lifecycle], { hint: 'For your security, these steps may ask you to sign in again first.' })];
@@ -345,7 +345,7 @@ class App {
   async lifecycle(kind) {
     const del = kind === 'delete';
     const ok = await confirmDialog(del
-      ? { title: 'Delete your Sercle Account?', body: 'This deletes your Sercle Account. It does not currently delete your data in Sercle platforms: delete it there first, where possible, or email privacy@sercle.com. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
+      ? { title: 'Delete your Sercle Account?', body: 'This deletes your Sercle Account. It does not currently delete your data in Sercle platforms: delete it there first, where possible, or email support@sercle.com. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
       : { title: 'Deactivate your Sercle Account?', body: 'You will be signed out everywhere. You can restore the account later by signing in.', confirm: 'Deactivate', danger: true });
     if (!ok) return;
     try {
@@ -380,7 +380,7 @@ class App {
         }, true))], { hint: 'Format sercle.account.export.v1 (JSON).' }),
       panel('How your data is handled', [el('ul', { class: 'ms-links' },
         el('li', {}, el('a', { href: '/privacy' }, 'Sercle Privacy Policy')), el('li', {}, el('a', { href: '/terms' }, 'Sercle Terms')),
-        el('li', {}, this.link('security', 'Deactivate or delete your account')), el('li', {}, el('a', { href: 'mailto:privacy@sercle.com' }, 'privacy@sercle.com')))]),
+        el('li', {}, this.link('security', 'Deactivate or delete your account')), el('li', {}, el('a', { href: 'mailto:support@sercle.com' }, 'support@sercle.com')))]),
       notAvailable('Privacy choices', 'Choices such as personalisation and data sharing across platforms will be managed here.', 'Not available yet.')
     ];
   }
@@ -388,9 +388,7 @@ class App {
   help() {
     return [
       panel('Contact Sercle', [el('ul', { class: 'ms-links' },
-        el('li', {}, el('a', { href: 'mailto:hello@sercle.com' }, 'hello@sercle.com'), ' — general questions'),
-        el('li', {}, el('a', { href: 'mailto:privacy@sercle.com' }, 'privacy@sercle.com'), ' — privacy and your data'),
-        el('li', {}, el('a', { href: 'mailto:legal@sercle.com' }, 'legal@sercle.com'), ' — legal'))]),
+        el('li', {}, el('a', { href: 'mailto:support@sercle.com' }, 'support@sercle.com'), ' — general, privacy and legal questions'))]),
       panel('Find answers', [el('ul', { class: 'ms-links' },
         el('li', {}, el('a', { href: '/support' }, 'Support')), el('li', {}, el('a', { href: '/status' }, 'Platform status')),
         el('li', {}, el('a', { href: '/worlds' }, 'All Sercle worlds')))])

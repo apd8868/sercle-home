@@ -18,16 +18,16 @@ const expected = [
     route: '/atmos/privacy',
     destination: '/atmos/privacy.html',
     identity: 'ATMOS-PRIVACY-2026-08-26-R0-DRAFT',
-    sha: '5ce66fa19fc56a980b2e129f619f33d3a7147b9df7570ec6970de7c3167791f5',
-    markers: ['IndexedDB database named atmos-v1', 'local snapshot or preference state', 'ordinary hosting and network request metadata', 'does not include a production visitor-analytics integration', 'product telemetry integration', 'observed no resident-data transmission', 'does not provide a production Sercle account backend', 'cloud backup or synchronization', 'paid subscriptions', 'does not provide audio playback', 'storage is unavailable or restricted', 'Children', 'privacy@sercle.com', 'hello@sercle.com']
+    sha: '92ba32b715fad7ba7204fd43031e6c57e895b5b7f6d8176d1f4892dc930b4119',
+    markers: ['IndexedDB database named atmos-v1', 'local snapshot or preference state', 'ordinary hosting and network request metadata', 'does not include a production visitor-analytics integration', 'product telemetry integration', 'observed no resident-data transmission', 'does not provide a production Sercle account backend', 'cloud backup or synchronization', 'paid subscriptions', 'does not provide audio playback', 'storage is unavailable or restricted', 'Children', 'support@sercle.com', 'support@sercle.com']
   },
   {
     file: 'atmos/terms.html',
     route: '/atmos/terms',
     destination: '/atmos/terms.html',
     identity: 'ATMOS-TERMS-2026-08-26-R0-DRAFT',
-    sha: 'd1bf035d8df6d66bc09dac4043708372cdd82323b3d7c8c08300e18fb386d1fa',
-    markers: ['Acceptance and scope', 'Current capability boundary', 'IndexedDB atmos-v1', 'does not guarantee preservation', 'Availability and changes', 'Vercel hosting', 'Flutter Web, CanvasKit', 'No professional or emergency service', 'Intellectual property', 'Disclaimers and limitation', 'Termination and changes', 'legal@sercle.com', 'hello@sercle.com']
+    sha: 'ee7ec97e7d6ad1a841e5d9abea4931ef5d57a70435ce607bcd0b123e7ad51555',
+    markers: ['Acceptance and scope', 'Current capability boundary', 'IndexedDB atmos-v1', 'does not guarantee preservation', 'Availability and changes', 'Vercel hosting', 'Flutter Web, CanvasKit', 'No professional or emergency service', 'Intellectual property', 'Disclaimers and limitation', 'Termination and changes', 'support@sercle.com', 'support@sercle.com']
   }
 ];
 function validate(doc, html, rewrites) {
@@ -49,4 +49,8 @@ for (const doc of expected) {
   if (!failed) throw new Error(`${doc.identity}: missing-route negative control did not fail`);
 }
 if (metadata.approvalStatus !== 'APPROVED' || metadata.documents.length !== 2) throw new Error('Atmos publication metadata invalid');
+// Superseded approved texts stay on record: each one must still match the hash it was approved under.
+for (const revision of metadata.contactRevisions) for (const doc of revision.documents) {
+  if (hash(await readFile(new URL(doc.previousText, root), 'utf8')) !== doc.previousContentSha256) throw new Error(`${doc.identity}: preserved earlier text does not match its hash`);
+}
 console.log('Atmos legal routes, exact-content hashes, required substance, metadata, and negative controls passed.');

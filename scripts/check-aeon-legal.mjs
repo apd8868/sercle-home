@@ -13,8 +13,8 @@ const hash = (value) => createHash('sha256').update(normalize(value), 'utf8').di
 const config = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
 const metadata = JSON.parse(await readFile(new URL('legal/aeon/metadata.json', root), 'utf8'));
 const expected = [
-  { file: 'aeon/privacy.html', route: '/aeon/privacy', destination: '/aeon/privacy.html', identity: 'AEON-PRIVACY-2026-08-26-R1', sha: '4b511a0274d6e1d9c9f2c1dd9aad3d9063feecefbff24a2742a50813b333df1c', markers: ['browser local storage','Vercel may process','Cesium world imagery','NaturalEarthII','does not include Vercel Analytics','does not provide production user accounts','no application API routes','Use, retention, and deletion','Children','privacy@sercle.com','hello@sercle.com'] },
-  { file: 'aeon/terms.html', route: '/aeon/terms', destination: '/aeon/terms.html', identity: 'AEON-TERMS-2026-08-26-R1', sha: 'fe1119bcace752b0f1369d1a4769a7cdd444a3441418e99a5003a7bf16eca389', markers: ['Acceptance and scope','Current product boundary','Permitted use','Historical and scientific information','Local state and persistence','Third-party imagery, data, and services','Availability and changes','Intellectual property','Disclaimers','Responsibility and limitation','Termination','Changes to these Terms','legal@sercle.com','hello@sercle.com'] }
+  { file: 'aeon/privacy.html', route: '/aeon/privacy', destination: '/aeon/privacy.html', identity: 'AEON-PRIVACY-2026-08-26-R1', sha: 'a30eeeb6df7438b1bb56592d5b7b2fc303408646d010880c54ba2a43845db3f7', markers: ['browser local storage','Vercel may process','Cesium world imagery','NaturalEarthII','does not include Vercel Analytics','does not provide production user accounts','no application API routes','Use, retention, and deletion','Children','support@sercle.com','support@sercle.com'] },
+  { file: 'aeon/terms.html', route: '/aeon/terms', destination: '/aeon/terms.html', identity: 'AEON-TERMS-2026-08-26-R1', sha: 'e874bad618e79d41a2cec5f7e02736208dba389d8beb4eed03c47dd912da52a8', markers: ['Acceptance and scope','Current product boundary','Permitted use','Historical and scientific information','Local state and persistence','Third-party imagery, data, and services','Availability and changes','Intellectual property','Disclaimers','Responsibility and limitation','Termination','Changes to these Terms','support@sercle.com','support@sercle.com'] }
 ];
 function validate(doc, html, rewrites) {
   if (!html.includes(`content="${doc.identity}"`)) throw new Error(`${doc.identity}: identity metadata missing`);
@@ -34,4 +34,8 @@ for (const doc of expected) {
   if (!failed) throw new Error(`${doc.identity}: missing-route negative control did not fail`);
 }
 if (metadata.approvalStatus !== 'APPROVED' || metadata.documents.length !== 2) throw new Error('Publication metadata invalid');
+// Superseded approved texts stay on record: each one must still match the hash it was approved under.
+for (const revision of metadata.contactRevisions) for (const doc of revision.documents) {
+  if (hash(await readFile(new URL(doc.previousText, root), 'utf8')) !== doc.previousContentSha256) throw new Error(`${doc.identity}: preserved earlier text does not match its hash`);
+}
 console.log('Aeon legal routes, exact-content hashes, required substance, metadata, and negative controls passed.');
