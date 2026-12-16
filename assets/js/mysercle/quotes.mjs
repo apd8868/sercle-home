@@ -4,6 +4,7 @@
 import { el, button, panel, facts, confirmDialog } from './ui.mjs';
 import { formatMoney } from './commerce.mjs';
 import { ask, chip, meta, date, days, input, words as deliveryWords } from './fulfillment.mjs';
+import { feeHint } from './earnings.mjs';
 
 const WORDS = {
   QUOTE_CHANGED: 'There is something newer here. The latest version is shown now.', QUOTE_LOCKED: 'An accepted version is locked. The seller can only send a new version.', QUOTE_CLOSED: 'This request is closed.', QUOTE_EXPIRED: 'This quote is no longer valid. The seller can send a new version.',
@@ -180,8 +181,10 @@ export function createQuotes({ commerce, say, link, go: openPage, placeName, too
     const one = { value: last && !last.lines ? usd(last.goods) : '' }, total = el('p', { class: 'qt-total', 'aria-live': 'polite' }), price = el('div');
     let parts = last && last.lines ? last.lines.map((l) => ({ label: l.label, value: usd(l.amount) })) : null;
     const box = (label, o, k, attrs) => { const i = el('input', { type: 'text', value: o[k], 'aria-label': label, ...attrs }); i.addEventListener('input', () => { o[k] = i.value; add(); }); return i; }, amount = { inputmode: 'decimal', maxlength: '12', placeholder: '0.00' };
+    let hint = null;
+    const goods = () => { const l = (parts ? parts.map((p) => cents(p.value)) : [cents(one.value)]); return l.includes(null) ? null : l.reduce((a, b) => a + b, 0); };
     const feeNow = () => (ctl.type.value === 'service' ? 0 : cents(ctl.fee.value || '0'));
-    const add = () => { const l = [...(parts ? parts.map((p) => cents(p.value)) : [cents(one.value)]), feeNow()]; total.textContent = l.includes(null) ? 'Enter prices like 120.00.' : 'The buyer sees ' + formatMoney({ amountMinor: l.reduce((a, b) => a + b, 0), currency: 'USD' }) + ' before tax.'; };
+    const add = () => { hint?.update(); const l = [...(parts ? parts.map((p) => cents(p.value)) : [cents(one.value)]), feeNow()]; total.textContent = l.includes(null) ? 'Enter prices like 120.00.' : 'The buyer sees ' + formatMoney({ amountMinor: l.reduce((a, b) => a + b, 0), currency: 'USD' }) + ' before tax.'; };
     const drawPrice = () => {
       price.replaceChildren(...(parts ? [
         ...parts.map((p, i) => el('div', { class: 'qt-part' }, box('Part ' + (i + 1), p, 'label', { maxlength: '120', placeholder: 'What' }), box('Price of part ' + (i + 1) + ' in US dollars', p, 'value', amount), button('Remove', () => { parts.splice(i, 1); if (!parts.length) parts = null; drawPrice(); }, false, 'ct-text'))),
@@ -201,8 +204,12 @@ export function createQuotes({ commerce, say, link, go: openPage, placeName, too
     const parcel = el('div', { class: 'qt-grid' }, field(ctl, 'fee', 'Delivery price in US dollars (0 = included)', { value: last ? usd(last.delivery) : '0.00', max: '12' }), field(ctl, 'country', 'To which country, two letters', { value: last?.country || r.country || '', max: '2' }), num('from', 'Days on the way, from', way[0], '0', '60'), num('to', 'Days on the way, to', way[1], '0', '60'));
     const end = [num('validDays', 'Valid for how many days?', r.values.valid_days, '1', String(r.values.max_valid_days)), field(ctl, 'message', 'A few words for the buyer (optional)', { type: 'textarea', max: '2000' }), field(ctl, 'files', 'Pictures (optional)', { type: 'files' })];
     const kind = () => { parcel.hidden = ctl.type.value === 'service'; add(); }; ctl.type.addEventListener('change', kind); ctl.fee.addEventListener('input', add); drawOwn(); drawPrice(); kind();
+    // what is likely to stay with the seller, before the quote is sent
+    hint = feeHint(commerce, () => ({ kind: ctl.type.value === 'service' ? 'creative-service' : 'custom-made', platform: r.platform, price: goods(), delivery: feeNow() || 0 }));
+    hintHost.append(hint.node); hint.update();
 
-    const f = el('form', { class: 'qt-form', novalidate: '' }, ...what, el('h3', { class: 'ms-h3' }, 'Work and delivery'), ...work, parcel, el('h3', { class: 'ms-h3' }, 'Price'), price, total, ...end, err.n, el('p', { class: 'acct-actions' }, ok, button('Close', close)));
+    const hintHost = el('div');
+    const f = el('form', { class: 'qt-form', novalidate: '' }, ...what, el('h3', { class: 'ms-h3' }, 'Work and delivery'), ...work, parcel, el('h3', { class: 'ms-h3' }, 'Price'), price, total, hintHost, ...end, err.n, el('p', { class: 'acct-actions' }, ok, button('Close', close)));
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); err.clear(); const v = (k) => ctl[k].value.trim(), n = (k) => Number(ctl[k].value), files = ctl.type.value === 'service', country = v('country').toUpperCase(), fee = feeNow();
       if (!v('includes')) return err.show('Please say what the buyer gets.', ctl.includes);

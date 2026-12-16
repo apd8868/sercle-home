@@ -140,10 +140,10 @@ export function createCheckout({ commerce, say, link, go, config }) {
 
   function summary(v) {
     const rows = [['Subtotal', money(v.subtotal_minor, v.currency)], v.discount_minor ? ['Discount', '− ' + money(v.discount_minor, v.currency)] : null,
-      ['Tax', v.tax_minor ? money(v.tax_minor, v.currency) : money(0, v.currency)]].filter(Boolean);
+      ['Tax', v.tax_minor === null || v.tax_status === 'undetermined' ? 'Not yet determined' : money(v.tax_minor || 0, v.currency)]].filter(Boolean);
     const dl = el('dl', { class: 'ct-sum' });
     for (const [k, x] of rows) dl.append(el('dt', {}, k), el('dd', {}, x));
-    dl.append(el('dt', { class: 'ct-strong' }, v.state === 'paid' ? 'Total paid' : 'Total today'), el('dd', { class: 'ct-strong' }, money(v.amount_minor, v.currency)));
+    dl.append(el('dt', { class: 'ct-strong' }, v.state === 'paid' ? 'Total paid' : v.tax_status === 'undetermined' ? 'Before tax' : 'Total today'), el('dd', { class: 'ct-strong' }, money(v.amount_minor, v.currency)));
     return panel('Order summary', [el('ul', { class: 'ct-orders' }, ...v.items.map((i) => el('li', {}, el('div', { class: 'pay-line' },
       el('span', {}, i.title, i.quantity > 1 ? ' × ' + i.quantity : ''), el('span', {}, money(i.amount_minor, v.currency)))))), dl,
     v.renewal ? el('p', { class: 'hint' }, 'Then ' + money(v.renewal.amount_minor, v.renewal.currency) + (v.renewal.interval_days >= 360 ? ' each year' : ' each month') + ' until you cancel.') : '']);
@@ -226,6 +226,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
           el('p', { class: 'acct-actions' }, v.purpose === 'order' || v.purpose === 'group' ? link('purchases', 'Go to Purchases', { class: 'btn btn-primary' }) : link('billing', 'Go to Billing', { class: 'btn btn-primary' }),
             button('Print receipt', async () => print()))]);
       }
+      if (v.state === 'tax_unavailable') return panel('This cannot be paid yet', [el('p', { role: 'status' }, 'The tax for this purchase cannot be determined yet. Nothing is charged.'), el('p', { class: 'hint' }, 'Questions: support@sercle.com'), el('p', { class: 'acct-actions' }, link('billing', 'Go to Billing', { class: 'btn btn-primary' }))]);
       if (v.state === 'closed') return panel('This payment is closed', [el('p', {}, 'It cannot be paid any more. Nothing is charged.'), el('p', { class: 'acct-actions' }, link('billing', 'Go to Billing', { class: 'btn btn-primary' }))]);
       if (v.state === 'action_needed') {
         const paypal = a.action && a.action.type === 'redirect', stripe = a.action && a.action.type === 'stripe_action';
