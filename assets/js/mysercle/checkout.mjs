@@ -206,7 +206,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
     };
     const toPay = (url, label, cls) => { const hit = /\/account\/billing\/(pi_[\w-]{20})$/.exec(url || ''); return hit ? link('billing', label, { class: cls }, hit[1]) : ''; };
     if (b.problem) {
-      out.push(el('div', { class: 'error-box pay-problem', role: 'alert' }, el('p', {}, 'Your renewal payment did not go through. ' + (b.problem.next_try_at ? 'We will try again on ' + day(b.problem.next_try_at) + '.' : 'We will not try this payment method again.')),
+      out.push(el('div', { class: 'error-box pay-problem', role: 'alert' }, el('p', {}, b.problem.needs_you ? 'Your renewal is waiting for you. Open the bill to confirm it, or pay it with another method.' : 'Your renewal payment did not go through.' + (b.problem.next_try_at ? ' We will try again on ' + day(b.problem.next_try_at) + '.' : '')),
         toPay(b.problem.pay_url, 'Pay now', 'btn btn-primary')));
     }
     if (m) {
