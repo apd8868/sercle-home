@@ -21,7 +21,7 @@ export const RETURN_ORIGINS = Object.freeze({
 
 // What may follow a section: an area of Creator Center (MY-ACCOUNT-006), one purchase, the Fulfillment Studio or one of its orders (FULFILLMENT-001).
 const SUB = { creator: /^[a-z-]{2,40}$/, purchases: /^job_[\w-]{10,20}$/, seller: /^(fulfillment|earnings|fees|job_[\w-]{10,20})$/,
-  library: /^(browse|lib_[\w-]{10,36}|lst_[\w-]{10,20})$/ };   // what is on sale, one bought licence, one work (DIGITAL-LICENSING-001)
+  library: /^(browse|lib_[\w-]{10,36}|lst_[\w-]{10,20})$/, billing: /^pi_[\w-]{20}$/ };   // what is on sale, one bought licence, one work (DIGITAL-LICENSING-001)
 const subOk = (slug, sub) => Object.hasOwn(SUB, slug) && SUB[slug].test(sub);
 /** The part after the section ("job_…", "fulfillment", a Creator Center area), or null. */
 export function subFromPath(pathname) {
@@ -69,14 +69,16 @@ export function safeReturn(value) {
 // Nothing from Sercle Account is stored; the note expires after 15 minutes and is read once.
 export const RESUME_KEY = 'mysercle.resume';
 const RESUME_TTL_MS = 15 * 60 * 1000;
-export function makeResume(slug, returnHref, now = Date.now()) {
-  return JSON.stringify({ v: 1, slug: section(slug) ? slug : 'overview', ret: safeReturn(returnHref)?.href || null, at: now });
+export function makeResume(slug, returnHref, now = Date.now(), area) {
+  // a payment the person came to make is found again after signing in (only its name, which is no secret)
+  const pay = slug === 'billing' && area && subOk(slug, area) ? { area } : {};
+  return JSON.stringify({ v: 1, slug: section(slug) ? slug : 'overview', ret: safeReturn(returnHref)?.href || null, at: now, ...pay });
 }
 export function readResume(raw, now = Date.now()) {
   try {
     const r = JSON.parse(raw);
     if (!r || r.v !== 1 || typeof r.at !== 'number' || now - r.at > RESUME_TTL_MS || now < r.at - 60000) return null;
-    return { slug: section(r.slug) ? r.slug : 'overview', ret: safeReturn(r.ret)?.href || null };
+    return { slug: section(r.slug) ? r.slug : 'overview', ret: safeReturn(r.ret)?.href || null, ...(r.slug === 'billing' && subOk(r.slug, r.area) ? { area: r.area } : {}) };
   } catch { return null; }
 }
 

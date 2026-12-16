@@ -59,6 +59,10 @@
       "destination": "/account"
     },
     {
+      "source": "/account/billing/:item",
+      "destination": "/account"
+    },
+    {
       "source": "/account/library/:item",
       "destination": "/account"
     },

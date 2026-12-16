@@ -392,3 +392,28 @@ select[id^=ea-]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(-
 .ff-whose .ff-check{display:flex;align-items:flex-start;gap:10px;min-height:var(--target-min);padding:8px 0;cursor:pointer}
 .ff-whose .ff-sub{margin-left:30px}
 .ms-dialog .ff-whose input{flex:none;width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--text)}
+
+/* Checkout and Billing (SERCLE-PAYMENT-MASTER-001). Phone: the summary first, then paying. Wide screens: paying beside the summary. */
+.pay-grid{grid-column:1/-1;display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}
+.pay-grid>.panel{grid-column:1/-1}
+.pay-side,.pay-main{min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+@media (min-width:1000px){.pay-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.pay-main{grid-column:1;grid-row:1}.pay-side{grid-column:2;grid-row:1;position:sticky;top:88px}}
+.pay-line{display:flex;flex:1;width:100%;justify-content:space-between;gap:var(--space-3)}
+.pay-main .ms-chips .pill{min-height:var(--target-min)}
+.pay-bills li{flex-wrap:wrap;gap:var(--space-2)}
+.pay-bills li>span{min-width:0;overflow-wrap:anywhere}
+.pay-sub{font:600 14px/1.3 var(--font-body);margin:var(--space-4) 0 var(--space-2)}
+.pay-express{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-2)}
+.pay-wallet{width:100%;min-height:52px;border:1px solid var(--text);background:var(--text);color:var(--bg-raised)}
+.pay-paypal{border-color:var(--line-strong);background:var(--bg-raised);color:var(--text)}
+.pay-terms{padding:var(--space-3);border:1px solid var(--line);border-radius:var(--radius-m);margin-bottom:var(--space-3);font-size:14px}
+.pay-terms p{margin:0 0 var(--space-2)}
+.pay-check{display:flex;gap:var(--space-2);align-items:flex-start;min-height:var(--target-min);cursor:pointer;font-weight:600}
+.pay-check input{width:20px;height:20px;flex:none;margin:1px 0 0}
+.pay-frame{display:block;width:100%;height:220px;border:0}
+.pay-now{width:100%;min-height:52px;margin-top:var(--space-2)}
+.pay-code{margin-top:var(--space-4)}
+.pay-code summary{cursor:pointer;min-height:var(--target-min);display:flex;align-items:center}
+.pay-ok{font-weight:700;font-size:18px;margin:0 0 var(--space-3)}
+.pay-sheet{width:min(92vw,420px)}
+.pay-problem{grid-column:1/-1}

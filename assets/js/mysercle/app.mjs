@@ -14,6 +14,7 @@ import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } 
 import { createFulfillment } from './fulfillment.mjs';
 import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
+import { createCheckout } from './checkout.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
@@ -91,7 +92,7 @@ async function start() {
   if (resume && slug === 'overview') {
     slug = resume.slug;
     if (resume.ret) sessionStorage.setItem(RETURN_KEY, resume.ret);
-    history.replaceState(null, '', sectionHref(slug, resume.ret));
+    history.replaceState(null, '', sectionHref(slug, resume.ret, resume.area));
   }
   // MY-ACCOUNT-008: professional identities through the separate Account add-on client, only when switched on (off in production).
   const pi = window.SERCLE_PROFESSIONAL_IDENTITY === true ? createProfessionalIdentityClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId }) : null;
@@ -108,7 +109,7 @@ async function start() {
 function beginSignIn(client, slug, begin) {
   return async () => {
     try {
-      sessionStorage.setItem(RESUME_KEY, makeResume(slug, currentReturn()?.href));
+      sessionStorage.setItem(RESUME_KEY, makeResume(slug, currentReturn()?.href, Date.now(), subFromPath(location.pathname)));
       const r = await (begin || client.beginSignIn)();
       location.assign(r.authorizationUrl);
     } catch (e) { sessionStorage.removeItem(RESUME_KEY); say(message(e.code)); }
@@ -149,6 +150,7 @@ function membershipSummary(r) {
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
     this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
+    this.checkout = createCheckout({ commerce, say, config: window.SERCLE_COMMERCE || {}, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug); } });
     this.licences = createLicences({ commerce, say, placeName, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } });
     this.quotes = createQuotes({ commerce, say, placeName, tools: this.fulfillment.tools, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } }); }
 
@@ -222,7 +224,7 @@ class App {
     $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
     this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? quoteFromSearch(location.search) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
-    const up = !area || slug === 'creator' ? null : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : slug === 'library' ? (area === 'browse' ? ['On sale', 'library', null, 'My Library'] : area.startsWith('lst_') ? ['On sale', 'library', 'browse', 'On sale'] : ['Your licence', 'library', null, 'My Library']) : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
+    const up = !area || slug === 'creator' ? null : slug === 'billing' ? ['Checkout', 'billing', null, 'Billing & Payments'] : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : slug === 'library' ? (area === 'browse' ? ['On sale', 'library', null, 'My Library'] : area.startsWith('lst_') ? ['On sale', 'library', 'browse', 'On sale'] : ['Your licence', 'library', null, 'My Library']) : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
     const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';
     $('ms-title').textContent = slug === 'overview' ? 'My Sercle' : title;
     document.title = (slug === 'overview' ? 'My Sercle' : title + ' — My Sercle') + ' — Sercle';
@@ -854,14 +856,18 @@ class App {
   }
 
   async billing() {
+    // one payment to make or to look at (SERCLE-PAYMENT-MASTER-001), or the section itself with the membership's own billing on top
+    if (commerceLive && this.area) return this.checkout.page(this.area);
+    const own = commerceLive ? await this.checkout.billing(() => this.show('billing')) : [];
     const r = await this.commerceArea('billing');
-    return this.commerceShell('billing', r, (d) => {
+    const rest = this.commerceShell('billing', r, (d) => {
       const out = [];
       if ((d.payments || []).length) out.push(panel('Payment history', [table(['Date', 'Description', 'Amount', 'Status'], d.payments.map((p) => [day(p.at), p.description, formatMoney(p.amount), statusLabel(p.status)]))], { wide: true }));
       if ((d.methods || []).length) out.push(panel('Payment methods', [list(d.methods.map((m) => [el('span', {}, el('strong', {}, (m.brand || 'Card') + ' ending ' + String(m.last4 || '').replace(/\D/g, '').slice(-4))), el('span', { class: 'meta' }, 'expires ' + String(m.expMonth).padStart(2, '0') + '/' + m.expYear)])),
         el('p', { class: 'hint' }, 'Sercle never shows or stores full card numbers. Changing payment methods is not available yet.')]));
       return out;
     }, 'No payments yet.');
+    return [...own, ...rest];
   }
 
   async library() {
