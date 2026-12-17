@@ -61,8 +61,13 @@
       "path": "assets/brand/sercle-wordmark-ink-640.png",
       "id": "sercle-wordmark-ink-640",
       "sha256": "59ed12e844bf1c319a05b1a8730f183c2ae221664356252077da97679e10416a"
+    },
+    {
+      "path": "assets/brand/sercle-wordmark-mask-640.png",
+      "id": "sercle-wordmark-mask-640",
+      "sha256": "99e97c8158ab8b6c3ae024096555b37fc90ce292577d70111c98a23311b0b60a"
     }
   ],
   "registry": "sercle-brand",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

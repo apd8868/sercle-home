@@ -140,7 +140,7 @@ class App {
 
   renderRail() {
     const rail = $('ms-rail'); rail.replaceChildren();
-    rail.append(el('a', { class: 'brand', href: '/', 'aria-label': 'Sercle home' }, svgLogo(), el('span', { class: 'wordmark' }, 'SERCLE')));
+    rail.append(el('a', { class: 'brand', href: '/', 'aria-label': 'Sercle home' }, svgLogo(), el('span', { class: 'wordmark', role: 'img', 'aria-label': 'SERCLE' })));
     rail.append(el('p', { class: 'ms-rail-title' }, 'My Sercle'));
     for (const g of GROUPS) {
       const ul = el('ul', {});
@@ -506,4 +506,4 @@ const day = (v) => (v ? String(v).slice(0, 10) : '—');
 const num = (n) => (Number.isFinite(n) ? n.toLocaleString() : '—');
 const statusLabel = (s) => ({ active: 'Active', canceled: 'Cancelled', cancelled: 'Cancelled', expired: 'Expired', paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed', completed: 'Completed', trial: 'Trial' }[s] || (s ? String(s) : '—'));
 const avatarLabel = (a) => ({ default: 'Default', circle: 'Circle', leaf: 'Leaf', star: 'Star' }[a] || 'Default');
-function svgLogo() { const svg = document.querySelector('.auth .brand svg'); return svg ? svg.cloneNode(true) : ''; }
+function svgLogo() { const mark = document.querySelector('.auth .brand .sercle-symbol'); return mark ? mark.cloneNode(true) : ''; }
