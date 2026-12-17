@@ -76,6 +76,7 @@
   --world-loop:#220a3a;
 }
 .theme-cinematic{
+  --brand-symbol:#FFDF8D;
   --bg:#020609;
   --bg-raised:#070d13;
   --bg-band:#05101a;
@@ -101,6 +102,7 @@
   color-scheme:dark;background:var(--bg);color:var(--text);
 }
 .theme-functional{
+  --brand-symbol:#111111;
   --bg:#f7f5ef;
   --bg-raised:#fffefa;
   --bg-band:#efece4;

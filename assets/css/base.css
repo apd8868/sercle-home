@@ -33,9 +33,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .demo-badge{display:inline-block;font:700 10px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:var(--space-1) 7px;border-radius:4px;background:#ffd23f;color:#111}
 .wordmark{font:500 18px/1 var(--font-body);letter-spacing:.34em;white-space:nowrap}
 .brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--text);min-height:var(--target-min)}
-.brand svg{width:34px;height:34px;flex:none}
-.brand svg path{fill:none;stroke:currentColor;stroke-width:6.4}
-.brand svg circle{fill:currentColor}
+.sercle-symbol{display:inline-block;width:34px;height:34px;flex:none;background-color:var(--brand-symbol,currentColor);-webkit-mask:url(../brand/sercle-symbol-mask-256.png) center/contain no-repeat;mask:url(../brand/sercle-symbol-mask-256.png) center/contain no-repeat}
 
 /* Public header */
 .site-header{position:relative;z-index:var(--z-header);display:flex;align-items:center;gap:var(--space-6);max-width:1440px;margin:0 auto;padding:18px var(--layout-gutter)}
@@ -59,7 +57,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 }
 @media (max-width:599px){
   .site-header{padding:var(--space-3) var(--space-4);gap:var(--space-2)}
-  .brand svg{width:28px;height:28px}.wordmark{font-size:15px;letter-spacing:.28em}
+  .brand .sercle-symbol{width:28px;height:28px}.wordmark{font-size:15px;letter-spacing:.28em}
   .head-actions .btn{display:none}
   .head-actions .text-link{padding:0 var(--space-2)}
 }

@@ -1,5 +1,5 @@
 (function () {
-  var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M69.837 32.572A32 32 0 1 0 69.837 67.428"/><circle cx="81.784" cy="50" r="5.12"/></svg>';
+  var LOGO = '<span class="sercle-symbol" aria-hidden="true"></span>';
   window.SERCLE_LOGO = LOGO;
   var NAV = [
     { href: 'index.html', label: 'Home', key: 'home', mobileOnly: true },
