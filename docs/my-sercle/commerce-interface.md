@@ -7,7 +7,7 @@ This document states what My Sercle will read. The client side of the boundary a
 ## 1. Principles
 
 1. **Commerce is the authority.** Rights, memberships, balances and orders come only from Commerce, computed on the server. My Sercle and platforms never grant or infer rights from client configuration.
-2. **Read-only for My Sercle (v1).** Only `GET`. Buying, cancelling, refunding, changing payment methods and payouts are separate, later flows. Each will need Owner approval, a payment provider and fresh-authentication rules.
+2. **Read-only for My Sercle (v1).** Only `GET`, with one exception: plan changes (§6a). Buying, cancelling, refunding, changing payment methods and payouts are separate, later flows. Each will need Owner approval, a payment provider and fresh-authentication rules.
 3. **The person's own data only.** Every endpoint is `/v1/me/...`. There is never an account id in the URL or body: the person is the signed-in session.
 4. **No card data.** Commerce returns card `brand`, `last4`, `expMonth` and `expYear` at most. Full numbers and CVC never reach Sercle servers: the payment provider tokenizes them.
 5. **Not in Account.** Commerce keeps its own store, linked to Account by `principal_id`. Account's schema does not change.
@@ -74,10 +74,24 @@ Each right:
 
 My Library filters by kind. A publishing licence uses `scope: "license"` and `expiresAt`. An author's own works use `kind: "author-work"`, `scope: "ownership"`.
 
+## 6a. Plan changes (MASTER-026; built for the test environment, not authorized for production)
+
+| Request | Body | Answer |
+|---|---|---|
+| `GET /v1/me/plans` | – | `current {planId, name, interval, price, monthlyCredits, periodEndsAt, ending}\|null`, `open {…change, status (scheduled\|awaiting-payment), payUrl\|null, payBefore\|null}\|null`, `plans[]` (changes the person can choose now), `reason\|null` |
+| `POST /v1/me/plan-change` | `{planId, effective, dueMinor, priceMinor}`: exactly what the person confirmed | as above, or `409 QUOTE_CHANGED`, `CHANGE_ALREADY_OPEN`, `TOO_MANY_CHANGES` (ten new changes a day), … |
+| `POST /v1/me/plan-change/withdraw` | `{}` | as above, or `409 NO_OPEN_CHANGE` |
+
+A change: `planId, name, interval, price, monthlyCredits, kind (upgrade\|downgrade\|interval), effective (now\|period-end), effectiveAt, credit, due, creditsReplaced`.
+
+- Every `POST` needs an allowed `Origin`, the Commerce session and `x-sercle-csrf`. `x-sercle-person` can only refuse.
+- Without a payment provider the answer is `NOT_AVAILABLE`. New changes also need the `checkout` switch of platform `sercle` in Commerce Admin, which is off by default.
+- Asking changes nothing. The plan changes only when the provider confirms the exact payment. `payUrl` is the provider's own https page.
+
 ## 7. Not in v1 (each needs its own Owner approval)
 
 - Checkout and charging.
-- Subscriptions management (cancel or upgrade).
+- Cancelling a subscription. Plan changes (§6a) are built, but production use still needs its own approval.
 - Refunds.
 - Adding or removing payment methods (through the provider's hosted page).
 - Seller onboarding and KYC.
@@ -93,3 +107,7 @@ My Library filters by kind. A publishing licence uses `scope: "license"` and `ex
 - No card number or CVC in any response or log.
 - My Sercle browser acceptance re-run with Commerce in a test environment.
 - The `commerce-config.js` and CSP change goes through a PR, then Owner approval, then deployment.
+
+## Refund requests of digital orders (GAP-045)
+
+`/account/purchases/ord_…` (linked as "Details and refund" in Purchase history, digital items only) shows the order and a Refund panel (`assets/js/mysercle/refunds.mjs`). It first reads the order with one direct `GET /v1/me/orders/ORDER` (same row as a purchases entry, `data.order`; `404 UNKNOWN_ORDER` for an unknown or not-yours order, shown as "This order was not found."; offline or other errors show the usual "not available" wording). Only an older Commerce without that route (route-level `NOT_FOUND` or `NOT_AVAILABLE`) makes the page fall back to following `GET /v1/me/purchases` pages, at most 25. It uses `GET|POST /v1/me/orders/ORDER/refund-request` and `POST …/answer`, `…/withdraw`, `…/appeal` (Commerce `docs/v1/PAYMENTS.md`). Reasons: `not_as_described`, `cannot_open_or_use`, `duplicate_purchase`, `not_received`, `other`; text at most 300 characters. The page shows the state in plain words, the denial reason Commerce names, the information request with one answer per round, Withdraw while the request is open, and one Appeal after a denial. Appeal wording is fixed: "Use the appeal button in this order, or write to support@sercle.com." No response time is named. Made or shipped goods (`physical-good`, `handmade`, `custom-made`, `creative-service`) keep their own help path in the order tracking. Test: `node --test scripts/mysercle-refunds.test.mjs`.
