@@ -1,0 +1,63 @@
+{
+  "forbidden": [
+    "M69.837 32.572A32 32 0 1 0 69.837 67.428",
+    "M22 11a8 8 0 1 0 0 10",
+    "Sercle Symbol Master",
+    "sercle-favicon-official",
+    "class=\"brand-mark\""
+  ],
+  "files": [
+    {
+      "path": "assets/brand/sercle-favicon-180.png",
+      "id": "sercle-favicon-180",
+      "sha256": "5b329db8f23bc49bc7f205d39f66cd0e9b86e87703ca1762ffdb3389fcc35e34"
+    },
+    {
+      "path": "assets/brand/sercle-favicon-32.png",
+      "id": "sercle-favicon-32",
+      "sha256": "61d821b72799c1a9001fdcd8f35b56165e46154f75a82248250f908cfa8a2fe3"
+    },
+    {
+      "path": "assets/brand/sercle-favicon-512.png",
+      "id": "sercle-favicon-512",
+      "sha256": "98c16f92433d1f8cfeeb8ea0e56043561ce53c3e96fdf8ba75ded29ef004f374"
+    },
+    {
+      "path": "assets/brand/sercle-favicon-64.png",
+      "id": "sercle-favicon-64",
+      "sha256": "fa09fc939178969bee26d49de3bb219b842475402c7ba76a6ebeb3b135f660e0"
+    },
+    {
+      "path": "assets/brand/sercle-favicon.ico",
+      "id": "sercle-favicon",
+      "sha256": "b4195e2a522152449b3933bbcc5e36cc9eaa02e36b70ccc4c1aaa3219656ae59"
+    },
+    {
+      "path": "assets/brand/sercle-symbol-champagne-128.png",
+      "id": "sercle-symbol-champagne-128",
+      "sha256": "41d24b11e2247a40fab74c50b728ae8399678162e63f19fcf5553923c6c0c2a4"
+    },
+    {
+      "path": "assets/brand/sercle-symbol-ink-128.png",
+      "id": "sercle-symbol-ink-128",
+      "sha256": "c019850afd90f8ceace917e4d21dffd3f511c5c1daca9344e6d8c49977a4cbe5"
+    },
+    {
+      "path": "assets/brand/sercle-symbol-mask-256.png",
+      "id": "sercle-symbol-mask-256",
+      "sha256": "4da42829da595031bd6e8a52e3bb595202871902f4a3b8b8d3f7ecc93820fa44"
+    },
+    {
+      "path": "assets/brand/sercle-wordmark-champagne-640.png",
+      "id": "sercle-wordmark-champagne-640",
+      "sha256": "8e6c477162279dc499f0537c833e5f8a79d58cb8658a3c5ea838e735bf03af0d"
+    },
+    {
+      "path": "assets/brand/sercle-wordmark-ink-640.png",
+      "id": "sercle-wordmark-ink-640",
+      "sha256": "59ed12e844bf1c319a05b1a8730f183c2ae221664356252077da97679e10416a"
+    }
+  ],
+  "registry": "sercle-brand",
+  "version": "1.1.0"
+}
