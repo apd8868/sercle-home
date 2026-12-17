@@ -15,6 +15,7 @@ import { createFulfillment } from './fulfillment.mjs';
 import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
 import { createCheckout } from './checkout.mjs';
+import { createRefunds, isDigitalKind } from './refunds.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
@@ -149,6 +150,7 @@ function membershipSummary(r) {
 
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
+    this.refunds = createRefunds({ commerce, say, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.checkout = createCheckout({ commerce, say, config: window.SERCLE_COMMERCE || {}, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug); } });
     this.licences = createLicences({ commerce, say, placeName, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } });
@@ -848,10 +850,10 @@ class App {
   }
 
   async purchases() {
-    if (commerceLive && this.area) return this.fulfillment.purchase(this.area);
+    if (commerceLive && this.area) return this.area.startsWith('ord_') ? this.refunds.page(this.area) : this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
     const history = this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Purchase history', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
-      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item')), placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
+      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item'), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : ''), placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
     return commerceLive && r.status === 'OK' ? this.fulfillment.purchases(history.filter((n) => !n.classList.contains('ms-synthetic'))) : history;
   }
 

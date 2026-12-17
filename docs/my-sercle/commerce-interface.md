@@ -107,3 +107,7 @@ A change: `planId, name, interval, price, monthlyCredits, kind (upgrade\|downgra
 - No card number or CVC in any response or log.
 - My Sercle browser acceptance re-run with Commerce in a test environment.
 - The `commerce-config.js` and CSP change goes through a PR, then Owner approval, then deployment.
+
+## Refund requests of digital orders (GAP-045)
+
+`/account/purchases/ord_…` (linked as "Details and refund" in Purchase history, digital items only) shows the order and a Refund panel (`assets/js/mysercle/refunds.mjs`). It uses `GET|POST /v1/me/orders/ORDER/refund-request` and `POST …/answer`, `…/withdraw`, `…/appeal` (Commerce `docs/v1/PAYMENTS.md`). Reasons: `not_as_described`, `cannot_open_or_use`, `duplicate_purchase`, `not_received`, `other`; text at most 300 characters. The page shows the state in plain words, the denial reason Commerce names, the information request with one answer per round, Withdraw while the request is open, and one Appeal after a denial. Appeal wording is fixed: "Use the appeal button in this order, or write to support@sercle.com." No response time is named. Made or shipped goods (`physical-good`, `handmade`, `custom-made`, `creative-service`) keep their own help path in the order tracking. Test: `node --test scripts/mysercle-refunds.test.mjs`.
