@@ -14,7 +14,8 @@
     "https://lens.sercle.com",
     "https://render.sercle.com",
     "https://stage.sercle.com",
-    "https://cinema.sercle.com"
+    "https://cinema.sercle.com",
+    "https://books.sercle.com"
   ],
   "sections": [
     {
@@ -30,6 +31,13 @@
       "url": "https://sercle.com/account/personal-information",
       "owner": "Sercle Account",
       "available": true
+    },
+    {
+      "id": "creator",
+      "title": "Creator Center",
+      "url": "https://sercle.com/account/creator",
+      "owner": "sercle.com",
+      "available": false
     },
     {
       "id": "membership",
@@ -49,6 +57,20 @@
       "id": "usage-credits",
       "title": "Usage & Credits",
       "url": "https://sercle.com/account/usage-credits",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "cart",
+      "title": "Cart",
+      "url": "https://sercle.com/account/cart",
+      "owner": "Sercle Commerce",
+      "available": false
+    },
+    {
+      "id": "quotes",
+      "title": "Quotes",
+      "url": "https://sercle.com/account/quotes",
       "owner": "Sercle Commerce",
       "available": false
     },
@@ -105,7 +127,7 @@
       "id": "notifications",
       "title": "Notifications",
       "url": "https://sercle.com/account/notifications",
-      "owner": "reserved",
+      "owner": "Sercle Commerce",
       "available": false
     },
     {

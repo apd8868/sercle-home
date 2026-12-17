@@ -5,6 +5,8 @@ const P = {
   badge: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   gauge: 'M4 18a8 8 0 1 1 16 0M12 18l4-6',
+  cart: 'M3 4h2l2.4 11h10.4L20 7H6M9 20h.01M17 20h.01',
+  quote: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5',
   bag: 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
   card: 'M3 6h18v12H3zM3 10h18M7 15h4',
   book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
@@ -13,6 +15,7 @@ const P = {
   lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
   sliders: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4',
   bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01'
 };
 export function ICONS(name) {

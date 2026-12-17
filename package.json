@@ -4,7 +4,7 @@
   "private": true,
   "description": "Official public entry point for the Sercle ecosystem.",
   "scripts": {
-    "check": "node scripts/check-brand.mjs && node scripts/check.mjs && node scripts/check-aeon-legal.mjs && node scripts/check-atmos-legal.mjs && node scripts/check-website-v1.mjs && node scripts/build-mysercle-links.mjs --check",
+    "check": "node scripts/check-brand.mjs && node scripts/check.mjs && node scripts/check-aeon-legal.mjs && node scripts/check-atmos-legal.mjs && node scripts/check-website-v1.mjs && node scripts/build-mysercle-links.mjs --check && node scripts/check-quote-links.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "check:aeon-legal": "node scripts/check-aeon-legal.mjs",
     "check:atmos-legal": "node scripts/check-atmos-legal.mjs"
