@@ -38,6 +38,11 @@
       "sha256": "41d24b11e2247a40fab74c50b728ae8399678162e63f19fcf5553923c6c0c2a4"
     },
     {
+      "path": "assets/brand/sercle-symbol-champagne-512.png",
+      "id": "sercle-symbol-champagne-512",
+      "sha256": "f629307d67fadf8fa78f44b817ad84a1bed0dccb0d5262727d27e31bfc89ee3e"
+    },
+    {
       "path": "assets/brand/sercle-symbol-ink-128.png",
       "id": "sercle-symbol-ink-128",
       "sha256": "c019850afd90f8ceace917e4d21dffd3f511c5c1daca9344e6d8c49977a4cbe5"
