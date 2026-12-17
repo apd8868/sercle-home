@@ -5,6 +5,7 @@
 //  - AUTHORITY_UNAVAILABLE means "no decision": never shown as signed in or signed out;
 //  - every request is about the signed-in person only (the session cookie lives on Account's origin; no identifier is ever sent);
 //  - new-account registration stays closed (createAccount must be exactly true to offer it).
+import { methodsPanel } from './methods.mjs';
 import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
@@ -32,6 +33,7 @@ const MESSAGES = {
   AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
   RATE_LIMIT: 'Too many attempts. Please wait a moment and try again.',
   AUTHENTICATION_FAILED: 'Sign-in did not complete. Please try again.',
+  LINK_CONFLICT: 'That sign-in method already belongs to another Sercle account, or this account has the most methods allowed. Nothing was changed.',
   ACCOUNT_NOT_FOUND: 'You signed in, but there is no Sercle account for this sign-in. New accounts are not open yet. Sign in with the method you used for your existing Sercle account.',
   TRANSACTION_EXPIRED: 'Signing in took too long and was stopped. Please sign in again.',
   SESSION_INVALID: 'Your session has ended. Please sign in again.',
@@ -80,6 +82,7 @@ function currentReturn() {
 async function start() {
   const client = createBrowserClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId });
   const params = new URLSearchParams(location.search);
+  if (params.get('account_linked') === '1') say('Sign-in method added. Either method now opens this account.');
   const returned = params.get('account_error');
   if (returned) { returnedError = MESSAGES[returned] && /^[A-Z_]{3,40}$/.test(returned) ? MESSAGES[returned] : MESSAGES.AUTHENTICATION_FAILED; say(returnedError); }
   if (params.has('account_error')) { params.delete('account_error'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); }
@@ -414,7 +417,8 @@ class App {
         el('p', {}, 'This deletes your Sercle Account. Data held by Sercle platforms is not currently deleted with it: delete it in each platform first, where possible, or email support@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
         el('p', { class: 'acct-actions' }, button('Delete account…', () => this.lifecycle('delete'), false, 'btn btn-danger')));
     }
-    return [sessions, panel('Account status', [facts([['Status', this.stateLabel()]]), lifecycle], { hint: 'For your security, these steps may ask you to sign in again first.' })];
+    const methods = await methodsPanel(cfg, { say, fail: (e) => this.reauthOr(e, 'security'), refresh: () => this.show('security') });
+    return [sessions, ...(methods ? [methods] : []), panel('Account status', [facts([['Status', this.stateLabel()]]), lifecycle], { hint: 'For your security, these steps may ask you to sign in again first.' })];
   }
 
   async lifecycle(kind) {
