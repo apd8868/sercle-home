@@ -32,6 +32,8 @@ const MESSAGES = {
   AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
   RATE_LIMIT: 'Too many attempts. Please wait a moment and try again.',
   AUTHENTICATION_FAILED: 'Sign-in did not complete. Please try again.',
+  ACCOUNT_NOT_FOUND: 'You signed in, but there is no Sercle account for this sign-in. New accounts are not open yet. Sign in with the method you used for your existing Sercle account.',
+  TRANSACTION_EXPIRED: 'Signing in took too long and was stopped. Please sign in again.',
   SESSION_INVALID: 'Your session has ended. Please sign in again.',
   REAUTHENTICATION_REQUIRED: 'For your security, please sign in again, then repeat this step.',
   ACCOUNT_DEACTIVATED: 'This account is deactivated. You can restore it by signing in again.',
@@ -54,6 +56,9 @@ const MESSAGES = {
   SHARING_TEXT_CHANGED: 'The text about sharing has changed. Please reload the page and read it again.'
 };
 const message = (code) => MESSAGES[code] || MESSAGES.AUTHORITY_UNAVAILABLE;
+// A sign-in that came back with account_error=<code> (Account transport 1.1.0). The person must be told, and the answer must stay on the
+// sign-in page (the 6-15 s status line is not enough): an unknown code is a failed sign-in, never "Account is unavailable".
+let returnedError = null;
 
 const $ = (id) => document.getElementById(id);
 const status = $('acct-status');
@@ -76,7 +81,7 @@ async function start() {
   const client = createBrowserClient({ baseUrl: cfg.baseUrl, clientId: cfg.clientId });
   const params = new URLSearchParams(location.search);
   const returned = params.get('account_error');
-  if (returned) say(message(/^[A-Z_]{3,40}$/.test(returned) ? returned : ''));
+  if (returned) { returnedError = MESSAGES[returned] && /^[A-Z_]{3,40}$/.test(returned) ? MESSAGES[returned] : MESSAGES.AUTHENTICATION_FAILED; say(returnedError); }
   if (params.has('account_error')) { params.delete('account_error'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); }
 
   let slug = slugFromPath(location.pathname) ?? (location.pathname.startsWith('/account') ? 'not-found' : 'overview');
@@ -129,6 +134,7 @@ function signedOut(client, slug) {
   live.replaceChildren(
     el('p', { class: 'eyebrow' }, 'My Sercle'),
     el('h1', {}, 'Sign in to Sercle'),
+    returnedError ? el('p', { class: 'acct-note', role: 'alert', id: 'acct-return-error' }, returnedError) : '',
     el('p', { class: 'sub' }, target && slug !== 'overview'
       ? 'Sign in to open ' + target.title + '. You will continue on the Sercle sign-in page and come back here.'
       : 'One account and one place to manage it, for every Sercle platform. You will continue on the Sercle sign-in page and come back here.'),
