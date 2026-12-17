@@ -12,4 +12,4 @@
 @media(max-width:820px){body:not(.home-page) a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.world{will-change:auto}}
 
-html[data-brand-lockup="wordmark"] .brand .sercle-symbol{display:none}
+.brand .sercle-symbol{display:none} /* lockup: wordmark only (Owner choice B, 2026-12-17) */
