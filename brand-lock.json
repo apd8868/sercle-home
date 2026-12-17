@@ -55,17 +55,17 @@
     {
       "path": "assets/brand/sercle-wordmark-champagne-640.png",
       "id": "sercle-wordmark-champagne-640",
-      "sha256": "8e6c477162279dc499f0537c833e5f8a79d58cb8658a3c5ea838e735bf03af0d"
+      "sha256": "65f86fc40f9970349254cb612b2ae5d236d22c22ebbc6ff4b7facbd2c4b1c262"
     },
     {
       "path": "assets/brand/sercle-wordmark-ink-640.png",
       "id": "sercle-wordmark-ink-640",
-      "sha256": "59ed12e844bf1c319a05b1a8730f183c2ae221664356252077da97679e10416a"
+      "sha256": "f0767b1d2f65afd0b7ec274e06fddb3cd888638d2694b1c821614fbd63f52823"
     },
     {
       "path": "assets/brand/sercle-wordmark-mask-640.png",
       "id": "sercle-wordmark-mask-640",
-      "sha256": "99e97c8158ab8b6c3ae024096555b37fc90ce292577d70111c98a23311b0b60a"
+      "sha256": "00643d7d51f89ea4a1958dc58072fc9e9f118ca3ecec58222260dee0c425424c"
     }
   ],
   "registry": "sercle-brand",

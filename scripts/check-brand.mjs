@@ -5,7 +5,7 @@ const sha = p => createHash('sha256').update(readFileSync(p)).digest('hex'); let
 let version;
 if (existsSync('brand/sercle-brand/registry.json')) {
   const reg = JSON.parse(readFileSync('brand/sercle-brand/registry.json', 'utf8')); version = reg.version;
-  for (const a of [...reg.assets, ...reg.reference, reg.master.symbol]) { if (!existsSync(a.file) || sha(a.file) !== a.sha256) fail(a.file); }
+  for (const a of [...reg.assets, ...reg.reference, reg.master.symbol, reg.master.wordmark]) { if (!existsSync(a.file) || sha(a.file) !== a.sha256) fail(a.file); }
 }
 let forbidden = ['M69.837 32.572A32 32 0 1 0 69.837 67.428', 'M22 11a8 8 0 1 0 0 10', 'Sercle Symbol Master', 'sercle-favicon-official', 'class="brand-mark"'];
 if (existsSync('brand-lock.json')) {
