@@ -224,7 +224,7 @@ class App {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     $('ms-cart').classList.toggle('ct-quiet', slug === 'seller');   // a phone's header has no room for it beside the studio's title
-    this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? quoteFromSearch(location.search) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
+    this.area = slugFromPath(location.pathname) === slug ? (slug === 'quotes' ? (subFromPath(location.pathname) ?? quoteFromSearch(location.search)) : subFromPath(location.pathname)) : null;   // sub-page (Creator Center area, one purchase, the studio), read back from the path
     const ca = slug === 'creator' && this.area ? creatorArea(this.area) : null, area = this.area;
     const up = !area || slug === 'creator' ? null : slug === 'billing' ? ['Checkout', 'billing', null, 'Billing & Payments'] : slug === 'quotes' ? ['Request and quote', 'quotes', null, 'Quotes'] : slug === 'purchases' ? ['Order tracking', 'purchases', null, 'Purchases'] : slug === 'library' ? (area === 'browse' ? ['On sale', 'library', null, 'My Library'] : area.startsWith('lst_') ? ['On sale', 'library', 'browse', 'On sale'] : ['Your licence', 'library', null, 'My Library']) : area === 'fulfillment' ? ['Fulfillment Studio', 'seller', null, 'Seller Center'] : area === 'earnings' ? ['Earnings', 'seller', null, 'Seller Center'] : area === 'fees' ? ['Fees', 'seller', null, 'Seller Center'] : ['Studio order', 'seller', 'fulfillment', 'Fulfillment Studio'];
     const title = s ? (ca ? ca.title : up ? up[0] : s.title) : 'Page not found';

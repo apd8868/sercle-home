@@ -55,6 +55,10 @@
       "destination": "/account"
     },
     {
+      "source": "/account/quotes/:item",
+      "destination": "/account"
+    },
+    {
       "source": "/account/purchases/:item",
       "destination": "/account"
     },
