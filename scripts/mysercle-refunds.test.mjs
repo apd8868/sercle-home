@@ -30,11 +30,11 @@ const DENIED = view({ state: 'denied', outcome: 'denied', reason_code: 'used_or_
 
 // A stub of the Commerce client: `routes` maps "METHOD path" to a response or a function.
 function setup(routes, orders = [ORDER]) {
-  const calls = [], said = [];
+  const calls = [], said = [], reads = [];
   const answer = (m, p, b) => { calls.push([m, p, b]); const r = routes[m + ' ' + p]; const x = typeof r === 'function' ? r(b) : r; if (x === undefined) throw new Error('unexpected ' + m + ' ' + p); return x; };
-  const commerce = { read: async () => ({ status: 'OK', data: { orders } }), get: async (p) => answer('GET', p), post: async (p, b) => answer('POST', p, b) };
+  const commerce = { read: async (a) => { reads.push(a); return { status: 'OK', data: { orders } }; }, get: async (p) => (p === '/orders/' + ID && !routes['GET ' + p] ? (orders.find((o) => o.id === ID) ? { status: 'OK', data: { order: orders.find((o) => o.id === ID) } } : { status: 'ERROR', code: 'UNKNOWN_ORDER' }) : answer('GET', p)), post: async (p, b) => answer('POST', p, b) };
   const refunds = createRefunds({ commerce, say: (t) => said.push(t), link: (slug, label) => { const a = new Node_('a'); a.append(label); return a; } });
-  return { refunds, calls, said };
+  return { refunds, calls, said, reads };
 }
 const P = '/orders/' + ID + '/refund-request';
 const root = async (s) => { const nodes = await s.refunds.page(ID); const h = new Node_('div'); h.append(...nodes); return h; };
@@ -131,17 +131,43 @@ test('404 order, refused kinds and 503 are shown in plain words, never as codes'
   assert.ok(l.textContent.includes('Nothing was changed')); assert.ok(l.find((x) => x.tag === 'select'), 'the form stays so the person can try again');
 });
 
+test('the order is read directly: one request, no scan of the purchases list', async () => {
+  const s = setup({ ['GET ' + P]: () => NONE }); const n = await root(s);
+  assert.deepEqual(s.reads, [], 'purchases are not read'); assert.ok(n.textContent.includes('Request a refund'));
+  const seen = []; const d = createRefunds({ commerce: { read: async () => { throw new Error('no scan'); }, get: async (p) => { seen.push(p); return p === '/orders/' + ID ? { status: 'OK', data: { order: ORDER } } : NONE; }, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const h = new Node_('div'); h.append(...await d.page(ID)); assert.equal(seen.filter((p) => p === '/orders/' + ID).length, 1); assert.ok(h.textContent.includes('Field recordings'));
+});
+
+test('direct read: unknown order, offline and an unreadable answer', async () => {
+  const mk = (get, read) => createRefunds({ commerce: { read: read || (async () => { throw new Error('no scan'); }), get, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const text = async (r) => { const h = new Node_('div'); h.append(...await r.page(ID)); return h.textContent; };
+  assert.ok((await text(mk(async () => ({ status: 'ERROR', code: 'UNKNOWN_ORDER' })))).includes('This order was not found.'));
+  const down = await text(mk(async () => ({ status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }))); assert.ok(down.includes('Nothing was changed')); assert.ok(!down.includes('not found'));
+  assert.ok((await text(mk(async () => ({ status: 'ERROR', code: 'SESSION_INVALID' })))).includes('Nothing was changed'));
+  assert.ok((await text(mk(async () => ({ status: 'OK', data: { order: { ...ORDER, id: 'ord_otherother99' } } })))).includes('This order was not found.'), 'an answer for another id is not used');
+});
+
+test('an older Commerce without the direct route: fall back to the bounded purchases scan', async () => {
+  for (const old of [{ status: 'ERROR', code: 'NOT_FOUND' }, { status: 'NOT_AVAILABLE' }]) {
+    const asked = [];
+    const r = createRefunds({ commerce: { read: async (a, o = {}) => { asked.push(o.cursor || null); return o.cursor === 'c1' ? { status: 'OK', data: { orders: [ORDER] } } : { status: 'OK', data: { orders: [] }, nextCursor: 'c1' }; }, get: async (p) => (p === '/orders/' + ID ? old : NONE), post: async () => NONE }, say() {}, link: () => new Node_('a') });
+    const h = new Node_('div'); h.append(...await r.page(ID)); assert.deepEqual(asked, [null, 'c1']); assert.ok(h.textContent.includes('Request a refund'));
+  }
+  let n = 0; const endless = createRefunds({ commerce: { read: async () => { n++; return { status: 'OK', data: { orders: [] }, nextCursor: 'again' }; }, get: async () => ({ status: 'ERROR', code: 'NOT_FOUND' }), post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const h = new Node_('div'); h.append(...await endless.page(ID)); assert.equal(n, 25); assert.ok(h.textContent.includes('This order was not found.'));
+});
+
 test('purchases that cannot be read fail closed', async () => {
-  const s = setup({}); s.refunds = createRefunds({ commerce: { read: async () => ({ status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }) }, say() {}, link: () => new Node_('a') });
+  const s = setup({}); s.refunds = createRefunds({ commerce: { read: async () => ({ status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }), get: async () => ({ status: 'ERROR', code: 'NOT_FOUND' }) }, say() {}, link: () => new Node_('a') });
   const n = await root(s); assert.ok(n.textContent.includes('Nothing was changed')); assert.ok(!n.textContent.includes('Request a refund'));
 });
 
 test('an order on a later page of the purchases list is still found', async () => {
   const s = setup({ ['GET ' + P]: () => NONE }); const asked = [];
   s.refunds = createRefunds({ commerce: { read: async (area, o = {}) => { asked.push(o.cursor || null); return o.cursor === 'c2' ? { status: 'OK', data: { orders: [ORDER] } } : { status: 'OK', data: { orders: [] }, nextCursor: o.cursor === 'c1' ? 'c2' : 'c1' }; },
-    get: async (p) => NONE, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+    get: async (p) => (p === '/orders/' + ID ? { status: 'ERROR', code: 'NOT_FOUND' } : NONE), post: async () => NONE }, say() {}, link: () => new Node_('a') });
   const n = await root(s); assert.deepEqual(asked, [null, 'c1', 'c2']); assert.ok(!n.textContent.includes('This order was not found.')); assert.ok(n.textContent.includes('Request a refund'));
-  const none = createRefunds({ commerce: { read: async () => ({ status: 'OK', data: { orders: [] }, nextCursor: 'again' }), get: async () => NONE, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const none = createRefunds({ commerce: { read: async () => ({ status: 'OK', data: { orders: [] }, nextCursor: 'again' }), get: async () => ({ status: 'ERROR', code: 'NOT_FOUND' }), post: async () => NONE }, say() {}, link: () => new Node_('a') });
   const h = new Node_('div'); h.append(...await none.page(ID)); assert.ok(h.textContent.includes('This order was not found.'), 'a list that never ends stops after a bounded number of pages');
 });
 

@@ -130,14 +130,21 @@ export function createRefunds({ commerce, say, link }) {
     const back = el('p', { class: 'acct-actions' }, link('purchases', 'Back to Purchases', { class: 'btn btn-ghost' }));
     const fail = (text) => [panel('Order', [el('p', { class: 'error-box', role: 'alert' }, text), back], { wide: true })];
     if (!ID.test(id || '')) return fail(WORDS.UNKNOWN_ORDER);
-    // The list is newest first and comes in pages: an older order is on a later page, so follow the pages (at most 25) until it is found.
-    let r = await commerce.read('purchases'), order = null;
-    for (let n = 0; ; n++) {
-      if (r.status !== 'OK') return fail(offline() ? words() : DOWN);
-      order = ((r.data && r.data.orders) || []).find((o) => o.id === id);
-      if (order || !r.nextCursor || n >= 24) break;
-      r = await commerce.read('purchases', { cursor: r.nextCursor });
-    }
+    // One direct read of this order (Commerce GET /v1/me/orders/ORDER). Only an older Commerce without that route (route-level NOT_FOUND, or NOT_AVAILABLE) falls back to the purchases list.
+    const direct = await commerce.get('/orders/' + id);
+    let order = null;
+    if (direct.status === 'OK') order = direct.data && direct.data.order && direct.data.order.id === id ? direct.data.order : null;
+    else if (direct.code === 'UNKNOWN_ORDER') order = null;
+    else if (direct.status === 'NOT_AVAILABLE' || direct.code === 'NOT_FOUND') {
+      // Fallback only. The list is newest first and comes in pages: an older order is on a later page, so follow the pages (at most 25) until it is found.
+      let r = await commerce.read('purchases');
+      for (let n = 0; ; n++) {
+        if (r.status !== 'OK') return fail(offline() ? words() : DOWN);
+        order = ((r.data && r.data.orders) || []).find((o) => o.id === id) || null;
+        if (order || !r.nextCursor || n >= 24) break;
+        r = await commerce.read('purchases', { cursor: r.nextCursor });
+      }
+    } else return fail(offline() ? words() : DOWN);
     if (!order) return fail(WORDS.UNKNOWN_ORDER);
     const details = panel('Order details', [facts([['Item', order.title], ['Date', day(order.at)], ['Status', { paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed' }[order.status] || order.status], ['Order', order.id]])], { wide: true });
     if (!isDigitalKind(order.kind)) return [details, panel('Help, refund or dispute', [el('p', {}, 'This is made or shipped goods. Its help, refund and dispute steps are in the order tracking. Open the order from Purchases.'), back], { wide: true })];
