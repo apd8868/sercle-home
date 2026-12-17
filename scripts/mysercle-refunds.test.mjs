@@ -136,6 +136,15 @@ test('purchases that cannot be read fail closed', async () => {
   const n = await root(s); assert.ok(n.textContent.includes('Nothing was changed')); assert.ok(!n.textContent.includes('Request a refund'));
 });
 
+test('an order on a later page of the purchases list is still found', async () => {
+  const s = setup({ ['GET ' + P]: () => NONE }); const asked = [];
+  s.refunds = createRefunds({ commerce: { read: async (area, o = {}) => { asked.push(o.cursor || null); return o.cursor === 'c2' ? { status: 'OK', data: { orders: [ORDER] } } : { status: 'OK', data: { orders: [] }, nextCursor: o.cursor === 'c1' ? 'c2' : 'c1' }; },
+    get: async (p) => NONE, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const n = await root(s); assert.deepEqual(asked, [null, 'c1', 'c2']); assert.ok(!n.textContent.includes('This order was not found.')); assert.ok(n.textContent.includes('Request a refund'));
+  const none = createRefunds({ commerce: { read: async () => ({ status: 'OK', data: { orders: [] }, nextCursor: 'again' }), get: async () => NONE, post: async () => NONE }, say() {}, link: () => new Node_('a') });
+  const h = new Node_('div'); h.append(...await none.page(ID)); assert.ok(h.textContent.includes('This order was not found.'), 'a list that never ends stops after a bounded number of pages');
+});
+
 test('no response time is promised anywhere, in any state', async () => {
   const states = [view(), view({ state: 'info_requested', round: 1, info_requested_text: 'Which?', can_answer: true }), view({ state: 'approved', outcome: 'approved', can_withdraw: false }), DENIED, view({ state: 'appeal' }), view({ state: 'withdrawn', can_withdraw: false })];
   const re = /\b(\d+|one|two|three|few|several)\s*(business\s+)?(hours?|days?|weeks?|minutes?)\b|\bwithin\b|\bsoon\b|\bshortly\b|\bquickly\b|\b24\/7\b|\bas soon as\b|\bpromptly\b/i;
