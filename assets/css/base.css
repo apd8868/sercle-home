@@ -86,3 +86,6 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .world-bg-stage{background-color:var(--world-stage)}.media img.fp-stage{object-position:50% 50%}
 .world-bg-cinema{background-color:var(--world-cinema)}.media img.fp-cinema{object-position:50% 40%}
 .world-bg-loop{background-color:var(--world-loop)}.media img.fp-loop{object-position:50% 42%}
+
+/* Preview switch: wordmark-only lockup (the wordmark already contains the ring and dot) */
+html[data-brand-lockup="wordmark"] .brand .sercle-symbol{display:none}
