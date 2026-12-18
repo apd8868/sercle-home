@@ -3,13 +3,13 @@ window.SERCLE_WORLDS = [
     notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' },
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
   { id:'atmos',     name:'Atmos',     copy:'A digital home for presence and ambience.',          status:'live',   publicUrl:'https://atmos.sercle.com' },
-  { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
+  { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
+  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
   { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'dev' },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
-  { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'dev' },
-  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
-  { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' }
+  { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
+  { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'dev' }
 ];
 window.SERCLE_STATUS = {
   live:   { label:'Live',           cls:'s-live',   help:'Open to the public today.' },
