@@ -5,7 +5,7 @@
 //  - AUTHORITY_UNAVAILABLE means "no decision": never shown as signed in or signed out;
 //  - every request is about the signed-in person only (the session cookie lives on Account's origin; no identifier is ever sent);
 //  - new-account registration stays closed (createAccount must be exactly true to offer it).
-import { methodsPanel } from './methods.mjs';
+import { methodsPanel, call as accountCall } from './methods.mjs';
 import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
@@ -116,6 +116,17 @@ async function start() {
   app.show(slug);
 }
 
+// FREE-REGISTRATION: one click for Google. A new Google identity gets a free account and a session in this same step; a known one signs in.
+function beginGoogle(slug) {
+  return async () => {
+    try {
+      sessionStorage.setItem(RESUME_KEY, makeResume(slug, currentReturn()?.href, Date.now(), subFromPath(location.pathname)));
+      const r = await accountCall(cfg, 'begin', { intent: 'signin', connection: 'google' });
+      location.assign(r.authorizationUrl);
+    } catch (e) { sessionStorage.removeItem(RESUME_KEY); say(message(e.code)); }
+  };
+}
+
 function beginSignIn(client, slug, begin) {
   return async () => {
     try {
@@ -133,18 +144,20 @@ function signedOut(client, slug) {
   placeholder.hidden = true; live.hidden = false;
   const target = section(slug);
   const ret = currentReturn();
-  const actions = el('p', { class: 'acct-actions' }, button('Sign in to Sercle', beginSignIn(client, slug), true));
-  if (cfg.createAccount === true) actions.append(button('Create account', beginSignIn(client, slug, client.beginCreateAccount)));
+  const open = cfg.createAccount === true;
+  const actions = open
+    ? el('p', { class: 'acct-actions' }, button('Continue with Google', beginGoogle(slug), true), button('Sign in with e-mail', beginSignIn(client, slug)))
+    : el('p', { class: 'acct-actions' }, button('Sign in to Sercle', beginSignIn(client, slug), true));
   live.replaceChildren(
     el('p', { class: 'eyebrow' }, 'My Sercle'),
-    el('h1', {}, 'Sign in to Sercle'),
+    el('h1', {}, open ? 'Create your free Sercle account or sign in' : 'Sign in to Sercle'),
     returnedError ? el('p', { class: 'acct-note', role: 'alert', id: 'acct-return-error' }, returnedError) : '',
     el('p', { class: 'sub' }, target && slug !== 'overview'
       ? 'Sign in to open ' + target.title + '. You will continue on the Sercle sign-in page and come back here.'
       : 'One account and one place to manage it, for every Sercle platform. You will continue on the Sercle sign-in page and come back here.'),
     actions,
     cfg.createAccount === true
-      ? el('p', { class: 'methods' }, 'Free Sercle accounts are open. Choose Google or e-mail on the next page. By continuing you agree to the ', el('a', { href: '/terms.html' }, 'Terms'), ' and the ', el('a', { href: '/privacy.html' }, 'Privacy Policy'), '. Your age is asked once, before you create a profile.')
+      ? el('p', { class: 'methods' }, 'New here? Continue with Google: your free account is created and you are signed in, nothing else to set up. Already have a Sercle account with e-mail? Sign in with e-mail first, then add Google under Security so you do not end up with two accounts. By continuing you agree to the ', el('a', { href: '/terms.html' }, 'Terms'), ' and the ', el('a', { href: '/privacy.html' }, 'Privacy Policy'), '. Your age is asked once, before you create a profile.')
       : el('p', { class: 'methods' }, 'New Sercle accounts are not open yet. Existing accounts can sign in.'),
     ret ? el('p', { class: 'form-links' }, el('a', { href: ret.href }, '← Back to ' + ret.label)) : '');
   document.title = (target ? target.title + ' — ' : '') + 'My Sercle';
@@ -230,6 +243,8 @@ class App {
   }
 
   async show(slug, focus) {
+    // FREE-REGISTRATION: a person who has not declared an age declares it first (it protects people under 13 and drives the minor protections).
+    if (this.age && this.age.ageEligibility === 'UNDECLARED' && slug !== 'personal-information') { say('Please declare your age first.'); slug = 'personal-information'; history.replaceState(null, '', sectionHref(slug)); }
     this.slug = slug;
     const s = section(slug);
     for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {

@@ -174,7 +174,7 @@ for (const p of rasters) {
   if (!/RETURN_ORIGINS = Object\.freeze\(\{/.test(ms.routes) || !ms.routes.includes("u.protocol !== 'https:' || u.username || u.password || u.port") || !ms.routes.includes('RETURN_ORIGINS[u.origin]') || /https?:\/\/[^'"\s]*\*/.test(ms.routes)) fail('return_to must be limited to an exact https allowlist (no wildcards)');
   if (!conn.includes("'Sign out of Sercle on all devices', async () => {") || !conn.includes('await this.client.signOutEverywhere()')) fail('signOutEverywhere must be labelled "Sign out of Sercle on all devices" and confirmed');
   if (!conn.includes("typed: 'DELETE'")) fail('Account deletion must require typing DELETE');
-  if (!conn.includes('if (cfg.createAccount === true)')) fail('Create account must stay behind an explicit createAccount switch');
+  if (!conn.includes('const open = cfg.createAccount === true;')) fail('Create account must stay behind an explicit createAccount switch');
   if (/type:\s*'password'|type="password"|autocomplete:\s*'(current|new)-password'/.test(allMs) || /<form|<input/i.test(acct)) fail('My Sercle must not collect credentials (sign-in happens on Sercle Account)');
   if (!conn.includes("['Two-step verification', 'Not available yet']") || /enable (two-step|MFA)|link (another|an?) (identity|account|sign-in)|admin/i.test(allMs)) fail('MFA, identity linking and admin must not be shown as available');
   // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.

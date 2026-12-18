@@ -4,7 +4,7 @@ import { el, button, panel } from './ui.mjs';
 
 const KIND = { password: 'E-mail and password', google: 'Google', apple: 'Apple', other: 'Other sign-in' };
 
-async function call(cfg, op, body) {
+export async function call(cfg, op, body) {
   const base = `${cfg.baseUrl}/v1/${cfg.clientId}`;
   const init = { credentials: 'include', redirect: 'error' };
   if (body === undefined && op === 'methods') {
