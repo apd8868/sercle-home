@@ -78,6 +78,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .world-bg-aeon{background-color:var(--world-aeon)}.media img.fp-aeon{object-position:50% 30%}
 .world-bg-atmos{background-color:var(--world-atmos)}.media img.fp-atmos{object-position:50% 25%}
 .world-bg-narrative{background-color:var(--world-narrative)}.media img.fp-narrative{object-position:50% 45%}
+.world-bg-narrative-pen{background-color:var(--world-narrative)}.media img.fp-narrative-pen{object-position:50% 35%}
 .world-bg-cast{background-color:var(--world-cast)}.media img.fp-cast{object-position:62% 32%}
 .world-bg-audio{background-color:var(--world-audio)}.media img.fp-audio{object-position:70% 40%}
 .world-bg-forge{background-color:var(--world-forge)}.media img.fp-forge{object-position:50% 50%}

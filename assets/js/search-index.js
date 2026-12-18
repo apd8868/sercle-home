@@ -2,7 +2,7 @@
 // Keep page entries to what each page actually says. check-website-v1 verifies every href exists.
 window.SERCLE_SEARCH_PAGES = [
   { href: 'index.html',        title: 'Home',            text: 'Sercle home. Every world begins with curiosity. A connected universe of AI-native tools.' },
-  { href: 'worlds.html',       title: 'Worlds',          text: 'World directory. Eleven worlds, their public status, filters.' },
+  { href: 'worlds.html',       title: 'Worlds',          text: 'World directory. Nine worlds, their public status, filters.' },
   { href: 'about.html',        title: 'About',           text: 'About Sercle. Ideas move, curiosity guides, worlds emerge.' },
   { href: 'status.html',       title: 'Status',          text: 'Public availability of each World.' },
   { href: 'support.html',      title: 'Support',         text: 'Support. Email addresses for general, privacy and legal questions.' },
