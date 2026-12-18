@@ -10,8 +10,12 @@ if (!styles.includes('min-width:44px') || !styles.includes('min-height:44px')) {
   throw new Error('Missing mobile 44px touch-target rule');
 }
 const platforms = await readFile(new URL('../assets/js/worlds-data.js', import.meta.url), 'utf8');
-for (const product of ['Aeon', 'Narrative', 'Atmos', 'Cast', 'Audio', 'Forge', 'Books', 'Render', 'Stage', 'Cinema', 'Loop']) {
+for (const product of ['Aeon', 'Narrative', 'Atmos', 'Cast', 'Audio', 'Books', 'Stage', 'Cinema', 'Loop']) {
   if (!platforms.includes(`name:'${product}'`)) throw new Error(`Missing platform: ${product}`);
+}
+
+for (const retired of ['Forge', 'Render']) {
+  if (platforms.includes(`name:'${retired}'`)) throw new Error(`Retired public platform: ${retired}`);
 }
 
 if (!(home + site).includes('https://aeon.sercle.com')) throw new Error('Missing Aeon public URL');

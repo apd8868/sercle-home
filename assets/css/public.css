@@ -32,7 +32,7 @@
 .link-arrow{display:inline-flex;align-items:center;min-height:var(--target-min);font:600 12px/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 
 /* World cards */
-.world-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-4);list-style:none;margin:0;padding:0}
+.world-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-4);list-style:none;margin:0;padding:0}
 .world-card{position:relative;display:block;height:100%;min-height:340px;border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden;background:var(--bg-raised);text-decoration:none;color:var(--text);transition:border-color var(--motion-fast) var(--motion-ease)}
 .world-card:hover{border-color:var(--line-strong)}
 .world-card:focus-visible{outline-offset:2px}

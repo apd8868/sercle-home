@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 import { readdir, readFile } from 'node:fs/promises';
 
 // Sercle website V1 contract (replaces the R6 single-viewport check-design-v1.mjs).
@@ -14,9 +15,9 @@ const world = await read('assets/js/pages/world.js');
 const chrome = await read('assets/js/components.js');
 const na = await read('assets/js/pages/na.js');
 
-// Eleven Worlds, in order, with the live public addresses.
+// Nine Worlds, in order, with the live public addresses.
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
-const expected = ['loop', 'aeon', 'atmos', 'narrative', 'cast', 'audio', 'forge', 'books', 'render', 'stage', 'cinema'];
+const expected = ['loop', 'aeon', 'atmos', 'narrative', 'cast', 'audio', 'books', 'stage', 'cinema'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
 for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
@@ -90,7 +91,7 @@ for (const [file, src] of shipped) {
 }
 
 // AI disclosure (D1 Credits, D2 captions) and NASA credit.
-if (!data.includes("window.WORLD_D2 = ['atmos', 'cast', 'loop', 'forge', 'stage', 'cinema'];")) fail('D2 caption list changed');
+if (!data.includes("window.WORLD_D2 = ['atmos', 'cast', 'loop', 'stage', 'cinema'];")) fail('D2 caption list changed');
 if (!data.includes('AI-generated illustration. The people shown are not intended to depict real persons.')) fail('D2 caption text changed');
 for (const text of ['<h2>AI-generated imagery</h2>', 'Credit: NASA/NOAA.', 'NASA and NOAA do not endorse or sponsor Sercle']) {
   if (!pages['credits.html'].includes(text)) fail(`Credits text missing: ${text}`);
@@ -99,9 +100,12 @@ for (const text of ['<h2>AI-generated imagery</h2>', 'Credit: NASA/NOAA.', 'NASA
 // Every raster under assets/ equals the Owner-approved manifest, by path and SHA-256; nothing extra.
 const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim().split('\n').map((l) => { const [h, p] = l.trim().split(/\s+/); return [p, h]; }));
 const rasters = (await readdir(new URL('assets/', root), { recursive: true })).map((p) => 'assets/' + p.replaceAll('\\', '/')).filter((p) => /\.(avif|webp|jpe?g|png|gif)$/i.test(p));
-// Every listed World ships the same picture set.
+// Every listed World has a complete picture set for its assigned artwork.
+const artwork = {}; artwork.window = artwork; runInNewContext(data, artwork);
+if (artwork.worldArtworkId('aeon') !== 'render') fail('Aeon must use the approved Render artwork');
+for (const id of ids) if (id !== 'aeon' && artwork.worldArtworkId(id) !== id) fail(`Unexpected artwork override: ${id}`);
 const pictureSet = rasters.filter((p) => p.includes('/world-aeon-')).map((p) => p.replace('/world-aeon-', '/world-ID-'));
-for (const id of ids) for (const p of pictureSet) if (!rasters.includes(p.replace('ID', id))) fail(`World picture missing: ${p.replace('ID', id)}`);
+for (const id of ids) for (const p of pictureSet) if (!rasters.includes(p.replace('ID', artwork.worldArtworkId(id)))) fail(`World picture missing: ${p.replace('ID', artwork.worldArtworkId(id))}`);
 if (rasters.length !== manifest.size) fail(`Raster count ${rasters.length} != manifest ${manifest.size}`);
 for (const p of rasters) {
   const h = createHash('sha256').update(await readFile(new URL(p, root))).digest('hex');
@@ -279,4 +283,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (11 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce off, Creator Center off, professional identities off).`);
+console.log(`Sercle website V1 checks passed (9 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce off, Creator Center off, professional identities off).`);

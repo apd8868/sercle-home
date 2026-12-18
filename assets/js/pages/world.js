@@ -6,7 +6,7 @@ function showWorld() {
     var safe = id.replace(/[^a-z0-9-]/gi, '').slice(0, 40);
     document.title = 'World not found — Sercle';
     document.getElementById('world').innerHTML = '<div class="not-found"><p class="eyebrow">World preview</p><h1>World not found</h1>' +
-      '<p class="copy">There is no public World called “' + safe + '”. The directory lists all eleven Worlds.</p>' +
+      '<p class="copy">There is no public World called “' + safe + '”. The directory lists all nine Worlds.</p>' +
       '<p><a class="btn btn-primary" href="worlds.html">All worlds <span aria-hidden="true">→</span></a></p></div>';
     pager.innerHTML = ''; pager.hidden = true;
     return;
