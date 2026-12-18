@@ -185,7 +185,11 @@ for (const p of rasters) {
   // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.
   // ORDER 060 item 1: the Owner connected the real Commerce service. Only "off" or exactly the real origin; never a synthetic or local value.
   const ccLines = cc.match(/^window\.SERCLE_COMMERCE = .*$/gm) || [];
-  if (ccLines.length !== 1 || !['window.SERCLE_COMMERCE = null;', "window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' };"].includes(ccLines[0])) fail("commerce-config.js must be window.SERCLE_COMMERCE = null; or exactly { baseUrl: 'https://commerce.sercle.com' } (Owner order 060)");
+  // A8 (Owner, 2026-12-18): PayPal Expanded Checkout, sandbox only. The client id comes from Commerce per payment, never from config.
+  const CC_OK = ['window.SERCLE_COMMERCE = null;', "window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' };",
+    "window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com', processors: { paypal: 'paypal_expanded' } };"];
+  if (ccLines.length !== 1 || !CC_OK.includes(ccLines[0])) fail('commerce-config.js must be exactly one of: ' + CC_OK.join(' | ') + ' (Owner order 060 / A8)');
+  if (/client[_-]?id|paymentForms|sandboxPages/i.test(cc.replace(/^\/\/.*$/gm, ''))) fail('commerce-config.js must not carry a PayPal client id or test pages');
   if (/localSynthetic|localBaseUrl|localTicketUrl|sandboxPages/.test(cc)) fail('commerce-config.js must not carry local or synthetic settings');
   // Least privilege: Commerce may be reached only from My Sercle (account.html) and the site-wide header, never from a public page's own CSP.
   for (const [f, html] of Object.entries(pages)) if (f !== 'account.html' && html.includes('commerce.sercle.com')) fail(`${f}: only My Sercle may reach Sercle Commerce`);
@@ -278,12 +282,33 @@ for (const p of rasters) {
     if (!acct.includes("connect-src 'none'") || !acct.includes('Placeholder · not connected to Sercle Account')) fail('Account is off: account.html must keep the placeholder and connect-src none');
   } else {
     if (!/baseUrl: 'https:\/\/accounts\.sercle\.com'/.test(line) || !/clientId: 'sercle-web'/.test(line)) fail('Account must use https://accounts.sercle.com with client sercle-web');
-    // The page may reach exactly what is switched on. Commerce joins both CSPs only together with window.SERCLE_COMMERCE (MY-ACCOUNT-009).
-    const commerceOrigin = /^window\.SERCLE_COMMERCE = null;/m.test(cc) ? '' : ' https://commerce.sercle.com';
-    const connect = (text) => [...text.matchAll(/connect-src ([^;"]*)/g)].map((m) => m[1].trim());
-    const wantPage = 'https://accounts.sercle.com' + commerceOrigin, wantHost = "'self' https://accounts.sercle.com" + commerceOrigin;
-    if (connect(acct).join('|') !== wantPage) fail(`account.html CSP connect-src must be exactly "${wantPage}" for the current switches`);
-    if (!connect(vercel).length || connect(vercel).some((c) => c !== wantHost)) fail(`vercel.json CSP connect-src must be exactly "${wantHost}" for the current switches`);
+    // The page may reach exactly what is switched on (MY-ACCOUNT-009, ORDER 060, A8). Commerce, and with the PayPal processor the
+    // verified PayPal and Google hosts, are allowed ONLY for My Sercle (/account, /account/*): in account.html's own CSP and in the
+    // vercel.json header rules for those paths. Every other path keeps Sercle Account only. Exact hosts, never a wildcard or 'unsafe-*'.
+    // Hosts measured 2026-12-18 with the real sandbox SDK under default-src 'none' report-only, then enforced: SDK, card fields,
+    // Google Pay sheet and Apple Pay config all work (PayPal's own docs list only wildcards: https://developer.paypal.com/sdk/js/csp/).
+    const commerceOn = !/^window\.SERCLE_COMMERCE = null;/m.test(cc), paypalOn = /processors: \{ paypal: 'paypal_expanded' \}/.test(cc);
+    const PP = { script: ' https://www.paypal.com https://pay.google.com', img: ' https://www.paypalobjects.com https://www.gstatic.com', connect: ' https://www.sandbox.paypal.com https://google.com', frame: 'https://www.sandbox.paypal.com https://pay.google.com' };
+    const c = commerceOn ? ' https://commerce.sercle.com' : '', pp = (k) => (paypalOn ? PP[k] : '');
+    const wantPage = `default-src 'none'; script-src 'self'${pp('script')}; style-src 'self'; img-src 'self'${pp('img')}; font-src 'self'; connect-src https://accounts.sercle.com${c}${pp('connect')}; media-src 'none'; frame-src ${paypalOn ? PP.frame : "'none'"}; object-src 'none'; base-uri 'self'; form-action 'none'`;
+    const pageCsp = (acct.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1];
+    if (pageCsp !== wantPage) fail(`account.html CSP must be exactly "${wantPage}" for the current switches`);
+    const generalHost = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://accounts.sercle.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+    const accountHost = `default-src 'self'; script-src 'self'${pp('script')}; style-src 'self'; img-src 'self' data:${pp('img')}; font-src 'self'; connect-src 'self' https://accounts.sercle.com${c}${pp('connect')};${paypalOn ? ' frame-src ' + PP.frame + ';' : ''} frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
+    const vj = JSON.parse(vercel), cspOf = (r) => (r.headers.find((h) => h.key === 'Content-Security-Policy') || {}).value;
+    const bySource = Object.fromEntries(vj.headers.map((r) => [r.source, cspOf(r)]));
+    const scoped = commerceOn;   // with Commerce on, My Sercle has its own header rules and the general rule excludes it
+    const want = scoped ? { '/((?!account$|account/).*)': generalHost, '/account': accountHost, '/account/(.*)': accountHost } : { '/(.*)': generalHost };
+    if (JSON.stringify(Object.keys(bySource).sort()) !== JSON.stringify(Object.keys(want).sort())) fail(`vercel.json header rules must be exactly ${Object.keys(want).join(', ')}`);
+    for (const [src, v] of Object.entries(want)) if (bySource[src] !== v) fail(`vercel.json CSP for ${src} must be exactly "${v}"`);
+    const others = vj.headers.map((r) => JSON.stringify(r.headers.filter((h) => h.key !== 'Content-Security-Policy')));
+    if (new Set(others).size !== 1) fail('vercel.json: every header rule must carry the same non-CSP security headers');
+    // the general rule must not cover My Sercle, and must cover everything else
+    if (scoped) { const re = new RegExp('^' + '/((?!account$|account/).*)' + '$'); for (const [path, hit] of [['/account', false], ['/account/purchases', false], ['/account/purchases/ord_x', false], ['/', true], ['/about', true], ['/accounts', true], ['/worlds', true], ['/account.html', true]]) if (re.test(path) !== hit) fail('vercel.json general rule scope wrong for ' + path); }
+    for (const csp of [...Object.values(bySource), ...Object.values(pages).map((h) => (h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || '')]) {
+      if (/\*|'unsafe-|https?:\/\/[^\s;]*\*|\bhttps?:(?=[\s;])/.test(csp)) fail('No CSP may use a wildcard, a bare scheme or an unsafe-* keyword: ' + csp);
+    }
+    for (const [f, html] of Object.entries(pages)) if (f !== 'account.html' && /paypal|google\.com|gstatic/i.test((html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || '')) fail(`${f}: only My Sercle may reach PayPal or Google`);
     if (!/createAccount: (false|true)\b/.test(line)) fail('Account on: createAccount must be an explicit false (registration closed) or true (Owner opened free registration, 2026-12-18)');
     if (/createAccount: true/.test(line) && !(await read('assets/js/mysercle/app.mjs')).includes('By continuing you agree to the')) fail('Registration open: the sign-in page must carry the terms notice');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
