@@ -19,7 +19,7 @@ window.SERCLE_STATUS = {
 };
 window.worldArtworkId = function (id) { return ({ aeon:'render', books:'narrative', narrative:'narrative-pen' })[id] || id; };
 window.worldImage = function (id) { return 'assets/img/worlds-hd/world-' + worldArtworkId(id) + '-portrait-720.jpg'; };
-window.WORLD_FOCUS = { aeon: '40% 40%', atmos: '50% 25%', narrative: '50% 30%', cast: '62% 32%', audio: '70% 40%', books: '50% 45%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
+window.WORLD_FOCUS = { aeon: '40% 40%', atmos: '50% 25%', narrative: '50% 0%', cast: '62% 32%', audio: '70% 40%', books: '50% 45%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
 window.WORLD_D2 = ['atmos', 'cast', 'loop', 'stage', 'cinema'];
 window.worldDisclosure = function (id) { return window.WORLD_D2.indexOf(id) < 0 ? '' : '<figcaption class="ai-note">AI-generated illustration. The people shown are not intended to depict real persons.</figcaption>'; };
 window.worldPicture = function (id, sizes, kind, eager) {
