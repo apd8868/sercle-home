@@ -183,7 +183,14 @@ for (const p of rasters) {
   if (/type:\s*'password'|type="password"|autocomplete:\s*'(current|new)-password'/.test(allMs) || /<form|<input/i.test(acct)) fail('My Sercle must not collect credentials (sign-in happens on Sercle Account)');
   if (!conn.includes("['Two-step verification', 'Not available yet']") || /enable (two-step|MFA)|link (another|an?) (identity|account|sign-in)|admin/i.test(allMs)) fail('MFA, identity linking and admin must not be shown as available');
   // Sercle Commerce: off in production; synthetic data only on a local host; no rights granted by configuration.
-  if (cc.match(/^window\.SERCLE_COMMERCE = .*$/m)?.[0] !== 'window.SERCLE_COMMERCE = null;') fail('Sercle Commerce is not connected: commerce-config.js must be window.SERCLE_COMMERCE = null; until the Owner authorizes it');
+  // ORDER 060 item 1: the Owner connected the real Commerce service. Only "off" or exactly the real origin; never a synthetic or local value.
+  const ccLines = cc.match(/^window\.SERCLE_COMMERCE = .*$/gm) || [];
+  if (ccLines.length !== 1 || !['window.SERCLE_COMMERCE = null;', "window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' };"].includes(ccLines[0])) fail("commerce-config.js must be window.SERCLE_COMMERCE = null; or exactly { baseUrl: 'https://commerce.sercle.com' } (Owner order 060)");
+  if (/localSynthetic|localBaseUrl|localTicketUrl|sandboxPages/.test(cc)) fail('commerce-config.js must not carry local or synthetic settings');
+  // Least privilege: Commerce may be reached only from My Sercle (account.html) and the site-wide header, never from a public page's own CSP.
+  for (const [f, html] of Object.entries(pages)) if (f !== 'account.html' && html.includes('commerce.sercle.com')) fail(`${f}: only My Sercle may reach Sercle Commerce`);
+  // Every Commerce call carries the person's session cookie and never follows a redirect; no token crosses origins.
+  if (/Authorization|Bearer|access_token|id_token/i.test(ms.commerce)) fail('My Sercle must never send Account tokens to Commerce');
   if (!ms.commerce.includes("cfg.localSynthetic === true && isLocalHost()") || !ms.commerce.includes("return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';")) fail('Synthetic commerce data must only ever be possible on a local host');
   // Only the sign-in handshake may write (Commerce session begin/start/end and Account's one-time platform ticket) and, since MASTER-026,
   // the person's request to change their own membership plan or withdraw it. Commerce prices and decides it; no card data passes here.
@@ -284,4 +291,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (9 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce off, Creator Center off, professional identities off).`);
+console.log(`Sercle website V1 checks passed (9 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce ${/= null;/.test(await read("assets/js/commerce-config.js")) ? 'off' : 'connected (commerce.sercle.com)'}, Creator Center off, professional identities off).`);
