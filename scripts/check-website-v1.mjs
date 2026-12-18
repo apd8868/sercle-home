@@ -272,7 +272,8 @@ for (const p of rasters) {
     const wantPage = 'https://accounts.sercle.com' + commerceOrigin, wantHost = "'self' https://accounts.sercle.com" + commerceOrigin;
     if (connect(acct).join('|') !== wantPage) fail(`account.html CSP connect-src must be exactly "${wantPage}" for the current switches`);
     if (!connect(vercel).length || connect(vercel).some((c) => c !== wantHost)) fail(`vercel.json CSP connect-src must be exactly "${wantHost}" for the current switches`);
-    if (!/createAccount: false/.test(line)) fail('Account on: new-account registration stays closed (createAccount: false) until the Owner opens it');
+    if (!/createAccount: (false|true)\b/.test(line)) fail('Account on: createAccount must be an explicit false (registration closed) or true (Owner opened free registration, 2026-12-18)');
+    if (/createAccount: true/.test(line) && !(await read('assets/js/mysercle/app.mjs')).includes('By continuing you agree to the')) fail('Registration open: the sign-in page must carry the terms notice');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
     if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);
   }

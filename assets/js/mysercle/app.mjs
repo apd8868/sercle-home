@@ -35,6 +35,7 @@ const MESSAGES = {
   AUTHENTICATION_FAILED: 'Sign-in did not complete. Please try again.',
   LINK_CONFLICT: 'That sign-in method already belongs to another Sercle account, or this account has the most methods allowed. Nothing was changed.',
   ACCOUNT_NOT_FOUND: 'You signed in, but there is no Sercle account for this sign-in. New accounts are not open yet. Sign in with the method you used for your existing Sercle account.',
+  ACCOUNT_NOT_FOUND_OPEN: 'You signed in, but this e-mail sign-in has no Sercle account yet. Choose "Create account" to make a free one, or sign in with the method you used before. If you already have an account, do not create a second one: sign in to it, then add this method under Security.',
   TRANSACTION_EXPIRED: 'Signing in took too long and was stopped. Please sign in again.',
   SESSION_INVALID: 'Your session has ended. Please sign in again.',
   REAUTHENTICATION_REQUIRED: 'For your security, please sign in again, then repeat this step.',
@@ -84,7 +85,7 @@ async function start() {
   const params = new URLSearchParams(location.search);
   if (params.get('account_linked') === '1') say('Sign-in method added. Either method now opens this account.');
   const returned = params.get('account_error');
-  if (returned) { returnedError = MESSAGES[returned] && /^[A-Z_]{3,40}$/.test(returned) ? MESSAGES[returned] : MESSAGES.AUTHENTICATION_FAILED; say(returnedError); }
+  if (returned) { returnedError = MESSAGES[returned] && /^[A-Z_]{3,40}$/.test(returned) ? MESSAGES[returned === 'ACCOUNT_NOT_FOUND' && cfg.createAccount === true ? 'ACCOUNT_NOT_FOUND_OPEN' : returned] : MESSAGES.AUTHENTICATION_FAILED; say(returnedError); }
   if (params.has('account_error')) { params.delete('account_error'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); }
 
   let slug = slugFromPath(location.pathname) ?? (location.pathname.startsWith('/account') ? 'not-found' : 'overview');
@@ -142,7 +143,9 @@ function signedOut(client, slug) {
       ? 'Sign in to open ' + target.title + '. You will continue on the Sercle sign-in page and come back here.'
       : 'One account and one place to manage it, for every Sercle platform. You will continue on the Sercle sign-in page and come back here.'),
     actions,
-    el('p', { class: 'methods' }, 'New Sercle accounts are not open yet. Existing accounts can sign in.'),
+    cfg.createAccount === true
+      ? el('p', { class: 'methods' }, 'Free Sercle accounts are open. Choose Google or e-mail on the next page. By continuing you agree to the ', el('a', { href: '/terms.html' }, 'Terms'), ' and the ', el('a', { href: '/privacy.html' }, 'Privacy Policy'), '. Your age is asked once, before you create a profile.')
+      : el('p', { class: 'methods' }, 'New Sercle accounts are not open yet. Existing accounts can sign in.'),
     ret ? el('p', { class: 'form-links' }, el('a', { href: ret.href }, '← Back to ' + ret.label)) : '');
   document.title = (target ? target.title + ' — ' : '') + 'My Sercle';
 }
