@@ -103,7 +103,8 @@ const rasters = (await readdir(new URL('assets/', root), { recursive: true })).m
 // Every listed World has a complete picture set for its assigned artwork.
 const artwork = {}; artwork.window = artwork; runInNewContext(data, artwork);
 if (artwork.worldArtworkId('aeon') !== 'render') fail('Aeon must use the approved Render artwork');
-for (const id of ids) if (id !== 'aeon' && artwork.worldArtworkId(id) !== id) fail(`Unexpected artwork override: ${id}`);
+const artworkOverrides = { aeon: 'render', books: 'narrative', narrative: 'narrative-pen' };
+for (const id of ids) if (artwork.worldArtworkId(id) !== (artworkOverrides[id] || id)) fail(`Unexpected artwork assignment: ${id}`);
 const pictureSet = rasters.filter((p) => p.includes('/world-aeon-')).map((p) => p.replace('/world-aeon-', '/world-ID-'));
 for (const id of ids) for (const p of pictureSet) if (!rasters.includes(p.replace('ID', artwork.worldArtworkId(id)))) fail(`World picture missing: ${p.replace('ID', artwork.worldArtworkId(id))}`);
 if (rasters.length !== manifest.size) fail(`Raster count ${rasters.length} != manifest ${manifest.size}`);
