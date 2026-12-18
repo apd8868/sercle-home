@@ -6,6 +6,7 @@
 //  - every request is about the signed-in person only (the session cookie lives on Account's origin; no identifier is ever sent);
 //  - new-account registration stays closed (createAccount must be exactly true to offer it).
 import { methodsPanel, call as accountCall } from './methods.mjs';
+import { consentStatus, consentPanel } from './consent.mjs';
 import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mjs';
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
@@ -186,6 +187,7 @@ class App {
     this.account = await this.client.getCurrentAccount();
     commerceLive = await commerce.connect(window.SERCLE_ACCOUNT || null, this.account.account_id); // when it fails, the commerce areas show "unavailable" as today
     try { this.profile = await this.client.getCurrentProfile(); } catch (e) { if (e.code !== 'PROFILE_NOT_FOUND') throw e; this.profile = null; }
+    this.consent = await consentStatus(cfg);   // null while Account asks for no consent
     try { this.age = await this.client.getAgeEligibility(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.age = null; }
     if (this.identity.available) { try { this.identities = await this.identity.get(); } catch (e) { if (e.code === 'SESSION_INVALID') throw e; this.identities = null; this.identity = createIdentityStore(null); } } // no answer → "Not available yet", never an empty list
     this.membershipLabel = commerceLive ? membershipSummary(await commerce.read('membership')) : 'Not available yet';
@@ -244,6 +246,8 @@ class App {
   }
 
   async show(slug, focus) {
+    // CONSENT-001: the exact current Terms/Privacy versions must be accepted first (only when Account names them).
+    if (this.consent && this.consent.satisfied === false) { $('ms-title').textContent = 'My Sercle'; $('ms-content').replaceChildren(consentPanel(cfg, this.consent, { say, done: async () => { this.consent = await consentStatus(cfg); this.show(slug); } })); return; }
     // FREE-REGISTRATION: a person who has not declared an age declares it first (it protects people under 13 and drives the minor protections).
     if (this.age && this.age.ageEligibility === 'UNDECLARED' && slug !== 'personal-information') { say('Please declare your age first.'); slug = 'personal-information'; history.replaceState(null, '', sectionHref(slug)); }
     this.slug = slug;
