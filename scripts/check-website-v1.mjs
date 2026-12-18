@@ -114,7 +114,7 @@ for (const p of rasters) {
   const { existsSync } = await import('node:fs');
   const p2 = Object.fromEntries(await Promise.all(['contact.html', 'careers.html', 'community.html', 'search.html'].map(async (f) => [f, await read(f)])));
   const js = Object.fromEntries(await Promise.all(['assets/js/search-index.js', 'assets/js/pages/search.js', 'assets/js/pages/community.js', 'assets/js/video-data.js', 'assets/js/pages/video.js'].map(async (f) => [f, await read(f)])));
-  const strictCsp = "connect-src 'none'";
+  const strictCsp = 'connect-src https://accounts.sercle.com';   // HEADER-SESSION-001: the header may read the Account session; nothing else is reachable
   for (const [f, html] of Object.entries(p2)) {
     if (!html.includes(strictCsp) || !html.includes("form-action 'none'")) fail(`${f}: strict CSP (no network, no form submission) missing`);
     if (!html.includes('id="chrome-top"') || !html.includes('id="chrome-footer"')) fail(`${f}: shared chrome missing`);
