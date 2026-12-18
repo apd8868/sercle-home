@@ -105,3 +105,21 @@ test('a cover is read with the session when there is one, and a JSON answer is n
   assert.equal(await anon.cover('lst_abcdefghij12'), null);
   assert.equal(calls[0].init.credentials, 'omit');
 });
+
+test('G2 fix: every answer the page does not read is closed (signed-out DELETE, refused session, failed ticket)', async () => {
+  const closed = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url), m = init.method || 'GET';
+    const status = m === 'DELETE' ? 200 : u.endsWith('/v1/session') && m === 'GET' ? 401 : u.endsWith('/platform-ticket') ? 403 : 200;
+    const body = u.endsWith('/v1/session/begin') ? { status: 'OK', data: { binding: BINDING } } : u.endsWith('/csrf') ? { csrf: 'x' } : { status: 'OK', data: {} };
+    let read = false;
+    return { ok: status < 300, status, headers: new Map(), json: async () => { read = true; return body; },
+      body: { cancel: async () => { if (!read) closed.push(m + ' ' + u); } } };
+  };
+  const c = createCommerce({ baseUrl: BASE });
+  assert.equal(await c.connect(ACCOUNT, PERSON), false);
+  await c.disconnect();
+  assert.ok(closed.includes(`GET ${BASE}/v1/session`), 'the refused session check is closed');
+  assert.ok(closed.includes('POST https://accounts.sercle.com/v1/sercle-web/platform-ticket'), 'the refused ticket is closed');
+  assert.ok(closed.includes(`DELETE ${BASE}/v1/session`), 'the sign-out answer is closed');
+});

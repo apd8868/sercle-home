@@ -131,7 +131,7 @@ export function createCommerce(cfg) {
     },
     async renewToken() {
       const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
-      if (g.ok) csrf = (await g.json())?.data?.csrf ?? null;
+      if (g.ok) csrf = (await g.json())?.data?.csrf ?? null; else drain(g);
       return g.ok;
     },
     // Starts the person's Commerce session from their Sercle Account sign-in with Account's one-time platform ticket
@@ -143,15 +143,15 @@ export function createCommerce(cfg) {
       account = signIn; person = accountId || null;
       try {
         if (person) { const g = await fetch(new URL('/v1/session', root), { credentials: 'include', redirect: 'error', headers: { accept: 'application/json', 'x-sercle-person': person } });
-          if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; return true; } if (g.status === 503) return false; }
+          if (g.ok) { csrf = (await g.json())?.data?.csrf ?? null; return true; } drain(g); if (g.status === 503) return false; }
         const b = await fetch(new URL('/v1/session/begin', root), { method: 'POST', credentials: 'include', redirect: 'error' });
-        if (!b.ok) return false;
+        if (!b.ok) { drain(b); return false; }
         const binding = (await b.json())?.data?.binding;
         const ticket = await platformTicket(signIn, binding, local ? cfg.localTicketUrl : null);
         if (!ticket) return false;
         const s = await fetch(new URL('/v1/session', root), { method: 'POST', credentials: 'include', redirect: 'error',
           headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ticket }) });
-        if (!s.ok) return false;
+        if (!s.ok) { drain(s); return false; }
         csrf = (await s.json())?.data?.csrf ?? null;
         return true;
       } catch { return false; }
@@ -162,7 +162,8 @@ export function createCommerce(cfg) {
       await again;
       const end = () => fetch(new URL('/v1/session', root), { method: 'DELETE', credentials: 'include', redirect: 'error', headers: csrf ? { 'x-sercle-csrf': csrf } : {} });
       try {
-        if ((await end()).status === 403 && person && await this.renewToken()) await end();   // another tab has started this person's session anew
+        const r = await end(); drain(r);
+        if (r.status === 403 && person && await this.renewToken()) drain(await end());   // another tab has started this person's session anew
       } catch { /* best effort */ }
       csrf = null;
     }
@@ -175,18 +176,22 @@ export async function platformTicket(account, binding, localTicketUrl) {
   if (typeof binding !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(binding)) return null;
   if (localTicketUrl) { // local layout checks only (isLocalHost), never on sercle.com
     const r = await fetch(localTicketUrl, { method: 'POST', body: JSON.stringify({ binding }) });
-    return r.ok ? (await r.json()).ticket ?? null : null;
+    if (!r.ok) { drain(r); return null; } return (await r.json()).ticket ?? null;
   }
   const base = account && typeof account.baseUrl === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(account.baseUrl) ? account.baseUrl : null;
   const client = account && /^[a-z0-9-]+$/.test(account.clientId || '') ? account.clientId : null;
   if (!base || !client) return null;
   const c = await fetch(`${base}/v1/${client}/csrf`, { credentials: 'include', redirect: 'error' });
-  if (!c.ok) return null;
+  if (!c.ok) { drain(c); return null; }
   const { csrf } = await c.json();
   const r = await fetch(`${base}/v1/${client}/platform-ticket`, { method: 'POST', credentials: 'include', redirect: 'error',
     headers: { 'content-type': 'application/json', 'x-sercle-csrf': csrf }, body: JSON.stringify({ binding }) });
-  return r.ok ? (await r.json()).ticket ?? null : null;
+  if (!r.ok) { drain(r); return null; } return (await r.json()).ticket ?? null;
 }
+
+// ORDER 060 (G2 fix): an answer whose body is never read keeps its request open in Chromium, so the page never goes network-idle
+// (the sign-in release gate G2 timed out on the signed-out page's DELETE /v1/session). Every answer the page does not read is cancelled.
+function drain(r) { try { r && r.body && r.body.cancel().catch(() => {}); } catch { /* nothing to close */ } }
 
 function isLocalHost() {
   const h = typeof location === 'undefined' ? '' : location.hostname;
