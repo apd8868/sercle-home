@@ -47,6 +47,13 @@
         '</header>';
       top.innerHTML = '<a class="skip-link" href="#main">Skip to content</a>' + banner() + header;
       wireMenu(top);
+      // HEADER-SESSION-001: show the person's unified session (menu) when Sercle Account is connected; the signed-out header stays as served.
+      if (!window.__sercleHeaderSession && !document.getElementById('ms-user-menu')) {
+        window.__sercleHeaderSession = true;
+        var cfgScript = document.createElement('script'); cfgScript.src = '/assets/js/account-config.js';
+        cfgScript.onload = function () { if (window.SERCLE_ACCOUNT) import('/assets/js/header-session.mjs').catch(function () {}); };
+        document.head.appendChild(cfgScript);
+      }
     }
     var foot = document.getElementById('chrome-footer');
     if (foot && !foot.dataset.rendered) {
