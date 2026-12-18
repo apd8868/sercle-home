@@ -177,7 +177,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
       const orderFor = (m) => async () => {
         if (open && open.method === m.method) return open.id;
         const r = await commerce.post('/pay/intents/' + id + '/confirm', { method: m.method, token: 'paypal_expanded', idempotencyKey: crypto.randomUUID(), ...(v.renewal ? { consent: { accepted: true, hash: v.renewal.hash } } : {}) });
-        const a = r.attempt && r.attempt.action;
+        const a = r.data && r.data.attempt && r.data.attempt.action;   // Commerce answers { status, data: { …, attempt } }
         if (r.status === 'OK' && a && a.type === 'client_confirm') { open = { id: a.order_id, method: m.method }; return open.id; }
         say(words(r)); throw new Error('order_refused');
       };
