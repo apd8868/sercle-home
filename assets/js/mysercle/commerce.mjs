@@ -10,7 +10,7 @@
 // When Commerce exists, set window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' } and allow that origin in connect-src of BOTH account.html and vercel.json; the site check requires all of it together.
 // Each read is GET {baseUrl}/v1/me/<area>[?cursor=…] with credentials, answering the envelope documented in
 // docs/my-sercle/commerce-interface.md: { status: 'OK', data, nextCursor? } | { status: 'NOT_AVAILABLE' } | { status: 'ERROR', code }.
-export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'purchases', 'billing', 'library', 'seller', 'plans']);
+export const AREAS = Object.freeze(['membership', 'entitlements', 'usage', 'credits', 'purchases', 'billing', 'library', 'seller', 'plans']);   // credits: AI Credits history (ORDER 060)
 
 // Item kinds the Library and Purchases views understand (the reading platform's kinds included; new kinds fall back to "Item").
 export const ITEM_KINDS = Object.freeze({
@@ -76,9 +76,11 @@ export function createCommerce(cfg) {
     async upload(file, name) { return call('POST', '/fulfillment/media?name=' + encodeURIComponent(String(name || 'file').slice(0, 80)), file, 'application/octet-stream'); },
     // DIGITAL-LICENSING-001: a file or cover of a work, what is on sale (no sign-in needed), and a bought file.
     async put(path, file, name) { return call('POST', path + '?name=' + encodeURIComponent(String(name || 'file').slice(0, 100)), file, 'application/octet-stream'); },
+    // What is on sale. ORDER 060: while Commerce runs sandbox payments, prices are shown only to allow-listed test accounts, so a page with a
+    // Commerce session sends it (cookie + x-sercle-person); without one nothing personal is sent.
     async pub(path) {
       if (!root) return NOT_AVAILABLE;
-      try { const r = await fetch(new URL('/v1' + path, root), { credentials: 'omit', redirect: 'error', headers: { accept: 'application/json' } }), j = await r.json(); return j && j.status ? j : { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
+      try { const r = person ? await send('GET', new URL('/v1' + path, root)) : await fetch(new URL('/v1' + path, root), { credentials: 'omit', redirect: 'error', headers: { accept: 'application/json' } }), j = await r.json(); return j && j.status ? j : { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
     },
     async cover(id) { if (!root || !/^lst_[\w-]{10,20}$/.test(id)) return null; try { const r = await fetch(new URL('/v1/works/' + id + '/cover', root), { credentials: 'omit', redirect: 'error' }); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; } },
     // The pass goes in a header, never in an address. A connection that breaks goes on where it stopped, as often as Commerce allows.

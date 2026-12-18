@@ -1,6 +1,6 @@
 # Sercle Commerce — interface My Sercle needs (requirements, not an implementation)
 
-Status: **not built, not connected.** In production `window.SERCLE_COMMERCE = null`, so every commerce section shows "Not available yet". CI refuses any other value until the Owner authorizes Commerce.
+Status: **connected by Owner order SERCLE-ACCOUNT-COMMERCE-INTEGRATION-060 (item 1)** once released: `window.SERCLE_COMMERCE = { baseUrl: 'https://commerce.sercle.com' }`, and `https://commerce.sercle.com` is in `connect-src` of `account.html` and `vercel.json` only (no public page's own CSP). CI accepts only `null` or exactly that value. Commerce runs PayPal **sandbox** only: buying paths and prices on sale answer `NOT_AVAILABLE` to everyone not on Commerce's server-side test-account list, so the page shows no prices, test products or buy buttons to the public.
 
 This document states what My Sercle will read. The client side of the boundary already exists: `assets/js/mysercle/commerce.mjs`, covered by local synthetic layout checks.
 
@@ -34,7 +34,7 @@ Every response:
 ```
 
 - `NOT_AVAILABLE` (or HTTP 404/501): the area is not offered yet. My Sercle shows "Not available yet".
-- `ERROR`: My Sercle shows "not available right now". It never shows partial or guessed values.
+- `ERROR`, or Commerce unreachable: My Sercle shows the same calm "Not available yet" (ORDER 060: no error boxes). It never shows partial or guessed values.
 - `401` / `SESSION_INVALID`: My Sercle asks the person to sign in again.
 - Lists are paged with `?cursor=` (opaque, at most 200 characters). Default page size is 20.
 - Times are ISO 8601 UTC. Money is `{ "amountMinor": 1299, "currency": "USD", "exponent": 2 }`: integer minor units, ISO 4217 currency, and `exponent` when the currency is not 2-decimal. My Sercle only formats it.
@@ -46,6 +46,7 @@ Every response:
 | Membership | `GET /v1/me/membership` | `memberships[]`: `id, name, platform\|null (null = all Sercle), status (active\|trial\|canceled\|expired), startedAt, renewsAt\|null, endsAt\|null, price (money)\|null` |
 | Products & Access | `GET /v1/me/entitlements` | `rights[]` (see §5) |
 | Usage & Credits | `GET /v1/me/usage` | `meters[]`: `id, name, unit, used, included, period {start, end}`; `credits {balance, expiresAt\|null}\|null` |
+| AI Credits history (060) | `GET /v1/me/credits` | `balance, held, entries[]`: `id, at, kind (added\|used\|removed\|expired), credits (signed), description, platform\|null, status (in-progress\|done\|returned, used only), orderId\|null`; newest first, paged on `entries` |
 | Purchases | `GET /v1/me/purchases` | `orders[]`: `id, at, title, kind (§6), platform, total (money), status (paid\|refunded\|pending\|failed), receiptUrl\|null` |
 | Billing & Payments | `GET /v1/me/billing` | `payments[]`: `id, at, description, amount (money), status, invoiceUrl\|null`; `methods[]`: `brand, last4, expMonth, expYear` |
 | My Library | `GET /v1/me/library` | `items[]`: `id, title, kind (§6), creator\|null, platform, scope (§5), acquiredAt, expiresAt\|null, openUrl\|null` |
@@ -111,3 +112,15 @@ A change: `planId, name, interval, price, monthlyCredits, kind (upgrade\|downgra
 ## Refund requests of digital orders (GAP-045)
 
 `/account/purchases/ord_…` (linked as "Details and refund" in Purchase history, digital items only) shows the order and a Refund panel (`assets/js/mysercle/refunds.mjs`). It first reads the order with one direct `GET /v1/me/orders/ORDER` (same row as a purchases entry, `data.order`; `404 UNKNOWN_ORDER` for an unknown or not-yours order, shown as "This order was not found."; offline or other errors show the usual "not available" wording). Only an older Commerce without that route (route-level `NOT_FOUND` or `NOT_AVAILABLE`) makes the page fall back to following `GET /v1/me/purchases` pages, at most 25. It uses `GET|POST /v1/me/orders/ORDER/refund-request` and `POST …/answer`, `…/withdraw`, `…/appeal` (Commerce `docs/v1/PAYMENTS.md`). Reasons: `not_as_described`, `cannot_open_or_use`, `duplicate_purchase`, `not_received`, `other`; text at most 300 characters. The page shows the state in plain words, the denial reason Commerce names, the information request with one answer per round, Withdraw while the request is open, and one Appeal after a denial. Appeal wording is fixed: "Use the appeal button in this order, or write to support@sercle.com." No response time is named. Made or shipped goods (`physical-good`, `handmade`, `custom-made`, `creative-service`) keep their own help path in the order tracking. Test: `node --test scripts/mysercle-refunds.test.mjs`.
+
+## ORDER 060 — what each My Sercle area reads
+
+| Area | Reads |
+|---|---|
+| Membership | `/v1/me/membership`; active rights = `source: "membership"` rows of `/v1/me/entitlements` in their dates; plan picker `/v1/me/plans` (test accounts only, otherwise hidden) |
+| AI Credits | `/v1/me/usage` (balance, this month) and `/v1/me/credits` (history, "Show more" by `nextCursor`) |
+| Orders | `/v1/me/purchases` (paged, "Show more"); one order `/v1/me/orders/ORDER` |
+| Purchase rights | `source: "purchase"` rows of `/v1/me/entitlements` (Products & Access) |
+| Refunds | `GET\|POST /v1/me/orders/ORDER/refund-request` on the order page; the list shows the order status (`refunded`) |
+
+The Commerce session: `POST /v1/session/begin` → binding; Account `POST https://accounts.sercle.com/v1/sercle-web/platform-ticket` (with Account's CSRF) → one-time ticket; `POST /v1/session {ticket}` → `csrf` + HttpOnly cookie on commerce.sercle.com; later pages `GET /v1/session` with `x-sercle-person`. No Account token is sent to Commerce or stored by the page. Test: `node --test scripts/mysercle-commerce-060.test.mjs`.
