@@ -17,7 +17,7 @@ if (cfg && cfg.baseUrl && cfg.clientId && !document.getElementById('ms-user-menu
     menu.platform = 'Sercle'; menu.myAccountOrigin = location.origin; menu.client = client;
     menu.addEventListener('sercle-signout', async (ev) => { ev.preventDefault(); try { await client.signOut(); } finally { location.reload(); } });
     menu.addEventListener('sercle-signed-out-everywhere', () => location.reload());
-    actions.querySelectorAll('a.text-link, a.btn-ghost').forEach((a) => { if (/account/.test(a.getAttribute('href') || '')) a.hidden = true; });
+    actions.querySelectorAll('a.text-link, a.btn-ghost').forEach((a) => { if (/account/.test(a.getAttribute('href') || '')) { a.hidden = true; a.style.display = 'none'; } });
     document.querySelectorAll('#mobile-menu a[href="account"]').forEach((a) => { a.textContent = 'My Sercle'; });
     const toggle = actions.querySelector('.menu-toggle');
     actions.insertBefore(menu, toggle || null);
