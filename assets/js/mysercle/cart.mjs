@@ -37,8 +37,7 @@ export function createCart({ commerce, say, payPage, placeName, link }) {
 
   async function page() {
     const r = await commerce.get('/cart');
-    const calm = r.status === 'NOT_AVAILABLE' || r.code === 'COMMERCE_UNAVAILABLE';   // ORDER 060: unreachable or not for this person → no error
-    if (r.status !== 'OK') return [panel('Cart', [el('p', calm ? {} : { class: 'error-box', role: 'alert' }, calm ? 'The cart is not available yet.' : 'Your cart is not available right now. Nothing was changed. Please try again later.')], { wide: true })];
+    if (r.status !== 'OK') return [panel('Cart', [el('p', r.status === 'NOT_AVAILABLE' ? {} : { class: 'error-box', role: 'alert' }, r.status === 'NOT_AVAILABLE' ? 'The cart is not available yet.' : 'Your cart is not available right now. Nothing was changed. Please try again later.')], { wide: true })];
     const host = el('div', { class: 'ff-page ct-page' }); let busy = false, data = null;
     const fill = (d) => { data = seen(d); if (!d.open) review = null; host.replaceChildren(...banner(), ...draw(d).flat().filter(Boolean)); };
     const reload = async () => { const n = await commerce.get('/cart'); if (n.status === 'OK') fill(n.data); return n.status === 'OK'; };

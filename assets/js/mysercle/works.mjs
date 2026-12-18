@@ -39,8 +39,7 @@ export function licenceText(commerce, version) {
 
 export function createLicences({ commerce, say, link, placeName, go, cartChanged }) {
   const banner = () => (commerce.synthetic ? [el('p', { class: 'ms-synthetic', role: 'note' }, 'Synthetic test data. Not real: no real people, voices or payments.')] : []);
-  const calm = (r) => r.status === 'NOT_AVAILABLE' || r.code === 'COMMERCE_UNAVAILABLE';   // ORDER 060: unreachable or not for this person → "Not available yet", no error
-  const failed = (title, r) => [panel(title, [el('p', calm(r) ? {} : { class: 'error-box', role: 'alert' }, calm(r) ? 'Not available yet.' : WORDS[r.code] || 'This information is not available right now. Please try again later.')], { wide: true })];
+  const failed = (title, r) => [panel(title, [el('p', r.status === 'NOT_AVAILABLE' ? {} : { class: 'error-box', role: 'alert' }, r.status === 'NOT_AVAILABLE' ? 'Not available yet.' : WORDS[r.code] || 'This information is not available right now. Please try again later.')], { wide: true })];
   const fold = (title, ...body) => el('details', { class: 'qt-old' }, el('summary', {}, title), ...body), back = (text, area, slug = 'library') => el('p', { class: 'form-links' }, link(slug, '‹ ' + text, {}, area));
   const textFold = (t) => fold('Licence text, version ' + t.version, draftNote(t), el('p', { class: 'qt-text lw-terms' }, t.text));
   const cover = (w, cls) => { const box = el('span', { class: 'lw-cover ' + (cls || ''), 'aria-hidden': 'true' }); if (w.cover) commerce.cover(w.product).then((u) => { if (u) box.replaceChildren(el('img', { src: u, alt: '' })); }); return box; };

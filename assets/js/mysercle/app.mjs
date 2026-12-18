@@ -170,7 +170,7 @@ function signedOut(client, slug) {
 const creatorLive = () => window.SERCLE_PROFESSIONAL_IDENTITY === true || works.connected || commerceLive;
 const notYet = (s) => s.source === 'reserved' || (s.source === 'commerce' && !commerceLive) || (s.source === 'creator' && !creatorLive());
 function membershipSummary(r) {
-  if (!r || r.status !== 'OK') return 'Not available yet';
+  if (!r || r.status !== 'OK') return 'Not available right now';
   const m = ((r.data && r.data.memberships) || []).find((x) => x.status === 'active' || x.status === 'trialing');
   return m ? m.name : 'No membership';
 }
@@ -807,27 +807,16 @@ class App {
   commerceShell(slug, r, renderOk, emptyText) {
     const s = section(slug);
     if (r.status === 'NOT_AVAILABLE') return [notAvailable(s.title, s.summary, 'Not available yet. This will show your information from Sercle Commerce when it opens. Nothing is charged today.', { wide: true })];
-    // ORDER 060: Commerce unreachable, or this person not allowed (yet): the same calm "Not available yet", never an error.
-    if (r.status !== 'OK') return [notAvailable(s.title, s.summary, 'Not available yet. Nothing is charged today.', { wide: true })];
+    if (r.status !== 'OK') return [panel(s.title, [el('p', { class: 'error-box', role: 'alert' }, 'This information is not available right now. Please try again later.')], { wide: true })];
     const banner = commerce.synthetic ? [el('p', { class: 'ms-synthetic', role: 'note' }, 'Synthetic test data — local layout check only. Not real.')] : [];
     const body = renderOk(r.data || {});
     return [...banner, ...(body.length ? body : [panel(s.title, [el('p', { class: 'empty' }, emptyText)], { wide: true })])];
   }
 
   async membership() {
-    const [r, p, e] = await Promise.all([this.commerceArea('membership'), this.commerceArea('plans'), this.commerceArea('entitlements')]);
+    const [r, p] = await Promise.all([this.commerceArea('membership'), this.commerceArea('plans')]);
     const out = this.membershipList(r);
-    // the rights the membership gives now, exactly as Commerce lists them (this page grants nothing)
-    const now = Date.now(), live = (x) => (!x.startsAt || Date.parse(x.startsAt) <= now) && (!x.endsAt || Date.parse(x.endsAt) > now);
-    const given = r.status === 'OK' && e.status === 'OK' ? ((e.data && e.data.rights) || []).filter((x) => x.source === 'membership' && live(x)) : [];
-    if (given.length) out.push(this.rightsPanel('Active membership rights', given, 'What your membership gives you now. From Sercle Commerce; this page cannot grant rights.'));
-    return r.status === 'OK' && p.status === 'OK' && p.data && p.data.current ? [...out, ...this.planPanels(p.data)] : out;
-  }
-  rightsPanel(title, rights, hint) {
-    return panel(title, [list(rights.map((x) => [
-      el('span', {}, el('strong', {}, x.product), el('small', { class: 'meta ms-block' }, [placeName(x.platform), labelOf(RIGHT_SCOPES, x.scope, 'Use'), 'from ' + labelOf(RIGHT_SOURCES, x.source, 'Sercle')].filter(Boolean).join(' · ')),
-        (x.restrictions || []).length ? el('small', { class: 'meta ms-block' }, 'Limits: ' + x.restrictions.map((q) => q.note || q.type).join('; ')) : ''),
-      el('span', { class: 'meta' }, (x.startsAt ? 'from ' + day(x.startsAt) : '') + (x.endsAt ? ' · until ' + day(x.endsAt) : ' · no end date'))]))], { wide: true, hint });
+    return r.status === 'OK' && p.status === 'OK' && p.data.current ? [...out, ...this.planPanels(p.data)] : out;
   }
   // Every price, date and credit comes from Commerce; the person confirms exactly what is shown, and Commerce refuses anything else.
   planPanels(d) {
@@ -874,39 +863,16 @@ class App {
         el('span', { class: 'meta' }, (w.statusLabel || st.label) + (w.publicUrl ? ' · ' : ''), w.publicUrl ? el('a', { href: w.publicUrl }, 'Open') : '')));
     }
     const publicPanel = panel('Platform availability', [pub], { hint: 'Public availability of each platform — not a personal right.' });
-    // ORDER 060: purchase rights first (what the person bought), then everything else they may use
-    const rights = this.commerceShell('products-access', r, (d) => {
-      const all = d.rights || [], bought = all.filter((x) => x.source === 'purchase'), other = all.filter((x) => x.source !== 'purchase');
-      return [bought.length ? this.rightsPanel('Purchase rights', bought, 'What you bought and may use. From Sercle Commerce (authoritative); this page cannot grant rights.') : '',
-        other.length ? this.rightsPanel(bought.length ? 'Other rights' : 'Your rights', other, 'From your membership, Sercle or a promotion. From Sercle Commerce (authoritative).') : ''].filter(Boolean);
-    }, 'You have no product rights yet.');
+    const rights = this.commerceShell('products-access', r, (d) => (d.rights || []).length ? [panel('Your rights', [list(d.rights.map((x) => [
+      el('span', {}, el('strong', {}, x.product), el('small', { class: 'meta ms-block' }, [placeName(x.platform), RIGHT_SCOPES[x.scope] || 'Use', 'from ' + (RIGHT_SOURCES[x.source] || 'Sercle')].filter(Boolean).join(' · ')),
+        (x.restrictions || []).length ? el('small', { class: 'meta ms-block' }, 'Limits: ' + x.restrictions.map((q) => q.note || q.type).join('; ')) : ''),
+      el('span', { class: 'meta' }, (x.startsAt ? 'from ' + day(x.startsAt) : '') + (x.endsAt ? ' · until ' + day(x.endsAt) : ' · no end date'))]))],
+    { wide: true, hint: 'From Sercle Commerce (authoritative). This page cannot grant rights.' })] : [], 'You have no product rights yet.');
     return [...rights, publicPanel];
   }
 
   async usage() {
-    const [r, h] = await Promise.all([this.commerceArea('usage'), this.commerceArea('credits')]);
-    const history = r.status === 'OK' && h.status === 'OK' ? [this.creditHistory(h)] : [];
-    return [...this.usageAreas(r), ...history];
-  }
-  // ORDER 060: AI Credits entry by entry, newest first, exactly as Commerce lists them (GET /v1/me/credits, paged).
-  creditHistory(first) {
-    const KIND = { added: 'Added', used: 'Used', removed: 'Removed', expired: 'Expired' }, JOB = { 'in-progress': 'in progress', done: 'done', returned: 'given back' };
-    const signed = (n) => (Number.isFinite(n) ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString() : '—');
-    const rows = (d) => (d.entries || []).map((e) => [day(e.at), el('span', {}, e.description || labelOf(KIND, e.kind, 'Change'),
-      el('small', { class: 'meta ms-block' }, [labelOf(KIND, e.kind, ''), placeName(e.platform), e.status ? labelOf(JOB, e.status, '') : ''].filter(Boolean).join(' · '))), signed(e.credits)]);
-    const d0 = first.data || {}, body = el('div'), more = el('p', { class: 'acct-actions' });
-    const all = rows(d0);
-    const draw = () => body.replaceChildren(all.length ? table(['Date', 'What', 'Credits'], all) : el('p', { class: 'empty' }, 'No credit changes yet.'));
-    const next = (cursor) => more.replaceChildren(cursor ? button('Show more', async () => {
-      const n = await commerce.read('credits', { cursor });
-      if (n.status !== 'OK') { say('More history is not available right now.'); return; }
-      all.push(...rows(n.data || {})); draw(); next(n.nextCursor);
-    }) : '');
-    draw(); next(first.nextCursor);
-    return panel('Credits history', [Number.isFinite(d0.held) && d0.held > 0 ? el('p', { class: 'hint' }, num(d0.held) + ' credits are held for work in progress.') : '', body, more],
-      { wide: true, hint: 'What came in, what each AI job used, and what was given back or expired.' });
-  }
-  usageAreas(r) {
+    const r = await this.commerceArea('usage');
     const left = (d) => (d.credits && Number.isFinite(d.credits.balance) && (d.credits.balance > 0 || (d.meters || []).length) ? [panel('Your credits', [facts([['Left to use', num(d.credits.balance) + (d.credits.balance === 1 ? ' credit' : ' credits')], d.credits.expiresAt && ['Next ones end', day(d.credits.expiresAt)]])], { wide: true, hint: 'For AI work on every Sercle platform. Credits from your membership and credits you bought are added together.' })] : []);
     return this.commerceShell('usage-credits', r, (d) => (d.meters || []).length || left(d).length ? [...left(d), !(d.meters || []).length ? panel('This period', [el('p', { class: 'hint' }, 'Nothing used yet.')], { wide: true }) : panel('This period', [list(d.meters.map((m) => [
       el('span', {}, el('strong', {}, m.name), el('small', { class: 'meta ms-block' }, day(m.period && m.period.start) + ' – ' + day(m.period && m.period.end))),
@@ -917,20 +883,8 @@ class App {
   async purchases() {
     if (commerceLive && this.area) return this.area.startsWith('ord_') ? this.refunds.page(this.area) : this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
-    const row = (o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, labelOf(ITEM_KINDS, o.kind, 'Item')), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : ''),
-      placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)];   // a refund's state is on the order's own page (GET /v1/me/orders/ORDER/refund-request)
-    const history = this.commerceShell('purchases', r, (d) => {
-      if (!(d.orders || []).length) return [];
-      const all = d.orders.map(row), body = el('div'), more = el('p', { class: 'acct-actions' });
-      const draw = () => body.replaceChildren(table(['Date', 'Item', 'Platform', 'Total', 'Status'], all));
-      const next = (cursor) => more.replaceChildren(cursor ? button('Show more', async () => {   // ORDER 060: the whole personal order list, page by page
-        const n = await commerce.read('purchases', { cursor });
-        if (n.status !== 'OK') { say('More orders are not available right now.'); return; }
-        all.push(...((n.data && n.data.orders) || []).map(row)); draw(); next(n.nextCursor);
-      }) : '');
-      draw(); next(r.nextCursor);
-      return [panel('Purchase history', [body, more], { wide: true, hint: 'All orders, newest first.' })];
-    }, 'You have no purchases.');
+    const history = this.commerceShell('purchases', r, (d) => (d.orders || []).length ? [panel('Purchase history', [table(['Date', 'Item', 'Platform', 'Total', 'Status'],
+      d.orders.map((o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, ITEM_KINDS[o.kind] || 'Item'), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : ''), placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)]))], { wide: true, hint: 'All payments, newest first.' })] : [], 'You have no purchases.');
     return commerceLive && r.status === 'OK' ? this.fulfillment.purchases(history.filter((n) => !n.classList.contains('ms-synthetic'))) : history;
   }
 
@@ -997,6 +951,5 @@ const day = (v) => (v ? String(v).slice(0, 10) : '—');
 const placeName = (p) => (p === 'sercle' ? 'Sercle' : labelOf(PLATFORMS, p, p));
 const num = (n) => (Number.isFinite(n) ? n.toLocaleString() : '—');
 const statusLabel = (s) => ({ active: 'Active', canceled: 'Cancelled', cancelled: 'Cancelled', expired: 'Expired', paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed', completed: 'Completed', trial: 'Trial' }[s] || (s ? String(s) : '—'));
-// a refund request's state as Commerce names it (GAP-045); the order page shows the full story
 const sellerLabel = (s) => ({ active: 'Active', pending: 'Applied — waiting for approval', suspended: 'Suspended', none: 'No seller account' }[s] || 'Not available');
 const avatarLabel = (a) => ({ default: 'Default', circle: 'Circle', leaf: 'Leaf', star: 'Star' }[a] || 'Default');
