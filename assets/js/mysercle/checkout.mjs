@@ -4,6 +4,7 @@
 // own page. Coming back from a processor page proves nothing; the page asks Commerce. A processor is used only where this
 // site's configuration names it (production today names none, so nothing can be paid here).
 import { el, button, panel, facts, confirmDialog } from './ui.mjs';
+import { loadPayPal, loadGoogle, cardFields, applePay, googlePay } from './paypal-expanded.mjs';
 
 export const METHOD = { card: 'Card (credit or debit)', apple_pay: 'Apple Pay', google_pay: 'Google Pay', paypal: 'PayPal', shop_pay: 'Shop Pay', ach_debit: 'Bank account (ACH)' };
 const EXPRESS = ['apple_pay', 'google_pay', 'paypal'];
@@ -35,7 +36,7 @@ export function deviceSupports(method, w = globalThis) {
 }
 
 export function createCheckout({ commerce, say, link, go, config }) {
-  // { paymentForms: { <channel>: <https address of a simulator's form> }, processors: { <channel>: 'stripe' | 'redirect' } };
+  // { paymentForms: { <channel>: <https address of a simulator's form> }, processors: { <channel>: 'stripe' | 'redirect' | 'paypal_expanded' } };
   // a local test run adds its stand-ins.
   const forms = (config && config.paymentForms) || {}, processors = (config && config.processors) || {};
   const safe = (v) => { try { const u = new URL(v, location.origin); return u.protocol === 'https:' || commerce.synthetic ? u : null; } catch { return null; } };
@@ -170,6 +171,39 @@ export function createCheckout({ commerce, say, link, go, config }) {
         if (!consent || consent.checked) return true;
         say(REFUSED.CONSENT_REQUIRED); consent.focus(); return false;
       };
+      // PayPal Expanded Checkout: card fields, Apple Pay and Google Pay confirm an order that Commerce made; Commerce then captures it
+      const expanded = (m) => real(m) && m.client.type === 'paypal_expanded';
+      let open = null;
+      const orderFor = (m) => async () => {
+        if (open && open.method === m.method) return open.id;
+        const r = await commerce.post('/pay/intents/' + id + '/confirm', { method: m.method, token: 'paypal_expanded', idempotencyKey: crypto.randomUUID(), ...(v.renewal ? { consent: { accepted: true, hash: v.renewal.hash } } : {}) });
+        const a = r.data && r.data.attempt && r.data.attempt.action;   // Commerce answers { status, data: { …, attempt } }
+        if (r.status === 'OK' && a && a.type === 'client_confirm') { open = { id: a.order_id, method: m.method }; return open.id; }
+        say(words(r)); throw new Error('order_refused');
+      };
+      const approved = async () => { open = null; await act('/refresh', {}); };
+      const refused = async (e) => { // closing the sheet or a refusal: the open order is given up, nothing was taken
+        if (open) { open = null; try { await commerce.post('/pay/intents/' + id + '/cancel', {}); } catch { /* the page asks Commerce next */ } }
+        if (e) say('The payment did not go through. Nothing was charged.');
+        await load();
+      };
+      const sdk = (m) => loadPayPal(m.client, { synthetic: commerce.synthetic, standIn: forms[m.channel] });
+      async function expandedWallet(m) {
+        const amount = (v.amount_minor / 100).toFixed(2), flow = { amount, currency: v.currency, createOrder: orderFor(m), onApproved: approved, onError: refused };
+        try {
+          const paypal = await sdk(m);
+          const started = m.method === 'apple_pay' ? await applePay(paypal, window, flow) : await googlePay(paypal, await loadGoogle(), { ...flow, environment: m.client.mode });
+          if (!started) say(METHOD[m.method] + ' is not available on this device. Nothing was charged.');
+        } catch { say('The secure payment sheet could not be loaded. Nothing was charged.'); }
+      }
+      function expandedCard(slot, m) {
+        const box = (id, label) => el('div', { class: 'pay-field' }, el('label', {}, label), el('div', { id, class: 'pay-frame-slot' }));
+        slot.replaceChildren(box('pp-card-number', 'Card number'), box('pp-card-expiry', 'Expiry'), box('pp-card-cvv', 'Security code'));
+        let fields = null;
+        const ready = sdk(m).then((paypal) => { fields = cardFields(paypal, { slots: { number: '#pp-card-number', expiry: '#pp-card-expiry', cvv: '#pp-card-cvv' }, createOrder: orderFor(m), onApproved: approved, onError: refused }); if (!fields) throw new Error('not_eligible'); })
+          .catch(() => { slot.replaceChildren(el('p', { class: 'error-box' }, 'The secure card fields could not be loaded. Nothing was charged.')); });
+        return { token: async () => { await ready; if (fields) await fields.submit().catch(() => refused(true)); return null; }, close: () => { fields && fields.close(); slot.replaceChildren(); } };
+      }
       const pay = (m, token) => act('/confirm', { method: m.method, token, idempotencyKey: crypto.randomUUID(), ...(v.renewal ? { consent: { accepted: true, hash: v.renewal.hash } } : {}) });
       // Stripe's wallets draw their own buttons; the others are ours
       const own = usable.filter((m) => EXPRESS.includes(m.method) && real(m) && m.client.type === 'stripe');
@@ -182,7 +216,8 @@ export function createCheckout({ commerce, say, link, go, config }) {
         nodes.push(el('h3', { class: 'pay-sub' }, 'Express checkout'), walletHost, el('div', { class: 'pay-express' }, ...express.map((m) => button(METHOD[m.method], async () => {
           if (!agreed()) return;
           // PayPal is approved on PayPal's own page: Commerce opens the order and we go there
-          if (real(m) && m.client.type === 'redirect') { if (await pay(m, 'paypal_redirect')) leaveFor(); return; }
+          if (expanded(m) && m.method !== 'paypal') { await expandedWallet(m); return; }
+          if (real(m) && (m.client.type === 'redirect' || expanded(m))) { if (await pay(m, 'paypal_redirect')) leaveFor(); return; }
           const token = await walletSheet(m.channel, m.method, money(v.amount_minor, v.currency));
           if (token) await pay(m, token);
         }, false, 'btn pay-wallet pay-' + m.method))));
@@ -193,7 +228,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
         const submit = el('div', {});
         const select = (m) => {
           cardForm && cardForm.close();
-          cardForm = real(m) && m.client.type === 'stripe' ? stripeField(slot, m, v) : processorForm(slot, m.channel, m.method, money(v.amount_minor, v.currency));
+          cardForm = expanded(m) ? expandedCard(slot, m) : real(m) && m.client.type === 'stripe' ? stripeField(slot, m, v) : processorForm(slot, m.channel, m.method, money(v.amount_minor, v.currency));
           const form = cardForm;
           submit.replaceChildren(button(v.amount_minor ? 'Pay ' + money(v.amount_minor, v.currency) : 'Save payment method', async () => {
             if (!agreed()) return;
