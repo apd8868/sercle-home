@@ -19,13 +19,13 @@ const na = await read('assets/js/pages/na.js');
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
 const expected = ['loop', 'aeon', 'atmos', 'cinema', 'stage', 'cast', 'audio', 'narrative', 'books'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com']]) {
+for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
 if (!/id:'loop'[^}]*notice:'Loop is not accepting new members right now\. Existing members can sign in as usual\.'/.test(data)) fail('Loop new-member pause notice missing');
 if (!world.includes('w.notice')) fail('World page does not show the World notice');
-for (const host of ['cast', 'forge', 'books', 'lens', 'render', 'stage', 'cinema']) {
+for (const host of ['cast', 'forge', 'lens', 'render', 'stage', 'cinema']) {
   if ((data + world + Object.values(pages).join('')).includes(`${host}.sercle.com`)) fail(`Unresolved public host: ${host}.sercle.com`);
 }
 

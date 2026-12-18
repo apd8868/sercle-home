@@ -9,7 +9,7 @@ window.SERCLE_WORLDS = [
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
-  { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'dev' }
+  { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'live',   publicUrl:'https://books.sercle.com' }
 ];
 window.SERCLE_STATUS = {
   live:   { label:'Live',           cls:'s-live',   help:'Open to the public today.' },
