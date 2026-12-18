@@ -94,3 +94,14 @@ test('not configured: nothing is reached at all', async () => {
   assert.equal((await c.read('credits')).status, 'NOT_AVAILABLE');
   assert.equal(calls.length, 0);
 });
+
+test('a cover is read with the session when there is one, and a JSON answer is never shown as a picture', async () => {
+  const calls = stub({ ...SIGN_IN, [`GET ${BASE}/v1/works/lst_abcdefghij12/cover`]: [200, { status: 'NOT_AVAILABLE' }] });
+  const c = createCommerce({ baseUrl: BASE });
+  await c.connect(ACCOUNT, PERSON); calls.length = 0;
+  assert.equal(await c.cover('lst_abcdefghij12'), null);
+  assert.equal(calls[0].init.credentials, 'include'); assert.equal(calls[0].headers['x-sercle-person'], PERSON);
+  const anon = createCommerce({ baseUrl: BASE }); calls.length = 0;
+  assert.equal(await anon.cover('lst_abcdefghij12'), null);
+  assert.equal(calls[0].init.credentials, 'omit');
+});

@@ -82,7 +82,10 @@ export function createCommerce(cfg) {
       if (!root) return NOT_AVAILABLE;
       try { const r = person ? await send('GET', new URL('/v1' + path, root)) : await fetch(new URL('/v1' + path, root), { credentials: 'omit', redirect: 'error', headers: { accept: 'application/json' } }), j = await r.json(); return j && j.status ? j : { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; } catch { return { status: 'ERROR', code: 'COMMERCE_UNAVAILABLE' }; }
     },
-    async cover(id) { if (!root || !/^lst_[\w-]{10,20}$/.test(id)) return null; try { const r = await fetch(new URL('/v1/works/' + id + '/cover', root), { credentials: 'omit', redirect: 'error' }); return r.ok ? URL.createObjectURL(await r.blob()) : null; } catch { return null; } },
+    // ORDER 060: covers of works on sale are behind the same test-account gate, so a page with a Commerce session sends it.
+    // Without a session nothing personal is sent; Commerce then answers JSON (NOT_AVAILABLE), never shown as a picture.
+    async cover(id) { if (!root || !/^lst_[\w-]{10,20}$/.test(id)) return null; try { const u = new URL('/v1/works/' + id + '/cover', root), r = person ? await send('GET', u, undefined, undefined, null) : await fetch(u, { credentials: 'omit', redirect: 'error' });
+      return r.ok && /^image\//.test(r.headers.get('content-type') || '') ? URL.createObjectURL(await r.blob()) : null; } catch { return null; } },
     // The pass goes in a header, never in an address. A connection that breaks goes on where it stopped, as often as Commerce allows.
     async download(id, pass, tries, progress) {
       if (!root || !/^dwn_[\w-]{10,24}$/.test(id)) return NOT_AVAILABLE; const parts = []; let have = 0, all = null;
