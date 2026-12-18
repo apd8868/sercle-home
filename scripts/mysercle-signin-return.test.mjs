@@ -16,7 +16,7 @@ test('every fixed account_error code has its own words', () => {
 });
 
 test('a returned code is kept on the sign-in page and an unknown code is a failed sign-in', () => {
-  assert.match(src, /returnedError = MESSAGES\[returned\] && \/\^\[A-Z_\]\{3,40\}\$\/\.test\(returned\) \? MESSAGES\[returned\] : MESSAGES\.AUTHENTICATION_FAILED/);
+  assert.match(src, /returnedError = MESSAGES\[returned\] && \/\^\[A-Z_\]\{3,40\}\$\/\.test\(returned\) \? MESSAGES\[returned === 'ACCOUNT_NOT_FOUND' && cfg\.createAccount === true \? 'ACCOUNT_NOT_FOUND_OPEN' : returned\] : MESSAGES\.AUTHENTICATION_FAILED/);
   assert.match(src, /returnedError \? el\('p', \{ class: 'acct-note', role: 'alert', id: 'acct-return-error' \}, returnedError\)/);
   assert.doesNotMatch(src, /say\(message\(\/\^\[A-Z_\]\{3,40\}\$\/\.test\(returned\)/);
 });
