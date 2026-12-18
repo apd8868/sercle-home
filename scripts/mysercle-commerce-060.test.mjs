@@ -28,12 +28,13 @@ const SIGN_IN = {
   [`POST ${BASE}/v1/session`]: [200, { status: 'OK', data: { csrf: 'commerce-csrf' } }]
 };
 
-test('the shipped config is exactly the real Commerce origin', () => {
+test('the shipped config is exactly the real Commerce origin with the PayPal sandbox processor (A8)', () => {
   const cfg = readFileSync(new URL('../assets/js/commerce-config.js', import.meta.url), 'utf8');
-  assert.match(cfg, /^window\.SERCLE_COMMERCE = \{ baseUrl: 'https:\/\/commerce\.sercle\.com' \};$/m);
+  assert.match(cfg, /^window\.SERCLE_COMMERCE = \{ baseUrl: 'https:\/\/commerce\.sercle\.com', processors: \{ paypal: 'paypal_expanded' \} \};$/m);
   const acct = readFileSync(new URL('../account.html', import.meta.url), 'utf8'), vercel = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
-  assert.match(acct, /connect-src https:\/\/accounts\.sercle\.com https:\/\/commerce\.sercle\.com;/);
-  assert.match(vercel, /connect-src 'self' https:\/\/accounts\.sercle\.com https:\/\/commerce\.sercle\.com;/);
+  assert.match(acct, /connect-src https:\/\/accounts\.sercle\.com https:\/\/commerce\.sercle\.com https:\/\/www\.sandbox\.paypal\.com https:\/\/google\.com;/);
+  assert.match(vercel, /connect-src 'self' https:\/\/accounts\.sercle\.com https:\/\/commerce\.sercle\.com https:\/\/www\.sandbox\.paypal\.com https:\/\/google\.com;/);
+  assert.match(vercel, /connect-src 'self' https:\/\/accounts\.sercle\.com; frame-ancestors/);   // every other path: Account only (A8)
   for (const d of ['default-src', 'script-src', 'style-src', 'img-src', 'frame-ancestors', 'form-action']) assert.ok(vercel.includes(d), d);
 });
 
