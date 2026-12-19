@@ -34,7 +34,7 @@
       top.dataset.rendered = '1';
       var header = opts.header === false ? '' :
         '<header class="site-header' + (opts.overlay ? ' overlay' : '') + '">' +
-          '<a class="brand" href="index.html" aria-label="Sercle home">' + LOGO + '<span class="wordmark" role="img" aria-label="SERCLE"></span></a>' +
+          '<a class="brand" href="/" aria-label="Sercle home">' + LOGO + '<span class="wordmark" role="img" aria-label="SERCLE"></span></a>' +
           '<nav class="primary-nav" aria-label="Primary"><ul>' + navItems(opts.current, false) + '</ul></nav>' +
           '<div class="head-actions">' +
             '<a class="icon-btn search-btn" href="search.html"' + (opts.current === 'search' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="visually-hidden">Search</span></a>' +
