@@ -131,7 +131,7 @@ test('MASTER-029: AI Credits are bought through the one Commerce checkout, sendi
   assert.match(app, /this\.commerceArea\('plans'\)\]\);\n.*\n    return \[\.\.\.this\.usageAreas\(r\), \.\.\.\(r\.status === 'OK' \? this\.creditPacks\(p\) : \[\]\)/);
   assert.match(body, /p\.status === 'OK' && p\.data && Array\.isArray\(p\.data\.packs\)/);          // NOT_AVAILABLE or closed checkout: no panel
   assert.match(body, /if \(!packs\.length\) return \[\];/);
-  assert.match(body, /commerce\.post\('\/checkout', \{ items: \[\{ packId: x\.packId \}\], idempotencyKey: 'credits-' \+ crypto\.randomUUID\(\) \}\)/);
+  assert.match(body, /commerce\.post\('\/checkout', \{ items: \[\{ packId: x\.packId \}\], idempotencyKey: keys\.get\(x\.packId\) \}\)/);
   assert.match(body, /payPage\(r\.data\.payUrl\)/);                                                 // only an https payment page is followed
   assert.doesNotMatch(body, /amountMinor|credits: x|price: x/);                                      // no price or amount is sent
   assert.match(body, /confirmDialog\(/);                                                             // the person confirms what is shown

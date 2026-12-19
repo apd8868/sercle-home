@@ -156,7 +156,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
   }
 
   // ---------- the checkout page of one payment ----------
-  function page(id) {
+  async function page(id) {
     const host = el('div', { class: 'pay-grid' });
     let timer = null, polls = 0, cardForm = null, asked = false;
     const load = async () => { const r = await commerce.get('/pay/intents/' + id); draw(r); return r; };
@@ -312,7 +312,9 @@ export function createCheckout({ commerce, say, link, go, config }) {
       if (v.state === 'action_needed' && !asked) { asked = true; setTimeout(() => { if (host.isConnected) act('/refresh', {}); }, 0); }
     }
 
-    load();
+    // read first, draw when the page is in the document (the processor's frames need that): no empty page in between
+    const first = await commerce.get('/pay/intents/' + id);
+    host.shown = () => draw(first);
     return [...banner(), host];
   }
 

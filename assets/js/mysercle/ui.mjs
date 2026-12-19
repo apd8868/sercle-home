@@ -53,6 +53,27 @@ export function facts(rows) {
   return dl;
 }
 
+/**
+ * MASTER-030: the way back to a payment that was started and not finished. Commerce gives an order a payUrl only while this person can still
+ * pay it; without one (null, or an older Commerce without the field) there is nothing to show. payPage checks the address.
+ */
+export function continuePayment(order, payPage, cls) {
+  const url = order && order.payUrl ? payPage(order.payUrl) : null;
+  if (!url) return '';
+  const end = order.payBefore ? new Date(order.payBefore) : null;
+  const until = end && !Number.isNaN(end.getTime()) ? 'Pay before ' + end.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
+  const a = el('a', { href: url, class: cls, 'aria-label': 'Continue payment: ' + order.title }, 'Continue payment');
+  return el('span', { class: 'ms-continue' }, a, until ? el('small', { class: 'meta ms-block' }, until) : '');
+}
+
+/**
+ * CHECKOUT-CORRECTION: an order's state in words, exactly as Commerce names it in `state`; nothing is worked out here. An older Commerce
+ * sends only the coarse `status` (paid, refunded, pending, failed).
+ */
+export const ORDER_STATES = Object.freeze({ 'awaiting-payment': 'Awaiting payment', processing: 'Processing', paid: 'Paid', 'partially-refunded': 'Partially refunded', refunded: 'Refunded', expired: 'Expired', canceled: 'Cancelled', review: 'Under review', pending: 'Pending', failed: 'Failed' });
+export const orderState = (o) => { const s = o.state || o.status; return Object.hasOwn(ORDER_STATES, s) ? ORDER_STATES[s] : s ? String(s) : '—'; };
+export const ORDER_ID = /^ord_[\w-]{6,40}$/;
+
 export function initials(profile) {
   const n = (profile && (profile.displayName || profile.handle)) || '';
   const parts = n.trim().split(/\s+/).filter(Boolean);

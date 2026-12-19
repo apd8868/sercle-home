@@ -21,6 +21,8 @@ jobs:
       - run: npm run check
       - run: node --test scripts/public-health-identity.test.mjs
       - run: node --test scripts/mysercle-commerce-060.test.mjs
+      - run: node --test scripts/mysercle-pay-resume-030.test.mjs
+      - run: node --test scripts/mysercle-checkout-correction.test.mjs
       - name: Verify homepage monitor identity
         run: node --input-type=module -e "import {readFile} from 'node:fs/promises';import {assertWebsiteV1Identity} from './scripts/public-health-identity.mjs';assertWebsiteV1Identity(await readFile('./index.html','utf8'))"
       - name: Verify diff hygiene

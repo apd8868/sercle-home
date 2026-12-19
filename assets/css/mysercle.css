@@ -16,6 +16,10 @@
 .ms-back-link{display:none;font-weight:600;text-decoration:none;min-height:var(--target-min);align-items:center}
 .ms-content{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ms-content:focus{outline:none}
+.ms-content[aria-busy]{cursor:progress}
+.ms-loading .auth-brand{visibility:hidden}
+.ms-continue{display:block}
+.ms-continue a{display:inline-flex;align-items:center;min-height:var(--target-min);font-weight:600}
 .ms-hello-id{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4)}
 .ms-hello-id h2{font:400 26px/1.2 var(--font-display)}
 .ms-avatar-l{width:56px;height:56px;font-size:18px}

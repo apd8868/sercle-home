@@ -1,7 +1,7 @@
 // A buyer's refund request for a DIGITAL order (SERCLE-GAP-045). Commerce decides everything: this page only asks, shows what Commerce
 // answers, and moves no money. Made or shipped goods keep their own "Help, refund or dispute" path in the order tracking.
 // Routes (Commerce docs/v1/PAYMENTS.md): GET|POST /v1/me/orders/ORDER/refund-request, POST .../answer, .../withdraw, .../appeal.
-import { el, button, panel, facts, confirmDialog } from './ui.mjs';
+import { el, button, panel, facts, confirmDialog, continuePayment, orderState, ORDER_ID } from './ui.mjs';
 
 export const TEXT_MAX = 300;   // the same limit Commerce keeps for a note, an answer and an appeal
 export const REASONS = Object.freeze({ not_as_described: 'Not as described', cannot_open_or_use: 'Cannot open or use it', duplicate_purchase: 'Bought twice by mistake', not_received: 'Not delivered', other: 'Something else' });
@@ -21,9 +21,9 @@ const offline = () => typeof navigator !== 'undefined' && navigator.onLine === f
 /** A short plain sentence for a Commerce answer. Raw codes are never shown. */
 export const words = (r) => (offline() ? 'You seem to be offline. Nothing was sent.' : (r && WORDS[r.code]) || 'This did not work. Nothing was changed. Please try again.');
 const day = (v) => (v ? String(v).slice(0, 10) : '');
-const ID = /^ord_[\w-]{6,40}$/;
+const ID = ORDER_ID;
 
-export function createRefunds({ commerce, say, link }) {
+export function createRefunds({ commerce, say, link, payPage = () => null }) {
   const path = (id, act) => '/orders/' + id + '/refund-request' + (act ? '/' + act : '');
   const heading = (text) => el('h3', { class: 'ms-h3', tabindex: '-1' }, text);
 
@@ -146,7 +146,8 @@ export function createRefunds({ commerce, say, link }) {
       }
     } else return fail(offline() ? words() : DOWN);
     if (!order) return fail(WORDS.UNKNOWN_ORDER);
-    const details = panel('Order details', [facts([['Item', order.title], ['Date', day(order.at)], ['Status', { paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed' }[order.status] || order.status], ['Order', order.id]])], { wide: true });
+    const unpaid = continuePayment(order, payPage, 'btn btn-primary');
+    const details = panel('Order details', [facts([['Item', order.title], ['Date', day(order.at)], ['Status', orderState(order)], ['Order', order.id]]), unpaid ? el('p', { class: 'acct-actions' }, unpaid) : ''], { wide: true });
     if (!isDigitalKind(order.kind)) return [details, panel('Help, refund or dispute', [el('p', {}, 'This is made or shipped goods. Its help, refund and dispute steps are in the order tracking. Open the order from Purchases.'), back], { wide: true })];
     const host = el('div', { class: 'ms-refund', 'aria-live': 'polite' });
     const ui = request(host, order);
@@ -154,7 +155,7 @@ export function createRefunds({ commerce, say, link }) {
     if (g.status === 'OK') ui.draw(g.data);
     else if (g.code === 'UNKNOWN_REQUEST') {
       if (order.status === 'paid') ui.draw(null);
-      else host.replaceChildren(el('p', {}, order.status === 'refunded' ? 'This order was refunded.' : 'A refund can be requested once the order is paid.'));
+      else host.replaceChildren(el('p', {}, order.status === 'refunded' ? 'This order was refunded.' : ['expired', 'canceled'].includes(order.state) ? 'This order was not paid, so there is nothing to refund.' : 'A refund can be requested once the order is paid.'));
     } else host.replaceChildren(el('p', { class: 'error-box', role: 'alert' }, words(g)), el('p', { class: 'acct-actions' }, button('Try again', async () => { host.replaceChildren(); await retry(); })));
     async function retry() { const n = await commerce.get(path(id)); if (n.status === 'OK') ui.draw(n.data); else if (n.code === 'UNKNOWN_REQUEST' && order.status === 'paid') ui.draw(null); else host.replaceChildren(el('p', { class: 'error-box', role: 'alert' }, words(n))); }
     return [details, panel('Refund', [host, el('p', { class: 'hint' }, 'Digital items only. ' + APPEAL_TEXT)], { wide: true }), back];

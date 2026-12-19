@@ -11,14 +11,14 @@ import { createBrowserClient } from '../../vendor/sercle-account-client-1.5.0.mj
 import { createProfessionalIdentityClient } from '../../vendor/sercle-professional-identity-client-1.0.0.mjs';
 import { createIdentitySharingClient } from '../../vendor/sercle-identity-sharing-client-1.0.0.mjs';
 import { GROUPS, SECTIONS, EXTENSIONS, section, isExtension } from './sections.mjs';
-import { slugFromPath, subFromPath, quoteFromSearch, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
+import { slugFromPath, subFromPath, payArea, quoteFromSearch, safeReturn, sectionHref, RESUME_KEY, makeResume, readResume } from './routes.mjs';
 import { createCommerce, ITEM_KINDS, RIGHT_SOURCES, RIGHT_SCOPES, formatMoney } from './commerce.mjs';
 import { createFulfillment } from './fulfillment.mjs';
 import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
 import { createCheckout } from './checkout.mjs';
 import { createRefunds, isDigitalKind } from './refunds.mjs';
-import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, initials } from './ui.mjs';
+import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, continuePayment, orderState, ORDER_ID, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
 import { createLicences } from './works.mjs';
@@ -29,6 +29,7 @@ const cfg = window.SERCLE_ACCOUNT;
 const RETURN_KEY = 'mysercle.return';   // the validated platform return link of this tab (never an Account value)
 const commerce = createCommerce(window.SERCLE_COMMERCE || null);
 const works = createWorks(window.SERCLE_CREATOR || null);   // MY-ACCOUNT-006: platform work references (null in production → not connected)
+const SLOW_MS = 300;   // how long the page before stays on screen while the next one is read
 let commerceLive = false; // true only after this person's Commerce session was actually established
 const MESSAGES = {
   AUTHORITY_UNAVAILABLE: 'Sercle Account is not available right now. Please try again later.',
@@ -96,8 +97,8 @@ async function start() {
   sessionStorage.removeItem(RESUME_KEY);
 
   let state;
-  try { state = await client.getSessionState(); } catch (e) { say(message(e.code)); return; }
-  if (state.state === 'AUTHORITY_UNAVAILABLE') { say(message('AUTHORITY_UNAVAILABLE')); return; }
+  try { state = await client.getSessionState(); } catch (e) { notLoaded(message(e.code)); return; }
+  if (state.state === 'AUTHORITY_UNAVAILABLE') { notLoaded(message('AUTHORITY_UNAVAILABLE')); return; }
   document.querySelector('.env').textContent = 'Connected to Sercle Account';
 
   if (state.state !== 'AUTHENTICATED') return signedOut(client, slug);
@@ -113,9 +114,19 @@ async function start() {
   const app = new App(client, pi, sharing);
   try { await app.load(); } catch (e) {
     if (e.code === 'SESSION_INVALID') return signedOut(client, slug);
-    say(message(e.code)); return;
+    notLoaded(message(e.code)); return;
   }
   app.show(slug);
+}
+
+// No decision from Sercle Account: say so where "Loading" stood, never as signed in or signed out.
+function notLoaded(text) {
+  document.querySelector('.auth').classList.remove('ms-loading');
+  document.querySelector('.env').textContent = 'Not connected to Sercle Account';
+  $('acct-title').textContent = 'My Sercle could not be opened';
+  $('acct-lede').textContent = text;
+  $('acct-load-actions').replaceChildren(button('Try again', async () => location.reload(), true), el('a', { class: 'btn btn-ghost', href: '/' }, 'Back to home'));
+  say(text);
 }
 
 // FREE-REGISTRATION: one click for Google. A new Google identity gets a free account and a session in this same step; a known one signs in.
@@ -142,7 +153,7 @@ function beginSignIn(client, slug, begin) {
 function signedOut(client, slug) {
   commerce.disconnect(); works.disconnect();   // every way of signing out ends the other Sercle services' sign-ins too
   const live = $('acct-live'), placeholder = document.querySelector('.form-wrap');
-  $('ms-app').hidden = true; document.querySelector('.auth').hidden = false;
+  $('ms-app').hidden = true; document.querySelector('.auth').hidden = false; document.querySelector('.auth').classList.remove('ms-loading');
   placeholder.hidden = true; live.hidden = false;
   const target = section(slug);
   const ret = currentReturn();
@@ -177,7 +188,7 @@ function membershipSummary(r) {
 
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
-    this.refunds = createRefunds({ commerce, say, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
+    this.refunds = createRefunds({ commerce, say, payPage, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.checkout = createCheckout({ commerce, say, config: window.SERCLE_COMMERCE || {}, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug); } });
     this.licences = createLicences({ commerce, say, placeName, cartChanged: () => this.cart.load(), link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug, true); } });
@@ -204,8 +215,9 @@ class App {
     });
     menu.addEventListener('sercle-signed-out-everywhere', () => { say('Signed out of Sercle on all devices.'); signedOut(this.client, 'overview'); });
     document.addEventListener('click', (ev) => {
-      const a = ev.target.closest && ev.target.closest('a[data-ms]');
+      const a = ev.target.closest && ev.target.closest('a[data-ms], a[href]');
       if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (!a.dataset.ms) { if (!a.target && payArea(a.href, location.origin)) { ev.preventDefault(); this.openPay(a.href); } return; }
       ev.preventDefault();
       history.pushState(null, '', a.getAttribute('href'));
       this.show(a.dataset.ms, true);
@@ -213,6 +225,14 @@ class App {
     addEventListener('popstate', () => this.show(slugFromPath(location.pathname) ?? 'not-found', true));
     // Works change on their platform, not here: coming back to this tab reads them again, so a deleted, hidden or revoked work does not stay on screen.
     if (works.connected) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.refreshWorks(); });
+  }
+
+  // MASTER-030: Sercle's own payment page is part of My Sercle, so it opens here without loading the whole page again; any other address is left to the browser
+  async openPay(url) {
+    const pay = payArea(url, location.origin);
+    if (!pay) { location.assign(url); return; }
+    history.pushState(null, '', sectionHref('billing', currentReturn()?.href, pay));
+    await this.show('billing', true);
   }
 
   // the cart and how many things are in it; without a cart in Commerce there is no sign of one
@@ -247,10 +267,11 @@ class App {
 
   async show(slug, focus) {
     // CONSENT-001: the exact current Terms/Privacy versions must be accepted first (only when Account names them).
-    if (this.consent && this.consent.satisfied === false) { $('ms-title').textContent = 'My Sercle'; $('ms-content').replaceChildren(consentPanel(cfg, this.consent, { say, done: async () => { this.consent = await consentStatus(cfg); this.show(slug); } })); return; }
+    if (this.consent && this.consent.satisfied === false) { this.turn = (this.turn || 0) + 1; clearTimeout(this.slow); $('ms-content').removeAttribute('aria-busy'); $('ms-content').inert = false; $('ms-title').textContent = 'My Sercle'; $('ms-content').replaceChildren(consentPanel(cfg, this.consent, { say, done: async () => { this.consent = await consentStatus(cfg); this.show(slug); } })); return; }
     // FREE-REGISTRATION: a person who has not declared an age declares it first (it protects people under 13 and drives the minor protections).
     if (this.age && this.age.ageEligibility === 'UNDECLARED' && slug !== 'personal-information') { say('Please declare your age first.'); slug = 'personal-information'; history.replaceState(null, '', sectionHref(slug)); }
     this.slug = slug;
+    const turn = this.turn = (this.turn || 0) + 1;
     const s = section(slug);
     for (const a of document.querySelectorAll('#ms-rail a[data-ms]')) {
       if (a.dataset.ms === slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -268,16 +289,22 @@ class App {
     back.setAttribute('href', sectionHref(to[1], currentReturn()?.href, to[2])); back.dataset.ms = to[1]; back.textContent = '‹ ' + to[3];
     const ret = currentReturn(), topRet = $('ms-return');
     topRet.hidden = !ret; if (ret) { topRet.href = ret.href; topRet.textContent = 'Back to ' + ret.label; }
-    const content = $('ms-content');
-    content.replaceChildren(el('div', { class: 'skeleton', 'aria-hidden': 'true' }));
+    // What is on screen stays until the next page is there; only a slow answer shows the grey bar. Nothing on the old page can be used meanwhile.
+    const content = $('ms-content'), wait = () => content.replaceChildren(el('div', { class: 'skeleton', 'aria-hidden': 'true' }));
+    content.setAttribute('aria-busy', 'true'); content.inert = true;
+    clearTimeout(this.slow);
+    if (content.childElementCount) this.slow = setTimeout(wait, SLOW_MS); else wait();
     let nodes;
     try { nodes = await this.render(slug); } catch (e) {
       if (e.code === 'SESSION_INVALID') { signedOut(this.client, slug); say(message('SESSION_INVALID')); return; }
       // only a coded error from Sercle Account is reported as one; anything else is this page's own failure
       nodes = [panel('Something went wrong', [el('p', { class: 'error-box', role: 'alert' }, e && e.code ? message(e.code) : 'This page could not be shown. Please reload and try again.')], { wide: true })];
     }
-    if (this.slug !== slug || this.area !== area) return;   // a later navigation won
+    if (this.turn !== turn) return;   // a later navigation won
+    clearTimeout(this.slow);
     content.replaceChildren(...nodes);
+    content.removeAttribute('aria-busy'); content.inert = false;
+    for (const n of nodes) if (n && typeof n.shown === 'function') n.shown();   // what can only be drawn once it is in the page
     if (focus) { window.scrollTo(0, 0); $('ms-title').focus(); }
   }
 
@@ -836,7 +863,7 @@ class App {
       const r = await commerce.changePlan(wanted);
       if (r.status !== 'OK') { await this.show('membership'); say(PLAN_MESSAGES[r.code] || 'Your plan was not changed. Please try again later.'); return; }
       const url = wanted && r.data.open && payPage(r.data.open.payUrl);
-      if (url) { location.assign(url); return; }
+      if (url) { await this.openPay(url); return; }
       await this.show('membership'); say(wanted ? 'Your plan change is saved.' : 'The plan change was withdrawn. Your plan stays as it is.');
     };
     if (d.open) {
@@ -900,10 +927,16 @@ class App {
       if (!(await confirmDialog({ title: 'Buy ' + num(x.credits) + ' AI Credits?', body: 'You pay ' + formatMoney(x.price) + ' on the next page. The credits are added when the payment is confirmed. If you do not pay, nothing is charged.', confirm: 'Continue to payment' }))) return;
       busy = true;
       try {
-        const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: 'credits-' + crypto.randomUUID() });
+        // The key stays until Commerce has answered with an order: trying again after a lost answer opens that same order, never a second one.
+        const keys = this.buyKeys ??= new Map();
+        const again = keys.has(x.packId);
+        if (!again) keys.set(x.packId, 'credits-' + crypto.randomUUID());
+        const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: keys.get(x.packId) });
+        if (r.status === 'OK') keys.delete(x.packId);
         const url = r.status === 'OK' && r.data && payPage(r.data.payUrl);
-        if (url) { location.assign(url); return; }
-        say(r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
+        if (url) { await this.openPay(url); return; }
+        say(again && r.status === 'OK' ? 'Your earlier purchase is already paid or closed. Its state is in Purchases. To buy more, choose Buy again.'
+          : r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
           : r.code === 'PAYMENT_IN_PROGRESS' ? 'A payment is already in progress. Finish or cancel it first. Nothing more was charged.'
           : 'This did not work. Nothing was charged. Please try again later.');
       } finally { busy = false; }
@@ -919,7 +952,9 @@ class App {
     const KIND = { added: 'Added', used: 'Used', removed: 'Removed', expired: 'Expired' }, JOB = { 'in-progress': 'in progress', done: 'done', returned: 'given back' };
     const signed = (n) => (Number.isFinite(n) ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString() : '—');
     const rows = (d) => (d.entries || []).map((e) => [day(e.at), el('span', {}, e.description || labelOf(KIND, e.kind, 'Change'),
-      el('small', { class: 'meta ms-block' }, [labelOf(KIND, e.kind, ''), placeName(e.platform), e.status ? labelOf(JOB, e.status, '') : ''].filter(Boolean).join(' · '))), signed(e.credits)]);
+      el('small', { class: 'meta ms-block' }, [labelOf(KIND, e.kind, ''), placeName(e.platform), e.status ? labelOf(JOB, e.status, '') : ''].filter(Boolean).join(' · ')),
+      // the order these credits were bought with: for a refund it is the original purchase
+      ORDER_ID.test(e.orderId || '') ? el('small', { class: 'ms-block' }, this.link('purchases', e.kind === 'removed' ? 'View original order' : 'View order', {}, e.orderId)) : ''), signed(e.credits)]);
     const d0 = first.data || {}, body = el('div'), more = el('p', { class: 'acct-actions' });
     const all = rows(d0);
     const draw = () => body.replaceChildren(all.length ? table(['Date', 'What', 'Credits'], all) : el('p', { class: 'empty' }, 'No credit changes yet.'));
@@ -943,8 +978,8 @@ class App {
   async purchases() {
     if (commerceLive && this.area) return this.area.startsWith('ord_') ? this.refunds.page(this.area) : this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
-    const row = (o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, labelOf(ITEM_KINDS, o.kind, 'Item')), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : ''),
-      placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)];   // a refund's state is on the order's own page (GET /v1/me/orders/ORDER/refund-request)
+    const row = (o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, labelOf(ITEM_KINDS, o.kind, 'Item')), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : '', continuePayment(o, payPage)),
+      placeName(o.platform) || '—', formatMoney(o.total), orderState(o)];   // a refund's state is on the order's own page (GET /v1/me/orders/ORDER/refund-request)
     const history = this.commerceShell('purchases', r, (d) => {
       if (!(d.orders || []).length) return [];
       const all = d.orders.map(row), body = el('div'), more = el('p', { class: 'acct-actions' });
