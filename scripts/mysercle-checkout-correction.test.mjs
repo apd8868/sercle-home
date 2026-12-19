@@ -19,7 +19,8 @@ test('credits lead to an order only by a proper order id', () => {
 });
 
 test('buying credits: the key outlives a lost answer and ends with an order', () => {
-  assert.match(app, /if \(!keys\.has\(x\.packId\)\) keys\.set\(x\.packId, 'credits-' \+ crypto\.randomUUID\(\)\);/);
+  assert.match(app, /say\(again && r\.status === 'OK' \? 'Your earlier purchase is already paid or closed\./);   // never called a failure without a charge
+  assert.match(app, /const again = keys\.has\(x\.packId\);\n\s+if \(!again\) keys\.set\(x\.packId, 'credits-' \+ crypto\.randomUUID\(\)\);/);
   assert.match(app, /if \(r\.status === 'OK'\) keys\.delete\(x\.packId\);/);
   assert.equal((app.match(/'credits-' \+ crypto\.randomUUID\(\)/g) || []).length, 1);
 });

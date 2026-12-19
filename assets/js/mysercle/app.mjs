@@ -929,12 +929,14 @@ class App {
       try {
         // The key stays until Commerce has answered with an order: trying again after a lost answer opens that same order, never a second one.
         const keys = this.buyKeys ??= new Map();
-        if (!keys.has(x.packId)) keys.set(x.packId, 'credits-' + crypto.randomUUID());
+        const again = keys.has(x.packId);
+        if (!again) keys.set(x.packId, 'credits-' + crypto.randomUUID());
         const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: keys.get(x.packId) });
         if (r.status === 'OK') keys.delete(x.packId);
         const url = r.status === 'OK' && r.data && payPage(r.data.payUrl);
         if (url) { await this.openPay(url); return; }
-        say(r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
+        say(again && r.status === 'OK' ? 'Your earlier purchase is already paid or closed. Its state is in Purchases. To buy more, choose Buy again.'
+          : r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
           : r.code === 'PAYMENT_IN_PROGRESS' ? 'A payment is already in progress. Finish or cancel it first. Nothing more was charged.'
           : 'This did not work. Nothing was charged. Please try again later.');
       } finally { busy = false; }
