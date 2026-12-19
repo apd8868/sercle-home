@@ -884,9 +884,35 @@ class App {
   }
 
   async usage() {
-    const [r, h] = await Promise.all([this.commerceArea('usage'), this.commerceArea('credits')]);
+    const [r, h, p] = await Promise.all([this.commerceArea('usage'), this.commerceArea('credits'), this.commerceArea('plans')]);
     const history = r.status === 'OK' && h.status === 'OK' ? [this.creditHistory(h)] : [];
-    return [...this.usageAreas(r), ...history];
+    return [...this.usageAreas(r), ...(r.status === 'OK' ? this.creditPacks(p) : []), ...history];
+  }
+  // MASTER-029 item 2: buying AI Credits. Commerce lists the packs (GET /v1/me/plans -> packs) only to whom it may sell them, and only while
+  // checkout is open; otherwise nothing is shown. The purchase is the one Commerce checkout (POST /v1/me/checkout {items:[{packId}]}) and its
+  // payment page, the same as works and membership; every number shown comes from Commerce and the page sends only the pack's id.
+  creditPacks(p) {
+    const packs = p && p.status === 'OK' && p.data && Array.isArray(p.data.packs) ? p.data.packs.filter((x) => x && typeof x.packId === 'string' && Number.isFinite(x.credits) && x.price) : [];
+    if (!packs.length) return [];
+    let busy = false;
+    const buy = async (x) => {
+      if (busy) return;
+      if (!(await confirmDialog({ title: 'Buy ' + num(x.credits) + ' AI Credits?', body: 'You pay ' + formatMoney(x.price) + ' on the next page. The credits are added when the payment is confirmed. If you do not pay, nothing is charged.', confirm: 'Continue to payment' }))) return;
+      busy = true;
+      try {
+        const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: 'credits-' + crypto.randomUUID() });
+        const url = r.status === 'OK' && r.data && payPage(r.data.payUrl);
+        if (url) { location.assign(url); return; }
+        say(r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
+          : r.code === 'PAYMENT_IN_PROGRESS' ? 'A payment is already in progress. Finish or cancel it first. Nothing more was charged.'
+          : 'This did not work. Nothing was charged. Please try again later.');
+      } finally { busy = false; }
+    };
+    const rows = packs.map((x) => {
+      const b = button('Buy', () => buy(x)); b.setAttribute('aria-label', 'Buy ' + num(x.credits) + ' AI Credits for ' + formatMoney(x.price));
+      return [el('span', {}, el('strong', {}, num(x.credits) + ' AI Credits'), el('small', { class: 'meta ms-block' }, formatMoney(x.price) + ' · one-time, no renewal')), b];
+    });
+    return [panel('Buy AI Credits', [list(rows)], { wide: true, hint: 'Pay by card, PayPal, Google Pay or Apple Pay on the next page. Card details are typed into the payment processor’s own form.' })];
   }
   // ORDER 060: AI Credits entry by entry, newest first, exactly as Commerce lists them (GET /v1/me/credits, paged).
   creditHistory(first) {
