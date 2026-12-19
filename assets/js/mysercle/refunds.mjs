@@ -1,7 +1,7 @@
 // A buyer's refund request for a DIGITAL order (SERCLE-GAP-045). Commerce decides everything: this page only asks, shows what Commerce
 // answers, and moves no money. Made or shipped goods keep their own "Help, refund or dispute" path in the order tracking.
 // Routes (Commerce docs/v1/PAYMENTS.md): GET|POST /v1/me/orders/ORDER/refund-request, POST .../answer, .../withdraw, .../appeal.
-import { el, button, panel, facts, confirmDialog } from './ui.mjs';
+import { el, button, panel, facts, confirmDialog, continuePayment } from './ui.mjs';
 
 export const TEXT_MAX = 300;   // the same limit Commerce keeps for a note, an answer and an appeal
 export const REASONS = Object.freeze({ not_as_described: 'Not as described', cannot_open_or_use: 'Cannot open or use it', duplicate_purchase: 'Bought twice by mistake', not_received: 'Not delivered', other: 'Something else' });
@@ -23,7 +23,7 @@ export const words = (r) => (offline() ? 'You seem to be offline. Nothing was se
 const day = (v) => (v ? String(v).slice(0, 10) : '');
 const ID = /^ord_[\w-]{6,40}$/;
 
-export function createRefunds({ commerce, say, link }) {
+export function createRefunds({ commerce, say, link, payPage = () => null }) {
   const path = (id, act) => '/orders/' + id + '/refund-request' + (act ? '/' + act : '');
   const heading = (text) => el('h3', { class: 'ms-h3', tabindex: '-1' }, text);
 
@@ -146,7 +146,8 @@ export function createRefunds({ commerce, say, link }) {
       }
     } else return fail(offline() ? words() : DOWN);
     if (!order) return fail(WORDS.UNKNOWN_ORDER);
-    const details = panel('Order details', [facts([['Item', order.title], ['Date', day(order.at)], ['Status', { paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed' }[order.status] || order.status], ['Order', order.id]])], { wide: true });
+    const unpaid = continuePayment(order, payPage, 'btn btn-primary');
+    const details = panel('Order details', [facts([['Item', order.title], ['Date', day(order.at)], ['Status', { paid: 'Paid', refunded: 'Refunded', pending: 'Pending', failed: 'Failed' }[order.status] || order.status], ['Order', order.id]]), unpaid ? el('p', { class: 'acct-actions' }, unpaid) : ''], { wide: true });
     if (!isDigitalKind(order.kind)) return [details, panel('Help, refund or dispute', [el('p', {}, 'This is made or shipped goods. Its help, refund and dispute steps are in the order tracking. Open the order from Purchases.'), back], { wide: true })];
     const host = el('div', { class: 'ms-refund', 'aria-live': 'polite' });
     const ui = request(host, order);

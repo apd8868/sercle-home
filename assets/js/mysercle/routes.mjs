@@ -43,6 +43,14 @@ export function slugFromPath(pathname) {
   return section(m[1]) ? m[1] : null;
 }
 
+/** The payment named by a link to this site's own payment page (https://sercle.com/account/billing/pi_…), or null for any other address. */
+export function payArea(href, origin) {
+  let u;
+  try { u = new URL(href); } catch { return null; }
+  if (u.origin !== origin || u.username || u.password || u.search || u.hash) return null;
+  return slugFromPath(u.pathname) === 'billing' ? subFromPath(u.pathname) : null;
+}
+
 /** Creator Center sub-area from a pathname (/account/creator/<area>), or null for the Creator Center home. */
 export function areaFromPath(pathname) {
   const m = String(pathname || '').replace(/\/+$/, '').match(/^\/account\/creator\/([a-z-]{2,40})$/);

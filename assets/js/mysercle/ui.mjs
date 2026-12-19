@@ -53,6 +53,19 @@ export function facts(rows) {
   return dl;
 }
 
+/**
+ * MASTER-030: the way back to a payment that was started and not finished. Commerce gives an order a payUrl only while this person can still
+ * pay it; without one (null, or an older Commerce without the field) there is nothing to show. payPage checks the address.
+ */
+export function continuePayment(order, payPage, cls) {
+  const url = order && order.payUrl ? payPage(order.payUrl) : null;
+  if (!url) return '';
+  const end = order.payBefore ? new Date(order.payBefore) : null;
+  const until = end && !Number.isNaN(end.getTime()) ? 'Pay before ' + end.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
+  const a = el('a', { href: url, class: cls, 'aria-label': 'Continue payment: ' + order.title }, 'Continue payment');
+  return el('span', { class: 'ms-continue' }, a, until ? el('small', { class: 'meta ms-block' }, until) : '');
+}
+
 export function initials(profile) {
   const n = (profile && (profile.displayName || profile.handle)) || '';
   const parts = n.trim().split(/\s+/).filter(Boolean);
