@@ -18,6 +18,7 @@ import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
 import { createCheckout } from './checkout.mjs';
 import { createRefunds, isDigitalKind } from './refunds.mjs';
+import { createMembershipBuy } from './membership-buy.mjs';
 import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, continuePayment, orderState, ORDER_ID, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
@@ -188,6 +189,7 @@ function membershipSummary(r) {
 
 class App {
   constructor(client, pi, sharing) { this.client = client; this.sharing = sharing || null; this.account = null; this.profile = null; this.age = null; this.slug = null; this.cart = createCart({ commerce, say, payPage, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) }); this.identity = createIdentityStore(pi); this.identities = null; this.fulfillment = createFulfillment({ commerce, say, section, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), agreed: (a) => this.quotes.agreed(a) });
+    this.buyMembership = createMembershipBuy({ commerce, say, payPage, openPay: (url) => this.openPay(url), reload: () => this.show('membership') });
     this.refunds = createRefunds({ commerce, say, payPage, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.earnings = createEarnings({ commerce, say, placeName, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area) });
     this.checkout = createCheckout({ commerce, say, config: window.SERCLE_COMMERCE || {}, link: (slug, label, attrs, area) => this.link(slug, label, attrs, area), go: (slug, area) => { history.pushState(null, '', sectionHref(slug, currentReturn()?.href, area)); this.show(slug); } });
@@ -848,7 +850,8 @@ class App {
     const now = Date.now(), live = (x) => (!x.startsAt || Date.parse(x.startsAt) <= now) && (!x.endsAt || Date.parse(x.endsAt) > now);
     const given = r.status === 'OK' && e.status === 'OK' ? ((e.data && e.data.rights) || []).filter((x) => x.source === 'membership' && live(x)) : [];
     if (given.length) out.push(this.rightsPanel('Active membership rights', given, 'What your membership gives you now. From Sercle Commerce; this page cannot grant rights.'));
-    return r.status === 'OK' && p.status === 'OK' && p.data && p.data.current ? [...out, ...this.planPanels(p.data)] : out;
+    if (r.status !== 'OK' || p.status !== 'OK' || !p.data) return out;
+    return [...out, ...(p.data.current ? this.planPanels(p.data) : this.buyMembership(p.data.firstPurchase))];
   }
   rightsPanel(title, rights, hint) {
     return panel(title, [list(rights.map((x) => [
