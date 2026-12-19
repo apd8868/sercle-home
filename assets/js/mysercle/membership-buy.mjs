@@ -12,6 +12,7 @@ const per = (p) => formatMoney(p.price) + ' per ' + EVERY[p.interval];
 const renews = (p) => 'Renews automatically each ' + EVERY[p.interval] + ' until you cancel';
 const WORDS = {
   ALREADY_SUBSCRIBED: 'You already have a membership. Nothing more was charged.', UNKNOWN_PLAN: 'This plan is no longer on sale. Nothing was charged.',
+  PAYMENT_IN_PROGRESS: 'A payment is already in progress. Finish or cancel it first. Nothing more was charged.',
   SESSION_INVALID: 'Your session has ended. Please reload the page and sign in again.',
   COMMERCE_UNAVAILABLE: 'We could not hear back. Nothing is charged until you pay on the next page. Please try again.'
 };

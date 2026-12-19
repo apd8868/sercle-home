@@ -62,7 +62,7 @@ test('a pending purchase leads back to its own page; without other plans nothing
   assert.ok(both.textContent.includes('Choosing another plan replaces')); assert.ok(!choose(paying));
 });
 test('closed, sold out, member meanwhile, or no page: told plainly, nothing is opened', async () => {
-  for (const [r, want] of [[{ status: 'NOT_AVAILABLE' }, /not available right now/], [{ status: 'ERROR', code: 'ALREADY_SUBSCRIBED' }, /already have a membership/], [{ status: 'ERROR', code: 'UNKNOWN_PLAN' }, /no longer on sale/], [{ status: 'OK', data: { payUrl: 'javascript:alert(1)' } }, /Nothing was charged/], [{ status: 'ERROR', code: 'SOMETHING' }, /Nothing was charged/]]) {
+  for (const [r, want] of [[{ status: 'NOT_AVAILABLE' }, /not available right now/], [{ status: 'ERROR', code: 'ALREADY_SUBSCRIBED' }, /already have a membership/], [{ status: 'ERROR', code: 'UNKNOWN_PLAN' }, /no longer on sale/], [{ status: 'ERROR', code: 'PAYMENT_IN_PROGRESS' }, /^A payment is already in progress\. Finish or cancel it first\. Nothing more was charged\.$/], [{ status: 'OK', data: { payUrl: 'javascript:alert(1)' } }, /Nothing was charged/], [{ status: 'ERROR', code: 'SOMETHING' }, /Nothing was charged/]]) {
     const s = setup(r), d = choose(s.draw({ open: null, plans: [PLUS] })).fire('click'); await tick(); await press('Continue to payment'); await d;
     assert.match(s.said[0], want); assert.deepEqual(s.opened, []); assert.equal(s.reloads, 1);
   }
