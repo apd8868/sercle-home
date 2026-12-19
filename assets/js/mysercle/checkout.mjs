@@ -334,7 +334,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
       out.push(el('div', { class: 'error-box pay-problem', role: 'alert' }, el('p', {}, b.problem.needs_you ? 'Your renewal is waiting for you. Open the bill to confirm it, or pay it with another method.' : 'Your renewal payment did not go through.' + (b.problem.next_try_at ? ' We will try again on ' + day(b.problem.next_try_at) + '.' : '')),
         toPay(b.problem.pay_url, 'Pay now', 'btn btn-primary')));
     }
-    if (m) {
+    if (m && m.status !== 'pending') {   // a first bill that nobody has paid is not a membership yet
       out.push(panel('Membership and renewal', [facts([['Plan', m.name], ['Price', money(m.amount_minor, m.currency) + ' per ' + (m.interval === 'year' ? 'year' : 'month')],
         ['Automatic renewal', m.auto_renew ? 'On' : 'Off'], [m.auto_renew ? 'Renews on' : 'Ends on', day(m.period_end)], ['Payment method', pm ? paidWith(pm) : 'None saved']]),
       el('p', { class: 'acct-actions' },
