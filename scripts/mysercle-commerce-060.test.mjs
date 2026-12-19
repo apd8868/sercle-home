@@ -124,3 +124,15 @@ test('G2 fix: every answer the page does not read is closed (signed-out DELETE, 
   assert.ok(closed.includes('POST https://accounts.sercle.com/v1/sercle-web/platform-ticket'), 'the refused ticket is closed');
   assert.ok(closed.includes(`DELETE ${BASE}/v1/session`), 'the sign-out answer is closed');
 });
+
+test('MASTER-029: AI Credits are bought through the one Commerce checkout, sending only the pack id, and only when Commerce lists packs', async () => {
+  const app = readFileSync(new URL('../assets/js/mysercle/app.mjs', import.meta.url), 'utf8');
+  const body = app.slice(app.indexOf('  creditPacks(p) {'), app.indexOf('\n  }\n', app.indexOf('  creditPacks(p) {')));
+  assert.match(app, /this\.commerceArea\('plans'\)\]\);\n.*\n    return \[\.\.\.this\.usageAreas\(r\), \.\.\.\(r\.status === 'OK' \? this\.creditPacks\(p\) : \[\]\)/);
+  assert.match(body, /p\.status === 'OK' && p\.data && Array\.isArray\(p\.data\.packs\)/);          // NOT_AVAILABLE or closed checkout: no panel
+  assert.match(body, /if \(!packs\.length\) return \[\];/);
+  assert.match(body, /commerce\.post\('\/checkout', \{ items: \[\{ packId: x\.packId \}\], idempotencyKey: 'credits-' \+ crypto\.randomUUID\(\) \}\)/);
+  assert.match(body, /payPage\(r\.data\.payUrl\)/);                                                 // only an https payment page is followed
+  assert.doesNotMatch(body, /amountMinor|credits: x|price: x/);                                      // no price or amount is sent
+  assert.match(body, /confirmDialog\(/);                                                             // the person confirms what is shown
+});
