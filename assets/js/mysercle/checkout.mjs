@@ -24,7 +24,12 @@ const REFUSED = {
   NOTHING_TO_CANCEL: 'There is nothing to cancel any more.', CANNOT_CANCEL_NOW: 'This payment cannot be cancelled right now. Please look again in a moment.'
 };
 export const money = (minor, currency = 'USD') => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(minor / 100);
-const day = (t) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
+// Commerce sends every time as whole Unix seconds (GET /v1/me/pay/billing). A missing, empty or unreadable time shows "—" and never breaks the page.
+export const day = (t) => {
+  const v = typeof t === 'string' ? t.trim() : t;
+  const ms = typeof v === 'number' ? v * 1000 : typeof v === 'string' && v ? (/^\d+$/.test(v) ? Number(v) * 1000 : Date.parse(v)) : NaN;
+  return v && Number.isFinite(ms) && Math.abs(ms) <= 8.64e15 ? new Date(ms).toISOString().slice(0, 10) : '—';
+};
 const paidWith = (a) => (a.last4 ? (BRAND[a.brand] || a.brand || (a.method === 'card' ? 'Card' : METHOD[a.method])) + ' ending ' + a.last4 : METHOD[a.method] || a.method);
 const why = (code) => DECLINE[code] || 'The payment did not go through.';
 
