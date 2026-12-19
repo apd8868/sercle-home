@@ -66,6 +66,14 @@ export function continuePayment(order, payPage, cls) {
   return el('span', { class: 'ms-continue' }, a, until ? el('small', { class: 'meta ms-block' }, until) : '');
 }
 
+/**
+ * CHECKOUT-CORRECTION: an order's state in words, exactly as Commerce names it in `state`; nothing is worked out here. An older Commerce
+ * sends only the coarse `status` (paid, refunded, pending, failed).
+ */
+export const ORDER_STATES = Object.freeze({ 'awaiting-payment': 'Awaiting payment', processing: 'Processing', paid: 'Paid', 'partially-refunded': 'Partially refunded', refunded: 'Refunded', expired: 'Expired', canceled: 'Cancelled', review: 'Under review', pending: 'Pending', failed: 'Failed' });
+export const orderState = (o) => { const s = o.state || o.status; return Object.hasOwn(ORDER_STATES, s) ? ORDER_STATES[s] : s ? String(s) : '—'; };
+export const ORDER_ID = /^ord_[\w-]{6,40}$/;
+
 export function initials(profile) {
   const n = (profile && (profile.displayName || profile.handle)) || '';
   const parts = n.trim().split(/\s+/).filter(Boolean);

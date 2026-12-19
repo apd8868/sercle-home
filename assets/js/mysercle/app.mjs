@@ -18,7 +18,7 @@ import { createCart } from './cart.mjs';
 import { createQuotes } from './quotes.mjs';
 import { createCheckout } from './checkout.mjs';
 import { createRefunds, isDigitalKind } from './refunds.mjs';
-import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, continuePayment, initials } from './ui.mjs';
+import { ICONS, el, button, notAvailable, panel, facts, confirmDialog, continuePayment, orderState, ORDER_ID, initials } from './ui.mjs';
 import { IDENTITY_TYPES, identityLabel, VISIBILITY, VERIFICATION, SHARING_TEXT, createIdentityStore, publicIdentities, primaryIdentity, draftAdd, draftRemove, draftSetVisibility, draftSetPrimary, draftHideAll } from './identity.mjs';
 import { createEarnings } from './earnings.mjs';
 import { createLicences } from './works.mjs';
@@ -927,7 +927,11 @@ class App {
       if (!(await confirmDialog({ title: 'Buy ' + num(x.credits) + ' AI Credits?', body: 'You pay ' + formatMoney(x.price) + ' on the next page. The credits are added when the payment is confirmed. If you do not pay, nothing is charged.', confirm: 'Continue to payment' }))) return;
       busy = true;
       try {
-        const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: 'credits-' + crypto.randomUUID() });
+        // The key stays until Commerce has answered with an order: trying again after a lost answer opens that same order, never a second one.
+        const keys = this.buyKeys ??= new Map();
+        if (!keys.has(x.packId)) keys.set(x.packId, 'credits-' + crypto.randomUUID());
+        const r = await commerce.post('/checkout', { items: [{ packId: x.packId }], idempotencyKey: keys.get(x.packId) });
+        if (r.status === 'OK') keys.delete(x.packId);
         const url = r.status === 'OK' && r.data && payPage(r.data.payUrl);
         if (url) { await this.openPay(url); return; }
         say(r.status === 'NOT_AVAILABLE' ? 'Buying AI Credits is not available right now. Nothing was charged.'
@@ -946,7 +950,9 @@ class App {
     const KIND = { added: 'Added', used: 'Used', removed: 'Removed', expired: 'Expired' }, JOB = { 'in-progress': 'in progress', done: 'done', returned: 'given back' };
     const signed = (n) => (Number.isFinite(n) ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString() : '—');
     const rows = (d) => (d.entries || []).map((e) => [day(e.at), el('span', {}, e.description || labelOf(KIND, e.kind, 'Change'),
-      el('small', { class: 'meta ms-block' }, [labelOf(KIND, e.kind, ''), placeName(e.platform), e.status ? labelOf(JOB, e.status, '') : ''].filter(Boolean).join(' · '))), signed(e.credits)]);
+      el('small', { class: 'meta ms-block' }, [labelOf(KIND, e.kind, ''), placeName(e.platform), e.status ? labelOf(JOB, e.status, '') : ''].filter(Boolean).join(' · ')),
+      // the order these credits were bought with: for a refund it is the original purchase
+      ORDER_ID.test(e.orderId || '') ? el('small', { class: 'ms-block' }, this.link('purchases', e.kind === 'removed' ? 'View original order' : 'View order', {}, e.orderId)) : ''), signed(e.credits)]);
     const d0 = first.data || {}, body = el('div'), more = el('p', { class: 'acct-actions' });
     const all = rows(d0);
     const draw = () => body.replaceChildren(all.length ? table(['Date', 'What', 'Credits'], all) : el('p', { class: 'empty' }, 'No credit changes yet.'));
@@ -971,7 +977,7 @@ class App {
     if (commerceLive && this.area) return this.area.startsWith('ord_') ? this.refunds.page(this.area) : this.fulfillment.purchase(this.area);
     const r = await this.commerceArea('purchases');
     const row = (o) => [day(o.at), el('span', {}, o.title, el('small', { class: 'meta ms-block' }, labelOf(ITEM_KINDS, o.kind, 'Item')), commerceLive && isDigitalKind(o.kind) && /^ord_/.test(o.id || '') ? el('small', { class: 'ms-block' }, this.link('purchases', 'Details and refund', {}, o.id)) : '', continuePayment(o, payPage)),
-      placeName(o.platform) || '—', formatMoney(o.total), statusLabel(o.status)];   // a refund's state is on the order's own page (GET /v1/me/orders/ORDER/refund-request)
+      placeName(o.platform) || '—', formatMoney(o.total), orderState(o)];   // a refund's state is on the order's own page (GET /v1/me/orders/ORDER/refund-request)
     const history = this.commerceShell('purchases', r, (d) => {
       if (!(d.orders || []).length) return [];
       const all = d.orders.map(row), body = el('div'), more = el('p', { class: 'acct-actions' });

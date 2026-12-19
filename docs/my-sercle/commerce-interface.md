@@ -47,7 +47,7 @@ Every response:
 | Products & Access | `GET /v1/me/entitlements` | `rights[]` (see §5) |
 | Usage & Credits | `GET /v1/me/usage` | `meters[]`: `id, name, unit, used, included, period {start, end}`; `credits {balance, expiresAt\|null}\|null` |
 | AI Credits history (060) | `GET /v1/me/credits` | `balance, held, entries[]`: `id, at, kind (added\|used\|removed\|expired), credits (signed), description, platform\|null, status (in-progress\|done\|returned, used only), orderId\|null`; newest first, paged on `entries` |
-| Purchases | `GET /v1/me/purchases` | `orders[]`: `id, at, title, kind (§6), platform, total (money), status (paid\|refunded\|pending\|failed), receiptUrl\|null` |
+| Purchases | `GET /v1/me/purchases` | `orders[]`: `id, at, title, kind (§6), platform, total (money), status (paid\|refunded\|pending\|failed), state (awaiting-payment\|processing\|paid\|partially-refunded\|refunded\|expired\|canceled\|review; older Commerce: absent), receiptUrl\|null, payUrl\|null, payBefore\|null`; the page shows `state` when it is there, otherwise `status`, and never works one out; `payUrl` only while the order can be paid |
 | Billing & Payments | `GET /v1/me/billing` | `payments[]`: `id, at, description, amount (money), status, invoiceUrl\|null`; `methods[]`: `brand, last4, expMonth, expYear` |
 | My Library | `GET /v1/me/library` | `items[]`: `id, title, kind (§6), creator\|null, platform, scope (§5), acquiredAt, expiresAt\|null, openUrl\|null` |
 | Seller Center | `GET /v1/me/seller` | `status (none\|pending\|active\|suspended), listings, balances {pending (money), available (money)}, payoutsEnabled: false` |
