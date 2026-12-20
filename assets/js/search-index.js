@@ -9,7 +9,7 @@ window.SERCLE_SEARCH_PAGES = [
   { href: 'contact.html',      title: 'Contact',         text: 'Contact Sercle by email: hello, privacy, legal. No contact form.' },
   { href: 'community.html',    title: 'Community',       text: 'Community. No community service on this site yet; people meet inside the live Worlds.' },
   { href: 'careers.html',      title: 'Careers',         text: 'Careers. No open roles are listed right now; jobs, hiring.' },
-  { href: 'account.html',      title: 'Sercle Account',  text: 'Sign in and create account placeholder. Sercle Account is not available on this site yet; registration.' },
+  { href: 'account.html',      title: 'Sercle Account',  text: 'My Sercle. Create a free Sercle account with Google, or sign in. Registration, sign up, login.' },
   { href: 'privacy.html',      title: 'Privacy',         text: 'Sercle website privacy notice. Personal information, data.' },
   { href: 'terms.html',        title: 'Terms',           text: 'Terms of use for sercle.com.' },
   { href: 'aeon/privacy.html', title: 'Aeon Privacy Notice', text: 'Aeon privacy notice. Personal information, data.' },

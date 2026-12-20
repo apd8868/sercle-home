@@ -39,7 +39,7 @@ const MESSAGES = {
   LINK_CONFLICT: 'That sign-in method already belongs to another Sercle account, or this account has the most methods allowed. Nothing was changed.',
   ACCOUNT_EMAIL_IN_USE: 'A Sercle account already uses this e-mail address, so no new account was created. Sign in to that account with the method you used for it, then add this sign-in under Security > Sign-in methods.',
   ACCOUNT_NOT_FOUND: 'You signed in, but there is no Sercle account for this sign-in. New accounts are not open yet. Sign in with the method you used for your existing Sercle account.',
-  ACCOUNT_NOT_FOUND_OPEN: 'You signed in, but this e-mail sign-in has no Sercle account yet. Choose "Create account" to make a free one, or sign in with the method you used before. If you already have an account, do not create a second one: sign in to it, then add this method under Security.',
+  ACCOUNT_NOT_FOUND_OPEN: 'You signed in, but this e-mail sign-in has no Sercle account yet. Choose "Continue with Google" to make a free one, or sign in with the method you used before. If you already have an account, do not create a second one: sign in to it, then add this method under Security.',
   TRANSACTION_EXPIRED: 'Signing in took too long and was stopped. Please sign in again.',
   SESSION_INVALID: 'Your session has ended. Please sign in again.',
   REAUTHENTICATION_REQUIRED: 'For your security, please sign in again, then repeat this step.',
