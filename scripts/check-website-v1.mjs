@@ -313,6 +313,7 @@ for (const p of rasters) {
     if (/createAccount: true/.test(line) && !(await read('assets/js/mysercle/app.mjs')).includes('By continuing you agree to the')) fail('Registration open: the sign-in page must carry the terms notice');
     const regLinks = (chrome + pages['index.html'] + acct).match(/account\.html#(create-account|join)/g);
     if (regLinks) fail(`Account on: registration links must not lead to the sign-in page (${regLinks.join(',')})`);
+    if (/createAccount: true/.test(line) && /not-in-prototype\.html#(create-account|join|account)/.test(chrome + Object.values(pages).join(''))) fail('Registration open: no link may lead to the "not available" page for an account');
   }
 }
 
