@@ -1,7 +1,12 @@
 // PayPal Expanded Checkout helpers (OWN-PAY-024): fake PayPal / Apple / Google objects, no network, no browser. Simulated only.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sdkUrl, cardFields, applePay, googlePay } from '../assets/js/mysercle/paypal-expanded.mjs';
+import { readFileSync } from 'node:fs';
+import { sdkUrl, cardFields, prepareApplePay, startApplePay, prepareGooglePay, startGooglePay } from '../assets/js/mysercle/paypal-expanded.mjs';
+
+// both halves one after the other, as the page does it
+const applePay = async (paypal, win, flow) => { const r = await prepareApplePay(paypal, win); if (!r) return false; startApplePay(r, win, flow); return true; };
+const googlePay = async (paypal, google, { environment, ...flow }) => { const r = await prepareGooglePay(paypal, google, environment); if (!r) return false; await startGooglePay(r, flow); return true; };
 
 const client = { type: 'paypal_expanded', client_id: 'AbCdEfGhIjKlMnOp', mode: 'sandbox', components: ['card-fields', 'applepay', 'googlepay', 'buttons', 'evil'] };
 
@@ -43,4 +48,13 @@ test('Google Pay: the sheet comes first, then the order, then PayPal confirms; c
   const flow = { amount: '7.00', createOrder: async () => { log.push('create'); return 'ORD3'; }, onApproved: async () => log.push('approved'), onError: (e) => log.push(e === null ? 'cancelled' : 'error') };
   assert.equal(await googlePay(paypal, mk(false), { ...flow, environment: 'sandbox' }), true); assert.deepEqual(log, ['TEST', 'create', 'confirm:ORD3', 'approved']);
   log.length = 0; await googlePay(paypal, mk(true), { ...flow, environment: 'live' }); assert.deepEqual(log, ['PRODUCTION', 'cancelled'], 'no order was made for a cancelled sheet');
+});
+
+test('card fields: our own style file sizes PayPal\'s frames, because the page rules refuse PayPal\'s inline style; the page rules stay as strict as before', () => {
+  const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8'), css = read('assets/css/mysercle.css').replace(/\/\*[\s\S]*?\*\//g, ''), rule = (sel) => css.split(/[{}]/).map((x) => x.trim()).reduce((all, x, i, a) => (x === sel ? a[i + 1] : all), '');
+  for (const d of ['position:absolute', 'width:100%', 'height:100%', 'top:0', 'left:0']) assert.ok(rule('.pay-frame-slot iframe').split(';').includes(d), d);
+  for (const d of ['position:relative', 'width:100%']) assert.ok(rule('.pay-frame-slot div').split(';').includes(d), d);
+  assert.match(rule('.pay-frame-slot iframe.zoid-invisible'), /opacity:0/); assert.match(read('assets/js/mysercle/checkout.mjs'), /class: 'pay-frame-slot'/);
+  const csp = [/Content-Security-Policy" content="([^"]+)"/.exec(read('account.html'))[1], ...JSON.parse(read('vercel.json')).headers.flatMap((h) => h.headers).filter((h) => h.key === 'Content-Security-Policy').map((h) => h.value)];
+  assert.ok(csp.length > 1); for (const v of csp) assert.deepEqual(/style-src ([^;]+)/.exec(v)[1].trim().split(/\s+/), ["'self'"]);
 });
