@@ -8,6 +8,7 @@ import { loadPayPal, loadGoogle, cardFields, prepareApplePay, startApplePay, pre
 
 export const METHOD = { card: 'Card (credit or debit)', apple_pay: 'Apple Pay', google_pay: 'Google Pay', paypal: 'PayPal', shop_pay: 'Shop Pay', ach_debit: 'Bank account (ACH)' };
 const EXPRESS = ['apple_pay', 'google_pay', 'paypal'];
+const WALLET_MS = 15000;   // a wallet that has not answered by then counts as not loaded
 const BRAND = { visa: 'Visa', mastercard: 'Mastercard', paypal: 'PayPal', 'test-bank': 'Bank account' };
 const DECLINE = {
   card_declined: 'The card was declined.', insufficient_funds: 'There was not enough money on the account.', expired_card: 'The card has expired.',
@@ -200,7 +201,9 @@ export function createCheckout({ commerce, say, link, go, config }) {
         if (!w) {
           w = { settled: false, failed: false, ready: null };
           const get = async () => { const paypal = await sdk(m); return m.method === 'apple_pay' ? prepareApplePay(paypal, window) : prepareGooglePay(paypal, await loadGoogle(), m.client.mode); };
-          w.done = get().then((x) => { w.ready = x; }, () => { w.failed = true; }).then(() => { w.settled = true; });
+          let limit = null;
+          const late = new Promise((_, reject) => { limit = setTimeout(() => reject(new Error('wallet_timeout')), WALLET_MS); });
+          w.done = Promise.race([get(), late]).then((x) => { w.ready = x; }, () => { w.failed = true; }).then(() => { clearTimeout(limit); w.settled = true; });
           wallets.set(m.method, w);
         }
         return w;

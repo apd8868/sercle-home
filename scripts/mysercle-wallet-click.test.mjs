@@ -107,6 +107,20 @@ test('a wallet that could not be loaded says so, charges nothing and leaves the 
   const p = await setup({ appleConfig: () => { throw new Error('x'); }, googleConfig: () => { throw new Error('x'); } }); await settle(); await p.click('PayPal'); assert.deepEqual(p.posts[0].slice(0, 2), ['confirm', 'paypal']);
 });
 
+test('a wallet that never answers counts as not loaded after 15 seconds; the others work at once, and a late answer changes nothing', async () => {
+  const real = [globalThis.setTimeout, globalThis.clearTimeout], limits = new Map(); let id = 1e9;
+  globalThis.setTimeout = (f, ms, ...a) => { if (ms !== 15000) return real[0](f, ms, ...a); limits.set(++id, f); return id; };
+  globalThis.clearTimeout = (t) => { if (!limits.delete(t)) real[1](t); };
+  try {
+    let answer; const s = await setup({ appleConfig: (n) => (n === 1 ? new Promise((r) => { answer = r; }) : { isEligible: true }) }); await settle();
+    assert.equal(limits.size, 1, 'the wallet that answered has no limit left'); assert.equal(s.button('Google Pay').disabled, false); assert.equal(await s.click('Apple Pay'), 'disabled');
+    [...limits.values()][0](); await settle(); assert.equal(s.button('Apple Pay').disabled, false); assert.deepEqual(s.said, [], 'nothing is said before anybody asks for it');
+    answer({ isEligible: true }); await settle();
+    await s.click('Apple Pay'); assert.deepEqual([s.said, s.log, s.posts], [[FAILED], [], []]);
+    await s.click('Apple Pay'); assert.deepEqual(s.log, ['apple session', 'apple sheet'], 'loaded again'); assert.equal(limits.size, 0);
+  } finally { [globalThis.setTimeout, globalThis.clearTimeout] = real; }
+});
+
 test('not eligible or no card in the wallet: said in words, nothing charged', async () => {
   const s = await setup({ appleConfig: () => ({ isEligible: false }), ready: false }); await settle();
   await s.click('Apple Pay'); await s.click('Google Pay');
