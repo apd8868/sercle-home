@@ -1,7 +1,11 @@
 // PayPal Expanded Checkout helpers (OWN-PAY-024): fake PayPal / Apple / Google objects, no network, no browser. Simulated only.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sdkUrl, cardFields, applePay, googlePay } from '../assets/js/mysercle/paypal-expanded.mjs';
+import { sdkUrl, cardFields, prepareApplePay, startApplePay, prepareGooglePay, startGooglePay } from '../assets/js/mysercle/paypal-expanded.mjs';
+
+// both halves one after the other, as the page does it
+const applePay = async (paypal, win, flow) => { const r = await prepareApplePay(paypal, win); if (!r) return false; startApplePay(r, win, flow); return true; };
+const googlePay = async (paypal, google, { environment, ...flow }) => { const r = await prepareGooglePay(paypal, google, environment); if (!r) return false; await startGooglePay(r, flow); return true; };
 
 const client = { type: 'paypal_expanded', client_id: 'AbCdEfGhIjKlMnOp', mode: 'sandbox', components: ['card-fields', 'applepay', 'googlepay', 'buttons', 'evil'] };
 

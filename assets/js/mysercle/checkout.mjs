@@ -4,7 +4,7 @@
 // own page. Coming back from a processor page proves nothing; the page asks Commerce. A processor is used only where this
 // site's configuration names it (production today names none, so nothing can be paid here).
 import { el, button, panel, facts, confirmDialog } from './ui.mjs';
-import { loadPayPal, loadGoogle, cardFields, applePay, googlePay } from './paypal-expanded.mjs';
+import { loadPayPal, loadGoogle, cardFields, prepareApplePay, startApplePay, prepareGooglePay, startGooglePay } from './paypal-expanded.mjs';
 
 export const METHOD = { card: 'Card (credit or debit)', apple_pay: 'Apple Pay', google_pay: 'Google Pay', paypal: 'PayPal', shop_pay: 'Shop Pay', ach_debit: 'Bank account (ACH)' };
 const EXPRESS = ['apple_pay', 'google_pay', 'paypal'];
@@ -159,6 +159,7 @@ export function createCheckout({ commerce, say, link, go, config }) {
   async function page(id) {
     const host = el('div', { class: 'pay-grid' });
     let timer = null, polls = 0, cardForm = null, asked = false;
+    const wallets = new Map();   // Apple Pay and Google Pay made ready for this page: method -> { settled, failed, ready, done }
     const load = async () => { const r = await commerce.get('/pay/intents/' + id); draw(r); return r; };
     const later = () => { clearTimeout(timer); if (polls++ < 8) timer = setTimeout(() => { if (host.isConnected) load(); }, 1500); };
     const act = async (path, body) => {
@@ -193,13 +194,28 @@ export function createCheckout({ commerce, say, link, go, config }) {
         await load();
       };
       const sdk = (m) => loadPayPal(m.client, { synthetic: commerce.synthetic, standIn: forms[m.channel] });
-      async function expandedWallet(m) {
-        const amount = (v.amount_minor / 100).toFixed(2), flow = { amount, currency: v.currency, createOrder: orderFor(m), onApproved: approved, onError: refused };
-        try {
-          const paypal = await sdk(m);
-          const started = m.method === 'apple_pay' ? await applePay(paypal, window, flow) : await googlePay(paypal, await loadGoogle(), { ...flow, environment: m.client.mode });
-          if (!started) say(METHOD[m.method] + ' is not available on this device. Nothing was charged.');
-        } catch { say('The secure payment sheet could not be loaded. Nothing was charged.'); }
+      // made ready while the page is shown, because their sheets open only directly from the click (paypal-expanded.mjs)
+      function prepared(m) {
+        let w = wallets.get(m.method);
+        if (!w) {
+          w = { settled: false, failed: false, ready: null };
+          const get = async () => { const paypal = await sdk(m); return m.method === 'apple_pay' ? prepareApplePay(paypal, window) : prepareGooglePay(paypal, await loadGoogle(), m.client.mode); };
+          w.done = get().then((x) => { w.ready = x; }, () => { w.failed = true; }).then(() => { w.settled = true; });
+          wallets.set(m.method, w);
+        }
+        return w;
+      }
+      function expandedWallet(m) {
+        const b = button(METHOD[m.method], async () => {   // nothing may be awaited here before the sheet is opened
+          if (!agreed()) return;
+          const w = prepared(m), flow = { amount: (v.amount_minor / 100).toFixed(2), currency: v.currency, createOrder: orderFor(m), onApproved: approved, onError: refused };
+          if (w.failed) { say('The secure payment sheet could not be loaded. Nothing was charged.'); wallets.delete(m.method); await prepared(m).done; return; }   // ready for the next click
+          if (!w.ready) { say(METHOD[m.method] + ' is not available on this device. Nothing was charged.'); return; }
+          try { if (m.method === 'apple_pay') startApplePay(w.ready, window, flow); else await startGooglePay(w.ready, flow); } catch { say('The secure payment sheet could not be loaded. Nothing was charged.'); }
+        }, false, 'btn pay-wallet pay-' + m.method);
+        const w = prepared(m);
+        if (!w.settled) { b.disabled = true; w.done.then(() => { b.disabled = false; }); }
+        return b;
       }
       function expandedCard(slot, m) {
         const box = (id, label) => el('div', { class: 'pay-field' }, el('label', {}, label), el('div', { id, class: 'pay-frame-slot' }));
@@ -218,14 +234,13 @@ export function createCheckout({ commerce, say, link, go, config }) {
       if (consent) nodes.push(el('div', { class: 'pay-terms' }, el('p', {}, v.renewal.text), el('label', { for: 'pay-consent', class: 'pay-check' }, consent, el('span', {}, 'I agree to automatic renewal on these terms.'))));
       if (express.length || own.length) {
         const walletHost = own.length ? el('div', { class: 'pay-stripe-wallets' }) : '';
-        nodes.push(el('h3', { class: 'pay-sub' }, 'Express checkout'), walletHost, el('div', { class: 'pay-express' }, ...express.map((m) => button(METHOD[m.method], async () => {
+        nodes.push(el('h3', { class: 'pay-sub' }, 'Express checkout'), walletHost, el('div', { class: 'pay-express' }, ...express.map((m) => (expanded(m) && m.method !== 'paypal' ? expandedWallet(m) : button(METHOD[m.method], async () => {
           if (!agreed()) return;
           // PayPal is approved on PayPal's own page: Commerce opens the order and we go there
-          if (expanded(m) && m.method !== 'paypal') { await expandedWallet(m); return; }
           if (real(m) && (m.client.type === 'redirect' || expanded(m))) { if (await pay(m, 'paypal_redirect')) leaveFor(); return; }
           const token = await walletSheet(m.channel, m.method, money(v.amount_minor, v.currency));
           if (token) await pay(m, token);
-        }, false, 'btn pay-wallet pay-' + m.method))));
+        }, false, 'btn pay-wallet pay-' + m.method)))));
         if (own.length) stripeWallets(walletHost, own, v, agreed, pay);
       }
       if (other.length) {
