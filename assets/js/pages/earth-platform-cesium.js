@@ -24,7 +24,9 @@ function configureBaseEarthScene(C,viewer){
  viewer.resolutionScale=Math.min(window.devicePixelRatio||1,1.5);
  if(scene.skyAtmosphere)scene.skyAtmosphere.show=true;
  const camera=scene.screenSpaceCameraController;
- camera.minimumZoomDistance=850;camera.maximumZoomDistance=72_000_000;
+ // Keep the detail pass registered to a nadir view.
+ camera.enableTilt=false;
+ camera.minimumZoomDistance=120;camera.maximumZoomDistance=72_000_000;
  camera.inertiaSpin=.88;camera.inertiaTranslate=.82;camera.inertiaZoom=.78;
 }
 async function createCleanGlobalReliefLayer(C){
@@ -48,7 +50,7 @@ function center(){
 }
 function stopAuto(){auto=false;document.querySelector('[data-auto]').setAttribute('aria-pressed','false');}
 function locate(lat,lon,height=700000){stopAuto();viewer.camera.flyTo({destination:C.Cartesian3.fromDegrees(lon,lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:.75});}
-function zoom(factor){stopAuto();const p=center();const height=Math.max(850,Math.min(72e6,viewer.camera.positionCartographic.height*factor));viewer.camera.setView({destination:C.Cartesian3.fromDegrees(p.lon,p.lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0}});viewer.scene.requestRender();}
+function zoom(factor){stopAuto();const p=center();const height=Math.max(120,Math.min(72e6,viewer.camera.positionCartographic.height*factor));viewer.camera.setView({destination:C.Cartesian3.fromDegrees(p.lon,p.lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0}});viewer.scene.requestRender();}
 function layerImage(img,cloud=false){
  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth||img.width;canvas.height=img.naturalHeight||img.height;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);
@@ -105,6 +107,14 @@ function sync(){
  for(const e of wind)e.show=on('wind');for(const e of snow)e.show=on('snow');
  syncEvents();viewer.scene.requestRender();
 }
+function syncGround(){
+ const render=window.EarthVectorMap?.syncDetail;
+ if(!render||wrap.hidden)return;
+ const camera=viewer.camera, h=viewer.scene.canvas.clientHeight;
+ if(!h)return;
+ const metersPerPixel=2*camera.positionCartographic.height*Math.tan(camera.frustum.fovy/2)/h;
+ render({...center(),metersPerPixel,bearing:C.Math.toDegrees(camera.heading)});
+}
 async function start(){
  try{
  host.hidden=false;
@@ -116,6 +126,7 @@ async function start(){
  const surface=await C.SingleTileImageryProvider.fromUrl('assets/img/earth-day-2048.jpg',{credit:'NASA/NOAA Earth imagery'});
  viewer.imageryLayers.addImageryProvider(surface);
  flyToFullEarth(C,viewer,0);
+ viewer.scene.postRender.addEventListener(syncGround);
  geographicLabels();illustrativeSnow();syncWind();sync();
  wrap.classList.add('cesium-ready');
  status.dataset.i18n='engineReady';window.EarthLocale?.apply();

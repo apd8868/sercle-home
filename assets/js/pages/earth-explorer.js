@@ -41,8 +41,13 @@ document.querySelectorAll('[data-place]').forEach(b=>{
 function clearSelected(){selected=null;picker.value='';document.querySelectorAll('[data-place]').forEach(x=>x.classList.remove('active'));}
 document.querySelector('.explorer-globe').addEventListener('pointerdown',clearSelected);
 document.getElementById('cesium-globe')?.addEventListener('pointerdown',clearSelected);
+document.getElementById('cesium-globe')?.addEventListener('wheel',clearSelected,{passive:true});
 document.querySelectorAll('[data-reset],[data-auto]').forEach(b=>b.addEventListener('click',clearSelected));
-document.getElementById('street-button').onclick=()=>setMode('map');
+document.getElementById('street-button').onclick=()=>{
+  const p=current();
+  if(mode==='globe'&&window.EarthView?.native)window.EarthView.location(p.lat,p.lon,1800);
+  else setMode('map');
+};
 document.addEventListener('earth-language-change',()=>{updateReadout();window.EarthView?.redraw();});
 window.EarthLocale?.apply();updateReadout();setInterval(()=>{if(!document.hidden)updateReadout();},500);
 })();

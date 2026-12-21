@@ -4,7 +4,7 @@ setWorkerUrl(new URL('../../vendor/maplibre/maplibre-gl-worker.mjs',import.meta.
 const container=document.getElementById('vector-map'),frame=document.getElementById('street-frame'),note=document.getElementById('map-language-note');
 const style='https://tiles.openfreemap.org/styles/liberty';
 let map,loaded=false,watchdog,report,originals=new globalThis.Map();
-function localize(){
+function localize(map,originals,loaded){
  if(!map?.isStyleLoaded()&&!loaded)return;
  const lang=window.EarthLocale?.language()||'en';
  const keys={'zh-CN':['name:zh-Hans','name:zh','name_zh'],'zh-TW':['name:zh-Hant','name:zh','name_zh'],zh:['name:zh-Hans','name:zh','name_zh'],en:['name:en','name_en'],ja:['name:ja','name_ja'],ko:['name:ko','name_ko'],es:['name:es','name_es'],fr:['name:fr','name_fr']}[lang]||['name:'+lang,'name_'+lang];
@@ -25,11 +25,71 @@ function open(lat,lon,onMove){
  try{
  map=new Map({container,style,center:[lon,lat],zoom:15,maxZoom:19,localIdeographFontFamily:'sans-serif',attributionControl:true});
  map.addControl(new NavigationControl(),'top-right');
- map.on('load',()=>{loaded=true;clearTimeout(watchdog);localize();});
+ map.on('load',()=>{loaded=true;clearTimeout(watchdog);localize(map,originals,loaded);});
  map.on('moveend',()=>{const p=map.getCenter();report?.(p.lat,p.lng);});
  watchdog=setTimeout(()=>{if(!loaded)fail();},20000);
  }catch(e){console.warn('Vector map unavailable',e.message);fail();}
 }
-document.addEventListener('earth-language-change',localize);
+document.addEventListener('earth-language-change',()=>localize(map,originals,loaded));
 window.EarthVectorMap={open,ready:()=>loaded};
 document.dispatchEvent(new Event('earth-vector-ready'));
+
+// The original globe owns wheel, pinch, pan and zoom. This pass draws roads
+// at its ground resolution, without changing tabs or starting the iframe.
+const detail=document.getElementById('globe-detail');
+const wrap=document.getElementById('globe-view');
+const names=new globalThis.Map();
+let roads,ready=false,last='',wanted=false,retryAt=0,timer;
+function reveal(){
+ const visible=ready&&wanted;
+ const status=document.getElementById('earth-engine-status');
+ const key=wanted&&!ready?(roads?'engineLoading':'mapFallback'):'engineReady';
+ if(status.dataset.i18n!==key){
+  status.dataset.i18n=key;
+  status.textContent=window.EarthLocale?.t(key)||key;
+ }
+ detail.classList.toggle('is-visible',visible);
+ wrap.classList.toggle('with-detail',visible);
+}
+function discard(){
+ clearTimeout(timer);
+ const old=roads;
+ roads=null;ready=false;last='';names.clear();
+ reveal();old?.remove();detail.hidden=true;
+ retryAt=performance.now()+15000;
+}
+function syncDetail({lat,lon,metersPerPixel,bearing=0}){
+ const scale=40075016.686*Math.cos(lat*Math.PI/180)/(512*metersPerPixel);
+ const zoom=Math.min(19,Math.log2(scale));
+ wanted=Number.isFinite(zoom)&&zoom>=5&&Math.abs(lat)<85;
+ if(!wanted||wrap.hidden){if(roads||last||retryAt)reveal();return;}
+ const key=[lat,lon,zoom,bearing,wrap.clientWidth,wrap.clientHeight].join('/');
+ if(key===last){if(ready&&!wrap.classList.contains("with-detail"))reveal();return;}
+ const camera={center:[lon,lat],zoom,bearing};
+ if(!roads){
+  if(performance.now()<retryAt)return;
+  detail.hidden=false;
+  try{
+   const instance=new Map({container:detail,style,...camera,interactive:false,
+    attributionControl:true,localIdeographFontFamily:'sans-serif',maxZoom:19});
+   roads=instance;
+   timer=setTimeout(()=>{if(roads===instance&&!ready)discard();},20000);
+   instance.on('error',event=>{
+    if(roads===instance&&!ready&&!event.sourceId&&!event.tile)queueMicrotask(()=>{if(roads===instance&&!ready)discard();});
+   });
+   instance.once('load',()=>{
+    if(roads!==instance)return;
+    clearTimeout(timer);ready=true;
+    localize(instance,names,true);reveal();
+   });
+   instance.on('webglcontextlost',()=>{if(roads===instance)discard();});
+  }catch{discard();return;}
+ }else{
+  if(roads.getContainer().clientWidth!==roads.getCanvas().clientWidth||roads.getContainer().clientHeight!==roads.getCanvas().clientHeight)roads.resize();
+  roads.jumpTo(camera);
+ }
+ last=key;reveal();
+}
+document.addEventListener('earth-language-change',()=>{if(ready)localize(roads,names,true);});
+window.EarthVectorMap.syncDetail=syncDetail;
+window.EarthView?.redraw();
