@@ -77,32 +77,41 @@
         if(r>1.0){
           float sunward=smoothstep(-.72,.92,dot(normalize(p),normalize(vec2(-.58,.81))));
           float d=r-1.0;
-          float haze=(.42*exp(-d*82.0)+.18*exp(-d*25.0))*(.55+.45*sunward)*(1.0-smoothstep(.07,.12,d));
-          gl_FragColor=vec4(mix(vec3(.13,.32,.95),vec3(.34,.84,1.0),sunward),haze); return;
+          float haze=(.30*exp(-d*105.0)+.12*exp(-d*33.0))*(.35+.65*sunward)*(1.0-smoothstep(.055,.12,d));
+          gl_FragColor=vec4(mix(vec3(.16,.34,.68),vec3(.45,.76,1.0),sunward),haze); return;
         }
         float z=sqrt(max(0.0,1.0-dot(p,p)));
         vec3 n=vec3(p,z);
-        float tilt=.26;
+        float tilt=.20;
         vec3 v=vec3(cos(tilt)*n.x+sin(tilt)*n.y,-sin(tilt)*n.x+cos(tilt)*n.y,n.z);
         float lat=.13;
         v=vec3(v.x,cos(lat)*v.y+sin(lat)*v.z,-sin(lat)*v.y+cos(lat)*v.z);
-        float phase=.087-time/105.0;
+        float phase=.045-time/105.0;
         vec2 uv=mapUV(v,phase);
         vec3 base=texture2D(dayMap,uv).rgb;
-        float cloud=texture2D(cloudMap,mapUV(v,phase-time/950.0)).r;
-        cloud=smoothstep(.07,.88,cloud)*.82;
-        float day=smoothstep(-.2,.22,dot(n,normalize(vec3(-.54,.62,.86))));
-        float diffuse=max(0.0,dot(n,normalize(vec3(-.54,.62,.86))));
-        // Grade the photographic maps into a cool, cinematic blue-silver palette.
+        vec2 cloudUV=mapUV(v,phase-time/950.0);
+        float cloudMask=texture2D(cloudMap,cloudUV).r;
+        float cloud=pow(smoothstep(.025,.78,cloudMask),.76)*.94;
+        vec3 sun=normalize(vec3(-.48,.36,1.15));
+        float facing=dot(n,sun);
+        float day=smoothstep(-.18,.21,facing);
+        float diffuse=pow(max(0.0,facing),.78);
+        // Retain the true geographic colors and softly compress bright land.
         float luma=dot(base,vec3(.2126,.7152,.0722));
-        vec3 cool=mix(vec3(.025,.075,.19),vec3(.57,.83,.95),pow(luma,.82));
-        vec3 graded=mix(cool,base*vec3(.72,.93,1.12),.22);
-        vec3 surface=mix(graded,vec3(.67,.85,1.0),cloud*.92);
-        vec3 lit=surface*(vec3(.09,.14,.25)+diffuse*vec3(.84,.97,1.10))+surface*.11*day;
+        vec3 grade=mix(vec3(luma),base,.76);
+        float ocean=smoothstep(.035,.16,base.b-max(base.g,base.r))*(1.0-smoothstep(.22,.52,luma));
+        grade=mix(grade,vec3(.035,.15,.27)+base*vec3(.48,.71,.98),ocean*.82);
+        grade=grade*(1.03-.15*smoothstep(.60,1.0,luma));
+        float shadow=texture2D(cloudMap,cloudUV+vec2(.002,-.002)).r;
+        vec3 surface=mix(grade*(1.0-.10*shadow*day),vec3(.91,.94,.96),cloud);
+        vec3 lit=surface*(.17+.86*diffuse);
+        lit+=vec3(.055,.105,.17)*(1.0-z)*day;
+        float glint=pow(max(0.0,dot(reflect(-sun,n),vec3(0.0,0.0,1.0))),36.0);
+        lit+=vec3(.24,.31,.32)*glint*ocean*(1.0-cloud);
         float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
-        lit+=vec3(1.0,.77,.42)*pow(city,1.25)*.72;
-        float rim=pow(1.0-z,4.2);
-        lit+=mix(vec3(.09,.22,.53),vec3(.25,.75,1.0),day)*rim*(.70+.30*day);
+        lit+=vec3(1.0,.73,.39)*pow(city,1.4)*.72;
+        float rim=pow(1.0-z,5.0);
+        lit+=mix(vec3(.05,.11,.22),vec3(.23,.44,.64),day)*rim;
         gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
       }
     `);
