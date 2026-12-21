@@ -9,7 +9,6 @@ export const RETURN_ORIGINS = Object.freeze({
   'https://atmos.sercle.com': 'Atmos',
   'https://loop.sercle.com': 'Loop',
   'https://narrative.sercle.com': 'Narrative',
-  'https://cast.sercle.com': 'Cast',
   'https://audio.sercle.com': 'Audio',
   'https://forge.sercle.com': 'Forge',
   'https://lens.sercle.com': 'Lens',

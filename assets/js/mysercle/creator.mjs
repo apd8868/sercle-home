@@ -34,7 +34,7 @@ export const PLATFORMS = Object.freeze({
 export const labelOf = (labels, key, fallback = null) => (typeof key === 'string' && Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : fallback);
 // Each platform's own address. A work may link only there, so a wrong or hostile answer can never send a person anywhere else.
 // The same addresses as RETURN_ORIGINS in routes.mjs (checked). A platform without an address here gets no link.
-export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', 'stage', 'cinema', 'loop', 'audio', 'cast', 'lens', 'render', 'forge', 'aeon', 'atmos', 'books'].map((id) => [id, 'https://' + id + '.sercle.com'])));
+export const PLATFORM_ORIGINS = Object.freeze(Object.fromEntries(['narrative', 'stage', 'cinema', 'loop', 'audio', 'lens', 'render', 'forge', 'aeon', 'atmos', 'books'].map((id) => [id, 'https://' + id + '.sercle.com'])));
 export function ownLink(value, platformId, origins = PLATFORM_ORIGINS) {
   if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(value)) return null;
   let u; try { u = new URL(value); } catch { return null; }
