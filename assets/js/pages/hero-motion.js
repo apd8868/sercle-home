@@ -73,12 +73,12 @@
       void main(){
         vec2 p=(gl_FragCoord.xy-resolution*.5)/(min(resolution.x,resolution.y)*.435);
         float r=length(p);
-        if(r>1.12) { gl_FragColor=vec4(0.0); return; }
+        if(r>1.065) { gl_FragColor=vec4(0.0); return; }
         if(r>1.0){
           float sunward=smoothstep(-.72,.92,dot(normalize(p),normalize(vec2(-.58,.81))));
           float d=r-1.0;
-          float haze=(.30*exp(-d*105.0)+.12*exp(-d*33.0))*(.35+.65*sunward)*(1.0-smoothstep(.055,.12,d));
-          gl_FragColor=vec4(mix(vec3(.16,.34,.68),vec3(.45,.76,1.0),sunward),haze); return;
+          float haze=(.22*exp(-d*155.0)+.055*exp(-d*58.0))*(.26+.74*sunward)*(1.0-smoothstep(.025,.065,d));
+          gl_FragColor=vec4(mix(vec3(.24,.36,.53),vec3(.60,.78,.94),sunward),haze); return;
         }
         float z=sqrt(max(0.0,1.0-dot(p,p)));
         vec3 n=vec3(p,z);
@@ -105,13 +105,13 @@
         float shadow=texture2D(cloudMap,cloudUV+vec2(.002,-.002)).r;
         vec3 surface=mix(grade*(1.0-.10*shadow*day),vec3(.91,.94,.96),cloud);
         vec3 lit=surface*(.17+.86*diffuse);
-        lit+=vec3(.055,.105,.17)*(1.0-z)*day;
+        lit+=vec3(.035,.062,.094)*(1.0-z)*day;
         float glint=pow(max(0.0,dot(reflect(-sun,n),vec3(0.0,0.0,1.0))),36.0);
         lit+=vec3(.24,.31,.32)*glint*ocean*(1.0-cloud);
         float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
         lit+=vec3(1.0,.73,.39)*pow(city,1.4)*.72;
-        float rim=pow(1.0-z,5.0);
-        lit+=mix(vec3(.05,.11,.22),vec3(.23,.44,.64),day)*rim;
+        float rim=pow(1.0-z,8.0);
+        lit+=mix(vec3(.025,.050,.090),vec3(.14,.24,.34),day)*rim;
         gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
       }
     `);
