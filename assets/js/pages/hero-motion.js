@@ -270,16 +270,16 @@
     let down=null;
     const redraw=()=>{if(renderer)renderer.draw(elapsed);};
     function zoom(delta){view.zoom=clamp(view.zoom+delta,1,2.6);redraw();}
-    function location(lat,lon){view.pitch=clamp(lat*Math.PI/180,-1.4,1.4);view.phase=lon/360;view.auto=false;redraw();}
+    function location(lat,lon){view.pitch=clamp(lat*Math.PI/180,-1.4,1.4);view.phase=lon/360;view.auto=false;document.querySelector("[data-auto]")?.setAttribute("aria-pressed","false");redraw();}
     earth.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};earth.setPointerCapture(e.pointerId);});
-    earth.addEventListener("pointermove",e=>{if(!down)return;view.phase-=(e.clientX-down.x)/(earth.clientWidth)*.65;view.pitch=clamp(view.pitch+(e.clientY-down.y)/earth.clientHeight*2,-1.38,1.38);down={x:e.clientX,y:e.clientY};view.auto=false;redraw();});
+    earth.addEventListener("pointermove",e=>{if(!down)return;view.phase-=(e.clientX-down.x)/(earth.clientWidth)*.65;view.pitch=clamp(view.pitch+(e.clientY-down.y)/earth.clientHeight*2,-1.38,1.38);down={x:e.clientX,y:e.clientY};view.auto=false;document.querySelector("[data-auto]")?.setAttribute("aria-pressed","false");redraw();});
     earth.addEventListener("pointerup",()=>down=null);earth.addEventListener("pointercancel",()=>down=null);
     earth.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?.14:-.14);},{passive:false});
     document.querySelector("[data-zoom-in]").onclick=()=>zoom(.25);
     document.querySelector("[data-zoom-out]").onclick=()=>zoom(-.25);
-    document.querySelector("[data-reset]").onclick=()=>{view.phase=initialPhase;view.pitch=.13;view.zoom=1;redraw();};
+    document.querySelector("[data-reset]").onclick=()=>{view.phase=initialPhase;view.pitch=.13;view.zoom=1;view.auto=false;document.querySelector("[data-auto]")?.setAttribute("aria-pressed","false");redraw();};
     document.querySelector("[data-auto]").onclick=e=>{if(view.auto)view.phase-=elapsed/105;else view.phase+=elapsed/105;view.auto=!view.auto;e.currentTarget.setAttribute("aria-pressed",String(view.auto));redraw();};
-    document.addEventListener("earth-layer-change",redraw);window.EarthView={location,center:()=>({lat:view.pitch*180/Math.PI,lon:((view.phase-(view.auto?elapsed/105:0))*360+540)%360-180}),redraw};
+    document.addEventListener("earth-layer-change",redraw);window.EarthView={location,zoomTo:value=>{view.zoom=clamp(value,1,2.6);redraw();},center:()=>({lat:view.pitch*180/Math.PI,lon:((view.phase-(view.auto?elapsed/105:0))*360+540)%360-180}),redraw};
   }
   update(); if(exploring&&reduce.matches)void init();
 })();

@@ -7,7 +7,7 @@ let seed=8472;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const winds=Array.from({length:850},()=>({lat:(random()-.5)*158,lon:random()*360-180,speed:.6+random()*1.4,offset:random()*10}));
 const snow=Array.from({length:95},()=>({lat:55+random()*21,lon:random()*360-180,offset:random()*10}));
-let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds']);
+let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds','labels']);
 function status(){
   document.querySelectorAll('.quake-status').forEach(e=>e.textContent=earthquakeReady?'Earthquakes: USGS · '+earthquakeData.length+' events'+(quakeFresh?'':' · last available'):'Earthquakes: '+(quakeAttempted?'feed unavailable':'connecting to USGS…'));
 }
@@ -65,6 +65,22 @@ window.EarthLayers=function(canvas,explore){
     }
     if(enabled.has('earthquakes'))for(const [lat,lon,mag] of (earthquakeReady?earthquakeData:[])){const a=p(lat,lon);if(a.z<.13)continue;const phase=(t*.36+lat*.17+12)%1,rr=2+phase*(10+Math.max(0,mag-4)*5);ctx.strokeStyle='rgba(255,191,97,'+(1-phase)*a.z*.95+')';ctx.beginPath();ctx.arc(a.x,a.y,rr,0,D);ctx.stroke();ctx.fillStyle='#f7bb79';ctx.beginPath();ctx.arc(a.x,a.y,2.3,0,D);ctx.fill();}
     if(enabled.has('volcanoes'))for(const [lat,lon] of (eventReady?volcanoEvents:[])){const a=p(lat,lon);if(a.z<.2)continue;const glow=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,12);glow.addColorStop(0,'rgba(255,114,65,.65)');glow.addColorStop(1,'rgba(255,69,32,0)');ctx.fillStyle=glow;ctx.fillRect(a.x-12,a.y-12,24,24);ctx.fillStyle='#ff785b';ctx.beginPath();ctx.arc(a.x,a.y,2.4,0,D);ctx.fill();}
+    // Adapt Earth mainline's country/capital/city distance bands to this lightweight renderer's zoom range.
+    if(explore&&enabled.has('labels')&&window.EarthGeography){
+      const occupied=[];
+      for(const point of window.EarthGeography.labels){
+        if(point.kind==='country'&&view.zoom>1.5||point.kind==='capital'&&(view.zoom<1.35||view.zoom>2.25)||point.kind==='city'&&view.zoom<2.0)continue;
+        const a=p(point.lat,point.lon);if(a.z<.24||a.x<20||a.x>w-20||a.y<20||a.y>h-20)continue;
+        const name=window.EarthLocale?.place(point.name)||point.name;
+        ctx.font=(point.kind==='country'?'600 13px':'500 11px')+' system-ui,sans-serif';
+        const width=ctx.measureText(name).width+12,left=a.x-width/2,top=a.y-15;
+        if(occupied.some(b=>left<b.right&&left+width>b.left&&top<b.bottom&&top+19>b.top))continue;
+        occupied.push({left,right:left+width,top,bottom:top+19});
+        ctx.textAlign='center';ctx.textBaseline='bottom';ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=3;ctx.strokeText(name,a.x,a.y-4);
+        ctx.fillStyle='#f3e3bd';ctx.fillText(name,a.x,a.y-4);
+        ctx.fillStyle='#f5ddac';ctx.beginPath();ctx.arc(a.x,a.y,1.7,0,D);ctx.fill();
+      }
+    }
     ctx.restore();
   }
   return {draw};
