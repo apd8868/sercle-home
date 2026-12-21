@@ -7,7 +7,7 @@ let seed=8472;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const winds=Array.from({length:850},()=>({lat:(random()-.5)*158,lon:random()*360-180,speed:.6+random()*1.4,offset:random()*10}));
 const snow=Array.from({length:95},()=>({lat:55+random()*21,lon:random()*360-180,offset:random()*10}));
-let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds','labels']);
+let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds','labels','buildings','roads']);
 function status(){
   document.querySelectorAll('.quake-status').forEach(e=>e.textContent=earthquakeReady?'Earthquakes: USGS · '+earthquakeData.length+' events'+(quakeFresh?'':' · last available'):'Earthquakes: '+(quakeAttempted?'feed unavailable':'connecting to USGS…'));
 }

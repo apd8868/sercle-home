@@ -21,7 +21,8 @@ function showMap(){
 }
 document.addEventListener('earth-vector-ready',()=>{if(mode==='map')showMap();});
 function setMode(m){mode=m;globe.hidden=m!=='globe';map.hidden=m!=='map';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===m);b.setAttribute('aria-pressed',String(b.dataset.mode===m));});if(m==='map')showMap();else window.EarthView?.redraw();}
-function updateReadout(){if(mode!=='globe'||!window.EarthView)return;const {lat,lon}=window.EarthView.center();readout.textContent=t('latitude')+' '+lat.toFixed(3)+'°  ·  '+t('longitude')+' '+lon.toFixed(3)+'°';}
+function altitudeText(m){return m>=1e4?Math.round(m/1000).toLocaleString()+' km':m>=1000?(m/1000).toFixed(1)+' km':Math.round(m)+' m';}
+function updateReadout(){if(mode!=='globe'||!window.EarthView)return;const {lat,lon}=window.EarthView.center();const alt=window.EarthView.altitude;readout.textContent=(window.EarthView.stage?t(window.EarthView.stage())+'  ·  ':'')+t('latitude')+' '+lat.toFixed(4)+'°  ·  '+t('longitude')+' '+lon.toFixed(4)+'°'+(alt?'  ·  '+t('altitude')+' '+altitudeText(alt):'');}
 function choose(place,button=null){
   selected={lat:place.lat,lon:place.lon};
   picker.value=place.id||'';
@@ -45,7 +46,8 @@ document.getElementById('cesium-globe')?.addEventListener('wheel',clearSelected,
 document.querySelectorAll('[data-reset],[data-auto]').forEach(b=>b.addEventListener('click',clearSelected));
 document.getElementById('street-button').onclick=()=>{
   const p=current();
-  if(mode==='globe'&&window.EarthView?.native)window.EarthView.location(p.lat,p.lon,1800);
+  if(mode==='globe'&&window.EarthView?.street)window.EarthView.street(p.lat,p.lon);
+  else if(mode==='globe'&&window.EarthView?.native)window.EarthView.location(p.lat,p.lon,1800);
   else setMode('map');
 };
 document.addEventListener('earth-language-change',()=>{updateReadout();window.EarthView?.redraw();});

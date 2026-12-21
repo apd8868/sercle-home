@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -26,7 +26,7 @@ const values={
     "Geographic labels",
     "Countries, capitals and cities by zoom level",
     "Wind is a weather-model estimate; snow dots are illustrative. Clouds are archival. Reported natural events are not emergency alerts.",
-    "Imagery: NASA/NOAA. Data: USGS, NASA EONET and IMERG.",
+    "Imagery: Sentinel-2 cloudless (EOX), USGS, GSI Japan, NASA/NOAA. Terrain: Terrain Tiles open data. Buildings and roads: © OpenStreetMap contributors. Data: USGS, NASA EONET and IMERG.",
     "Credits",
     "3D Earth",
     "Street map",
@@ -65,7 +65,19 @@ const values={
     "Names follow the selected language where map data provides a translation.",
     "Vector map unavailable; fallback map uses local names.",
     "NOAA GFS model · 10 m winds",
-    "Wind data unavailable"
+    "Wind data unavailable",
+    "Surface",
+    "3D buildings",
+    "OpenStreetMap footprints · street level",
+    "Roads & street names",
+    "Vector overlay · straight-down view",
+    "Altitude",
+    "Space",
+    "Earth",
+    "Country",
+    "City",
+    "Street",
+    "Buildings"
   ],
   "zh-CN": [
     "探索地球",
@@ -90,7 +102,7 @@ const values={
     "地理标签",
     "按缩放级别显示国家、首都和城市",
     "风场为气象模型估算；雪点是示意。云层为历史影像。自然事件并非应急预警。",
-    "影像：NASA/NOAA。数据：USGS、NASA EONET 和 IMERG。",
+    "影像：Sentinel-2 cloudless（EOX）、USGS、日本国土地理院、NASA/NOAA。地形：Terrain Tiles 开放数据。建筑与道路：© OpenStreetMap 贡献者。数据：USGS、NASA EONET 与 IMERG。",
     "资料来源",
     "三维地球",
     "街道地图",
@@ -129,7 +141,19 @@ const values={
     "地图数据有对应译名时，地名会随所选语言切换。",
     "矢量地图暂不可用；备用地图使用当地名称。",
     "NOAA GFS 气象模型 · 10 米风场",
-    "风场数据暂不可用"
+    "风场数据暂不可用",
+    "地表",
+    "3D 建筑",
+    "OpenStreetMap 建筑轮廓 · 街道级显示",
+    "道路与路名",
+    "矢量辅助图层 · 正俯视时显示",
+    "高度",
+    "太空",
+    "地球",
+    "国家",
+    "城市",
+    "街道",
+    "建筑"
   ],
   "zh-TW": [
     "探索地球",
@@ -154,7 +178,7 @@ const values={
     "地理標籤",
     "依縮放程度顯示國家、首都及城市",
     "風場為氣象模型估算；雪點為示意。雲層是歷史影像。自然事件並非應急預警。",
-    "影像：NASA/NOAA。資料：USGS、NASA EONET 和 IMERG。",
+    "影像：Sentinel-2 cloudless（EOX）、USGS、日本國土地理院、NASA/NOAA。地形：Terrain Tiles 開放資料。建築與道路：© OpenStreetMap 貢獻者。資料：USGS、NASA EONET 與 IMERG。",
     "資料來源",
     "三維地球",
     "街道地圖",
@@ -193,7 +217,19 @@ const values={
     "地圖資料有對應譯名時，地名會依所選語言切換。",
     "向量地圖暫不可用；備用地圖使用當地名稱。",
     "NOAA GFS 氣象模型 · 10 公尺風場",
-    "風場資料暫不可用"
+    "風場資料暫不可用",
+    "地表",
+    "3D 建築",
+    "OpenStreetMap 建築輪廓 · 街道級顯示",
+    "道路與路名",
+    "向量輔助圖層 · 正俯視時顯示",
+    "高度",
+    "太空",
+    "地球",
+    "國家",
+    "城市",
+    "街道",
+    "建築"
   ],
   "es": [
     "Explorar la Tierra",
@@ -218,7 +254,7 @@ const values={
     "Etiquetas geográficas",
     "Países, capitales y ciudades según el zoom",
     "El viento es una estimación meteorológica; la nieve es ilustrativa. Las nubes son de archivo. Los eventos no son alertas de emergencia.",
-    "Imágenes: NASA/NOAA. Datos: USGS, NASA EONET e IMERG.",
+    "Imágenes: Sentinel-2 cloudless (EOX), USGS, GSI Japón, NASA/NOAA. Relieve: datos abiertos Terrain Tiles. Edificios y calles: © colaboradores de OpenStreetMap. Datos: USGS, NASA EONET e IMERG.",
     "Créditos",
     "Tierra 3D",
     "Mapa de calles",
@@ -257,7 +293,19 @@ const values={
     "Los nombres usan el idioma elegido cuando existe una traducción.",
     "Mapa vectorial no disponible; el mapa alternativo usa nombres locales.",
     "Modelo NOAA GFS · viento a 10 m",
-    "Datos de viento no disponibles"
+    "Datos de viento no disponibles",
+    "Superficie",
+    "Edificios 3D",
+    "Huellas de OpenStreetMap · nivel de calle",
+    "Calles y nombres",
+    "Capa vectorial · vista cenital",
+    "Altitud",
+    "Espacio",
+    "Tierra",
+    "País",
+    "Ciudad",
+    "Calle",
+    "Edificios"
   ],
   "fr": [
     "Explorer la Terre",
@@ -282,7 +330,7 @@ const values={
     "Libellés géographiques",
     "Pays, capitales et villes selon le zoom",
     "Le vent est une estimation météo ; la neige est illustrative. Les nuages sont d’archives. Les événements ne sont pas des alertes.",
-    "Images : NASA/NOAA. Données : USGS, NASA EONET et IMERG.",
+    "Imagerie : Sentinel-2 cloudless (EOX), USGS, GSI Japon, NASA/NOAA. Relief : données ouvertes Terrain Tiles. Bâtiments et routes : © contributeurs OpenStreetMap. Données : USGS, NASA EONET et IMERG.",
     "Crédits",
     "Terre 3D",
     "Plan des rues",
@@ -321,7 +369,19 @@ const values={
     "Les noms suivent la langue choisie quand une traduction existe.",
     "Carte vectorielle indisponible ; la carte de secours utilise les noms locaux.",
     "Modèle NOAA GFS · vents à 10 m",
-    "Données de vent indisponibles"
+    "Données de vent indisponibles",
+    "Surface",
+    "Bâtiments 3D",
+    "Emprises OpenStreetMap · niveau rue",
+    "Routes et noms de rues",
+    "Couche vectorielle · vue verticale",
+    "Altitude",
+    "Espace",
+    "Terre",
+    "Pays",
+    "Ville",
+    "Rue",
+    "Bâtiments"
   ],
   "ja": [
     "地球を探索",
@@ -346,7 +406,7 @@ const values={
     "地理ラベル",
     "ズームに応じた国・首都・都市",
     "風は気象モデルによる推定、雪はイメージです。雲は過去の画像です。自然事象は緊急警報ではありません。",
-    "画像：NASA/NOAA。データ：USGS、NASA EONET、IMERG。",
+    "画像：Sentinel-2 cloudless（EOX）、USGS、国土地理院、NASA/NOAA。地形：Terrain Tiles オープンデータ。建物・道路：© OpenStreetMap 貢献者。データ：USGS、NASA EONET、IMERG。",
     "出典",
     "3D 地球",
     "街路地図",
@@ -385,7 +445,19 @@ const values={
     "地図データに翻訳がある名称は選択した言語で表示します。",
     "ベクトル地図は利用できません。代替地図は現地名を使用します。",
     "NOAA GFS モデル · 高度10 mの風",
-    "風データを利用できません"
+    "風データを利用できません",
+    "地表",
+    "3D 建物",
+    "OpenStreetMap 建物形状 · 街路レベル",
+    "道路と通り名",
+    "ベクター補助レイヤー · 真上からの表示時",
+    "高度",
+    "宇宙",
+    "地球",
+    "国",
+    "都市",
+    "街路",
+    "建物"
   ],
   "ko": [
     "지구 탐험",
@@ -410,7 +482,7 @@ const values={
     "지리 이름표",
     "확대 수준에 따른 국가, 수도 및 도시",
     "바람은 기상 모델 추정치이며 눈은 예시입니다. 구름은 과거 영상입니다. 자연 현상은 긴급 경보가 아닙니다.",
-    "영상: NASA/NOAA. 데이터: USGS, NASA EONET 및 IMERG.",
+    "영상: Sentinel-2 cloudless(EOX), USGS, 일본 국토지리원, NASA/NOAA. 지형: Terrain Tiles 오픈 데이터. 건물·도로: © OpenStreetMap 기여자. 데이터: USGS, NASA EONET, IMERG.",
     "출처",
     "3D 지구",
     "거리 지도",
@@ -449,7 +521,19 @@ const values={
     "번역이 있는 지명은 선택한 언어로 표시됩니다.",
     "벡터 지도를 사용할 수 없습니다. 대체 지도는 현지 이름을 사용합니다.",
     "NOAA GFS 모델 · 10m 바람",
-    "풍향 데이터 사용 불가"
+    "풍향 데이터 사용 불가",
+    "지표",
+    "3D 건물",
+    "OpenStreetMap 건물 윤곽 · 거리 수준",
+    "도로 및 도로명",
+    "벡터 보조 레이어 · 수직 시점",
+    "고도",
+    "우주",
+    "지구",
+    "국가",
+    "도시",
+    "거리",
+    "건물"
   ]
 };
 const select=document.getElementById('earth-language');

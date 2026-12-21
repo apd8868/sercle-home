@@ -34,8 +34,17 @@ document.addEventListener('earth-language-change',()=>localize(map,originals,loa
 window.EarthVectorMap={open,ready:()=>loaded};
 document.dispatchEvent(new Event('earth-vector-ready'));
 
-// The original globe owns wheel, pinch, pan and zoom. This pass draws roads
-// at its ground resolution, without changing tabs or starting the iframe.
+// The original globe owns wheel, pinch, pan and zoom. This auxiliary pass draws
+// only roads, boundaries and names, transparent over the satellite surface, at
+// the globe's ground resolution and only while the view looks straight down.
+function roadsOnly(map){
+ for(const layer of map.getStyle().layers||[]){
+  const src=layer['source-layer']||'';
+  const keep=layer.type==='symbol'?src!=='poi'&&src!=='housenumber'&&src!=='aerodrome_label':layer.type==='line'&&/^(transportation|boundary)$/.test(src);
+  if(!keep)map.setLayoutProperty(layer.id,'visibility','none');
+  else if(layer.type==='line')map.setPaintProperty(layer.id,'line-opacity',/casing|outline/.test(layer.id)?.25:.5);
+ }
+}
 const detail=document.getElementById('globe-detail');
 const wrap=document.getElementById('globe-view');
 const names=new globalThis.Map();
@@ -58,10 +67,10 @@ function discard(){
  reveal();old?.remove();detail.hidden=true;
  retryAt=performance.now()+15000;
 }
-function syncDetail({lat,lon,metersPerPixel,bearing=0}){
+function syncDetail({lat,lon,metersPerPixel,bearing=0,enabled=true}){
  const scale=40075016.686*Math.cos(lat*Math.PI/180)/(512*metersPerPixel);
  const zoom=Math.min(19,Math.log2(scale));
- wanted=Number.isFinite(zoom)&&zoom>=5&&Math.abs(lat)<85;
+ wanted=enabled&&Number.isFinite(zoom)&&zoom>=11&&Math.abs(lat)<85;
  if(!wanted||wrap.hidden){if(roads||last||retryAt)reveal();return;}
  const key=[lat,lon,zoom,bearing,wrap.clientWidth,wrap.clientHeight].join('/');
  if(key===last){if(ready&&!wrap.classList.contains("with-detail"))reveal();return;}
@@ -80,7 +89,7 @@ function syncDetail({lat,lon,metersPerPixel,bearing=0}){
    instance.once('load',()=>{
     if(roads!==instance)return;
     clearTimeout(timer);ready=true;
-    localize(instance,names,true);reveal();
+    roadsOnly(instance);localize(instance,names,true);reveal();
    });
    instance.on('webglcontextlost',()=>{if(roads===instance)discard();});
   }catch{discard();return;}

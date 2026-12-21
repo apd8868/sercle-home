@@ -11,3 +11,4 @@ npm-debug.log*
 
 /assets/vendor/cesium/
 /assets/vendor/maplibre/
+/assets/vendor/earth-runtime/

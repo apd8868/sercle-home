@@ -48,3 +48,24 @@ body.earth-explorer{background:#040910;color:#e7edf3;font:14px/1.45 system-ui,sa
  .globe-wrap,.map-view{min-height:360px}
  .map-view iframe,.map-view .vector-map{min-height:280px}
 }
+
+/* Full-bleed globe: the renderer owns the whole stage; controls float above it. */
+.swatch.buildings{background:#e3dccd;color:#e3dccd}.swatch.roads{background:#f2c46b;color:#f2c46b}
+.cesium-earth .cesium-widget-credits{font-size:10px;opacity:.8}
+@media(min-width:681px){
+ .globe-area{padding:0;display:block}
+ .globe-wrap{position:absolute;inset:0;min-height:0}
+ .map-view{position:absolute;inset:64px 12px 108px;min-height:0;width:auto}
+ .place-bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 140px);max-width:1080px;margin:0;background:#0a1420d9;backdrop-filter:blur(6px)}
+ .globe-wrap .geo-readout{bottom:auto;top:46px;left:12px}
+ .globe-wrap .rotate-hint{bottom:auto;top:20px;right:76px;left:auto}
+ .globe-wrap .precipitation-key{bottom:118px}
+ .globe-wrap .cesium-widget-credits{bottom:106px!important}
+ .globe-wrap.with-detail .geo-readout{bottom:auto}
+}
+@media(max-width:680px){
+ .globe-area{padding:0}
+ .globe-wrap{width:100%}
+ .view-switch{top:44px}
+}
+@media(min-width:681px) and (max-width:1280px){.place-bar{gap:8px;padding:10px 12px;min-height:0;width:calc(100% - 96px)}.place-title{display:none}.city-list button{padding:6px 8px}}
