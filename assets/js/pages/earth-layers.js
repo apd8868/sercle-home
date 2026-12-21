@@ -53,7 +53,7 @@ window.EarthLayers=function(canvas,explore){
     function stroke(a,b,color,width){if(a.z<.075||b.z<.075)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
     ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,r,0,D);ctx.clip();
     if(enabled.has('snow'))for(const q of snow){const a=p(q.lat-(t*.7+q.offset)%2,q.lon);if(a.z<.1)continue;ctx.fillStyle='rgba(215,236,255,'+(.50*a.z)+')';ctx.beginPath();ctx.arc(a.x,a.y,1.1,0,D);ctx.fill();}
-    if(enabled.has('wind'))for(let i=0;i<winds.length;i++){
+    if(!explore&&enabled.has('wind'))for(let i=0;i<winds.length;i++){
       if(!explore&&i>=640)break; const q=winds[i],east=Math.abs(q.lat)>26&&Math.abs(q.lat)<66?1:-1;
       const lon=q.lon+t*east*q.speed*2.5,lat=q.lat+3.3*Math.sin((lon+q.offset*20)*rad*2);
       const a=p(lat,lon),b=p(lat+.34*Math.cos(lon*rad),lon-east*(1.7+q.speed*2.1));
