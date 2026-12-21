@@ -47,34 +47,55 @@
       if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
     } else if (frame) { cancelAnimationFrame(frame); frame = 0; last = 0; }
   }
-  // Discrete foreground stardust moves at several depths while the galaxy plate drifts behind it.
+  // Forward-flight perspective: particles approach the viewpoint continuously and
+  // accelerate radially from the vanishing point; distant scenery remains slower.
   function makeDust(){
     if(!dustCanvas)return null;
     const ctx=dustCanvas.getContext('2d');
     if(!ctx)return null;
     let seed=167037;
     function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
-    const particles=Array.from({length:42},(_,i)=>({x:random(),y:random(),depth:.22+random()*.78,warm:i%7===0,phase:random()*TAU}));
+    const particles=Array.from({length:156},(_,i)=>({
+      angle:random()*TAU,spread:.08+random()*.66,offset:random(),
+      speed:.13+random()*.21,brightness:.40+random()*.60,warm:i%9===0
+    }));
     const fract=n=>n-Math.floor(n);
+    const clamp=n=>Math.max(0,Math.min(1,n));
     return t=>{
       const w=dustCanvas.clientWidth,h=dustCanvas.clientHeight;if(!w||!h)return;
       const ratio=Math.min(devicePixelRatio||1,1.25,1600/w,1000/h);
       const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
       if(dustCanvas.width!==cw||dustCanvas.height!==ch){dustCanvas.width=cw;dustCanvas.height=ch;}
       ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
-      for(const p of particles){
-        const x=fract(p.x-t*(.004+p.depth*.013))*w;
-        const y=fract(p.y+t*(.001+p.depth*.007))*h;
-        const edge=Math.min(1,x/45,(w-x)/45,y/35,(h-y)/35);
-        const visible=.20+.80*Math.min(1,x/(w*.63));
-        const a=Math.max(0,edge)*visible*(.22+.44*p.depth)*(.82+.18*Math.sin(t*.37+p.phase));
-        const radius=.35+p.depth*.72;
-        ctx.fillStyle=p.warm?'#f4d9aa':'#d8ecff';ctx.globalAlpha=a;
-        ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.fill();
-        if(p.depth>.80){
-          ctx.globalAlpha=a*.28;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.65;ctx.beginPath();
-          ctx.moveTo(x,y);ctx.lineTo(x+p.depth*8,y-p.depth*3);ctx.stroke();
+      const ox=w*(w<600?.52:.61),oy=h*.44,scale=Math.min(w,h)*.64;
+      const count=w<600?96:particles.length;
+      for(let i=0;i<count;i++){
+        const p=particles[i],phase=fract(p.offset+t*p.speed);
+        const z=1.18-phase*1.02;
+        const dx=Math.cos(p.angle)*p.spread*scale,dy=Math.sin(p.angle)*p.spread*scale;
+        const x=ox+dx/z,y=oy+dy/z;
+        if(x<-20||x>w+20||y<-20||y>h+20)continue;
+        const edge=clamp(Math.min((x+20)/45,(w+20-x)/45,(y+20)/45,(h+20-y)/45));
+        const fade=clamp(phase*9)*clamp((1-phase)*12);
+        const focus=.22+.78*clamp((x/w-.20)/.47);
+        const near=clamp((1.08-z)/.82);
+        const alpha=edge*fade*focus*p.brightness*(.30+.66*near);
+        if(alpha<.018)continue;
+        const radius=.36+near*.99;
+        const trailDepth=.026+.115*near;
+        let tx=ox+dx/(z+trailDepth),ty=oy+dy/(z+trailDepth);
+        const len=Math.hypot(x-tx,y-ty),maxLen=w<600?24:44;
+        if(len>maxLen){tx=x+(tx-x)*maxLen/len;ty=y+(ty-y)*maxLen/len;}
+        const rgb=p.warm?'255,218,164':'194,227,255';
+        if(len>2.0){
+          const grad=ctx.createLinearGradient(tx,ty,x,y);
+          grad.addColorStop(0,'rgba('+rgb+',0)');
+          grad.addColorStop(1,'rgba('+rgb+','+(alpha*(.52+.31*near)).toFixed(3)+')');
+          ctx.globalAlpha=1;ctx.strokeStyle=grad;ctx.lineWidth=.52+near*.75;
+          ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
         }
+        ctx.fillStyle=p.warm?'#fff0d2':'#edf8ff';ctx.globalAlpha=alpha;
+        ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.fill();
       }
       ctx.globalAlpha=1;
     };
