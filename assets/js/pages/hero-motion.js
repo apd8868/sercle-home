@@ -7,8 +7,8 @@
   const toggle = hero && hero.querySelector('.hero-motion-toggle');
   if (!hero || !earth || !canvas || !toggle) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const nebulaCanvas = hero.querySelector('.hero-nebula');
-  let nebula = null, nebulaUnavailable = false, lastNebula = -1;
+  const dustCanvas=hero.querySelector('.hero-dust');
+  let dust=null;
   const front = hero.querySelector('.glint-front');
   const back = hero.querySelector('.glint-back');
   const TAU = Math.PI * 2;
@@ -29,7 +29,7 @@
       elapsed += Math.min((now - last) / 1000, .12);
       last = now; orbit(elapsed);
       if (renderer) renderer.draw(elapsed);
-      if (nebula && elapsed-lastNebula >= 1/16) {nebula.draw(elapsed);lastNebula=elapsed;}
+      if(dust) dust(elapsed);
     }
     frame = requestAnimationFrame(tick);
   }
@@ -42,10 +42,42 @@
     if (reduce.matches) earth.classList.remove('is-animated');
     if (active) {
       if (!renderer && !loading) void init();
-      if (!nebula && !nebulaUnavailable) initNebula();
+      if (!dust) dust=makeDust();
       if (renderer) { renderer.draw(elapsed); earth.classList.add('is-animated'); }
       if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
     } else if (frame) { cancelAnimationFrame(frame); frame = 0; last = 0; }
+  }
+  // Discrete foreground stardust moves at several depths while the galaxy plate drifts behind it.
+  function makeDust(){
+    if(!dustCanvas)return null;
+    const ctx=dustCanvas.getContext('2d');
+    if(!ctx)return null;
+    let seed=167037;
+    function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    const particles=Array.from({length:42},(_,i)=>({x:random(),y:random(),depth:.22+random()*.78,warm:i%7===0,phase:random()*TAU}));
+    const fract=n=>n-Math.floor(n);
+    return t=>{
+      const w=dustCanvas.clientWidth,h=dustCanvas.clientHeight;if(!w||!h)return;
+      const ratio=Math.min(devicePixelRatio||1,1.25,1600/w,1000/h);
+      const cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
+      if(dustCanvas.width!==cw||dustCanvas.height!==ch){dustCanvas.width=cw;dustCanvas.height=ch;}
+      ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+      for(const p of particles){
+        const x=fract(p.x-t*(.004+p.depth*.013))*w;
+        const y=fract(p.y+t*(.001+p.depth*.007))*h;
+        const edge=Math.min(1,x/45,(w-x)/45,y/35,(h-y)/35);
+        const visible=.20+.80*Math.min(1,x/(w*.63));
+        const a=Math.max(0,edge)*visible*(.22+.44*p.depth)*(.82+.18*Math.sin(t*.37+p.phase));
+        const radius=.35+p.depth*.72;
+        ctx.fillStyle=p.warm?'#f4d9aa':'#d8ecff';ctx.globalAlpha=a;
+        ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.fill();
+        if(p.depth>.80){
+          ctx.globalAlpha=a*.28;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.65;ctx.beginPath();
+          ctx.moveTo(x,y);ctx.lineTo(x+p.depth*8,y-p.depth*3);ctx.stroke();
+        }
+      }
+      ctx.globalAlpha=1;
+    };
   }
   function image(path) {
     return new Promise((resolve, reject) => {
@@ -150,78 +182,6 @@
       destroy(){for(const texture of textures)gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
     };
   }
-  // A low-resolution, layered gaseous field: flowing noise rather than a sliding photograph.
-  function initNebula() {
-    if (!nebulaCanvas || reduce.matches) {nebulaUnavailable=true;return;}
-    try {
-      const gl=nebulaCanvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
-      if(!gl){nebulaUnavailable=true;return;}
-      const vert=shader(gl,gl.VERTEX_SHADER,'attribute vec2 point; void main(){gl_Position=vec4(point,0.0,1.0);}');
-      const precision=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision?'highp':'mediump';
-      const frag=shader(gl,gl.FRAGMENT_SHADER,'precision '+precision+' float;\n'+`
-        uniform vec2 resolution;
-        uniform float time;
-        float hash(vec2 p) {
-          vec3 p3=fract(vec3(p.xyx)*.1031);
-          p3+=dot(p3,p3.yzx+33.33);
-          return fract((p3.x+p3.y)*p3.z);
-        }
-        float noise(vec2 p) {
-          vec2 i=floor(p), f=fract(p);
-          f=f*f*(3.0-2.0*f);
-          return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
-        }
-        float fbm(vec2 p) {
-          float n=0.0,a=.55;
-          mat2 rot=mat2(.8,.6,-.6,.8);
-          for(int i=0;i<4;i++){n+=a*noise(p);p=rot*p*2.03+vec2(13.1,7.3);a*=.49;}
-          return n;
-        }
-        void main() {
-          vec2 uv=gl_FragCoord.xy/resolution;
-          float aspect=resolution.x/resolution.y;
-          float t=time*.035;
-          vec2 p=vec2((uv.x-.56)*aspect,uv.y-.5);
-          float veil=fbm(p*2.9+vec2(t*.17,-t*.10));
-          vec2 warp=vec2(fbm(p*2.3+vec2(t*.24,4.5)),fbm(p*2.4+vec2(9.2,-t*.21)));
-          vec2 q=p+1.05*(warp-.5);
-          float billows=fbm(q*5.1+vec2(-t*.62,t*.18));
-          float dust=fbm(q*10.0+vec2(t*.38,-t*.13)+billows*1.7);
-          float ridge=1.0-abs(2.0*billows-1.0);
-          float thread=pow(clamp(ridge,0.0,1.0),3.2)*smoothstep(.24,.79,dust);
-          float curve=.53+.22*sin((uv.x-.63)*3.5)+.09*(veil-.5);
-          float band=exp(-pow((uv.y-curve)/.32,2.0));
-          float envelope=band*smoothstep(.03,.53,uv.x)*(1.0-.22*smoothstep(.91,1.0,uv.x));
-          float density=smoothstep(.29,.79,billows+.16*veil)*envelope;
-          vec3 violet=vec3(.26,.17,.48), blue=vec3(.13,.31,.56), teal=vec3(.12,.45,.53);
-          vec3 color=mix(violet,blue,smoothstep(.18,.75,veil));
-          color=mix(color,teal,smoothstep(.48,.82,dust)*.65);
-          color+=vec3(.28,.34,.50)*thread;
-          float alpha=clamp((density*.70+thread*envelope*.23),0.0,.63);
-          gl_FragColor=vec4(color,alpha);
-        }
-      `);
-      const program=gl.createProgram();gl.attachShader(program,vert);gl.attachShader(program,frag);gl.linkProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error('Nebula shader could not link');
-      gl.useProgram(program);
-      const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-      const point=gl.getAttribLocation(program,'point');gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
-      const res=gl.getUniformLocation(program,'resolution'),clock=gl.getUniformLocation(program,'time');
-      nebula={draw(t){
-        if(gl.isContextLost())return;
-        const w=nebulaCanvas.clientWidth,h=nebulaCanvas.clientHeight;if(!w||!h)return;
-        const scale=Math.min(.65,560/w,340/h);
-        const x=Math.max(1,Math.round(w*scale)),y=Math.max(1,Math.round(h*scale));
-        if(nebulaCanvas.width!==x||nebulaCanvas.height!==y){nebulaCanvas.width=x;nebulaCanvas.height=y;}
-        gl.viewport(0,0,x,y);gl.uniform2f(res,x,y);gl.uniform1f(clock,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      }};
-      nebula.draw(elapsed);hero.classList.add('nebula-ready');
-    } catch (_) {nebulaUnavailable=true;nebula=null;hero.classList.remove('nebula-ready');}
-  }
-  if(nebulaCanvas){
-    nebulaCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();nebula=null;nebulaUnavailable=true;hero.classList.remove('nebula-ready');});
-    nebulaCanvas.addEventListener('webglcontextrestored',()=>{nebulaUnavailable=false;if(canRun())initNebula();});
-  }
   let unavailable = false;
   async function init() {
     if (unavailable || reduce.matches) return;
@@ -246,7 +206,7 @@
     const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();},{threshold:0.01});
     observer.observe(hero);
   }
-  window.addEventListener('resize',()=>{if(renderer&&!reduce.matches)renderer.draw(elapsed);if(nebula&&!reduce.matches)nebula.draw(elapsed);},{passive:true});
+  window.addEventListener('resize',()=>{if(renderer&&!reduce.matches)renderer.draw(elapsed);if(dust&&!reduce.matches)dust(elapsed);},{passive:true});
   window.addEventListener('pagehide',()=>{last=0;if(frame){cancelAnimationFrame(frame);frame=0;}});
   window.addEventListener('pageshow',()=>{update();});
   update();
