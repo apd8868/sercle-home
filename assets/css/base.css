@@ -88,5 +88,5 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 .world-bg-cinema{background-color:var(--world-cinema)}.media img.fp-cinema{object-position:50% 40%}
 .world-bg-loop{background-color:var(--world-loop)}.media img.fp-loop{object-position:50% 42%}
 
-/* Site header lockup: ring symbol left, SERCLE wordmark right (Owner, 2026-12-19). Footers and My Sercle keep the wordmark alone. */
-:not(.site-header)>.brand .sercle-symbol{display:none}
+/* Public header and footer share the official symbol + wordmark lockup. My Sercle retains its own wordmark treatment. */
+:not(.site-header):not(.footer-inner)>.brand .sercle-symbol{display:none}
