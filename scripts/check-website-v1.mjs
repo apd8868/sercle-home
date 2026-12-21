@@ -132,6 +132,34 @@ for (const [f, html] of Object.entries(pages)) {
 if (!/class="hero-earth earth-link" href="earth.html"/.test(pages['index.html'])) fail('Earth homepage link missing');
 if (!pages['earth.html'].includes('id="street-frame"') || !pages['earth.html'].includes('Illustrative animation')) fail('Earth map or data labels missing');
 
+// Earth Explorer language menu and reused geographic catalog. No new data-provider
+// permissions; Google map links are navigation-only and must never load an SDK.
+const earthPage=pages['earth.html'];
+if (!earthPage.includes('id="earth-language"') || !earthPage.includes('href="/" aria-label="Sercle home"') || earthPage.includes('class="back-home"')) fail('Earth header must use language menu and the Sercle home link');
+const localeSource=await read('assets/js/pages/earth-locale.js');
+const dictionarySource=localeSource.slice(localeSource.indexOf('const keys='),localeSource.indexOf('const select='));
+const {keys:localeKeys, values:localeValues}=runInNewContext(dictionarySource+';({keys,values})');
+for (const lang of ['en','zh-CN','zh-TW','es','fr','ja','ko']) {
+  if (localeValues[lang]?.length!==localeKeys.length || localeValues[lang].some(v=>typeof v!=='string'||!v.trim())) fail('Incomplete Earth locale: '+lang);
+  if (!earthPage.includes('value="'+lang+'"')) fail('Earth locale not selectable: '+lang);
+}
+for (const match of earthPage.matchAll(/data-i18n(?:-aria|-title)?="([^"]+)"/g)) if (!localeKeys.includes(match[1])) fail('Unknown Earth translation key: '+match[1]);
+const earthCatalog={window:{}};
+runInNewContext(await read('assets/js/pages/earth-geography.js'),earthCatalog);
+const {places:earthPlaces,labels:earthLabels}=earthCatalog.window.EarthGeography;
+if (earthPlaces.length<18 || earthLabels.length<21 || new Set(earthPlaces.map(x=>x.id)).size!==earthPlaces.length) fail('Earth geographic catalog incomplete');
+for (const p of [...earthPlaces,...earthLabels]) if (!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||Math.abs(p.lat)>90||Math.abs(p.lon)>180) fail('Invalid Earth geographic point');
+const mapsLinks=new Map();
+const mapsContext={window:{},document:{getElementById(id){if(!mapsLinks.has(id))mapsLinks.set(id,{});return mapsLinks.get(id);}}};
+const mapLinksSource=await read('assets/js/pages/earth-map-links.js');
+if (/\b(fetch|XMLHttpRequest|WebSocket|Image)\b\s*\(/.test(mapLinksSource)) fail('Earth external map links must remain navigation-only');
+runInNewContext(mapLinksSource,mapsContext);
+mapsContext.window.EarthMapLinks.update(37.7749,-122.4194);
+for (const [id,action] of [['pano-link','pano'],['satellite-link','map']]) {
+  const url=new URL(mapsLinks.get(id).href);
+  if(url.origin!=='https://www.google.com'||url.pathname!=='/maps/@'||url.searchParams.get('map_action')!==action||url.searchParams.get('api')!=='1') fail('Incorrect external Earth map link: '+id);
+}
+
 
 // Every raster under assets/ equals the Owner-approved manifest, by path and SHA-256; nothing extra.
 const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim().split('\n').map((l) => { const [h, p] = l.trim().split(/\s+/); return [p, h]; }));
