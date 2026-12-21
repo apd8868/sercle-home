@@ -8,7 +8,7 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 const fail = (message) => { throw new Error(message); };
 
 const pages = Object.fromEntries(await Promise.all(
-  ['index.html', 'worlds.html', 'world.html', 'credits.html', 'account.html', 'not-in-prototype.html'].map(async (p) => [p, await read(p)]),
+  ['index.html', 'worlds.html', 'world.html', 'credits.html', 'account.html', 'not-in-prototype.html', 'earth.html'].map(async (p) => [p, await read(p)]),
 ));
 const data = await read('assets/js/worlds-data.js');
 const world = await read('assets/js/pages/world.js');
@@ -117,6 +117,21 @@ for (const token of ['prefers-reduced-motion: reduce', 'webglcontextlost', 'Inte
   if (!heroMotion.includes(token)) fail('Missing homepage motion control: ' + token);
 }
 if (/https?:\/\//.test(heroMotion)) fail('Homepage motion must use only local assets');
+// Earth data sources are separate from the rendering code, narrowly scoped.
+const earthJs = [await read('assets/js/pages/earth-layers.js'), await read('assets/js/pages/earth-weather.js'), await read('assets/js/pages/earth-explorer.js')].join('\n');
+const earthOrigins = [...new Set([...earthJs.matchAll(/https:\/\/[^/\s'"]+/g)].map(m => m[0]))].sort();
+const expectedEarthOrigins = ['https://earthquake.usgs.gov','https://eonet.gsfc.nasa.gov','https://gibs.earthdata.nasa.gov','https://www.openstreetmap.org'].sort();
+if (JSON.stringify(earthOrigins) !== JSON.stringify(expectedEarthOrigins)) fail('Earth data hosts must be exact and limited');
+for (const [f, html] of Object.entries(pages)) {
+  const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)||[])[1]||'';
+  for (const host of expectedEarthOrigins) {
+    const wanted = f === 'earth.html' || (f === 'index.html' && host !== 'https://www.openstreetmap.org');
+    if (csp.includes(host) !== wanted) fail('Earth CSP origin scope wrong: '+f+' '+host);
+  }
+}
+if (!/class="hero-earth earth-link" href="earth.html"/.test(pages['index.html'])) fail('Earth homepage link missing');
+if (!pages['earth.html'].includes('id="street-frame"') || !pages['earth.html'].includes('Illustrative animation')) fail('Earth map or data labels missing');
+
 
 // Every raster under assets/ equals the Owner-approved manifest, by path and SHA-256; nothing extra.
 const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim().split('\n').map((l) => { const [h, p] = l.trim().split(/\s+/); return [p, h]; }));
@@ -318,14 +333,17 @@ for (const p of rasters) {
     const accountHost = `default-src 'self'; script-src 'self'${pp('script')}; style-src 'self'; img-src 'self' data:${pp('img')}; font-src 'self'; connect-src 'self' https://accounts.sercle.com${c}${pp('connect')};${paypalOn ? ' frame-src ' + PP.frame + ';' : ''} frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
     const vj = JSON.parse(vercel), cspOf = (r) => (r.headers.find((h) => h.key === 'Content-Security-Policy') || {}).value;
     const bySource = Object.fromEntries(vj.headers.map((r) => [r.source, cspOf(r)]));
-    const scoped = commerceOn;   // with Commerce on, My Sercle has its own header rules and the general rule excludes it
-    const want = scoped ? { '/((?!account$|account/).*)': generalHost, '/account': accountHost, '/account/(.*)': accountHost } : { '/(.*)': generalHost };
+    const scoped = commerceOn;   // Account and Earth have disjoint, exact path-scoped policies.
+    const generalEarthSource = '/((?!account$|account/|earth$|earth\\.html$|index\\.html$).+)';
+    const earthHomeHost = generalHost.replace("img-src 'self' data:;", "img-src 'self' data: https://gibs.earthdata.nasa.gov;").replace("connect-src 'self' https://accounts.sercle.com;", "connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov;");
+    const earthExploreHost = earthHomeHost.replace("frame-ancestors", "frame-src https://www.openstreetmap.org; frame-ancestors");
+    const want = { [generalEarthSource]: generalHost, '/': earthHomeHost, '/index.html': earthHomeHost, '/earth': earthExploreHost, '/earth.html': earthExploreHost, ...(scoped ? {'/account': accountHost, '/account/(.*)': accountHost} : {}) };
     if (JSON.stringify(Object.keys(bySource).sort()) !== JSON.stringify(Object.keys(want).sort())) fail(`vercel.json header rules must be exactly ${Object.keys(want).join(', ')}`);
     for (const [src, v] of Object.entries(want)) if (bySource[src] !== v) fail(`vercel.json CSP for ${src} must be exactly "${v}"`);
     const others = vj.headers.map((r) => JSON.stringify(r.headers.filter((h) => h.key !== 'Content-Security-Policy')));
     if (new Set(others).size !== 1) fail('vercel.json: every header rule must carry the same non-CSP security headers');
     // the general rule must not cover My Sercle, and must cover everything else
-    if (scoped) { const re = new RegExp('^' + '/((?!account$|account/).*)' + '$'); for (const [path, hit] of [['/account', false], ['/account/purchases', false], ['/account/purchases/ord_x', false], ['/', true], ['/about', true], ['/accounts', true], ['/worlds', true], ['/account.html', true]]) if (re.test(path) !== hit) fail('vercel.json general rule scope wrong for ' + path); }
+    if (scoped) { const re = new RegExp('^' + generalEarthSource + '$'); for (const [path, hit] of [['/account', false], ['/account/purchases', false], ['/account/purchases/ord_x', false], ['/', false], ['/index.html', false], ['/earth', false], ['/earth.html', false], ['/earths', true], ['/about', true], ['/accounts', true], ['/worlds', true], ['/account.html', true]]) if (re.test(path) !== hit) fail('vercel.json general rule scope wrong for ' + path); }
     for (const csp of [...Object.values(bySource), ...Object.values(pages).map((h) => (h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || '')]) {
       if (/\*|'unsafe-|https?:\/\/[^\s;]*\*|\bhttps?:(?=[\s;])/.test(csp)) fail('No CSP may use a wildcard, a bare scheme or an unsafe-* keyword: ' + csp);
     }
@@ -339,3 +357,4 @@ for (const p of rasters) {
 }
 
 console.log(`Sercle website V1 checks passed (8 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce ${/= null;/.test(await read("assets/js/commerce-config.js")) ? 'off' : 'connected (commerce.sercle.com)'}, Creator Center off, professional identities off).`);
+
