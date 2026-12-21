@@ -73,12 +73,13 @@
       void main(){
         vec2 p=(gl_FragCoord.xy-resolution*.5)/(min(resolution.x,resolution.y)*.435);
         float r=length(p);
-        if(r>1.065) { gl_FragColor=vec4(0.0); return; }
+        if(r>1.018) { gl_FragColor=vec4(0.0); return; }
         if(r>1.0){
-          float sunward=smoothstep(-.72,.92,dot(normalize(p),normalize(vec2(-.58,.81))));
+          float sunward=smoothstep(-.12,.88,dot(normalize(p),normalize(vec2(-.48,.36))));
           float d=r-1.0;
-          float haze=(.22*exp(-d*155.0)+.055*exp(-d*58.0))*(.26+.74*sunward)*(1.0-smoothstep(.025,.065,d));
-          gl_FragColor=vec4(mix(vec3(.24,.36,.53),vec3(.60,.78,.94),sunward),haze); return;
+          // 0.0157 Earth radii is roughly 100 km; the optical limb fades within this scale.
+          float haze=(.28*exp(-d*205.0)+.12*exp(-d*90.0))*(.025+.975*sunward)*(1.0-smoothstep(.009,.018,d));
+          gl_FragColor=vec4(mix(vec3(.23,.32,.43),vec3(.61,.80,.96),sunward),haze); return;
         }
         float z=sqrt(max(0.0,1.0-dot(p,p)));
         vec3 n=vec3(p,z);
@@ -110,8 +111,8 @@
         lit+=vec3(.24,.31,.32)*glint*ocean*(1.0-cloud);
         float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
         lit+=vec3(1.0,.73,.39)*pow(city,1.4)*.72;
-        float rim=pow(1.0-z,8.0);
-        lit+=mix(vec3(.025,.050,.090),vec3(.14,.24,.34),day)*rim;
+        float rim=pow(1.0-z,14.0);
+        lit+=vec3(.12,.21,.30)*rim*smoothstep(.04,.62,facing);
         gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
       }
     `);
