@@ -75,8 +75,10 @@
         float r=length(p);
         if(r>1.12) { gl_FragColor=vec4(0.0); return; }
         if(r>1.0){
-          float haze=exp(-(r-1.0)*38.0)*.45;
-          gl_FragColor=vec4(.17,.49,.98,haze); return;
+          float sunward=smoothstep(-.72,.92,dot(normalize(p),normalize(vec2(-.58,.81))));
+          float d=r-1.0;
+          float haze=(.42*exp(-d*82.0)+.18*exp(-d*25.0))*(.55+.45*sunward)*(1.0-smoothstep(.07,.12,d));
+          gl_FragColor=vec4(mix(vec3(.13,.32,.95),vec3(.34,.84,1.0),sunward),haze); return;
         }
         float z=sqrt(max(0.0,1.0-dot(p,p)));
         vec3 n=vec3(p,z);
@@ -91,12 +93,16 @@
         cloud=smoothstep(.07,.88,cloud)*.82;
         float day=smoothstep(-.2,.22,dot(n,normalize(vec3(-.54,.62,.86))));
         float diffuse=max(0.0,dot(n,normalize(vec3(-.54,.62,.86))));
-        vec3 surface=mix(base,vec3(.92,.95,.99),cloud);
-        vec3 lit=surface*(.13+.93*diffuse)+surface*.10*day;
+        // Grade the photographic maps into a cool, cinematic blue-silver palette.
+        float luma=dot(base,vec3(.2126,.7152,.0722));
+        vec3 cool=mix(vec3(.025,.075,.19),vec3(.57,.83,.95),pow(luma,.82));
+        vec3 graded=mix(cool,base*vec3(.72,.93,1.12),.22);
+        vec3 surface=mix(graded,vec3(.67,.85,1.0),cloud*.92);
+        vec3 lit=surface*(vec3(.09,.14,.25)+diffuse*vec3(.84,.97,1.10))+surface*.11*day;
         float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
-        lit+=vec3(1.0,.61,.24)*pow(city,1.5)*.64;
-        float rim=pow(1.0-z,3.6);
-        lit+=vec3(.13,.37,.70)*rim*(.3+.7*day);
+        lit+=vec3(1.0,.77,.42)*pow(city,1.25)*.72;
+        float rim=pow(1.0-z,4.2);
+        lit+=mix(vec3(.09,.22,.53),vec3(.25,.75,1.0),day)*rim*(.70+.30*day);
         gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
       }
     `);
