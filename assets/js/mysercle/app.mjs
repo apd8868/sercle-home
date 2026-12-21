@@ -466,7 +466,7 @@ class App {
         el('p', {}, 'Your account is paused and you are signed out everywhere. You can restore it later by signing in and choosing to restore it.'),
         el('p', { class: 'acct-actions' }, button('Deactivate account', () => this.lifecycle('deactivate'))),
         el('h3', { class: 'ms-h3' }, 'Delete account'),
-        el('p', {}, 'This deletes your Sercle Account. Anything Narrative stores for you on Sercle\'s servers is deleted with it; stories kept only on your own device stay there. Data held by other Sercle platforms is not yet deleted with it: delete it in each platform first, where possible, or email support@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
+        el('p', {}, 'This deletes your Sercle Account. Copies of your Narrative stories on Sercle\'s servers are deleted with it (copies in server backups are removed when those backups expire); stories kept only on your own device stay there. Data held by other Sercle platforms is not yet deleted with it: delete it in each platform first, where possible, or email support@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
         el('p', { class: 'acct-actions' }, button('Delete account…', () => this.lifecycle('delete'), false, 'btn btn-danger')));
     }
     const methods = await methodsPanel(cfg, { say, fail: (e) => this.reauthOr(e, 'security'), refresh: () => this.show('security') });
@@ -476,7 +476,7 @@ class App {
   async lifecycle(kind) {
     const del = kind === 'delete';
     const ok = await confirmDialog(del
-      ? { title: 'Delete your Sercle Account?', body: 'This deletes your Sercle Account and anything Narrative stores for you on Sercle\'s servers. It does not yet delete your data in other Sercle platforms: delete it there first, where possible, or email support@sercle.com. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
+      ? { title: 'Delete your Sercle Account?', body: 'This deletes your Sercle Account and the copies of your Narrative stories on Sercle\'s servers. It does not yet delete your data in other Sercle platforms: delete it there first, where possible, or email support@sercle.com. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
       : { title: 'Deactivate your Sercle Account?', body: 'You will be signed out everywhere. You can restore the account later by signing in.', confirm: 'Deactivate', danger: true });
     if (!ok) return;
     try {
