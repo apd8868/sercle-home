@@ -27,7 +27,7 @@ function tile(z,x,y){
  const key=z+'/'+x+'/'+y;
  let p=tiles.get(key);
  if(p){tiles.delete(key);tiles.set(key,p);return p;}
- p=fetch(TERRARIUM+key+'.png',{credentials:'omit',referrerPolicy:'no-referrer'})
+ p=fetch(TERRARIUM+key+'.png',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
   .then(r=>r.ok?r.blob():Promise.reject(Error('terrain '+r.status))).then(b=>createImageBitmap(b)).then(decode).catch(()=>null);
  tiles.set(key,p);
  if(tiles.size>360)tiles.delete(tiles.keys().next().value);
@@ -63,21 +63,41 @@ async function grid(rect,level,w,h){
 function openTerrain(C){
  const scheme=new C.GeographicTilingScheme();
  return new C.CustomHeightmapTerrainProvider({width:33,height:33,tilingScheme:scheme,
-  credit:new C.Credit('Terrain Tiles: Mapzen/AWS open data (SRTM, GMTED2010, ETOPO1, USGS 3DEP, others)'),
+  credit:new C.Credit('Terrain: Mapzen Terrain Tiles – 3DEP, GMTED2010 and SRTM courtesy of the U.S. Geological Survey; ETOPO1 NOAA; EU-DEM produced using Copernicus data funded by the European Union; other national sources per Terrain Tiles attribution'),
   callback:(x,y,level)=>grid(scheme.tileXYToRectangle(x,y,level),level,33,33)});
 }
-function regional(C,url,rect,maximumLevel,credit,minimumLevel=0){
- const provider=new C.UrlTemplateImageryProvider({url,tilingScheme:new C.WebMercatorTilingScheme(),rectangle:C.Rectangle.fromDegrees(...rect),minimumLevel,maximumLevel,credit:new C.Credit(credit)});
- return new C.ImageryLayer(provider,{minimumTerrainLevel:10});
+// Colour corrections measured against Sentinel-2 over the same tiles (z13 means,
+// spread and saturation), applied about three quarters of the way so seams soften
+// while each source keeps its own detail.
+const TONE={eox:{brightness:1.12,contrast:1.05,saturation:.9},usgs:{brightness:.96,contrast:1.2,saturation:1.3},gsi:{brightness:.88,contrast:1,saturation:.78},ign:{brightness:.82,contrast:1,saturation:1.3},hk:{brightness:1.25,contrast:.8,saturation:.86}};
+function layer(C,{url,rect,maximumLevel,minimumLevel=0,credit,tone,minimumTerrainLevel=10}){
+ // Regional sources are credited by regionalCredits() only while actually drawn.
+ const provider=new C.UrlTemplateImageryProvider({url,tilingScheme:new C.WebMercatorTilingScheme(),rectangle:rect&&C.Rectangle.fromDegrees(...rect),minimumLevel,maximumLevel,credit:rect?undefined:new C.Credit(credit)});
+ return new C.ImageryLayer(provider,{...TONE[tone],minimumTerrainLevel:rect?minimumTerrainLevel:undefined});
 }
-function openImagery(C,viewer){
- const layers=viewer.imageryLayers;
+// Open orthoimagery, best available per area. Each regional source is keyless,
+// permits commercial use with attribution, and sends CORS headers.
+const SOURCES=[
  // Sentinel-2 cloudless 2016 (CC BY 4.0), about 10 m per pixel worldwide.
- layers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:14,credit:new C.Credit('Sentinel-2 cloudless – s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0')}));
- // USGS National Map orthoimagery (public domain), sub-metre for most of the US.
- layers.add(regional(C,'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',[-125,24.3,-66.8,49.5],19,'USGS The National Map: Orthoimagery'));
+ {tone:'eox',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',maximumLevel:14,credit:'Sentinel-2 cloudless 2016 – s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0'},
+ // USGS National Map orthoimagery (public domain), about 0.6 m in the contiguous US.
+ {tone:'usgs',url:'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',rect:[-125,24.3,-66.8,49.5],maximumLevel:19,credit:'USDA, USGS The National Map: Orthoimagery'},
  // GSI seamless aerial photographs of Japan.
- layers.add(regional(C,'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',[122.9,24,154,45.6],18,'国土地理院 地理院タイル（全国最新写真）',2));
+ {tone:'gsi',url:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',rect:[122.9,24,154,45.6],minimumLevel:2,maximumLevel:18,credit:'出典：国土地理院 地理院タイル（全国最新写真（シームレス）） 地理院タイルを加工して作成'},
+ // IGN BD ORTHO, about 20 cm, metropolitan France (Licence Ouverte Etalab 2.0).
+ {tone:'ign',url:'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',rect:[-5.3,41.3,9.6,51.15],maximumLevel:19,credit:'© IGN – Géoplateforme, BD ORTHO®, Licence Ouverte Etalab 2.0'},
+ // Hong Kong Lands Department aerial imagery (CSDI map API).
+ {tone:'hk',url:'https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png',rect:[113.82,22.14,114.45,22.57],maximumLevel:19,credit:'<img src="https://api.hkmapservice.gov.hk/mapapi/landsdlogo.jpg" alt="Lands Department" height="22"> Aerial Photograph from Lands Department, HKSAR Government',onScreen:true}
+];
+function openImagery(C,viewer){
+ for(const source of SOURCES)viewer.imageryLayers.add(layer(C,source));
+ const regional=SOURCES.filter(s=>s.rect).map(s=>({rect:C.Rectangle.fromDegrees(...s.rect),credit:new C.Credit(s.credit,!!s.onScreen)}));
+ const view=new C.Rectangle(),hit=new C.Rectangle();
+ // Credit a regional source when its area is in view below the altitude at which it is drawn (terrain level 10).
+ viewer.scene.preRender.addEventListener(()=>{
+  if(viewer.camera.positionCartographic.height>320000||!viewer.camera.computeViewRectangle(viewer.scene.globe.ellipsoid,view))return;
+  for(const r of regional)if(C.Rectangle.intersection(view,r.rect,hit))viewer.creditDisplay.addCreditToNextFrame(r.credit);
+ });
 }
 async function install(C,viewer,token){
  if(token){

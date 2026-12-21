@@ -10,7 +10,7 @@ const legend=document.getElementById('precipitation-key');
 const control=window.EarthLayerControl;
 const fallback=()=>{host.hidden=true;wrap.classList.remove('cesium-ready');status.dataset.i18n='engineFallback';window.EarthLocale?.apply();};
 if(!C||!host||!control){fallback();return;}
-let viewer,surface=null,buildings=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1;
+let viewer,surface=null,buildings=null,roads=null,plateau=null,glide=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1;
 const on=name=>control.isOn(name);
 function configureBaseEarthScene(C,viewer){
  const {scene}=viewer;
@@ -19,14 +19,19 @@ function configureBaseEarthScene(C,viewer){
  scene.globe.showGroundAtmosphere=true;
  scene.globe.showWaterEffect=false;
  // Original research setting is .05; use 2 for the public consumer renderer.
- scene.globe.maximumScreenSpaceError=2;
- scene.globe.tileCacheSize=300;
+ const coarse=matchMedia('(pointer:coarse)').matches;
+ scene.globe.maximumScreenSpaceError=coarse?2.5:2;
+ // Keep parents and siblings ready so zooming and panning never reveal empty tiles;
+ // bound the tile cache, smaller on phones and tablets.
+ scene.globe.preloadAncestors=true;scene.globe.preloadSiblings=true;
+ scene.globe.loadingDescendantLimit=coarse?12:20;
+ scene.globe.tileCacheSize=coarse?120:260;
  scene.highDynamicRange=false;scene.fog.enabled=true;
  scene.requestRenderMode=true;scene.maximumRenderTimeChange=0.5;
- viewer.resolutionScale=Math.min(window.devicePixelRatio||1,1.5);
+ viewer.resolutionScale=Math.min(window.devicePixelRatio||1,coarse?1.25:1.5);
  if(scene.skyAtmosphere)scene.skyAtmosphere.show=true;
  const camera=scene.screenSpaceCameraController;
- // Tilt is allowed for street and building views; the road overlay hides off-nadir.
+ // Tilt is allowed at street and building level (right/middle drag, ctrl-drag, two-finger drag).
  camera.enableTilt=true;
  camera.minimumZoomDistance=35;camera.maximumZoomDistance=40_000_000;
  camera.inertiaSpin=.88;camera.inertiaTranslate=.82;camera.inertiaZoom=.78;
@@ -59,7 +64,7 @@ function altitude(){const c=viewer.camera.positionCartographic,g=viewer.scene.gl
 const STAGES=[[25e6,'stageSpace'],[3.5e6,'stageEarth'],[2.5e5,'stageCountry'],[8000,'stageCity'],[1200,'stageStreet'],[0,'stageBuilding']];
 const stage=h=>STAGES.find(([min])=>h>=min)[1];
 function stopAuto(){auto=false;document.querySelector('[data-auto]').setAttribute('aria-pressed','false');}
-function locate(lat,lon,height=700000){stopAuto();viewer.camera.flyTo({destination:C.Cartesian3.fromDegrees(lon,lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:.75});}
+function locate(lat,lon,height=700000){stopAuto();glide=null;viewer.camera.flyTo({destination:C.Cartesian3.fromDegrees(lon,lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:.75});}
 // Nadir down to street level, then an increasingly oblique view so buildings read in 3D.
 // A pitch the user chose by tilting is kept near the ground and eased back to nadir above it.
 const NADIR=-Math.PI/2;
@@ -72,17 +77,38 @@ function orbit(target,range,duration=.55,heading=viewer.camera.heading,pitch=pit
  if(Math.abs(pitch-NADIR)<.01)pitch=NADIR;
  viewer.camera.flyToBoundingSphere(new C.BoundingSphere(target,0),{offset:new C.HeadingPitchRange(heading,pitch,range),duration,complete:()=>viewer.scene.requestRender()});
 }
-function zoom(factor,duration=.55){
+// Wheel and buttons glide toward a goal distance around a fixed ground point, one
+// small step per frame, so the view never jumps between stages.
+function zoom(factor,touch=false){
  stopAuto();
- const target=centerPoint();
- if(!target){const p=center();const height=Math.max(120,Math.min(72e6,viewer.camera.positionCartographic.height*factor));viewer.camera.setView({destination:C.Cartesian3.fromDegrees(p.lon,p.lat,height),orientation:{heading:0,pitch:-Math.PI/2,roll:0}});viewer.scene.requestRender();return;}
- const range=Math.max(90,Math.min(40e6,C.Cartesian3.distance(viewer.camera.position,target)*factor));
- orbit(target,range,duration);
+ // During a pinch the user may also tilt or turn: follow their current view.
+ if(glide&&touch){glide.heading=viewer.camera.heading;glide.pitch=viewer.camera.pitch;}
+ if(!glide){
+  const target=centerPoint();
+  if(!target){const p=center();const height=Math.max(120,Math.min(40e6,viewer.camera.positionCartographic.height*factor));viewer.camera.setView({destination:C.Cartesian3.fromDegrees(p.lon,p.lat,height),orientation:{heading:0,pitch:NADIR,roll:0}});viewer.scene.requestRender();return;}
+  viewer.camera.cancelFlight();
+  const range=C.Cartesian3.distance(viewer.camera.position,target);
+  glide={target,range,goal:range,heading:viewer.camera.heading,pitch:viewer.camera.pitch,last:performance.now()};
+ }
+ glide.goal=Math.max(90,Math.min(40e6,glide.goal*factor));
+ viewer.scene.requestRender();
+}
+function stepGlide(){
+ if(!glide)return;
+ const now=performance.now(),k=1-Math.exp(-(now-glide.last)/110);glide.last=now;
+ glide.range=Math.exp(Math.log(glide.range)+(Math.log(glide.goal)-Math.log(glide.range))*k);
+ const p=pitchFor(glide.range,glide.pitch);
+ glide.pitch=glide.range>=3000?glide.pitch+(NADIR-glide.pitch)*Math.min(1,k*1.4):p;
+ if(Math.abs(glide.pitch-NADIR)<.002)glide.pitch=NADIR;
+ viewer.camera.lookAt(glide.target,new C.HeadingPitchRange(glide.heading,glide.pitch,glide.range));
+ viewer.camera.lookAtTransform(C.Matrix4.IDENTITY);
+ if(Math.abs(Math.log(glide.goal/glide.range))<.002&&(glide.range<3000||glide.pitch===NADIR))glide=null;
+ viewer.scene.requestRender();
 }
 async function street(lat,lon,range=650){
  stopAuto();
  const ground=surface?await surface.heightAt(lat,lon,14).catch(()=>0):0;
- orbit(C.Cartesian3.fromDegrees(lon,lat,ground),range,2.2,0,pitchFor(range,NADIR));
+ glide=null;orbit(C.Cartesian3.fromDegrees(lon,lat,ground),range,2.2,0,pitchFor(range,NADIR));
 }
 function layerImage(img,cloud=false){
  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth||img.width;canvas.height=img.naturalHeight||img.height;
@@ -157,12 +183,16 @@ function syncGround(){
  wrap.dataset.stage=stage(alt);
  if(window.EarthView)window.EarthView.altitude=alt;
  const now=performance.now();
- if(buildings&&now-lastBuildings>400){lastBuildings=now;buildings.update(c.lat,c.lon,alt);}
- const render=window.EarthVectorMap?.syncDetail;
- if(!render)return;
- const nadir=Math.abs(C.Math.toDegrees(camera.pitch)+90)<6;
- const metersPerPixel=2*Math.max(1,camera.positionCartographic.height-c.ground)*Math.tan(camera.frustum.fovy/2)/h;
- render({...c,metersPerPixel,bearing:C.Math.toDegrees(camera.heading),enabled:on('roads')&&nadir});
+ if(now-lastBuildings>350){lastBuildings=now;plateau?.update(c.lat,c.lon,alt);buildings?.update(c.lat,c.lon,alt);roads?.update(c.lat,c.lon,alt);}
+}
+// Light the scene from over the viewer's shoulder so building walls and roofs
+// always read, at any local time of day.
+function shoulderLight(){
+ const cam=viewer.camera,d=viewer.scene.light.direction;
+ C.Cartesian3.multiplyByScalar(cam.directionWC,.75,d);
+ C.Cartesian3.add(d,C.Cartesian3.multiplyByScalar(cam.rightWC,.45,new C.Cartesian3()),d);
+ C.Cartesian3.subtract(d,C.Cartesian3.multiplyByScalar(cam.upWC,.5,new C.Cartesian3()),d);
+ C.Cartesian3.normalize(d,d);
 }
 async function start(){
  try{
@@ -176,7 +206,14 @@ async function start(){
  viewer.imageryLayers.addImageryProvider(planet);
  surface=await window.EarthSurface.install(C,viewer,window.SERCLE_EARTH_ION||'');
  wrap.dataset.surface=surface.kind;
- if(!surface.buildings&&window.EarthBuildings)buildings=window.EarthBuildings(C,viewer,surface.heightAt,()=>on('buildings'));
+ if(!surface.buildings&&window.EarthPlateau)plateau=window.EarthPlateau(C,viewer,()=>on('buildings'));
+ // Surveyed PLATEAU models take precedence; elsewhere schematic OSM volumes.
+ if(!surface.buildings&&window.EarthBuildings)buildings=window.EarthBuildings(C,viewer,surface.heightAt,()=>on('buildings')&&!plateau?.covers());
+ if(window.EarthRoads)roads=window.EarthRoads(C,viewer,()=>on('roads'));
+ const osmCredit=new C.Credit('OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',true);
+ viewer.scene.preRender.addEventListener(()=>{if(buildings?.active()||roads?.active())viewer.creditDisplay.addCreditToNextFrame(osmCredit);});
+ viewer.scene.light=new C.DirectionalLight({direction:new C.Cartesian3(1,0,0),intensity:1.7});
+ viewer.scene.preRender.addEventListener(()=>{stepGlide();shoulderLight();});
  viewer.scene.globe.tileLoadProgressEvent.addEventListener(()=>viewer.scene.requestRender());
  // Layout settles after the widget is created; repaint whenever the stage size changes.
  new ResizeObserver(()=>{if(!viewer.isDestroyed()){viewer.resize();viewer.scene.requestRender();}}).observe(host);
@@ -193,13 +230,26 @@ async function start(){
  document.querySelector('[data-zoom-out]').onclick=()=>zoom(1.65);
  document.querySelector('[data-reset]').onclick=()=>{stopAuto();flyToFullEarth(C,viewer);};
  document.querySelector('[data-auto]').onclick=e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',String(auto));viewer.scene.requestRender();};
- host.addEventListener('pointerdown',stopAuto,{passive:true});
+ host.addEventListener('pointerdown',e=>{stopAuto();if(e.pointerType!=='touch'||e.isPrimary)glide=null;},{passive:true});
  // Wheel zoom follows the same centre-anchored path as the buttons: space to buildings and back.
- viewer.scene.screenSpaceCameraController.zoomEventTypes=[C.CameraEventType.RIGHT_DRAG,C.CameraEventType.PINCH];
- host.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?800:1);if(dy)zoom(Math.exp(Math.max(-360,Math.min(360,dy))*.0019),.28);},{passive:false});
+ viewer.scene.screenSpaceCameraController.zoomEventTypes=[C.CameraEventType.RIGHT_DRAG];
+ // Two-finger pinch feeds the same glide as the wheel; Cesium keeps two-finger tilt and rotate.
+ const touches=new Map();let spread=0;
+ const gap=()=>{const [a,b]=[...touches.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
+ host.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2)spread=gap();},{passive:true});
+ host.addEventListener('pointermove',e=>{
+  if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touches.size!==2||!spread)return;
+  const now=gap();if(now<8)return;
+  const ratio=spread/now;spread=now;
+  if(Math.abs(Math.log(ratio))>.002){zoom(ratio,true);}
+ },{passive:true});
+ const lift=e=>{touches.delete(e.pointerId);spread=touches.size===2?gap():0;};
+ host.addEventListener('pointerup',lift,{passive:true});host.addEventListener('pointercancel',lift,{passive:true});
+ host.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?800:1);if(dy)zoom(Math.exp(Math.max(-360,Math.min(360,dy))*.0024));},{passive:false});
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
- document.addEventListener('earth-layer-change',()=>{sync();if(surface?.buildings)surface.buildings.show=on('buildings');if(buildings){lastBuildings=0;}});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}

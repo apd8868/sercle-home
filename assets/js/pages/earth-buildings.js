@@ -1,13 +1,21 @@
-/* 3D buildings from OpenStreetMap footprints (OpenFreeMap vector tiles, z14),
-   extruded by OSM/OpenMapTiles render heights on top of the open terrain. */
+/* Building volumes from OpenStreetMap footprints (OpenFreeMap z14 tiles),
+   extruded by the OSM/OpenMapTiles render heights on the open terrain.
+   These are schematic blocks: real outlines and mapped heights, no invented
+   façades or roof shapes. Walls and roofs use separate neutral tones. */
 (function(){
 'use strict';
-const TILEJSON='https://tiles.openfreemap.org/planet',Z=14,MAX_TILES=24,MAX_HEIGHT=4500;
+const Z=14,MAX_ALT=4500;
 window.EarthBuildings=function(C,viewer,heightAt,isOn){
- let template=null,failed=false;
- const loaded=new Map();
- const tpl=()=>template||(template=fetch(TILEJSON,{credentials:'omit'}).then(r=>r.json()).then(j=>j.tiles[0]));
- const palette=['#b9b1a3','#a7aeb5','#c4baa8','#9fa4aa','#b3a89a','#c0c4c6'].map(c=>C.Color.fromCssColorString(c));
+ const VT=window.EarthVectorTiles,loaded=new Map(),coarse=matchMedia('(pointer:coarse)').matches,MAX_TILES=coarse?12:24;
+ let failed=false;
+ const walls=['#b5aea2','#a4abb2','#bdb3a2','#9da2a8','#aea396','#b9bcbd'].map(c=>C.Color.fromCssColorString(c));
+ const roof=C.Color.fromCssColorString('#d9d6cf');
+ // OSM colour tags vary (names, bad values, near-black): blend valid ones toward the
+ // neutral palette so they hint at the material without overpowering the scene.
+ function tone(tag,neutral){
+  const c=tag&&C.Color.fromCssColorString(String(tag));
+  return c?C.Color.lerp(neutral,c,.45,new C.Color()):neutral;
+ }
  function ring(coords){
   const flat=[];let px,py;
   for(const [x,y] of coords){if(x===px&&y===py)continue;flat.push(x,y);px=x;py=y;}
@@ -17,9 +25,7 @@ window.EarthBuildings=function(C,viewer,heightAt,isOn){
  async function load(x,y,key){
   const entry={primitive:null};loaded.set(key,entry);
   try{
-   const url=(await tpl()).replace('{z}',Z).replace('{x}',x).replace('{y}',y);
-   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('tile '+r.status);
-   const layer=new window.EarthMVT.VectorTile(new window.EarthMVT.Pbf(await r.arrayBuffer())).layers.building;
+   const tile=await VT.get(Z,x,y),layer=tile?.layers.building;
    if(!layer||loaded.get(key)!==entry)return;
    const instances=[];
    for(let i=0;i<layer.length;i++){
@@ -32,38 +38,34 @@ window.EarthBuildings=function(C,viewer,heightAt,isOn){
      let lon=0,lat=0;for(let k=0;k<outer.length;k+=2){lon+=outer[k];lat+=outer[k+1];}
      const base=await heightAt(lat/(outer.length/2),lon/(outer.length/2),15);
      const holes=poly.slice(1).map(ring).filter(Boolean).map(h=>new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(h)));
-     const color=props.colour?C.Color.fromCssColorString(props.colour):palette[(i*7+Math.round(top))%palette.length];
-     instances.push(new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(outer),holes),height:base+bottom,extrudedHeight:base+top,vertexFormat:C.PerInstanceColorAppearance.VERTEX_FORMAT}),attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(color)}}));
+     const hierarchy=new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(outer),holes);
+     const wall=tone(props.colour,walls[(i*7+Math.round(top))%walls.length]);
+     const vf=C.PerInstanceColorAppearance.VERTEX_FORMAT;
+     instances.push(new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:hierarchy,height:base+bottom,extrudedHeight:base+top,closeTop:false,closeBottom:false,vertexFormat:vf}),attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(wall)}}));
+     instances.push(new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:hierarchy,height:base+top,vertexFormat:vf}),attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.lerp(roof,wall,.25,new C.Color()))}}));
     }
    }
    if(!instances.length||loaded.get(key)!==entry)return;
-   entry.primitive=viewer.scene.primitives.add(new C.Primitive({geometryInstances:instances,appearance:new C.PerInstanceColorAppearance({closed:true,translucent:false}),asynchronous:true,releaseGeometryInstances:true,allowPicking:false}));
+   entry.primitive=viewer.scene.primitives.add(new C.Primitive({geometryInstances:instances,appearance:new C.PerInstanceColorAppearance({translucent:false,closed:false}),asynchronous:true,releaseGeometryInstances:true,allowPicking:false}));
    entry.primitive.show=isOn();
    viewer.scene.requestRender();
   }catch(e){if(loaded.get(key)===entry)entry.error=true;}
  }
- function evict(keep){
-  for(const [key,entry] of loaded){
+ function update(lat,lon,alt){
+  const want=!failed&&isOn()&&alt<MAX_ALT&&!!window.EarthMVT&&Math.abs(lat)<85;
+  const keep=new Set();
+  if(want)for(const [x,y] of VT.around(lat,lon,Z,1)){
+   const key=x+'/'+y;keep.add(key);
+   const entry=loaded.get(key);
+   if(entry){loaded.delete(key);loaded.set(key,entry);}else void load(x,y,key);
+  }
+  for(const [key,entry] of loaded)if(entry.primitive)entry.primitive.show=want&&keep.has(key);
+  for(const [key,entry] of [...loaded]){
    if(loaded.size<=MAX_TILES)break;
    if(keep.has(key))continue;
    if(entry.primitive)viewer.scene.primitives.remove(entry.primitive);
    loaded.delete(key);
   }
- }
- function update(lat,lon,height){
-  const want=!failed&&isOn()&&height<MAX_HEIGHT&&!!window.EarthMVT&&Math.abs(lat)<85;
-  const keep=new Set();
-  if(want){
-   const n=2**Z,la=lat*Math.PI/180,x=Math.floor((lon+180)/360*n),y=Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n);
-   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
-    const tx=(x+dx+n)%n,ty=y+dy;if(ty<0||ty>=n)continue;
-    const key=tx+'/'+ty;keep.add(key);
-    const entry=loaded.get(key);
-    if(entry){loaded.delete(key);loaded.set(key,entry);}else void load(tx,ty,key);
-   }
-  }
-  for(const [key,entry] of loaded)if(entry.primitive)entry.primitive.show=want&&keep.has(key);
-  evict(keep);
  }
  function disable(){
   failed=true;
