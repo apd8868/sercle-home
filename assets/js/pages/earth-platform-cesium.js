@@ -9,7 +9,7 @@ const legend=document.getElementById('precipitation-key');
 const control=window.EarthLayerControl;
 const fallback=()=>{host.hidden=true;wrap.classList.remove('cesium-ready');status.dataset.i18n='engineFallback';window.EarthLocale?.apply();};
 if(!C||!host||!control){fallback();return;}
-let viewer,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='';
+let viewer,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1;
 const on=name=>control.isOn(name);
 function configureBaseEarthScene(C,viewer){
  const {scene}=viewer;
@@ -67,14 +67,25 @@ async function weather(){
  if(weatherBusy)return;const data=window.EarthWeather?.get();if(!data?.image||data.revision===revision)return;
  weatherBusy=true;try{const provider=await layerImage(data.image);if(weatherLayer)viewer.imageryLayers.remove(weatherLayer,true);weatherLayer=viewer.imageryLayers.addImageryProvider(provider);weatherLayer.alpha=.98;weatherLayer.show=on('rain');revision=data.revision;legend.hidden=!on('rain');viewer.scene.requestRender();}catch(_){}finally{weatherBusy=false;}
 }
-// Clear directional arrows are an explicitly labelled circulation illustration,
-// not a forecast. No simulated observations are represented as live data.
-function illustrativeWind(){
- for(let lat=-65;lat<=65;lat+=15)for(let lon=-180;lon<180;lon+=24){
- const east=Math.abs(lat)>25&&Math.abs(lat)<65?1:-1;
- const entity=viewer.entities.add({show:on('wind'),polyline:{positions:C.Cartesian3.fromDegreesArrayHeights([lon,lat,18000,lon+east*12,lat+Math.sin(lon*.03)*1.5,18000]),width:5,material:new C.PolylineArrowMaterialProperty(C.Color.fromCssColorString('#57f8e7').withAlpha(.88)),arcType:C.ArcType.GEODESIC,distanceDisplayCondition:new C.DistanceDisplayCondition(900000,50e6)}});
- wind.push(entity);
+// Draw GFS model vectors according to their east/north components and speed.
+function syncWind(){
+ const data=window.EarthWind?.get();
+ if(!data||data.revision===windRevision)return;
+ windRevision=data.revision;
+ for(const e of wind)viewer.entities.remove(e);
+ wind=[];
+ for(const {lat,lon,u,v} of data.rows){
+  const speed=Math.hypot(u,v);if(speed<.5)continue;
+  const bearing=Math.atan2(u,v),delta=C.Math.toRadians(Math.min(10,2+speed*.42));
+  const phi=C.Math.toRadians(lat),lam=C.Math.toRadians(lon);
+  const endLat=Math.asin(Math.sin(phi)*Math.cos(delta)+Math.cos(phi)*Math.sin(delta)*Math.cos(bearing));
+  const endLon=lam+Math.atan2(Math.sin(bearing)*Math.sin(delta)*Math.cos(phi),Math.cos(delta)-Math.sin(phi)*Math.sin(endLat));
+  const color=speed>=20?'#f6b65d':speed>=10?'#a6fcea':'#58d8ed';
+  wind.push(viewer.entities.add({show:on('wind'),polyline:{positions:C.Cartesian3.fromDegreesArrayHeights([lon,lat,18000,C.Math.toDegrees(endLon),C.Math.toDegrees(endLat),18000]),width:4,material:new C.PolylineArrowMaterialProperty(C.Color.fromCssColorString(color).withAlpha(.9)),arcType:C.ArcType.GEODESIC,distanceDisplayCondition:new C.DistanceDisplayCondition(900000,50e6)}}));
  }
+ viewer.scene.requestRender();
+}
+function illustrativeSnow(){
  for(let lon=-180;lon<180;lon+=18)for(const lat of [-65,-58,58,65])snow.push(viewer.entities.add({show:on('snow'),position:C.Cartesian3.fromDegrees(lon,lat,22000),point:{pixelSize:3,color:C.Color.WHITE.withAlpha(.75),distanceDisplayCondition:new C.DistanceDisplayCondition(900000,50e6)}}));
 }
 function syncEvents(){
@@ -105,7 +116,7 @@ async function start(){
  const surface=await C.SingleTileImageryProvider.fromUrl('assets/img/earth-day-2048.jpg',{credit:'NASA/NOAA Earth imagery'});
  viewer.imageryLayers.addImageryProvider(surface);
  flyToFullEarth(C,viewer,0);
- geographicLabels();illustrativeWind();sync();
+ geographicLabels();illustrativeSnow();syncWind();sync();
  wrap.classList.add('cesium-ready');
  status.dataset.i18n='engineReady';window.EarthLocale?.apply();
  document.querySelector('[data-zoom-in]').onclick=()=>zoom(.58);
@@ -115,7 +126,7 @@ async function start(){
  host.addEventListener('pointerdown',stopAuto,{passive:true});host.addEventListener('wheel',stopAuto,{passive:true});
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,location:locate,center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
- document.addEventListener('earth-layer-change',sync);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',sync);document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}
