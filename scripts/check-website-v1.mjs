@@ -40,6 +40,10 @@ for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
   if (!(await read(page)).includes('worldCardHref(w)')) fail('Missing World card destination: ' + page);
 }
 
+// Cast is a public preview only (Owner, SERCLE-SECURITY-001, 2026-12-21): labelled Preview, never a sign-in return origin.
+if (!/id:'cast'[^}]*statusLabel:'Preview'/.test(data)) fail('Cast must be labelled Preview');
+if ((await read('assets/js/mysercle/routes.mjs')).includes('cast.sercle.com')) fail('Cast must not be a My Sercle return origin');
+
 // Audio web is available; the desktop release is stated separately and must not follow the web release.
 if (!/id:'audio'[^}]*statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available'/.test(data)) fail('Audio web/desktop release state changed');
 if (!world.includes('<dt>Desktop version</dt>')) fail('World page does not show the desktop release state');
