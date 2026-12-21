@@ -1,0 +1,117 @@
+/* Earth location query: click (or tap) any point for coordinates, elevation or depth, datum and
+   sources; the cursor readout follows the pointer. Values come only from the named sources;
+   anything without a reliable source shows "Not available". */
+(function(){
+'use strict';
+// NOAA NCEI DEM Global Mosaic: ETOPO 2022 (15 arc-seconds) worldwide, finer NOAA coastal DEMs
+// where they exist. Public domain. One request per click, never on pointer move.
+const NOAA='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
+window.EarthQuery=function(C,viewer,host,surface){
+ const t=(k,...a)=>window.EarthLocale?.t(k,...a)||k;
+ const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString(window.EarthLocale?.language?.()||'en',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+ const coord=(v,pos,neg)=>Math.abs(v).toFixed(5)+'° '+(v>=0?pos:neg);
+ const panel=document.createElement('section');panel.className='earth-query';panel.hidden=true;panel.setAttribute('aria-live','polite');
+ const cursor=document.createElement('div');cursor.className='earth-cursor';cursor.hidden=true;
+ host.parentElement.append(panel,cursor);
+ let marker=null,seq=0,last=null;
+ function pick(x,y){
+  const r=host.getBoundingClientRect(),pos=new C.Cartesian2(x-r.left,y-r.top);
+  const ray=viewer.camera.getPickRay(pos);if(!ray)return null;
+  const p=viewer.scene.globe.pick(ray,viewer.scene)||viewer.camera.pickEllipsoid(pos);
+  if(!p)return null;
+  const c=C.Cartographic.fromCartesian(p);
+  return {lat:C.Math.toDegrees(c.latitude),lon:C.Math.toDegrees(c.longitude),h:c.height,position:p};
+ }
+ function row(dl,label,value,note){
+  const dt=document.createElement('dt');dt.textContent=label;
+  const dd=document.createElement('dd');dd.textContent=value;
+  if(note){const s=document.createElement('small');s.textContent=note;dd.append(s);}
+  dl.append(dt,dd);
+ }
+ function solarTime(lon){
+  const now=new Date(),m=(now.getUTCHours()*60+now.getUTCMinutes()+lon*4+1440)%1440;
+  return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+ }
+ function describe(r,label){
+  if(!r)return [label,t('qUnavailable')];
+  if(r.kind==='ocean')return [t('qDepth'),fmt(r.depth)+' m',t('qSeabed')+' '+fmt(r.seabed)+' m'];
+  if(r.kind==='below-sea-land')return [t('qElevation'),fmt(r.elevation)+' m',t('qBelowSea')];
+  return [t('qElevation'),fmt(r.elevation)+' m'];
+ }
+ async function noaa(lat,lon){
+  const u=NOAA+'?geometry='+lon.toFixed(6)+','+lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=false&f=json';
+  const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('noaa '+r.status);
+  const j=await r.json(),v=Number(j.value);
+  return Number.isFinite(v)&&Math.abs(v)<12000?v:null;
+ }
+ function render(state){
+  last=state;panel.replaceChildren();
+  const head=document.createElement('header');
+  const h=document.createElement('h3');h.textContent=t('qTitle');
+  const close=document.createElement('button');close.type='button';close.className='earth-query-close';close.textContent='×';close.setAttribute('aria-label',t('qClose'));close.onclick=hide;
+  head.append(h,close);panel.append(head);
+  const dl=document.createElement('dl');
+  row(dl,t('latitude'),coord(state.lat,'N','S'));
+  row(dl,t('longitude'),coord(state.lon,'E','W'));
+  const ref=state.reference;
+  if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
+  else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
+  else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · ETOPO 2022 15″');}
+  if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+l+' · '+t('qGrid')+' ≈ '+fmt(state.local.resolution)+' m');}
+  if(state.local&&Number.isFinite(ref??state.local.elevation)){
+   const H=state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
+   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m','EGM96 N = '+fmt(state.local.geoid,1)+' m (1° grid, ±2 m typical)');
+  }
+  row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
+  row(dl,t('qSolar'),solarTime(state.lon));
+  row(dl,t('qWeather'),state.weather||t('qUnavailable'));
+  panel.append(dl);
+  const note=document.createElement('p');note.className='earth-query-note';note.textContent=t('qDatum');panel.append(note);
+  panel.hidden=false;
+ }
+ function hide(){panel.hidden=true;if(marker){viewer.entities.remove(marker);marker=null;}viewer.scene.requestRender();}
+ async function query(x,y){
+  const p=pick(x,y);if(!p)return;
+  const id=++seq,state={lat:p.lat,lon:p.lon};
+  if(marker)viewer.entities.remove(marker);
+  marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+  state.weather=window.EarthWeatherAt?.(p.lat,p.lon)||null;
+  render(state);viewer.scene.requestRender();
+  const [local,reference]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null)]);
+  if(id!==seq)return;
+  state.local=local;state.reference=reference;render(state);
+ }
+ // A click is a press and release with little movement; drags rotate the globe as before.
+ let down=null;
+ host.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now(),n:e.isPrimary};},{passive:true});
+ host.addEventListener('pointerup',e=>{
+  if(!down||!e.isPrimary)return;
+  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;
+  if(moved<6&&dt<450)void query(e.clientX,e.clientY);
+ },{passive:true});
+ // Cursor readout: local terrain tiles only, throttled; no network request per move.
+ let pending=null,busy=false;
+ host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;pending=[e.clientX,e.clientY];if(!busy)void track();},{passive:true});
+ host.addEventListener('pointerleave',()=>{cursor.hidden=true;pending=null;},{passive:true});
+ async function track(){
+  busy=true;
+  while(pending){
+   const [x,y]=pending;pending=null;
+   const p=pick(x,y);
+   if(!p){cursor.hidden=true;}
+   else{
+    const alt=viewer.camera.positionCartographic.height,z=Math.max(4,Math.min(13,Math.round(Math.log2(4e7/Math.max(alt,200)))));
+    const r=await surface.elevationAt(p.lat,p.lon,z).catch(()=>null);
+    const [l,v]=describe(r,t('qElevation'));
+    cursor.textContent=p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'° · '+l+' '+v;
+    cursor.hidden=false;
+   }
+   await new Promise(r=>setTimeout(r,120));
+  }
+  busy=false;
+ }
+ document.addEventListener('earth-language-change',()=>{if(!panel.hidden&&last)render(last);});
+ return {query,hide};
+};
+})();

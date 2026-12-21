@@ -6,64 +6,96 @@
    Without one, open keyless sources are used. All sources carry on-globe credits. */
 (function(){
 'use strict';
-const D=Math.PI/180,MAX_LAT=85.0511;
+const D=Math.PI/180,K=window.EarthElevationCore;
 const TERRARIUM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
-const tiles=new Map();
-function tileXY(lat,lon,z){
- const n=2**z,la=Math.max(-MAX_LAT,Math.min(MAX_LAT,lat))*D;
- const fx=(lon+180)/360*n,fy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
- const x=Math.min(n-1,Math.max(0,Math.floor(fx))),y=Math.min(n-1,Math.max(0,Math.floor(fy)));
- return {x,y,px:(fx-x)*256,py:(fy-y)*256};
-}
-function decode(bitmap){
+// Ocean mask: OpenStreetMap land polygons via NASA GIBS (coastline-based, so inland lakes and
+// basins such as the Dead Sea count as land). Native to Web Mercator zoom 9 (~300 m).
+const MASK='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/OSM_Land_Mask/default/GoogleMapsCompatible_Level9/';
+const MASK_Z=9;
+// Ocean depths in Terrain Tiles (ETOPO1) are valid to zoom 10; deeper zooms hold fill artifacts
+// over open ocean (measured 2026-12-21: 0 m over the Mariana Trench, -15 km in the mid-Atlantic).
+const OCEAN_Z=10;
+const tiles=new Map(),masks=new Map();
+let geoidGrid=null,seafloor=false;
+const geoidReady=fetch('assets/data/earth/egm96-1deg.bin',{credentials:'omit'}).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error('geoid'))).then(b=>{geoidGrid=new Int16Array(b);}).catch(()=>{});
+function pixels(bitmap){
  const canvas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(256,256):Object.assign(document.createElement('canvas'),{width:256,height:256});
  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);
- const d=ctx.getImageData(0,0,256,256).data,out=new Float32Array(65536);
- for(let i=0,j=0;i<65536;i++,j+=4)out[i]=d[j]*256+d[j+1]+d[j+2]/256-32768;
- return out;
+ return ctx.getImageData(0,0,256,256).data;
 }
-// Terrain Tiles (open data on AWS, Terrarium encoding), cached per z/x/y.
-function tile(z,x,y){
- const key=z+'/'+x+'/'+y;
- let p=tiles.get(key);
- if(p){tiles.delete(key);tiles.set(key,p);return p;}
- p=fetch(TERRARIUM+key+'.png',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
-  .then(r=>r.ok?r.blob():Promise.reject(Error('terrain '+r.status))).then(b=>createImageBitmap(b)).then(decode).catch(()=>null);
- tiles.set(key,p);
- if(tiles.size>360)tiles.delete(tiles.keys().next().value);
+function cached(map,limit,key,load){
+ let p=map.get(key);
+ if(p){map.delete(key);map.set(key,p);return p;}
+ p=load().catch(()=>null);map.set(key,p);
+ if(map.size>limit)map.delete(map.keys().next().value);
  return p;
 }
-function bilinear(t,px,py){
- const x0=Math.min(255,Math.max(0,Math.floor(px-.5))),y0=Math.min(255,Math.max(0,Math.floor(py-.5)));
- const x1=Math.min(255,x0+1),y1=Math.min(255,y0+1),fx=Math.min(1,Math.max(0,px-.5-x0)),fy=Math.min(1,Math.max(0,py-.5-y0));
- const a=t[y0*256+x0],b=t[y0*256+x1],c=t[y1*256+x0],d=t[y1*256+x1];
- return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+const get=url=>fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.blob():Promise.reject(Error(String(r.status)))).then(b=>createImageBitmap(b));
+// Terrain Tiles (open data on AWS, Terrarium encoding), cached per z/x/y.
+const tile=(z,x,y)=>cached(tiles,360,z+'/'+x+'/'+y,()=>get(TERRARIUM+z+'/'+x+'/'+y+'.png').then(b=>K.decodeTerrarium(pixels(b))));
+// Alpha 0 = ocean.
+const maskTile=(z,x,y)=>cached(masks,240,z+'/'+x+'/'+y,()=>get(MASK+z+'/'+y+'/'+x+'.png').then(b=>{const d=pixels(b),a=new Uint8Array(65536);for(let i=0;i<65536;i++)a[i]=d[i*4+3];return a;}));
+// true / false, or null when the mask is unavailable. A land pixel next to ocean counts as
+// ocean, so coastal water just inside the coarse mask is not drawn as a pit below the sea.
+function oceanIn(a,px,py){
+ if(!a)return null;
+ const x=Math.min(255,Math.floor(px)),y=Math.min(255,Math.floor(py));
+ for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>255||yy>255)continue;if(a[yy*256+xx]===0)return true;}
+ return false;
 }
-const clampSea=h=>h<0?0:h;
+async function oceanAt(lat,lon,z){
+ const m=Math.min(MASK_Z,Math.max(0,z)),p=K.tileXY(lat,lon,m);
+ return oceanIn(await maskTile(m,p.x,p.y),p.px,p.py);
+}
+async function rawAt(lat,lon,z=15){
+ for(let zz=z;zz>=0;zz--){const p=K.tileXY(lat,lon,zz),t=await tile(zz,p.x,p.y);if(t)return {h:K.bilinear(t,p.px,p.py),z:zz};}
+ return null;
+}
+// Ellipsoid height of the drawn surface, for placing buildings and the camera.
 async function heightAt(lat,lon,z=15){
- for(let zz=z;zz>=0;zz--){const p=tileXY(lat,lon,zz),t=await tile(zz,p.x,p.y);if(t)return clampSea(bilinear(t,p.px,p.py));}
- return 0;
+ await geoidReady;
+ const r=await rawAt(lat,lon,z);if(!r)return K.geoid(geoidGrid,lat,lon);
+ const ocean=r.h<0?await oceanAt(lat,lon,z):false;
+ return K.surfaceHeight(r.h,ocean,seafloor)+K.geoid(geoidGrid,lat,lon);
+}
+// Quick local reading for the cursor and query panel (Terrain Tiles; orthometric, EGM96).
+async function elevationAt(lat,lon,z=14){
+ await geoidReady;
+ const ocean=await oceanAt(lat,lon,z);
+ const r=await rawAt(lat,lon,ocean?Math.min(z,OCEAN_Z):z);if(!r)return null;
+ // Ocean values come from ETOPO1 (1 arc-minute, about 1.85 km) however far the tile is zoomed.
+ return {elevation:r.h,ocean,geoid:K.geoid(geoidGrid,lat,lon),zoom:r.z,resolution:ocean?Math.max(1852,K.groundResolution(lat,r.z)):K.groundResolution(lat,r.z),...K.classify(r.h,ocean)};
 }
 async function grid(rect,level,w,h){
- const z=Math.max(0,Math.min(15,level)),out=new Float32Array(w*h),pts=[],need=new Map();
+ await geoidReady;
+ const z=Math.max(0,Math.min(15,level)),mz=Math.min(MASK_Z,z),out=new Float32Array(w*h),pts=[],need=new Map(),needMask=new Map();
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
   const lon=(rect.west+(rect.east-rect.west)*i/(w-1))/D,lat=(rect.north-(rect.north-rect.south)*j/(h-1))/D;
-  const p=tileXY(lat,lon,z),key=p.x+'/'+p.y;
+  const p=K.tileXY(lat,lon,z),key=p.x+'/'+p.y,m=K.tileXY(lat,lon,mz),mkey=m.x+'/'+m.y;
   if(!need.has(key))need.set(key,tile(z,p.x,p.y));
-  pts.push([lat,lon,key,p.px,p.py]);
+  pts.push([lat,lon,key,p.px,p.py,mkey,m.px,m.py]);
+  if(!needMask.has(mkey))needMask.set(mkey,[m.x,m.y]);
  }
- const loaded=new Map();
+ const loaded=new Map(),maskLoaded=new Map();
  await Promise.all([...need].map(async([k,p])=>loaded.set(k,await p)));
+ // Mask tiles are fetched only where the tile has heights below sea level.
+ const deep=seafloor&&z>OCEAN_Z;let below=deep;
+ for(const [lat,lon,key,px,py] of pts){const t=loaded.get(key);if(t&&K.bilinear(t,px,py)<0){below=true;break;}}
+ if(below)await Promise.all([...needMask].map(async([k,[x,y]])=>maskLoaded.set(k,await maskTile(mz,x,y))));
  for(let i=0;i<pts.length;i++){
-  const [lat,lon,key,px,py]=pts[i],t=loaded.get(key);
-  out[i]=t?clampSea(bilinear(t,px,py)):(z>0?await heightAt(lat,lon,z-1):0);
+  const [lat,lon,key,px,py,mkey,mx,my]=pts[i],t=loaded.get(key),N=K.geoid(geoidGrid,lat,lon);
+  if(!t){out[i]=z>0?await heightAt(lat,lon,z-1):N;continue;}
+  let raw=K.bilinear(t,px,py);
+  const ocean=raw<0||deep?oceanIn(maskLoaded.get(mkey),mx,my):false;
+  if(ocean&&deep){const r=await rawAt(lat,lon,OCEAN_Z);if(r)raw=Math.min(0,r.h);}
+  out[i]=K.surfaceHeight(raw,ocean,seafloor)+N;
  }
  return out;
 }
 function openTerrain(C){
  const scheme=new C.GeographicTilingScheme();
  return new C.CustomHeightmapTerrainProvider({width:33,height:33,tilingScheme:scheme,
-  credit:new C.Credit('Terrain: Mapzen Terrain Tiles – 3DEP, GMTED2010 and SRTM courtesy of the U.S. Geological Survey; ETOPO1 NOAA; EU-DEM produced using Copernicus data funded by the European Union; other national sources per Terrain Tiles attribution'),
+  credit:new C.Credit('Terrain: Mapzen Terrain Tiles – 3DEP, GMTED2010 and SRTM courtesy of the U.S. Geological Survey; ETOPO1 NOAA; EU-DEM produced using Copernicus data funded by the European Union; other national sources per Terrain Tiles attribution. Ocean mask: OpenStreetMap land polygons via NASA GIBS. Geoid: EGM96, NGA'),
   callback:(x,y,level)=>grid(scheme.tileXYToRectangle(x,y,level),level,33,33)});
 }
 // Colour corrections measured against Sentinel-2 over the same tiles (z13 means,
@@ -114,5 +146,5 @@ async function install(C,viewer,token){
  openImagery(C,viewer);
  return {kind:'open',heightAt,buildings:null};
 }
-window.EarthSurface={install,heightAt};
+window.EarthSurface={install,heightAt,elevationAt,openTerrain,seafloor:()=>seafloor,setSeafloor(v){seafloor=!!v;}};
 })();

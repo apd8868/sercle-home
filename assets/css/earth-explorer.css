@@ -95,3 +95,20 @@ body.earth-explorer{background:#040910;color:#e7edf3;font:14px/1.45 system-ui,sa
  .globe-wrap .precipitation-key{bottom:8px;right:8px;left:auto;max-width:44%}
  .globe-wrap .cesium-widget-credits{bottom:34px!important}
 }
+
+/* Location query panel and cursor readout. */
+.swatch.seafloor{background:#2a6f9e;color:#2a6f9e}
+.earth-query{position:absolute;top:64px;right:64px;z-index:6;width:min(330px,calc(100% - 90px));max-height:calc(100% - 170px);overflow:auto;background:rgba(10,18,28,.92);border:1px solid #354756;border-radius:12px;padding:12px 14px;color:#e8eef3;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.earth-query header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.earth-query h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em}
+.earth-query-close{background:none;border:0;color:#b9c7d2;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.earth-query dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0}
+.earth-query dt{color:#9fb1bf}
+.earth-query dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.earth-query dd small{display:block;color:#8396a5;font-size:11px;text-align:right}
+.earth-query-note{margin:9px 0 0;color:#8396a5;font-size:11px;line-height:1.4}
+.earth-cursor{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:5;background:rgba(10,18,28,.78);border:1px solid #2c3d4b;border-radius:999px;padding:4px 12px;color:#dfe8ee;font-size:11.5px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:680px),(max-height:520px) and (orientation:landscape){
+ .earth-query{top:auto;bottom:8px;right:8px;left:8px;width:auto;max-height:55%}
+ .earth-cursor{display:none}
+}

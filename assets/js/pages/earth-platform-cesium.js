@@ -60,7 +60,8 @@ function center(){
  const pos=viewer.camera.positionCartographic;return {lat:C.Math.toDegrees(pos.latitude),lon:C.Math.toDegrees(pos.longitude),ground:0};
 }
 // Height above the ground under the camera, for zoom stages and layer fading.
-function altitude(){const c=viewer.camera.positionCartographic,g=viewer.scene.globe.getHeight(c);return Math.max(1,c.height-(Number.isFinite(g)?Math.max(0,g):0));}
+// Camera height above the drawn ground (terrain heights are ellipsoidal: MSL height + geoid).
+function altitude(){const c=viewer.camera.positionCartographic,g=viewer.scene.globe.getHeight(c);return Math.max(1,c.height-(Number.isFinite(g)?g:0));}
 const STAGES=[[25e6,'stageSpace'],[3.5e6,'stageEarth'],[2.5e5,'stageCountry'],[8000,'stageCity'],[1200,'stageStreet'],[0,'stageBuilding']];
 const stage=h=>STAGES.find(([min])=>h>=min)[1];
 function stopAuto(){auto=false;document.querySelector('[data-auto]').setAttribute('aria-pressed','false');}
@@ -174,12 +175,31 @@ function fadeAtmosphere(h){
  if(cloudLayer){cloudLayer.alpha=.62*f;cloudLayer.show=on('clouds')&&f>0;}
  if(weatherLayer){weatherLayer.alpha=.98*f;weatherLayer.show=on('rain')&&f>0;}
 }
+// Sea-floor mode redraws the ocean at its measured depth instead of the sea surface.
+// NASA Blue Marble shaded relief with bathymetry (GIBS, public domain) shows the relief that
+// height-map terrain cannot shade; exaggeration grows with distance so streets stay true to scale.
+let seaLayer=null;
+function syncSeafloor(){
+ const S=window.EarthSurface;if(!S||surface?.kind!=='open'||S.seafloor()===on('seafloor'))return;
+ S.setSeafloor(on('seafloor'));viewer.scene.terrainProvider=S.openTerrain(C);
+ if(on('seafloor')&&!seaLayer){
+  seaLayer=viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:8,credit:new C.Credit('Sea-floor relief: NASA Blue Marble shaded relief and bathymetry (NASA Earth Observatory, GIBS)')}));
+  if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);
+ }else if(!on('seafloor')&&seaLayer){viewer.imageryLayers.remove(seaLayer,true);seaLayer=null;viewer.scene.verticalExaggeration=1;}
+ fadeSeafloor(altitude());viewer.scene.requestRender();
+}
+function fadeSeafloor(h){
+ if(!seaLayer)return;
+ const f=Math.max(0,Math.min(1,(h-40e3)/(220e3-40e3)));
+ seaLayer.alpha=.92*f;seaLayer.show=f>0;
+ const ve=1+5*f;if(Math.abs(viewer.scene.verticalExaggeration-ve)>.01)viewer.scene.verticalExaggeration=ve;
+}
 function syncGround(){
  if(wrap.hidden)return;
  const camera=viewer.camera,h=viewer.scene.canvas.clientHeight;
  if(!h)return;
  const alt=altitude(),c=center();
- fadeAtmosphere(alt);
+ fadeAtmosphere(alt);fadeSeafloor(alt);
  wrap.dataset.stage=stage(alt);
  if(window.EarthView)window.EarthView.altitude=alt;
  const now=performance.now();
@@ -210,6 +230,7 @@ async function start(){
  // Surveyed PLATEAU models take precedence; elsewhere schematic OSM volumes.
  if(!surface.buildings&&window.EarthBuildings)buildings=window.EarthBuildings(C,viewer,surface.heightAt,()=>on('buildings')&&!plateau?.covers());
  if(window.EarthRoads)roads=window.EarthRoads(C,viewer,()=>on('roads'));
+ if(window.EarthQuery&&surface.kind==='open')window.EarthQuery(C,viewer,host,window.EarthSurface);
  const osmCredit=new C.Credit('OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',true);
  viewer.scene.preRender.addEventListener(()=>{if(buildings?.active()||roads?.active())viewer.creditDisplay.addCreditToNextFrame(osmCredit);});
  viewer.scene.light=new C.DirectionalLight({direction:new C.Cartesian3(1,0,0),intensity:1.7});
@@ -249,7 +270,7 @@ async function start(){
  host.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?800:1);if(dy)zoom(Math.exp(Math.max(-360,Math.min(360,dy))*.0024));},{passive:false});
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
- document.addEventListener('earth-layer-change',()=>{sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{syncSeafloor();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}
