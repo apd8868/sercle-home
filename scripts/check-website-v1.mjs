@@ -15,11 +15,11 @@ const world = await read('assets/js/pages/world.js');
 const chrome = await read('assets/js/components.js');
 const na = await read('assets/js/pages/na.js');
 
-// Nine Worlds, in order, with the live public addresses.
+// Eight public Worlds, in order, with the live public addresses.
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
-const expected = ['loop', 'aeon', 'atmos', 'cinema', 'stage', 'cast', 'audio', 'narrative', 'books'];
+const expected = ['loop', 'aeon', 'cast', 'cinema', 'stage', 'audio', 'narrative', 'books'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['atmos', 'https://atmos.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com']]) {
+for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
@@ -102,7 +102,7 @@ for (const [file, src] of shipped) {
 }
 
 // AI disclosure (D1 Credits, D2 captions) and NASA credit.
-if (!data.includes("window.WORLD_D2 = ['atmos', 'cast', 'loop', 'stage', 'cinema'];")) fail('D2 caption list changed');
+if (!data.includes("window.WORLD_D2 = ['cast', 'loop', 'stage', 'cinema'];")) fail('D2 caption list changed');
 if (!data.includes('AI-generated illustration. The people shown are not intended to depict real persons.')) fail('D2 caption text changed');
 for (const text of ['<h2>AI-generated imagery</h2>', 'Credit: NASA/NOAA.', 'NASA and NOAA do not endorse or sponsor Sercle']) {
   if (!pages['credits.html'].includes(text)) fail(`Credits text missing: ${text}`);
@@ -338,4 +338,4 @@ for (const p of rasters) {
   }
 }
 
-console.log(`Sercle website V1 checks passed (9 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce ${/= null;/.test(await read("assets/js/commerce-config.js")) ? 'off' : 'connected (commerce.sercle.com)'}, Creator Center off, professional identities off).`);
+console.log(`Sercle website V1 checks passed (8 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce ${/= null;/.test(await read("assets/js/commerce-config.js")) ? 'off' : 'connected (commerce.sercle.com)'}, Creator Center off, professional identities off).`);

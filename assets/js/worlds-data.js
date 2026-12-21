@@ -2,10 +2,9 @@ window.SERCLE_WORLDS = [
   { id:'loop',      name:'Loop',      copy:'A social world for discovering and sharing video.',  status:'live',   publicUrl:'https://loop.sercle.com',
     notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' },
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
-  { id:'atmos',     name:'Atmos',     copy:'A digital home for presence and ambience.',          status:'live',   publicUrl:'https://atmos.sercle.com' },
+  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', directEntry:true },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
   { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
-  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', directEntry:true },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
@@ -20,8 +19,8 @@ window.SERCLE_STATUS = {
 };
 window.worldArtworkId = function (id) { return ({ aeon:'render', books:'narrative', narrative:'narrative-pen' })[id] || id; };
 window.worldImage = function (id) { return 'assets/img/worlds-hd/world-' + worldArtworkId(id) + '-portrait-720.jpg'; };
-window.WORLD_FOCUS = { aeon: '40% 40%', atmos: '50% 25%', narrative: '50% 35%', cast: '62% 32%', audio: '70% 40%', books: '50% 45%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
-window.WORLD_D2 = ['atmos', 'cast', 'loop', 'stage', 'cinema'];
+window.WORLD_FOCUS = { aeon: '40% 40%', narrative: '50% 35%', cast: '62% 32%', audio: '70% 40%', books: '50% 45%', stage: '50% 50%', cinema: '50% 40%', loop: '50% 42%' };
+window.WORLD_D2 = ['cast', 'loop', 'stage', 'cinema'];
 window.worldDisclosure = function (id) { return window.WORLD_D2.indexOf(id) < 0 ? '' : '<figcaption class="ai-note">AI-generated illustration. The people shown are not intended to depict real persons.</figcaption>'; };
 window.worldPicture = function (id, sizes, kind, eager) {
   var artworkId = worldArtworkId(id);
