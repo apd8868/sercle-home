@@ -1,4 +1,4 @@
-/* Decorative homepage motion. All imagery is local; the existing static globe is the fallback. */
+/* Decorative homepage motion. The static globe remains the fallback; event and weather sources load separately. */
 (function () {
   'use strict';
   const hero = document.querySelector('.hero');
@@ -12,6 +12,24 @@
   const front = hero.querySelector('.glint-front');
   const back = hero.querySelector('.glint-back');
   const TAU = Math.PI * 2;
+  // Solar position approximation using UTC and seasonal orbital variation.
+  function solar(date) {
+    const y=date.getUTCFullYear();
+    const d=(date-Date.UTC(y,0,1))/86400000;
+    const hours=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+    const g=TAU/(new Date(Date.UTC(y,11,31)).getUTCDate()===31 && (y%4===0&&(y%100!==0||y%400===0))?366:365)*(Math.floor(d)+(hours-12)/24);
+    const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+    const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+    const lon=(180-hours*15-eq/4)*Math.PI/180;
+    return {lon,dec};
+  }
+  const initialSun=solar(new Date());
+  const initialPhase=initialSun.lon/TAU-.055;
+  const exploring=document.body.classList.contains("earth-explorer");
+  const view={phase:initialPhase,pitch:.13,zoom:1,auto:!exploring};
+  let layers=null;
+  const clockLabel=document.getElementById("solar-clock");
+  function updateClock(){if(clockLabel)clockLabel.textContent=new Date().toISOString().slice(0,16).replace("T"," ")+" UTC";}updateClock();setInterval(updateClock,10000);
   let paused = false, visible = true, frame = 0, last = 0, elapsed = 0, renderer = null, loading = false, generation = 0;
   const paths = ['earth-day-2048.jpg', 'earth-clouds-2048.jpg', 'earth-night-2048.jpg'];
   const url = name => 'assets/img/' + name;
@@ -120,15 +138,22 @@
     const frag = shader(gl, gl.FRAGMENT_SHADER, 'precision ' + precision + ' float;\n' + `
       uniform vec2 resolution;
       uniform float time;
+      uniform float phaseStart;
+      uniform float tiltLatitude;
+      uniform float globeZoom;
+      uniform float cloudEnabled;
+      uniform vec2 solarPosition;
       uniform sampler2D dayMap;
       uniform sampler2D cloudMap;
       uniform sampler2D nightMap;
+      uniform sampler2D weatherMap;
+      uniform float rainEnabled;
       const float PI=3.14159265359;
       vec2 mapUV(vec3 v,float phase) {
         return vec2(fract(.5+atan(v.x,v.z)/(2.0*PI)+phase),.5-asin(clamp(v.y,-1.0,1.0))/PI);
       }
       void main(){
-        vec2 p=(gl_FragCoord.xy-resolution*.5)/(min(resolution.x,resolution.y)*.435);
+        vec2 p=(gl_FragCoord.xy-resolution*.5)/(min(resolution.x,resolution.y)*.435*globeZoom);
         float r=length(p);
         if(r>1.018) { gl_FragColor=vec4(0.0); return; }
         if(r>1.0){
@@ -142,16 +167,18 @@
         vec3 n=vec3(p,z);
         float tilt=.20;
         vec3 v=vec3(cos(tilt)*n.x+sin(tilt)*n.y,-sin(tilt)*n.x+cos(tilt)*n.y,n.z);
-        float lat=.13;
+        float lat=tiltLatitude;
         v=vec3(v.x,cos(lat)*v.y+sin(lat)*v.z,-sin(lat)*v.y+cos(lat)*v.z);
-        float phase=.045-time/105.0;
+        float phase=phaseStart;
         vec2 uv=mapUV(v,phase);
         vec3 base=texture2D(dayMap,uv).rgb;
-        vec2 cloudUV=mapUV(v,phase-time/950.0);
+        vec2 cloudUV=uv;
         float cloudMask=texture2D(cloudMap,cloudUV).r;
-        float cloud=pow(smoothstep(.025,.78,cloudMask),.76)*.94;
+        float cloud=pow(smoothstep(.025,.78,cloudMask),.76)*.94*cloudEnabled;
+        float longitude=(uv.x-.5)*2.0*PI;
+        float latitude=(.5-uv.y)*PI;
+        float facing=sin(latitude)*sin(solarPosition.y)+cos(latitude)*cos(solarPosition.y)*cos(longitude-solarPosition.x);
         vec3 sun=normalize(vec3(-.48,.36,1.15));
-        float facing=dot(n,sun);
         float day=smoothstep(-.18,.21,facing);
         float diffuse=pow(max(0.0,facing),.78);
         // Retain the true geographic colors and softly compress bright land.
@@ -162,14 +189,17 @@
         grade=grade*(1.03-.15*smoothstep(.60,1.0,luma));
         float shadow=texture2D(cloudMap,cloudUV+vec2(.002,-.002)).r;
         vec3 surface=mix(grade*(1.0-.10*shadow*day),vec3(.91,.94,.96),cloud);
-        vec3 lit=surface*(.17+.86*diffuse);
+        vec3 lit=surface*(.055+.95*diffuse);
         lit+=vec3(.035,.062,.094)*(1.0-z)*day;
-        float glint=pow(max(0.0,dot(reflect(-sun,n),vec3(0.0,0.0,1.0))),36.0);
+        float glint=pow(max(0.0,facing),24.0)*pow(z,12.0);
         lit+=vec3(.24,.31,.32)*glint*ocean*(1.0-cloud);
         float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
         lit+=vec3(1.0,.73,.39)*pow(city,1.4)*.72;
         float rim=pow(1.0-z,14.0);
         lit+=vec3(.12,.21,.30)*rim*smoothstep(.04,.62,facing);
+        vec4 precip=texture2D(weatherMap,uv);
+        float chroma=max(precip.r,max(precip.g,precip.b))-min(precip.r,min(precip.g,precip.b));
+        lit=mix(lit,precip.rgb,precip.a*rainEnabled*.62*smoothstep(.025,.14,chroma));
         gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
       }
     `);
@@ -189,6 +219,7 @@
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[i]); gl.generateMipmap(gl.TEXTURE_2D);
       gl.uniform1i(gl.getUniformLocation(program,uniforms[i]),i);
     }
+    const weatherTex=gl.createTexture();textures.push(weatherTex);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,weatherTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.uniform1i(gl.getUniformLocation(program,'weatherMap'),3);let weatherRevision=0;
     if(gl.getError()!==gl.NO_ERROR) throw new Error('Globe texture upload failed');
     const res=gl.getUniformLocation(program,'resolution'), clock=gl.getUniformLocation(program,'time');
     return {
@@ -198,14 +229,17 @@
         const dpr=Math.min(window.devicePixelRatio||1,1.5,960/w,1120/h);
         const x=Math.max(1,Math.round(w*dpr)),y=Math.max(1,Math.round(h*dpr));
         if(canvas.width!==x||canvas.height!==y){canvas.width=x;canvas.height=y;}
-        gl.viewport(0,0,x,y);gl.uniform2f(res,x,y);gl.uniform1f(clock,t%99750);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        const weather=window.EarthWeather?.get();if(weather?.image&&weather.revision!==weatherRevision){try{gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,weatherTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,weather.image);weatherRevision=weather.revision;}catch(_){}}
+        gl.uniform1f(gl.getUniformLocation(program,'rainEnabled'),weatherRevision&&window.EarthLayerControl?.isOn('rain')?1:0);
+        gl.viewport(0,0,x,y);gl.uniform2f(res,x,y);gl.uniform1f(clock,t%99750);const pos=solar(new Date());gl.uniform2f(gl.getUniformLocation(program,"solarPosition"),pos.lon,pos.dec);gl.uniform1f(gl.getUniformLocation(program,"cloudEnabled"),window.EarthLayerControl?.isOn("clouds")===false?0:1);const phase=view.phase-(view.auto?t/105:0);gl.uniform1f(gl.getUniformLocation(program,"phaseStart"),phase);gl.uniform1f(gl.getUniformLocation(program,"tiltLatitude"),view.pitch);gl.uniform1f(gl.getUniformLocation(program,"globeZoom"),view.zoom);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        if(layers)layers.draw(t,{phase,pitch:view.pitch,zoom:view.zoom});
       },
       destroy(){for(const texture of textures)gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
     };
   }
   let unavailable = false;
   async function init() {
-    if (unavailable || reduce.matches) return;
+    if (unavailable || (reduce.matches&&!exploring)) return;
     loading = true; const current = ++generation;
     try {
       const gl = canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
@@ -213,8 +247,9 @@
       const images = await Promise.all(paths.map(image));
       if (current !== generation || gl.isContextLost()) return;
       renderer = makeRenderer(gl,images);
+      if(window.EarthLayers)layers=window.EarthLayers(earth.querySelector(".earth-overlay"),exploring);
       renderer.draw(elapsed);
-      if (!reduce.matches) earth.classList.add('is-animated');
+      if (!reduce.matches||exploring) earth.classList.add('is-animated');
     } catch (_) { unavailable = true; earth.classList.remove('is-animated'); }
     finally { if (current === generation) loading = false; }
   }
@@ -230,5 +265,21 @@
   window.addEventListener('resize',()=>{if(renderer&&!reduce.matches)renderer.draw(elapsed);if(dust&&!reduce.matches)dust(elapsed);},{passive:true});
   window.addEventListener('pagehide',()=>{last=0;if(frame){cancelAnimationFrame(frame);frame=0;}});
   window.addEventListener('pageshow',()=>{update();});
-  update();
+  if(exploring){
+    const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+    let down=null;
+    const redraw=()=>{if(renderer)renderer.draw(elapsed);};
+    function zoom(delta){view.zoom=clamp(view.zoom+delta,1,2.6);redraw();}
+    function location(lat,lon){view.pitch=clamp(lat*Math.PI/180,-1.4,1.4);view.phase=lon/360;view.auto=false;redraw();}
+    earth.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};earth.setPointerCapture(e.pointerId);});
+    earth.addEventListener("pointermove",e=>{if(!down)return;view.phase-=(e.clientX-down.x)/(earth.clientWidth)*.65;view.pitch=clamp(view.pitch+(e.clientY-down.y)/earth.clientHeight*2,-1.38,1.38);down={x:e.clientX,y:e.clientY};view.auto=false;redraw();});
+    earth.addEventListener("pointerup",()=>down=null);earth.addEventListener("pointercancel",()=>down=null);
+    earth.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?.14:-.14);},{passive:false});
+    document.querySelector("[data-zoom-in]").onclick=()=>zoom(.25);
+    document.querySelector("[data-zoom-out]").onclick=()=>zoom(-.25);
+    document.querySelector("[data-reset]").onclick=()=>{view.phase=initialPhase;view.pitch=.13;view.zoom=1;redraw();};
+    document.querySelector("[data-auto]").onclick=e=>{if(view.auto)view.phase-=elapsed/105;else view.phase+=elapsed/105;view.auto=!view.auto;e.currentTarget.setAttribute("aria-pressed",String(view.auto));redraw();};
+    document.addEventListener("earth-layer-change",redraw);window.EarthView={location,center:()=>({lat:view.pitch*180/Math.PI,lon:((view.phase-(view.auto?elapsed/105:0))*360+540)%360-180}),redraw};
+  }
+  update(); if(exploring&&reduce.matches)void init();
 })();
