@@ -10,6 +10,16 @@
     "check:atmos-legal": "node scripts/check-atmos-legal.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@cesium/engine": "26.0.0",
+    "cesium": "1.142.0",
+    "esbuild": "0.25.12",
+    "maplibre-gl": "6.23.0"
+  },
+  "overrides": {
+    "@cesium/engine": "26.0.0",
+    "@cesium/widgets": "16.0.0"
   }
 }
