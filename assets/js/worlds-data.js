@@ -5,12 +5,13 @@ window.SERCLE_WORLDS = [
   { id:'atmos',     name:'Atmos',     copy:'A digital home for presence and ambience.',          status:'live',   publicUrl:'https://atmos.sercle.com' },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
   { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
-  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'dev' },
+  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', directEntry:true },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
   { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'live',   publicUrl:'https://books.sercle.com' }
 ];
+window.worldCardHref = function (w) { return w.directEntry && w.status === 'live' && w.publicUrl ? w.publicUrl : 'world.html#' + w.id; };
 window.SERCLE_STATUS = {
   live:   { label:'Live',           cls:'s-live',   help:'Open to the public today.' },
   soon:   { label:'Coming soon',    cls:'s-soon',   help:'Announced; not yet open.' },
