@@ -38,7 +38,7 @@ async function refreshEvents(){
   document.querySelectorAll('.event-status').forEach(e=>e.textContent=eventReady?'NASA EONET · '+stormEvents.length+' storms, '+volcanoEvents.length+' volcano events'+(eventFresh?'':' · last available'):'NASA EONET unavailable');
 }
 refresh();refreshEvents();setInterval(()=>{if(!document.hidden)refresh()},60000);setInterval(()=>{if(!document.hidden)refreshEvents()},600000);
-window.EarthLayerControl={isOn:name=>enabled.has(name),set(name,on){if(on)enabled.add(name);else enabled.delete(name);document.dispatchEvent(new CustomEvent('earth-layer-change'));},getQuakes:()=>({live:earthquakeReady,data:earthquakeData})};
+window.EarthLayerControl={isOn:name=>enabled.has(name),set(name,on){if(on)enabled.add(name);else enabled.delete(name);document.dispatchEvent(new CustomEvent('earth-layer-change'));},getQuakes:()=>({live:earthquakeReady,data:earthquakeData}),getEvents:()=>({live:eventReady,storms:stormEvents,volcanoes:volcanoEvents})};
 window.EarthLayers=function(canvas,explore){
   if(!canvas)return null;const ctx=canvas.getContext('2d');if(!ctx)return null;
   function draw(t,view){
