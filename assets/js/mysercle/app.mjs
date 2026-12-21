@@ -25,6 +25,8 @@ import { createEarnings } from './earnings.mjs';
 import { createLicences } from './works.mjs';
 import { CREATOR_AREAS, creatorArea, suggested, creatorStart, areaState, STATE_LABELS, WORK_TYPES, RELATIONSHIPS, WORK_STATUS, PLATFORMS, PLATFORM_STATES, labelOf, madeLabel, createWorks } from './creator.mjs';
 import './user-menu.mjs';
+// One account-deletion scope text for the Security page and the confirm dialog (DELNOTICE-NAR-064: Narrative's server-side story copies are deleted with the account).
+const DELETE_SCOPE = 'This deletes your Sercle Account. Copies of your Narrative stories on Sercle\'s servers are deleted with it; copies in server backups are removed when those backups expire, and stories kept only on your own device stay there. Data held by other Sercle platforms is not yet deleted with it: delete it in each platform first, where possible, or email support@sercle.com. Some security records, and records we are required by law to keep, may not be deleted straight away. This cannot be undone or cancelled.';
 
 const cfg = window.SERCLE_ACCOUNT;
 const RETURN_KEY = 'mysercle.return';   // the validated platform return link of this tab (never an Account value)
@@ -466,7 +468,7 @@ class App {
         el('p', {}, 'Your account is paused and you are signed out everywhere. You can restore it later by signing in and choosing to restore it.'),
         el('p', { class: 'acct-actions' }, button('Deactivate account', () => this.lifecycle('deactivate'))),
         el('h3', { class: 'ms-h3' }, 'Delete account'),
-        el('p', {}, 'This deletes your Sercle Account. Data held by Sercle platforms is not currently deleted with it: delete it in each platform first, where possible, or email support@sercle.com. This cannot be undone or cancelled. Consider downloading your data first.'),
+        el('p', {}, DELETE_SCOPE + ' Consider downloading your data first.'),
         el('p', { class: 'acct-actions' }, button('Delete account…', () => this.lifecycle('delete'), false, 'btn btn-danger')));
     }
     const methods = await methodsPanel(cfg, { say, fail: (e) => this.reauthOr(e, 'security'), refresh: () => this.show('security') });
@@ -476,7 +478,7 @@ class App {
   async lifecycle(kind) {
     const del = kind === 'delete';
     const ok = await confirmDialog(del
-      ? { title: 'Delete your Sercle Account?', body: 'This deletes your Sercle Account. It does not currently delete your data in Sercle platforms: delete it there first, where possible, or email support@sercle.com. This cannot be undone or cancelled.', confirm: 'Delete account', danger: true, typed: 'DELETE' }
+      ? { title: 'Delete your Sercle Account?', body: DELETE_SCOPE, confirm: 'Delete account', danger: true, typed: 'DELETE' }
       : { title: 'Deactivate your Sercle Account?', body: 'You will be signed out everywhere. You can restore the account later by signing in.', confirm: 'Deactivate', danger: true });
     if (!ok) return;
     try {
