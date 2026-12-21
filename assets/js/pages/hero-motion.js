@@ -1,0 +1,161 @@
+/* Decorative homepage motion. All imagery is local; the existing static globe is the fallback. */
+(function () {
+  'use strict';
+  const hero = document.querySelector('.hero');
+  const earth = hero && hero.querySelector('.hero-earth');
+  const canvas = earth && earth.querySelector('.hero-globe');
+  const toggle = hero && hero.querySelector('.hero-motion-toggle');
+  if (!hero || !earth || !canvas || !toggle) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const front = hero.querySelector('.glint-front');
+  const back = hero.querySelector('.glint-back');
+  const TAU = Math.PI * 2;
+  let paused = false, visible = true, frame = 0, last = 0, elapsed = 0, renderer = null, loading = false, generation = 0;
+  const paths = ['earth-day-2048.jpg', 'earth-clouds-2048.jpg', 'earth-night-2048.jpg'];
+  const url = name => 'assets/img/' + name;
+  function canRun() { return !paused && !reduce.matches && visible && !document.hidden; }
+  function orbit(t) {
+    const a = Math.PI - t * TAU / 22, x = 452 * Math.cos(a), y = 150 * Math.sin(a), tilt = -14 * Math.PI / 180;
+    const px = 460 + x * Math.cos(tilt) - y * Math.sin(tilt), py = 210 + x * Math.sin(tilt) + y * Math.cos(tilt);
+    for (const dot of [front, back]) { if (!dot) continue; dot.removeAttribute('transform'); dot.setAttribute('cx', px.toFixed(2)); dot.setAttribute('cy', py.toFixed(2)); dot.setAttribute('opacity', (dot === front) === (y >= 0) ? '1' : '0'); }
+  }
+  function tick(now) {
+    frame = 0;
+    if (!canRun()) return;
+    if (!last) last = now;
+    if (now - last >= 1000 / 30) {
+      elapsed += Math.min((now - last) / 1000, .12);
+      last = now; orbit(elapsed);
+      if (renderer) renderer.draw(elapsed);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function update() {
+    const active = canRun();
+    hero.classList.toggle('motion-enabled', !reduce.matches);
+    hero.classList.toggle('motion-paused', !active);
+    toggle.hidden = reduce.matches;
+    toggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+    if (reduce.matches) earth.classList.remove('is-animated');
+    if (active) {
+      if (!renderer && !loading) void init();
+      if (renderer) { renderer.draw(elapsed); earth.classList.add('is-animated'); }
+      if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
+    } else if (frame) { cancelAnimationFrame(frame); frame = 0; last = 0; }
+  }
+  function image(path) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Earth texture unavailable'));
+      img.src = url(path);
+    });
+  }
+  function shader(gl, kind, text) {
+    const obj = gl.createShader(kind);
+    gl.shaderSource(obj, text); gl.compileShader(obj);
+    if (!gl.getShaderParameter(obj, gl.COMPILE_STATUS)) { gl.deleteShader(obj); throw new Error('Globe shader could not compile'); }
+    return obj;
+  }
+  function makeRenderer(gl, images) {
+    const vert = shader(gl, gl.VERTEX_SHADER, 'attribute vec2 point; void main(){gl_Position=vec4(point,0.0,1.0);}');
+    const precision = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision ? 'highp' : 'mediump';
+    const frag = shader(gl, gl.FRAGMENT_SHADER, 'precision ' + precision + ' float;\n' + `
+      uniform vec2 resolution;
+      uniform float time;
+      uniform sampler2D dayMap;
+      uniform sampler2D cloudMap;
+      uniform sampler2D nightMap;
+      const float PI=3.14159265359;
+      vec2 mapUV(vec3 v,float phase) {
+        return vec2(fract(.5+atan(v.x,v.z)/(2.0*PI)+phase),.5-asin(clamp(v.y,-1.0,1.0))/PI);
+      }
+      void main(){
+        vec2 p=(gl_FragCoord.xy-resolution*.5)/(min(resolution.x,resolution.y)*.435);
+        float r=length(p);
+        if(r>1.12) { gl_FragColor=vec4(0.0); return; }
+        if(r>1.0){
+          float haze=exp(-(r-1.0)*38.0)*.45;
+          gl_FragColor=vec4(.17,.49,.98,haze); return;
+        }
+        float z=sqrt(max(0.0,1.0-dot(p,p)));
+        vec3 n=vec3(p,z);
+        float tilt=.26;
+        vec3 v=vec3(cos(tilt)*n.x+sin(tilt)*n.y,-sin(tilt)*n.x+cos(tilt)*n.y,n.z);
+        float lat=.13;
+        v=vec3(v.x,cos(lat)*v.y+sin(lat)*v.z,-sin(lat)*v.y+cos(lat)*v.z);
+        float phase=.087-time/105.0;
+        vec2 uv=mapUV(v,phase);
+        vec3 base=texture2D(dayMap,uv).rgb;
+        float cloud=texture2D(cloudMap,mapUV(v,phase-time/950.0)).r;
+        cloud=smoothstep(.07,.88,cloud)*.82;
+        float day=smoothstep(-.2,.22,dot(n,normalize(vec3(-.54,.62,.86))));
+        float diffuse=max(0.0,dot(n,normalize(vec3(-.54,.62,.86))));
+        vec3 surface=mix(base,vec3(.92,.95,.99),cloud);
+        vec3 lit=surface*(.13+.93*diffuse)+surface*.10*day;
+        float city=texture2D(nightMap,uv).r*(1.0-day)*(1.0-cloud);
+        lit+=vec3(1.0,.61,.24)*pow(city,1.5)*.64;
+        float rim=pow(1.0-z,3.6);
+        lit+=vec3(.13,.37,.70)*rim*(.3+.7*day);
+        gl_FragColor=vec4(clamp(lit,0.0,1.0),1.0);
+      }
+    `);
+    const program = gl.createProgram(); gl.attachShader(program, vert); gl.attachShader(program, frag); gl.linkProgram(program); gl.deleteShader(vert); gl.deleteShader(frag);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Globe shader could not link');
+    gl.useProgram(program);
+    const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const point=gl.getAttribLocation(program,'point'); gl.enableVertexAttribArray(point); gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    const uniforms=['dayMap','cloudMap','nightMap'], textures=[];
+    for (let i=0;i<images.length;i++){
+      const texture=gl.createTexture(); textures.push(texture);
+      gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[i]); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.uniform1i(gl.getUniformLocation(program,uniforms[i]),i);
+    }
+    if(gl.getError()!==gl.NO_ERROR) throw new Error('Globe texture upload failed');
+    const res=gl.getUniformLocation(program,'resolution'), clock=gl.getUniformLocation(program,'time');
+    return {
+      draw(t) {
+        if(gl.isContextLost())return;
+        const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+        const dpr=Math.min(window.devicePixelRatio||1,1.5,960/w,1120/h);
+        const x=Math.max(1,Math.round(w*dpr)),y=Math.max(1,Math.round(h*dpr));
+        if(canvas.width!==x||canvas.height!==y){canvas.width=x;canvas.height=y;}
+        gl.viewport(0,0,x,y);gl.uniform2f(res,x,y);gl.uniform1f(clock,t%99750);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      },
+      destroy(){for(const texture of textures)gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
+    };
+  }
+  let unavailable = false;
+  async function init() {
+    if (unavailable || reduce.matches) return;
+    loading = true; const current = ++generation;
+    try {
+      const gl = canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+      if (!gl) { unavailable = true; return; }
+      const images = await Promise.all(paths.map(image));
+      if (current !== generation || gl.isContextLost()) return;
+      renderer = makeRenderer(gl,images);
+      renderer.draw(elapsed);
+      if (!reduce.matches) earth.classList.add('is-animated');
+    } catch (_) { unavailable = true; earth.classList.remove('is-animated'); }
+    finally { if (current === generation) loading = false; }
+  }
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); generation++; renderer=null; loading=false; unavailable=true; earth.classList.remove('is-animated'); });
+  canvas.addEventListener('webglcontextrestored', () => { unavailable=false; if(canRun())void init(); });
+  toggle.addEventListener('click',()=>{paused=!paused;update();});
+  if (reduce.addEventListener) reduce.addEventListener('change',update); else reduce.addListener(update);
+  document.addEventListener('visibilitychange',update);
+  if ('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();},{threshold:0.01});
+    observer.observe(hero);
+  }
+  window.addEventListener('resize',()=>{if(renderer&&!reduce.matches)renderer.draw(elapsed);},{passive:true});
+  window.addEventListener('pagehide',()=>{last=0;if(frame){cancelAnimationFrame(frame);frame=0;}});
+  window.addEventListener('pageshow',()=>{update();});
+  update();
+})();

@@ -108,6 +108,16 @@ for (const text of ['<h2>AI-generated imagery</h2>', 'Credit: NASA/NOAA.', 'NASA
   if (!pages['credits.html'].includes(text)) fail(`Credits text missing: ${text}`);
 }
 
+// Homepage motion stays self-contained and retains the static image and an explicit pause control.
+const heroMotion = await read('assets/js/pages/hero-motion.js');
+for (const token of ['class="hero-earth-fallback"', 'class="hero-globe"', 'class="hero-motion-toggle"', 'assets/js/pages/hero-motion.js']) {
+  if (!pages['index.html'].includes(token)) fail('Missing homepage motion element: ' + token);
+}
+for (const token of ['prefers-reduced-motion: reduce', 'webglcontextlost', 'IntersectionObserver', 'visibilitychange', 'cancelAnimationFrame', 'earth-day-2048.jpg', 'earth-clouds-2048.jpg', 'earth-night-2048.jpg']) {
+  if (!heroMotion.includes(token)) fail('Missing homepage motion control: ' + token);
+}
+if (/https?:\/\//.test(heroMotion)) fail('Homepage motion must use only local assets');
+
 // Every raster under assets/ equals the Owner-approved manifest, by path and SHA-256; nothing extra.
 const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim().split('\n').map((l) => { const [h, p] = l.trim().split(/\s+/); return [p, h]; }));
 const rasters = (await readdir(new URL('assets/', root), { recursive: true })).map((p) => 'assets/' + p.replaceAll('\\', '/')).filter((p) => /\.(avif|webp|jpe?g|png|gif)$/i.test(p));
