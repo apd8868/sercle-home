@@ -357,4 +357,3 @@ for (const p of rasters) {
 }
 
 console.log(`Sercle website V1 checks passed (8 worlds, live links, legal links, release text, disclosure, ${rasters.length} approved rasters; WEB-002 contact, search, careers, community, video-off; My Sercle 17 sections, Commerce ${/= null;/.test(await read("assets/js/commerce-config.js")) ? 'off' : 'connected (commerce.sercle.com)'}, Creator Center off, professional identities off).`);
-
