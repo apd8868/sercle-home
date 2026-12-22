@@ -21,7 +21,8 @@ async function sync(C,viewer,on){
   const L=await stations();if(points)return;
   points=viewer.scene.primitives.add(new C.PointPrimitiveCollection());
   for(const [,,lat,lon,tidal] of L.stations)points.add({position:C.Cartesian3.fromDegrees(lon,lat,50),pixelSize:7,color:C.Color.fromCssColorString(tidal?'#5ee6c4':'#8fb8ff'),outlineColor:C.Color.BLACK,outlineWidth:1,disableDepthTestDistance:Number.POSITIVE_INFINITY});
-  status('Tide gauges: NOAA CO-OPS · '+L.stations.length+' stations (list '+L.retrieved+') · click near a gauge for observed level vs predicted tide');
+  let nU=0;try{const U=await uhslc();if(points){for(const [,,,lat,lon] of U.stations)points.add({position:C.Cartesian3.fromDegrees(lon,lat,50),pixelSize:7,color:C.Color.fromCssColorString('#ffa24a'),outlineColor:C.Color.BLACK,outlineWidth:1,disableDepthTestDistance:Number.POSITIVE_INFINITY});nU=U.stations.length;}}catch(_){}
+  status('Tide gauges: NOAA CO-OPS (green/blue, US) · '+L.stations.length+' stations (list '+L.retrieved+')'+(nU?' · UHSLC near-real-time (orange) · '+nU+' selected stations, mostly tropical Pacific, Indian Ocean and the Americas (none in Europe north of Portugal, Japan or Australia) · hourly, typically 6-24 h behind':' · UHSLC gauges unavailable')+' · click near a gauge for observed level vs predicted tide; open-ocean clicks add the satellite sea-level anomaly (daily, about 3 weeks behind)');
  }catch(_){status('Tide gauge data unavailable');}
  viewer.scene.requestRender();
 }
@@ -69,5 +70,21 @@ async function weather(lat,lon,maxKm=50){
   one('wind',o=>Number.isFinite(num(o.s))?{speed:num(o.s),from:num(o.d),gust:Number.isFinite(num(o.g))?num(o.g):null}:null)]);
  return {id,name,km:best.d,vis:!!hasVis,airTemp,pressure,humidity,visibility,wind};
 }
-window.EarthTides={sync,point,weather};
+// UHSLC near-real-time gauges worldwide (list: assets/data/earth/sealevel-stations.json; values through the
+// site's relay /api/earth-sealevel, metres above the gauge's MLLW tidal datum, UTC).
+let ulist=null;
+async function uhslc(){if(!ulist){const r=await fetch('assets/data/earth/sealevel-stations.json',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('uhslc list '+r.status);ulist=await r.json();}return ulist;}
+async function relay(q){const r=await fetch('/api/earth-sealevel?'+q,{credentials:'omit',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('sealevel '+r.status);return r.json();}
+// Nearest UHSLC gauge within maxKm: {id,name,country,km,datum,last:{t,obs,pred,res}} or null.
+async function gauge(lat,lon,maxKm=50){
+ const L=await uhslc();let best=null;
+ for(const s of L.stations){const d=km(lat,lon,s[3],s[4]);if(d<=maxKm&&(!best||d<best.d))best={s,d};}
+ if(!best)return null;
+ const [id,name,country]=best.s,j=await relay('gauge='+id);
+ return {id,name,country,km:best.d,datum:j.datum,last:j.last};
+}
+// Satellite sea surface height anomaly at the 0.25-degree cell (null over land): {time,lat,lon,sla}.
+const cell=(v,lim)=>((Math.floor((Math.max(-lim,Math.min(lim-1e-9,v))+lim)/.25)+.5)*.25-lim).toFixed(3);
+async function anomaly(lat,lon){const j=await relay('sla='+cell(lat,90)+','+cell(((lon+540)%360)-180,180));return j.sla===null?null:j;}
+window.EarthTides={sync,point,weather,gauge,anomaly};
 })();

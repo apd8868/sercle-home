@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -143,7 +143,7 @@ const values={
     "measured",
     "not measured",
     "Tide gauges",
-    "NOAA CO-OPS · observed vs predicted tide",
+    "NOAA CO-OPS (US) · UHSLC (selected stations) · satellite sea-level anomaly",
     "Water level",
     "Predicted tide",
     "difference",
@@ -187,7 +187,10 @@ const values={
     "Fog",
     "Snow or ice pellets",
     "Rain or drizzle",
-    "Mist, haze, smoke or dust"
+    "Mist, haze, smoke or dust",
+    "Sea level (tide gauge)",
+    "Sea-level anomaly (satellite)",
+    "ago"
   ],
   "zh-CN": [
     "探索地球",
@@ -329,7 +332,7 @@ const values={
     "实测",
     "非实测",
     "潮位站",
-    "NOAA CO-OPS · 实测与预报潮位",
+    "NOAA CO-OPS（美国）· UHSLC（部分站点）· 卫星海面高度距平",
     "水位",
     "预报潮位",
     "差值",
@@ -373,7 +376,10 @@ const values={
     "雾",
     "雪或冰粒",
     "雨或毛毛雨",
-    "轻雾、霾、烟或尘"
+    "轻雾、霾、烟或尘",
+    "海平面（验潮站）",
+    "海面高度距平（卫星）",
+    "前"
   ],
   "zh-TW": [
     "探索地球",
@@ -515,7 +521,7 @@ const values={
     "實測",
     "非實測",
     "潮位站",
-    "NOAA CO-OPS · 實測與預報潮位",
+    "NOAA CO-OPS（美國）· UHSLC（部分站點）· 衛星海面高度距平",
     "水位",
     "預報潮位",
     "差值",
@@ -559,7 +565,10 @@ const values={
     "霧",
     "雪或冰珠",
     "雨或毛毛雨",
-    "輕霧、霾、煙或塵"
+    "輕霧、霾、煙或塵",
+    "海平面（驗潮站）",
+    "海面高度距平（衛星）",
+    "前"
   ],
   "es": [
     "Explorar la Tierra",
@@ -701,7 +710,7 @@ const values={
     "medida",
     "no medida",
     "Mareógrafos",
-    "NOAA CO-OPS · marea observada y prevista",
+    "NOAA CO-OPS (EE. UU.) · UHSLC (estaciones seleccionadas) · anomalía del nivel del mar por satélite",
     "Nivel del agua",
     "Marea prevista",
     "diferencia",
@@ -745,7 +754,10 @@ const values={
     "Niebla",
     "Nieve o hielo granulado",
     "Lluvia o llovizna",
-    "Neblina, calima, humo o polvo"
+    "Neblina, calima, humo o polvo",
+    "Nivel del mar (mareógrafo)",
+    "Anomalía del nivel del mar (satélite)",
+    "atrás"
   ],
   "fr": [
     "Explorer la Terre",
@@ -887,7 +899,7 @@ const values={
     "mesurée",
     "non mesurée",
     "Marégraphes",
-    "NOAA CO-OPS · marée observée et prédite",
+    "NOAA CO-OPS (États-Unis) · UHSLC (stations choisies) · anomalie satellitaire du niveau de la mer",
     "Niveau d'eau",
     "Marée prédite",
     "écart",
@@ -931,7 +943,10 @@ const values={
     "Brouillard",
     "Neige ou granules de glace",
     "Pluie ou bruine",
-    "Brume, brume sèche, fumée ou poussière"
+    "Brume, brume sèche, fumée ou poussière",
+    "Niveau de la mer (marégraphe)",
+    "Anomalie du niveau de la mer (satellite)",
+    "plus tôt"
   ],
   "ja": [
     "地球を探索",
@@ -1073,7 +1088,7 @@ const values={
     "実測",
     "非実測",
     "検潮所",
-    "NOAA CO-OPS · 実測潮位と推算潮位",
+    "NOAA CO-OPS（米国）· UHSLC（一部の観測所）· 衛星による海面高度偏差",
     "水位",
     "推算潮位",
     "差",
@@ -1117,7 +1132,10 @@ const values={
     "霧",
     "雪または凍雨",
     "雨または霧雨",
-    "もや、煙霧、煙またはちり"
+    "もや、煙霧、煙またはちり",
+    "海面水位（検潮所）",
+    "海面高度偏差（衛星）",
+    "前"
   ],
   "ko": [
     "지구 탐험",
@@ -1259,7 +1277,7 @@ const values={
     "실측",
     "비실측",
     "검조소",
-    "NOAA CO-OPS · 관측 조위와 예측 조위",
+    "NOAA CO-OPS (미국) · UHSLC (일부 관측소) · 위성 해수면 높이 편차",
     "수위",
     "예측 조위",
     "차이",
@@ -1303,7 +1321,10 @@ const values={
     "안개",
     "눈 또는 얼음싸라기",
     "비 또는 이슬비",
-    "박무, 연무, 연기 또는 먼지"
+    "박무, 연무, 연기 또는 먼지",
+    "해수면 (조위 관측소)",
+    "해수면 높이 편차 (위성)",
+    "전"
   ]
 };
 const select=document.getElementById('earth-language');

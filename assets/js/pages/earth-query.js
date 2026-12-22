@@ -120,6 +120,14 @@ window.EarthQuery=function(C,viewer,host,surface){
    row(dl,t('qTideObs'),fmt(td.observed.v,2)+' m ('+td.datum+')',t('qObserved')+' · NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km) · '+td.observed.t.slice(0,10)+' '+when(td.observed.t)+' · '+td.observed.quality);
    if(td.predicted)row(dl,t('qTidePred'),fmt(td.predicted.v,2)+' m · '+t('qResidual')+' '+(td.residual>=0?'+':'')+fmt(td.residual,2)+' m',t('qPrediction')+' · NOAA CO-OPS · '+when(td.predicted.t));
    if(td.next.length)row(dl,t('qTideNext'),td.next.map(p=>(p.type==='H'?t('qHigh'):t('qLow'))+' '+when(p.t)+' '+fmt(p.v,2)+' m').join(' · '),t('qPrediction')+' · NOAA CO-OPS');}
+  const ug=state.uhslc;
+  if(ug?.failed)row(dl,t('qSeaLevelGauge'),t('qUnavailable'),'UHSLC');
+  else if(ug){const age=Math.round((Date.now()-Date.parse(ug.last.t))/3600000);
+   row(dl,t('qSeaLevelGauge'),fmt(ug.last.obs,2)+' m (MLLW)'+(ug.last.pred!==null?' · '+t('qTidePred')+' '+fmt(ug.last.pred,2)+' m · '+t('qResidual')+' '+(ug.last.res>=0?'+':'')+fmt(ug.last.res,2)+' m':''),t('qObserved')+' · UHSLC near-real-time · '+ug.name+' ('+ug.id+', '+fmt(ug.km,0)+' km) · '+ug.last.t.slice(0,10)+' '+ug.last.t.slice(11,16)+' UTC · '+age+' h '+t('qAgo'));}
+  const sl=state.sla;
+  if(sl?.failed)row(dl,t('qSla'),t('qUnavailable'),'NOAA/NESDIS altimetry');
+  else if(sl){const days=Math.round((Date.now()-Date.parse(sl.time))/86400000);
+   row(dl,t('qSla'),(sl.sla>=0?'+':'')+fmt(sl.sla,2)+' m',t('qObserved')+' · NOAA/NESDIS multi-mission altimetry · '+sl.time.slice(0,10)+' ('+days+' d '+t('qAgo')+') · 0.25° cell '+fmt(sl.lat,3)+'°, '+fmt(sl.lon,3)+'°');}
   const wx=state.station;
   if(wx?.failed)row(dl,t('qStationWx'),t('qUnavailable'),'NOAA CO-OPS');
   else if(wx){
@@ -184,6 +192,8 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(window.EarthWaves,()=>window.EarthWaves.point(p.lat,p.lon)),v=>{state.waves=v;}),
    fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
+   fill(get(window.EarthTides?.gauge&&layer('tides'),()=>window.EarthTides.gauge(p.lat,p.lon)),v=>{state.uhslc=v;}),
+   fill(get(window.EarthTides?.anomaly&&layer('tides'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),
    fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
    fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;})]);

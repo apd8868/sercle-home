@@ -320,6 +320,7 @@
   "functions": {
     "api/earth-upper-wind.js": { "maxDuration": 25 },
     "api/earth-currents.js": { "maxDuration": 25 },
-    "api/earth-metar.js": { "maxDuration": 25 }
+    "api/earth-metar.js": { "maxDuration": 25 },
+    "api/earth-sealevel.js": { "maxDuration": 20 }
   }
 }
