@@ -43,7 +43,10 @@ window.EarthQuery=function(C,viewer,host,surface){
  }
  async function noaa(lat,lon){
   // Source items only (no overviews), finest first, so the catalog item named is the one that gave the value.
-  const rule=encodeURIComponent(JSON.stringify({mosaicMethod:'esriMosaicAttribute',sortField:'LowPS',sortValue:'0',ascending:true,where:'Category=1'}));
+  // IBCAO (Arctic, 100 m) covers north of 64 N; south of that its edge cells can win on resolution with
+  // wrong land heights (Denali 63.07 N: IBCAO 5,257 m vs USGS 3DEP 6,147 m), so it is not used there.
+  const where='Category=1'+(lat<64?" AND Name NOT LIKE 'ibcao%'":'');
+  const rule=encodeURIComponent(JSON.stringify({mosaicMethod:'esriMosaicAttribute',sortField:'LowPS',sortValue:'0',ascending:true,where}));
   const u=NOAA+'?geometry='+lon.toFixed(6)+','+lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=true&f=json&mosaicRule='+rule;
   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
   if(!r.ok)throw Error('noaa '+r.status);
