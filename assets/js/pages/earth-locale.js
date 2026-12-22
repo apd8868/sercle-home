@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -190,7 +190,14 @@ const values={
     "Mist, haze, smoke or dust",
     "Sea level (tide gauge)",
     "Sea-level anomaly (satellite)",
-    "ago"
+    "ago",
+    "Lightning",
+    "NOAA GOES GLM · last 10 min · Americas, Atlantic, Pacific only",
+    "Lightning within 25 km (10 min)",
+    "None detected",
+    "Outside GOES lightning coverage",
+    "flashes",
+    "latest"
   ],
   "zh-CN": [
     "探索地球",
@@ -379,7 +386,14 @@ const values={
     "轻雾、霾、烟或尘",
     "海平面（验潮站）",
     "海面高度距平（卫星）",
-    "前"
+    "前",
+    "雷电",
+    "NOAA GOES GLM · 最近 10 分钟 · 仅美洲、大西洋、太平洋",
+    "25 公里内雷电（10 分钟）",
+    "未探测到",
+    "不在 GOES 雷电探测范围内",
+    "次闪电",
+    "最近一次"
   ],
   "zh-TW": [
     "探索地球",
@@ -568,7 +582,14 @@ const values={
     "輕霧、霾、煙或塵",
     "海平面（驗潮站）",
     "海面高度距平（衛星）",
-    "前"
+    "前",
+    "雷電",
+    "NOAA GOES GLM · 最近 10 分鐘 · 僅美洲、大西洋、太平洋",
+    "25 公里內雷電（10 分鐘）",
+    "未偵測到",
+    "不在 GOES 雷電偵測範圍內",
+    "次閃電",
+    "最近一次"
   ],
   "es": [
     "Explorar la Tierra",
@@ -757,7 +778,14 @@ const values={
     "Neblina, calima, humo o polvo",
     "Nivel del mar (mareógrafo)",
     "Anomalía del nivel del mar (satélite)",
-    "atrás"
+    "atrás",
+    "Rayos",
+    "NOAA GOES GLM · últimos 10 min · solo América, Atlántico y Pacífico",
+    "Rayos a menos de 25 km (10 min)",
+    "No se detectaron",
+    "Fuera de la cobertura de rayos GOES",
+    "destellos",
+    "último"
   ],
   "fr": [
     "Explorer la Terre",
@@ -946,7 +974,14 @@ const values={
     "Brume, brume sèche, fumée ou poussière",
     "Niveau de la mer (marégraphe)",
     "Anomalie du niveau de la mer (satellite)",
-    "plus tôt"
+    "plus tôt",
+    "Foudre",
+    "NOAA GOES GLM · 10 dernières min · Amériques, Atlantique, Pacifique seulement",
+    "Foudre à moins de 25 km (10 min)",
+    "Aucun éclair détecté",
+    "Hors de la couverture foudre GOES",
+    "éclairs",
+    "dernier"
   ],
   "ja": [
     "地球を探索",
@@ -1135,7 +1170,14 @@ const values={
     "もや、煙霧、煙またはちり",
     "海面水位（検潮所）",
     "海面高度偏差（衛星）",
-    "前"
+    "前",
+    "雷",
+    "NOAA GOES GLM · 直近 10 分 · 南北アメリカ・大西洋・太平洋のみ",
+    "25 km 以内の雷（10 分間）",
+    "検出なし",
+    "GOES 雷観測の範囲外",
+    "回の発雷",
+    "最新"
   ],
   "ko": [
     "지구 탐험",
@@ -1324,7 +1366,14 @@ const values={
     "박무, 연무, 연기 또는 먼지",
     "해수면 (조위 관측소)",
     "해수면 높이 편차 (위성)",
-    "전"
+    "전",
+    "번개",
+    "NOAA GOES GLM · 최근 10분 · 아메리카, 대서양, 태평양만",
+    "25 km 이내 번개 (10분)",
+    "감지되지 않음",
+    "GOES 번개 관측 범위 밖",
+    "회 섬광",
+    "최근"
   ]
 };
 const select=document.getElementById('earth-language');

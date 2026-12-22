@@ -137,6 +137,10 @@ window.EarthQuery=function(C,viewer,host,surface){
    if(wx.wind)row(dl,t('qStationWind'),fmt(wx.wind.speed,1)+' m/s · '+window.EarthWindCore.compass(wx.wind.from)+' ('+fmt(wx.wind.from)+'°)'+(wx.wind.gust!==null?' · '+t('qGust')+' '+fmt(wx.wind.gust,1)+' m/s':''),src(wx.wind));
    if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
   }
+  const lt=state.lightning;
+  if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
+  else if(lt){const src=t('qObserved')+' · NOAA GOES-East/West GLM · '+(lt.from||'').slice(11,16)+'–'+(lt.to||'').slice(11,16)+' UTC';
+   row(dl,t('qLightning'),!lt.covered?t('qLightningOutside'):lt.count?lt.count+' '+t('qFlashes')+' · '+t('qLatest')+' '+lt.latest.slice(11,19)+' UTC':t('qLightningNone'),src);}
   const mt=state.metar;
   if(mt?.failed)row(dl,t('qMetar'),t('qUnavailable'),'NOAA AWC METAR');
   else if(mt===null)row(dl,t('qMetar'),t('qMetarNone'),'NOAA AWC METAR');
@@ -196,6 +200,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(window.EarthTides?.anomaly&&layer('tides'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),
    fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
    fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
+   fill(get(window.EarthLightning&&layer('lightning'),()=>window.EarthLightning.near(p.lat,p.lon)),v=>{state.lightning=v;}),
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;})]);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
