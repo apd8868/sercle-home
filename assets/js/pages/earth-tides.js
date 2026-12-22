@@ -49,5 +49,25 @@ async function point(lat,lon,maxKm=30){
  }
  return out;
 }
-window.EarthTides={sync,point};
+// Observed weather at the nearest NOAA CO-OPS weather station within maxKm (US coasts, islands, Great
+// Lakes): {id,name,km,vis:bool,airTemp,pressure,humidity,visibility,wind} where each value is
+// {t (ISO UTC), v...} or null when the station does not report it. Visibility is in km from the
+// sensor, which reads at most 10 km (atLimit). Nothing is filled in from other sources.
+let met=null;
+async function weather(lat,lon,maxKm=50){
+ if(!met){const r=await fetch('assets/data/earth/met-stations.json',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('met stations '+r.status);met=await r.json();}
+ let best=null;
+ for(const s of met.stations){const d=km(lat,lon,s[2],s[3]);if(d<=maxKm&&(!best||d<best.d))best={s,d};}
+ if(!best)return null;
+ const [id,name,,,hasVis]=best.s,q='&station='+id+'&date=latest';
+ const num=x=>x===''||x==null?NaN:+x,iso=t=>t.replace(' ','T')+':00Z';
+ const one=async(product,pick)=>{const j=await get(q+'&product='+product).catch(()=>null),o=j?.data?.[0];if(!o)return null;const r=pick(o);return r?{t:iso(o.t),...r}:null;};
+ const val=o=>Number.isFinite(num(o.v))?{v:num(o.v)}:null;
+ const [airTemp,pressure,humidity,visibility,wind]=await Promise.all([
+  one('air_temperature',val),one('air_pressure',val),one('humidity',val),
+  hasVis?one('visibility',o=>Number.isFinite(num(o.v))?{v:num(o.v),atLimit:num(o.v)>=10}:null):null,
+  one('wind',o=>Number.isFinite(num(o.s))?{speed:num(o.s),from:num(o.d),gust:Number.isFinite(num(o.g))?num(o.g):null}:null)]);
+ return {id,name,km:best.d,vis:!!hasVis,airTemp,pressure,humidity,visibility,wind};
+}
+window.EarthTides={sync,point,weather};
 })();

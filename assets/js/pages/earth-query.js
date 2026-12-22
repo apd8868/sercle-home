@@ -117,6 +117,15 @@ window.EarthQuery=function(C,viewer,host,surface){
    row(dl,t('qTideObs'),fmt(td.observed.v,2)+' m ('+td.datum+')',t('qObserved')+' · NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km) · '+td.observed.t.slice(0,10)+' '+when(td.observed.t)+' · '+td.observed.quality);
    if(td.predicted)row(dl,t('qTidePred'),fmt(td.predicted.v,2)+' m · '+t('qResidual')+' '+(td.residual>=0?'+':'')+fmt(td.residual,2)+' m',t('qPrediction')+' · NOAA CO-OPS · '+when(td.predicted.t));
    if(td.next.length)row(dl,t('qTideNext'),td.next.map(p=>(p.type==='H'?t('qHigh'):t('qLow'))+' '+when(p.t)+' '+fmt(p.v,2)+' m').join(' · '),t('qPrediction')+' · NOAA CO-OPS');}
+  const wx=state.station;
+  if(wx?.failed)row(dl,t('qStationWx'),t('qUnavailable'),'NOAA CO-OPS');
+  else if(wx){
+   const src=x=>t('qObserved')+' · NOAA CO-OPS '+wx.name+' ('+wx.id+', '+fmt(wx.km,0)+' km) · '+x.t.slice(0,10)+' '+x.t.slice(11,16)+' UTC';
+   const parts=[wx.airTemp&&fmt(wx.airTemp.v,1)+' °C',wx.humidity&&fmt(wx.humidity.v)+' % RH',wx.pressure&&fmt(wx.pressure.v,1)+' hPa'].filter(Boolean),first=wx.airTemp||wx.humidity||wx.pressure;
+   row(dl,t('qStationWx'),parts.length?parts.join(' · '):t('qUnavailable'),first?src(first):'NOAA CO-OPS '+wx.name+' ('+wx.id+', '+fmt(wx.km,0)+' km)');
+   if(wx.wind)row(dl,t('qStationWind'),fmt(wx.wind.speed,1)+' m/s · '+window.EarthWindCore.compass(wx.wind.from)+' ('+fmt(wx.wind.from)+'°)'+(wx.wind.gust!==null?' · '+t('qGust')+' '+fmt(wx.wind.gust,1)+' m/s':''),src(wx.wind));
+   if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
+  }
   const sn=state.snow;
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),'NOAA-20 VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
@@ -160,6 +169,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(window.EarthWaves,()=>window.EarthWaves.point(p.lat,p.lon)),v=>{state.waves=v;}),
    fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
+   fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;})]);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
