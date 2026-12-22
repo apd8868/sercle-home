@@ -1,0 +1,71 @@
+/* Earth clouds core: pure functions shared by the browser and the AE-V1 regression tests.
+   Geostationary infrared tiles from NASA GIBS are colour-mapped brightness temperatures. The GIBS
+   colour map is inverted to temperature, and a pixel counts as cloud only when it is clearly colder
+   than the NOAA GFS model surface temperature below it. Low, warm clouds and fog are not detected:
+   that is a limit of infrared imagery, stated in the interface. */
+(function(root){
+'use strict';
+// <ColorMapEntry rgb="r,g,b" ... value="(lo,hi]"/> -> [{r,g,b,t}] with t the band midpoint in degC.
+function parseColormap(xml){
+ const out=[];
+ for(const m of xml.matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
+  const attrs=m[4];if(/nodata="true"/.test(attrs))continue;
+  const v=/\svalue="([\[(])([^,]*),([^\])]*)[\])]"/.exec(attrs);if(!v)continue;
+  const lo=parseFloat(v[2]),hi=parseFloat(v[3]);
+  const t=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:Number.isFinite(lo)?lo:hi;
+  if(Number.isFinite(t))out.push({r:+m[1],g:+m[2],b:+m[3],t});
+ }
+ if(out.length<50)throw Error('colormap incomplete');
+ return out;
+}
+// Nearest colour lookup on a 32x32x32 cube (tiles are resampled, so colours blend between entries).
+function buildLut(entries){
+ const lut=new Float32Array(32768);
+ for(let i=0;i<32768;i++){
+  const r=((i>>10)&31)*8+4,g=((i>>5)&31)*8+4,b=(i&31)*8+4;
+  let best=Infinity,t=NaN;
+  for(const e of entries){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<best){best=d;t=e.t;}}
+  lut[i]=t;
+ }
+ return lut;
+}
+const brightness=(lut,r,g,b)=>lut[((r>>3)<<10)|((g>>3)<<5)|(b>>3)];
+// ERDDAP .csv0 "time,lat,lon,value" rows -> regular grid (rows north to south, columns from lon 0).
+function parseScalarCsv0(text){
+ const rows=text.trim().split(/\r?\n/).map(l=>l.split(','));
+ if(!rows.length||rows[0].length!==4)throw Error('scalar schema');
+ const time=rows[0][0],lats=[],lons=[],sl=new Set(),so=new Set();
+ for(const r of rows){if(r.length!==4||r[0]!==time)throw Error('scalar schema');const a=+r[1],o=+r[2];if(!sl.has(a)){sl.add(a);lats.push(a);}if(!so.has(o)){so.add(o);lons.push(o);}}
+ const nlat=lats.length,nlon=lons.length;
+ if(nlat<3||nlon<3||nlat*nlon!==rows.length)throw Error('scalar grid incomplete');
+ const v=new Float32Array(rows.length);for(let i=0;i<rows.length;i++){const x=+rows[i][3];v[i]=Number.isFinite(x)?x:NaN;}
+ return {time,lat0:lats[0],dlat:lats[1]-lats[0],lon0:lons[0],dlon:lons[1]-lons[0],nlat,nlon,v};
+}
+function sampleScalar(f,lat,lon){
+ const y=(lat-f.lat0)/f.dlat;if(y<0||y>f.nlat-1)return NaN;
+ const x=((lon-f.lon0)%360+360)%360/f.dlon,r0=Math.min(f.nlat-2,Math.floor(y)),fy=y-r0,c0=Math.floor(x)%f.nlon,c1=(c0+1)%f.nlon,fx=x-Math.floor(x);
+ const a=f.v[r0*f.nlon+c0],b=f.v[r0*f.nlon+c1],c=f.v[(r0+1)*f.nlon+c0],d=f.v[(r0+1)*f.nlon+c1];
+ return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+}
+const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+/* Cloud opacity 0..1 from brightness temperature bt and surface temperature tsfc (both degC).
+   Without a surface temperature only very cold tops (deep cloud) are shown. */
+function cloudAlpha(bt,tsfc){
+ if(!Number.isFinite(bt))return 0;
+ if(!Number.isFinite(tsfc))return smooth(-25,-55,bt);
+ return smooth(12,36,tsfc-bt);
+}
+// Latitude and longitude of a pixel centre in a Web Mercator tile.
+function pixelLatLon(z,x,y,px,py,size=256){
+ const n=2**z,lon=(x+(px+.5)/size)/n*360-180,m=Math.PI*(1-2*(y+(py+.5)/size)/n);
+ return {lat:Math.atan(Math.sinh(m))*180/Math.PI,lon};
+}
+// 0..1 weight that fades a satellite's image towards the edges of its usable disk.
+function edgeWeight(lat,lon,rect,feather){
+ const [w,s,e,n]=rect;let x=lon;if(x<w)x+=360;if(x>e&&x-360>=w)x-=360;
+ const d=Math.min(x-w,e-x,lat-s,n-lat);
+ return Math.max(0,Math.min(1,d/feather));
+}
+const api={edgeWeight,parseColormap,buildLut,brightness,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
+})(typeof window!=='undefined'?window:globalThis);

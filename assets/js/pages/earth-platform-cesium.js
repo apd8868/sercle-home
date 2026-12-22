@@ -122,7 +122,23 @@ function layerImage(img,cloud=false){
  ctx.putImageData(d,0,0);
  return C.SingleTileImageryProvider.fromUrl(canvas.toDataURL('image/png'),{credit:cloud?'NASA/NOAA archival clouds':'NASA GIBS IMERG precipitation'});
 }
+// Live geostationary clouds first; the archival texture only if no live imagery can be loaded.
+let liveClouds=[];
 async function loadClouds(){
+ if(window.EarthClouds&&window.EarthCloudsCore){
+  const live=window.EarthClouds(C,viewer);
+  const first=await new Promise(done=>live.start((layers,msg)=>{
+   liveClouds=layers;
+   document.querySelectorAll('.cloud-status').forEach(e=>e.textContent=msg);
+   if(layers.length){
+    const note=document.querySelector('[data-i18n="archival"]');if(note){note.dataset.i18n='cloudLive';window.EarthLocale?.apply();}
+    if(cloudLayer){viewer.imageryLayers.remove(cloudLayer,true);cloudLayer=null;}
+    if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);
+   }
+   fadeKey='';fadeAtmosphere(altitude());viewer.scene.requestRender();done(layers.length>0);
+  }));
+  if(first)return;
+ }
  try{const img=new Image();img.src='assets/img/earth-clouds-2048.jpg';await img.decode();cloudLayer=viewer.imageryLayers.addImageryProvider(await layerImage(img,true));fadeKey='';fadeAtmosphere(altitude());if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);viewer.scene.requestRender();}catch(_){}
 }
 async function weather(){
@@ -172,7 +188,8 @@ let fadeKey='',lastBuildings=0;
 function fadeAtmosphere(h){
  const f=Math.max(0,Math.min(1,(h-6e5)/(3.5e6-6e5)));
  const hide=!weatherLayer||!on('rain')||f===0;if(legend.hidden!==hide)legend.hidden=hide;
- const key=f.toFixed(2)+on('clouds')+on('rain')+!!cloudLayer+!!weatherLayer;if(key===fadeKey)return;fadeKey=key;
+ const key=f.toFixed(2)+on('clouds')+on('rain')+!!cloudLayer+!!weatherLayer+liveClouds.length;if(key===fadeKey)return;fadeKey=key;
+ for(const l of liveClouds){l.alpha=.95*f;l.show=on('clouds')&&f>0;}
  if(cloudLayer){cloudLayer.alpha=.62*f;cloudLayer.show=on('clouds')&&f>0;}
  if(weatherLayer){weatherLayer.alpha=.98*f;weatherLayer.show=on('rain')&&f>0;}
 }
