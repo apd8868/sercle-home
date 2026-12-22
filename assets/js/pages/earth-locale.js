@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -141,7 +141,17 @@ const values={
     "GEBCO TID · measured vs predicted",
     "Depth source",
     "measured",
-    "not measured"
+    "not measured",
+    "Tide gauges",
+    "NOAA CO-OPS · observed vs predicted tide",
+    "Water level",
+    "Predicted tide",
+    "difference",
+    "Next tides",
+    "high",
+    "low",
+    "prediction",
+    "observed"
   ],
   "zh-CN": [
     "探索地球",
@@ -281,7 +291,17 @@ const values={
     "GEBCO TID · 实测与推算",
     "水深来源",
     "实测",
-    "非实测"
+    "非实测",
+    "潮位站",
+    "NOAA CO-OPS · 实测与预报潮位",
+    "水位",
+    "预报潮位",
+    "差值",
+    "下一次潮",
+    "高潮",
+    "低潮",
+    "预报",
+    "实测"
   ],
   "zh-TW": [
     "探索地球",
@@ -421,7 +441,17 @@ const values={
     "GEBCO TID · 實測與推算",
     "水深來源",
     "實測",
-    "非實測"
+    "非實測",
+    "潮位站",
+    "NOAA CO-OPS · 實測與預報潮位",
+    "水位",
+    "預報潮位",
+    "差值",
+    "下一次潮",
+    "高潮",
+    "低潮",
+    "預報",
+    "實測"
   ],
   "es": [
     "Explorar la Tierra",
@@ -561,7 +591,17 @@ const values={
     "GEBCO TID · medida o estimada",
     "Origen de la profundidad",
     "medida",
-    "no medida"
+    "no medida",
+    "Mareógrafos",
+    "NOAA CO-OPS · marea observada y prevista",
+    "Nivel del agua",
+    "Marea prevista",
+    "diferencia",
+    "Próximas mareas",
+    "pleamar",
+    "bajamar",
+    "predicción",
+    "observado"
   ],
   "fr": [
     "Explorer la Terre",
@@ -701,7 +741,17 @@ const values={
     "GEBCO TID · mesurée ou prédite",
     "Source de profondeur",
     "mesurée",
-    "non mesurée"
+    "non mesurée",
+    "Marégraphes",
+    "NOAA CO-OPS · marée observée et prédite",
+    "Niveau d'eau",
+    "Marée prédite",
+    "écart",
+    "Prochaines marées",
+    "pleine mer",
+    "basse mer",
+    "prédiction",
+    "observé"
   ],
   "ja": [
     "地球を探索",
@@ -841,7 +891,17 @@ const values={
     "GEBCO TID · 実測と推定",
     "水深の出典",
     "実測",
-    "非実測"
+    "非実測",
+    "検潮所",
+    "NOAA CO-OPS · 実測潮位と推算潮位",
+    "水位",
+    "推算潮位",
+    "差",
+    "次の潮",
+    "満潮",
+    "干潮",
+    "推算",
+    "実測"
   ],
   "ko": [
     "지구 탐험",
@@ -981,7 +1041,17 @@ const values={
     "GEBCO TID · 실측과 추정",
     "수심 출처",
     "실측",
-    "비실측"
+    "비실측",
+    "검조소",
+    "NOAA CO-OPS · 관측 조위와 예측 조위",
+    "수위",
+    "예측 조위",
+    "차이",
+    "다음 조석",
+    "만조",
+    "간조",
+    "예측",
+    "관측"
   ]
 };
 const select=document.getElementById('earth-language');

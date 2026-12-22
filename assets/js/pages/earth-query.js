@@ -102,6 +102,11 @@ window.EarthQuery=function(C,viewer,host,surface){
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic · '+cur.time.slice(0,10)+' · 1° grid');
+  const td=state.tide;
+  if(td){const when=s=>s.slice(11,16)+' UTC';
+   row(dl,t('qTideObs'),fmt(td.observed.v,2)+' m ('+td.datum+')',t('qObserved')+' · NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km) · '+td.observed.t.slice(0,10)+' '+when(td.observed.t)+' · '+td.observed.quality);
+   if(td.predicted)row(dl,t('qTidePred'),fmt(td.predicted.v,2)+' m · '+t('qResidual')+' '+(td.residual>=0?'+':'')+fmt(td.residual,2)+' m',t('qPrediction')+' · NOAA CO-OPS · '+when(td.predicted.t));
+   if(td.next.length)row(dl,t('qTideNext'),td.next.map(p=>(p.type==='H'?t('qHigh'):t('qLow'))+' '+when(p.t)+' '+fmt(p.v,2)+' m').join(' · '),t('qPrediction')+' · NOAA CO-OPS');}
   const ds=state.depthSource;
   if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ cell');
   const wv=state.waves;
@@ -123,9 +128,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
   render(state);viewer.scene.requestRender();
-  const [local,reference,model,obs,sea,waves,depthSource]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null,window.EarthDepthSource?window.EarthDepthSource.point(p.lat,p.lon).catch(()=>null):null]);
+  const [local,reference,model,obs,sea,waves,depthSource,tide]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null,window.EarthDepthSource?window.EarthDepthSource.point(p.lat,p.lon).catch(()=>null):null,window.EarthTides&&document.querySelector('[data-layer="tides"]')?.checked?window.EarthTides.point(p.lat,p.lon).catch(()=>null):null]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;state.tide=tide||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;
