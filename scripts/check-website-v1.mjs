@@ -19,21 +19,21 @@ const na = await read('assets/js/pages/na.js');
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
 const expected = ['loop', 'aeon', 'cast', 'cinema', 'stage', 'audio', 'narrative', 'books'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com']]) {
+for (const [id, url] of [['aeon', 'https://aeon.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com'], ['stage', 'https://stage.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
 if (!/id:'loop'[^}]*notice:'Loop is not accepting new members right now\. Existing members can sign in as usual\.'/.test(data)) fail('Loop new-member pause notice missing');
 if (!world.includes('w.notice')) fail('World page does not show the World notice');
-for (const host of ['forge', 'lens', 'render', 'stage', 'cinema']) {
+for (const host of ['forge', 'lens', 'render', 'cinema']) {
   if ((data + world + Object.values(pages).join('')).includes(`${host}.sercle.com`)) fail(`Unresolved public host: ${host}.sercle.com`);
 }
 
-// Cast cards open its public site; all other cards retain their preview routes.
+// Cast and Stage cards open their public previews; other cards retain their preview routes.
 const worldRegistry = { window: {} };
 runInNewContext(data, worldRegistry);
 for (const entry of worldRegistry.window.SERCLE_WORLDS) {
-  const href = entry.id === 'cast' ? 'https://cast.sercle.com' : 'world.html#' + entry.id;
+  const href = entry.id === 'cast' ? 'https://cast.sercle.com' : entry.id === 'stage' ? 'https://stage.sercle.com' : 'world.html#' + entry.id;
   if (worldRegistry.window.worldCardHref(entry) !== href) fail('Unexpected World card link: ' + entry.id);
 }
 for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
@@ -42,6 +42,7 @@ for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
 
 // Cast is a public preview only (Owner, SERCLE-SECURITY-001, 2026-12-21): labelled Preview, never a sign-in return origin.
 if (!/id:'cast'[^}]*statusLabel:'Preview'/.test(data)) fail('Cast must be labelled Preview');
+if (!/id:'stage'[^}]*statusLabel:'Preview'/.test(data)) fail('Stage must be labelled Preview');
 if ((await read('assets/js/mysercle/routes.mjs')).includes('cast.sercle.com')) fail('Cast must not be a My Sercle return origin');
 
 // Audio web is available; the desktop release is stated separately and must not follow the web release.

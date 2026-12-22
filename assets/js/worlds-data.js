@@ -4,7 +4,7 @@ window.SERCLE_WORLDS = [
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
   { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', directEntry:true, statusLabel:'Preview' },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
-  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'dev' },
+  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'live',   publicUrl:'https://stage.sercle.com', directEntry:true, statusLabel:'Preview' },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
