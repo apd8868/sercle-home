@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -136,7 +136,12 @@ const values={
     "Waves (height · period)",
     "from",
     "model forecast",
-    "model cell"
+    "model cell",
+    "Depth sources",
+    "GEBCO TID · measured vs predicted",
+    "Depth source",
+    "measured",
+    "not measured"
   ],
   "zh-CN": [
     "探索地球",
@@ -271,7 +276,12 @@ const values={
     "海浪（波高 · 周期）",
     "来自",
     "模式预报",
-    "模式格点"
+    "模式格点",
+    "测深来源",
+    "GEBCO TID · 实测与推算",
+    "水深来源",
+    "实测",
+    "非实测"
   ],
   "zh-TW": [
     "探索地球",
@@ -406,7 +416,12 @@ const values={
     "海浪（波高 · 週期）",
     "來自",
     "模式預報",
-    "模式格點"
+    "模式格點",
+    "測深來源",
+    "GEBCO TID · 實測與推算",
+    "水深來源",
+    "實測",
+    "非實測"
   ],
   "es": [
     "Explorar la Tierra",
@@ -541,7 +556,12 @@ const values={
     "Oleaje (altura · periodo)",
     "desde",
     "pronóstico del modelo",
-    "celda del modelo"
+    "celda del modelo",
+    "Origen de la profundidad",
+    "GEBCO TID · medida o estimada",
+    "Origen de la profundidad",
+    "medida",
+    "no medida"
   ],
   "fr": [
     "Explorer la Terre",
@@ -676,7 +696,12 @@ const values={
     "Vagues (hauteur · période)",
     "venant du",
     "prévision du modèle",
-    "maille du modèle"
+    "maille du modèle",
+    "Sources de profondeur",
+    "GEBCO TID · mesurée ou prédite",
+    "Source de profondeur",
+    "mesurée",
+    "non mesurée"
   ],
   "ja": [
     "地球を探索",
@@ -811,7 +836,12 @@ const values={
     "波浪（波高 · 周期）",
     "から",
     "モデル予報",
-    "モデル格子点"
+    "モデル格子点",
+    "水深の出典",
+    "GEBCO TID · 実測と推定",
+    "水深の出典",
+    "実測",
+    "非実測"
   ],
   "ko": [
     "지구 탐험",
@@ -946,7 +976,12 @@ const values={
     "파랑 (높이 · 주기)",
     "에서",
     "모델 예보",
-    "모델 격자점"
+    "모델 격자점",
+    "수심 출처",
+    "GEBCO TID · 실측과 추정",
+    "수심 출처",
+    "실측",
+    "비실측"
   ]
 };
 const select=document.getElementById('earth-language');
