@@ -111,7 +111,7 @@ function layer(C,{url,rect,maximumLevel,minimumLevel=0,credit,tone,minimumTerrai
 // permits commercial use with attribution, and sends CORS headers.
 const SOURCES=[
  // Sentinel-2 cloudless 2016 (CC BY 4.0), about 10 m per pixel worldwide.
- {tone:'eox',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',maximumLevel:14,credit:'Sentinel-2 cloudless 2016 – s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0'},
+ {tone:'eox',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',maximumLevel:14,credit:'EOxCloudless 2016 – cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0'},
  // NASA Blue Marble Next Generation (500 m, public domain) via GIBS, drawn above Sentinel-2 at
  // continental and regional zoom only (terrain level 8, its native 500 m, and coarser). The 2016 Sentinel-2 mosaic
  // shows swath stripes, haze and residual snow there in parts of Asia; newer EOX mosaics are
