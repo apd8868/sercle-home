@@ -61,8 +61,11 @@ async function heightAt(lat,lon,z=15){
 // Quick local reading for the cursor and query panel (Terrain Tiles; orthometric, EGM96).
 async function elevationAt(lat,lon,z=14){
  await geoidReady;
- const ocean=await oceanAt(lat,lon,z);
- const r=await rawAt(lat,lon,ocean?Math.min(z,OCEAN_Z):z);if(!r)return null;
+ let ocean=await oceanAt(lat,lon,z).catch(()=>null);
+ let r=await rawAt(lat,lon,ocean?Math.min(z,OCEAN_Z):z);if(!r)return null;
+ // Terrain Tiles hold open ocean as exactly 0 above zoom 10. If the land mask said "not ocean" or
+ // could not be read, a 0 there over a below-sea-level zoom-10 cell is ocean, not 0 m ground.
+ if(!ocean&&r.z>OCEAN_Z&&r.h===0){const o=await rawAt(lat,lon,OCEAN_Z);if(o&&o.h<0){r=o;ocean=true;}}
  // Ocean values come from ETOPO1 (1 arc-minute, about 1.85 km) however far the tile is zoomed.
  return {elevation:r.h,ocean,geoid:K.geoid(geoidGrid,lat,lon),zoom:r.z,resolution:ocean?Math.max(1852,K.groundResolution(lat,r.z)):K.groundResolution(lat,r.z),...K.classify(r.h,ocean)};
 }

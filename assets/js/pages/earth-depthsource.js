@@ -10,7 +10,7 @@ const WMS='https://wms.gebco.net/mapserv';
 const opt={credentials:'omit',referrerPolicy:'no-referrer'};
 // TID_2 rendered colours (RGB) -> TID code, checked against the GEBCO legend and the measured layer.
 const COLOURS={'255,235,186':0,'181,125,181':10,'230,0,0':11,'255,255,0':17,'225,225,225':40,'148,193,191':41,'85,255,0':44};
-const NAMES={0:'land',10:'singlebeam echo-sounder',11:'multibeam echo-sounder',17:'combined direct measurements',40:'predicted from satellite gravity',41:'interpolated by algorithm',44:'interpolated between soundings, gravity-guided'};
+const NAMES={0:'land',10:'singlebeam echo-sounder',11:'multibeam echo-sounder',17:'combined direct measurements',40:'predicted from satellite gravity',41:'interpolated by algorithm',44:'gridded soundings, gravity-guided interpolation'};
 const MEASURED=new Set([10,11,12,13,14,15,16,17,44]);
 let layer=null;
 const status=m=>document.querySelectorAll('.depthsource-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
@@ -18,7 +18,7 @@ function sync(C,viewer,on){
  if(on&&!layer){
   layer=viewer.imageryLayers.addImageryProvider(new C.WebMapServiceImageryProvider({url:WMS,layers:'GEBCO_LATEST_TID_2',parameters:{transparent:true,format:'image/png'},credit:new C.Credit('Depth sources: GEBCO Compilation Group (2026) GEBCO_2026 Grid TID')}));
   layer.alpha=.7;
-  status('Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (measured) · grey satellite-gravity prediction, blue-grey interpolated');
+  status('Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (indirect) · grey satellite-gravity prediction, blue-grey interpolated');
  }else if(!on&&layer){viewer.imageryLayers.remove(layer,true);layer=null;status('');}
  viewer.scene.requestRender();
 }

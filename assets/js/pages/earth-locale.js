@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -165,7 +165,8 @@ const values={
     "no snow seen (clear view without snow, or cloud or night all 3 days)",
     "differs from the terrain-tile reading by",
     "tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)",
-    "daily analysis"
+    "daily analysis",
+    "sounding-constrained (indirect)"
   ],
   "zh-CN": [
     "探索地球",
@@ -329,7 +330,8 @@ const values={
     "未见积雪（晴空无雪，或 3 天均为云或夜间）",
     "与地形瓦片读数相差",
     "瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）",
-    "逐日分析"
+    "逐日分析",
+    "测深约束（间接）"
   ],
   "zh-TW": [
     "探索地球",
@@ -493,7 +495,8 @@ const values={
     "未見積雪（晴空無雪，或 3 天均為雲或夜間）",
     "與地形瓦片讀數相差",
     "圖磚取樣間距（來源高程資料解析度依地區而異：SRTM、3DEP、ETOPO 等）",
-    "逐日分析"
+    "逐日分析",
+    "測深約束（間接）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -657,7 +660,8 @@ const values={
     "sin nieve vista (cielo despejado sin nieve, o nubes o noche los 3 días)",
     "difiere de la lectura de teselas de relieve en",
     "espaciado de muestreo de la tesela (la resolución del MDE de origen varía según la región: SRTM, 3DEP, ETOPO y otros)",
-    "análisis diario"
+    "análisis diario",
+    "restringido por sondeos (indirecto)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -821,7 +825,8 @@ const values={
     "pas de neige vue (ciel clair sans neige, ou nuages ou nuit les 3 jours)",
     "diffère de la lecture des tuiles de relief de",
     "pas d’échantillonnage de la tuile (la résolution du MNT source varie selon la région : SRTM, 3DEP, ETOPO, etc.)",
-    "analyse quotidienne"
+    "analyse quotidienne",
+    "contraint par des sondages (indirect)"
   ],
   "ja": [
     "地球を探索",
@@ -985,7 +990,8 @@ const values={
     "積雪は見られない（晴天で雪なし、または3日とも雲か夜間）",
     "地形タイルの読み取り値との差",
     "タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）",
-    "日別解析"
+    "日別解析",
+    "測深値で拘束（間接）"
   ],
   "ko": [
     "지구 탐험",
@@ -1149,7 +1155,8 @@ const values={
     "눈이 보이지 않음 (맑은 날 눈 없음, 또는 3일 모두 구름이나 밤)",
     "지형 타일 판독값과의 차이",
     "타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)",
-    "일별 분석"
+    "일별 분석",
+    "측심 제약(간접)"
   ]
 };
 const select=document.getElementById('earth-language');
