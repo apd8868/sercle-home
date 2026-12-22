@@ -10,7 +10,7 @@ const legend=document.getElementById('precipitation-key');
 const control=window.EarthLayerControl;
 const fallback=()=>{host.hidden=true;wrap.classList.remove('cesium-ready');status.dataset.i18n='engineFallback';window.EarthLocale?.apply();};
 if(!C||!host||!control){fallback();return;}
-let viewer,surface=null,buildings=null,roads=null,plateau=null,glide=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1;
+let viewer,surface=null,buildings=null,roads=null,plateau=null,glide=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1,flow=null;
 const on=name=>control.isOn(name);
 function configureBaseEarthScene(C,viewer){
  const {scene}=viewer;
@@ -131,8 +131,9 @@ async function weather(){
 }
 // Draw GFS model vectors according to their east/north components and speed.
 function syncWind(){
+ flow?.sync();
  const data=window.EarthWind?.get();
- if(!data||data.revision===windRevision)return;
+ if(flow||!data?.rows||data.revision===windRevision)return;
  windRevision=data.revision;
  for(const e of wind)viewer.entities.remove(e);
  wind=[];
@@ -230,6 +231,7 @@ async function start(){
  // Surveyed PLATEAU models take precedence; elsewhere schematic OSM volumes.
  if(!surface.buildings&&window.EarthBuildings)buildings=window.EarthBuildings(C,viewer,surface.heightAt,()=>on('buildings')&&!plateau?.covers());
  if(window.EarthRoads)roads=window.EarthRoads(C,viewer,()=>on('roads'));
+ if(window.EarthWindFlow)flow=window.EarthWindFlow(C,viewer,()=>on('wind'));
  if(window.EarthQuery&&surface.kind==='open')window.EarthQuery(C,viewer,host,window.EarthSurface);
  const osmCredit=new C.Credit('OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',true);
  viewer.scene.preRender.addEventListener(()=>{if(buildings?.active()||roads?.active())viewer.creditDisplay.addCreditToNextFrame(osmCredit);});

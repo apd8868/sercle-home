@@ -65,7 +65,15 @@ window.EarthQuery=function(C,viewer,host,surface){
   }
   row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
   row(dl,t('qSolar'),solarTime(state.lon));
-  row(dl,t('qWeather'),state.weather||t('qUnavailable'));
+  const m=state.model;
+  if(m===undefined)row(dl,t('qWeather'),t('qLoading'));
+  else if(!m)row(dl,t('qWeather'),t('qUnavailable'));
+  else{
+   const W=window.EarthWindCore.speedDirection(m.u,m.v);
+   row(dl,t('qTempHum'),fmt(m.temperature,1)+' °C · '+fmt(m.humidity)+' % RH','NOAA GFS model · '+m.time.slice(0,16).replace('T',' ')+' UTC · grid '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°');
+   row(dl,t('qWind'),fmt(W.speed,1)+' m/s · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)');
+   row(dl,t('qPressure'),fmt(m.pressure,1)+' hPa · '+fmt(m.precipitation,1)+' mm/h');
+  }
   panel.append(dl);
   const note=document.createElement('p');note.className='earth-query-note';note.textContent=t('qDatum');panel.append(note);
   panel.hidden=false;
@@ -76,11 +84,10 @@ window.EarthQuery=function(C,viewer,host,surface){
   const id=++seq,state={lat:p.lat,lon:p.lon};
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
-  state.weather=window.EarthWeatherAt?.(p.lat,p.lon)||null;
   render(state);viewer.scene.requestRender();
-  const [local,reference]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null)]);
+  const [local,reference,model]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null)]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;

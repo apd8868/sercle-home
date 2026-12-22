@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -100,7 +100,10 @@ const values={
     "UTC time",
     "Mean solar time",
     "Weather",
-    "Cursor"
+    "Cursor",
+    "Wind (10 m)",
+    "Sea-level pressure · rain rate",
+    "Air temperature · humidity (2 m)"
   ],
   "zh-CN": [
     "探索地球",
@@ -199,7 +202,10 @@ const values={
     "UTC 时间",
     "平太阳时",
     "天气",
-    "光标"
+    "光标",
+    "风（10 米）",
+    "海平面气压 · 降水率",
+    "气温 · 湿度（2 米）"
   ],
   "zh-TW": [
     "探索地球",
@@ -298,7 +304,10 @@ const values={
     "UTC 時間",
     "平太陽時",
     "天氣",
-    "游標"
+    "游標",
+    "風（10 公尺）",
+    "海平面氣壓 · 降水率",
+    "氣溫 · 濕度（2 公尺）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -397,7 +406,10 @@ const values={
     "Hora UTC",
     "Hora solar media",
     "Tiempo",
-    "Cursor"
+    "Cursor",
+    "Viento (10 m)",
+    "Presión a nivel del mar · lluvia",
+    "Temperatura · humedad (2 m)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -496,7 +508,10 @@ const values={
     "Heure UTC",
     "Temps solaire moyen",
     "Météo",
-    "Curseur"
+    "Curseur",
+    "Vent (10 m)",
+    "Pression au niveau de la mer · pluie",
+    "Température · humidité (2 m)"
   ],
   "ja": [
     "地球を探索",
@@ -595,7 +610,10 @@ const values={
     "UTC 時刻",
     "平均太陽時",
     "天気",
-    "カーソル"
+    "カーソル",
+    "風（10 m）",
+    "海面気圧 · 降水強度",
+    "気温 · 湿度（2 m）"
   ],
   "ko": [
     "지구 탐험",
@@ -694,7 +712,10 @@ const values={
     "UTC 시간",
     "평균 태양시",
     "날씨",
-    "커서"
+    "커서",
+    "바람 (10 m)",
+    "해면 기압 · 강수 강도",
+    "기온 · 습도 (2 m)"
   ]
 };
 const select=document.getElementById('earth-language');
