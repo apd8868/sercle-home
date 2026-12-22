@@ -211,7 +211,7 @@ function fadeAtmosphere(h){
 // Sea-floor mode redraws the ocean at its measured depth instead of the sea surface.
 // NASA Blue Marble shaded relief with bathymetry (GIBS, public domain) shows the relief that
 // height-map terrain cannot shade; exaggeration grows with distance so streets stay true to scale.
-let currentFlow=null,seaLayer=null,oceanLayers=null,oceanBusy=false,sky=null,skyOn=false;
+let currentFlow=null,seaLayer=null,gebcoLayer=null,oceanLayers=null,oceanBusy=false,sky=null,skyOn=false;
 function syncSky(){
  const want=on('daynight');if(want===skyOn||!window.EarthSky)return;skyOn=want;
  sky=sky||window.EarthSky(C,viewer);
@@ -241,8 +241,13 @@ function syncSeafloor(){
  S.setSeafloor(on('seafloor'));viewer.scene.terrainProvider=S.openTerrain(C);
  if(on('seafloor')&&!seaLayer){
   seaLayer=viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:8,credit:new C.Credit('Sea-floor relief: NASA Blue Marble shaded relief and bathymetry (NASA Earth Observatory, GIBS)')}));
+  // Closer in: GEBCO 2026 grid, colour-shaded (15 arc-seconds, about 460 m), so ridges, fracture
+  // zones, trenches and shelf edges are sharp. Levels 7-10 only (finer tiles add no detail); toned
+  // to sit with the NASA relief used for the whole-globe view.
+  gebcoLayer=viewer.imageryLayers.addImageryProvider(new C.WebMapServiceImageryProvider({url:'https://wms.gebco.net/mapserv',layers:'GEBCO_LATEST_2',parameters:{format:'image/png',transparent:false,version:'1.3.0'},crs:'EPSG:3857',tilingScheme:new C.WebMercatorTilingScheme(),minimumLevel:7,maximumLevel:10,credit:new C.Credit('Sea-floor relief: GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa) · not for navigation')}));
+  Object.assign(gebcoLayer,{brightness:.5,contrast:1.55,saturation:.75,hue:-.3,gamma:1.15});
   if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);
- }else if(!on('seafloor')&&seaLayer){viewer.imageryLayers.remove(seaLayer,true);seaLayer=null;viewer.scene.verticalExaggeration=1;}
+ }else if(!on('seafloor')&&seaLayer){viewer.imageryLayers.remove(seaLayer,true);seaLayer=null;if(gebcoLayer){viewer.imageryLayers.remove(gebcoLayer,true);gebcoLayer=null;}viewer.scene.verticalExaggeration=1;}
  const row=clarityInput?.closest('.layer-range');if(row)row.hidden=!on('seafloor');
  fadeSeafloor(altitude());viewer.scene.requestRender();
 }
@@ -254,6 +259,7 @@ function fadeSeafloor(h){
  if(!seaLayer)return;
  const f=Math.max(0,Math.min(1,(h-40e3)/(220e3-40e3)));
  seaLayer.alpha=clarity()*f;seaLayer.show=f>0&&clarity()>0;
+ if(gebcoLayer){gebcoLayer.alpha=seaLayer.alpha;gebcoLayer.show=seaLayer.show;}
  const ve=1+5*f;if(Math.abs(viewer.scene.verticalExaggeration-ve)>.01)viewer.scene.verticalExaggeration=ve;
 }
 function syncGround(){
