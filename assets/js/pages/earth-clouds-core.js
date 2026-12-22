@@ -18,18 +18,42 @@ function parseColormap(xml){
  if(out.length<50)throw Error('colormap incomplete');
  return out;
 }
-// Nearest colour lookup on a 32x32x32 cube (tiles are resampled, so colours blend between entries).
+/* Nearest colour lookup on a 32x32x32 cube (tiles are resampled, so colours blend between entries).
+   The GIBS table uses grey twice: a warm ramp (about -19 to +57 C) and a second ramp for the
+   coldest tops (-79 to -70 C). The main table keeps the warm ramp; lut.cold maps a grey level to
+   the cold ramp, used only next to coloured pixels below -60 C (see brightnessAt). */
+const isGrey=(r,g,b)=>Math.abs(r-g)<10&&Math.abs(g-b)<10&&Math.abs(r-b)<10;
 function buildLut(entries){
+ const coldGrey=e=>e.r===e.g&&e.g===e.b&&e.t<-60&&e.r<250;
+ const main=entries.filter(e=>!coldGrey(e)),cold=entries.filter(coldGrey).sort((a,b)=>b.r-a.r);
  const lut=new Float32Array(32768);
  for(let i=0;i<32768;i++){
   const r=((i>>10)&31)*8+4,g=((i>>5)&31)*8+4,b=(i&31)*8+4;
   let best=Infinity,t=NaN;
-  for(const e of entries){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<best){best=d;t=e.t;}}
+  for(const e of main){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<best){best=d;t=e.t;}}
   lut[i]=t;
  }
+ const ramp=new Float32Array(256).fill(NaN);
+ if(cold.length>1)for(let v=0;v<256;v++){
+  let k=0;while(k<cold.length-2&&cold[k+1].r>v)k++;
+  const a=cold[k],b=cold[k+1],f=Math.max(0,Math.min(1,(a.r-v)/(a.r-b.r||1)));ramp[v]=a.t+(b.t-a.t)*f;
+ }
+ lut.cold=ramp;
  return lut;
 }
 const brightness=(lut,r,g,b)=>lut[((r>>3)<<10)|((g>>3)<<5)|(b>>3)];
+// Brightness temperature of pixel i in RGBA data of width w, resolving the two grey ramps.
+function brightnessAt(lut,d,i,w){
+ const r=d[i],g=d[i+1],b=d[i+2],t=brightness(lut,r,g,b);
+ if(!lut.cold||!isGrey(r,g,b)||r>=250)return t;
+ const n=d.length;
+ for(const o of [4,-4,w*4,-w*4,8,-8,w*8,-w*8]){
+  const j=i+o;if(j<0||j>=n||d[j+3]===0)continue;
+  const R=d[j],G=d[j+1],B=d[j+2];
+  if(!isGrey(R,G,B)&&brightness(lut,R,G,B)<-60){const c=lut.cold[Math.round((r+g+b)/3)];return Number.isFinite(c)?c:t;}
+ }
+ return t;
+}
 // ERDDAP .csv0 "time,lat,lon,value" rows -> regular grid (rows north to south, columns from lon 0).
 function parseScalarCsv0(text){
  const rows=text.trim().split(/\r?\n/).map(l=>l.split(','));
@@ -60,12 +84,13 @@ function pixelLatLon(z,x,y,px,py,size=256){
  const n=2**z,lon=(x+(px+.5)/size)/n*360-180,m=Math.PI*(1-2*(y+(py+.5)/size)/n);
  return {lat:Math.atan(Math.sinh(m))*180/Math.PI,lon};
 }
-// 0..1 weight that fades a satellite's image towards the edges of its usable disk.
-function edgeWeight(lat,lon,rect,feather){
- const [w,s,e,n]=rect;let x=lon;if(x<w)x+=360;if(x>e&&x-360>=w)x-=360;
- const d=Math.min(x-w,e-x,lat-s,n-lat);
- return Math.max(0,Math.min(1,d/feather));
+/* 0..1 weight by great-circle distance from the sub-satellite point (a geostationary satellite sits
+   over the equator). Beyond about 60 degrees the slant path makes the infrared read colder than the
+   scene (limb cooling), which would show as false cloud, so the image fades out from inner to outer. */
+function diskWeight(lat,lon,subLon,inner=50,outer=60){
+ const D=Math.PI/180,c=Math.acos(Math.max(-1,Math.min(1,Math.cos(lat*D)*Math.cos((lon-subLon)*D))))/D;
+ return Math.max(0,Math.min(1,(outer-c)/(outer-inner)));
 }
-const api={edgeWeight,parseColormap,buildLut,brightness,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+const api={diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);
