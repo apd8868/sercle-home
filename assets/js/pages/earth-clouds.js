@@ -2,9 +2,11 @@
    every 10 minutes, typically 20-40 minutes behind real time). Each tile's colour-mapped brightness
    temperature is compared with the NOAA GFS model surface temperature; only pixels clearly colder
    than the surface are drawn as cloud. There is no geostationary coverage here for Europe, Africa
-   and the western Indian Ocean: there the newest daily NASA MODIS Aqua cloud-top temperature
-   (one afternoon overpass, about 13:30 local solar time) fills in, labelled as delayed; it also
-   covers the polar regions beyond the geostationary view. */
+   and the western Indian Ocean in GIBS; there the EUMETSAT Meteosat 0-degree cloud mask (every
+   15 minutes, EUMETView WMS; a Core product, CC BY 4.0: 'Contains modified EUMETSAT Meteosat data')
+   is drawn as cloud / clear, faded out beyond 50-60 degrees from 0 E like the other disks. The newest
+   daily NASA MODIS Aqua cloud-top temperature (about 13:30 local solar time) fills only the polar
+   regions beyond every geostationary view, labelled as delayed. */
 (function(){
 'use strict';
 const GIBS='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
@@ -12,6 +14,8 @@ const COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/Clean_Longwave_In
 const MODIS='MODIS_Aqua_Cloud_Top_Temp_Day';
 const MODIS_COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_Cloud_Top_Temp.xml';
 const GAP=[-180,-85.05,180,85.05];
+const EUMV='https://view.eumetsat.int/geoserver/';
+const MSG={name:'Meteosat',sub:0,layer:'msg_fes:clm',disk:[-60,-60,60,60]};
 const TSFC='https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.csv0?tmpsfc';
 // Usable disk of each satellite (degrees), away from the limb.
 // Sub-satellite longitudes; each image is used to 60 degrees from that point (see diskWeight).
@@ -26,7 +30,7 @@ const opts={credentials:'omit',referrerPolicy:'no-referrer'};
 const get=(u,type='text')=>fetch(u,{...opts,signal:AbortSignal.timeout(30000)}).then(r=>r.ok?r[type]():Promise.reject(Error(String(r.status))));
 window.EarthClouds=function(C,viewer){
  const K=window.EarthCloudsCore;
- let lut=null,tsfc=null,layers=[],times={},onChange=()=>{},ctt=null,modisDay=null;
+ let lut=null,tsfc=null,layers=[],times={},onChange=()=>{},ctt=null,modisDay=null,msgTime=null;
  async function latest(id){
   const d=new Date(),day=s=>s.toISOString().slice(0,10);
   const from=day(new Date(d-86400000))+'T00:00:00Z',to=day(d)+'T23:59:59Z';
@@ -80,7 +84,7 @@ window.EarthClouds=function(C,viewer){
   const bitmap=typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap;
   if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
   ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
-  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=SATS.map(s=>s.sub);
+  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=[...SATS.map(s=>s.sub),...(msgTime?[MSG.sub]:[])];
   let gw=0;
   for(let py=0;py<256;py++)for(let px=0;px<256;px++){
    const i=(py*256+px)*4;
@@ -94,6 +98,38 @@ window.EarthClouds=function(C,viewer){
   if(!bitmap)return c;
   const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.translate(0,256);g.scale(1,-1);g.drawImage(c,0,0);
   return createImageBitmap(o);
+ }
+ // Newest Meteosat cloud-mask time from the layer's own small capabilities document.
+ async function latestMsg(){
+  const xml=await get(EUMV+'msg_fes/clm/ows?service=WMS&version=1.3.0&request=GetCapabilities');
+  const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(xml);if(!m)throw Error('no time');
+  const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop();
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last))throw Error('bad time');
+  return last.replace(/\.\d+Z$/,'Z');
+ }
+ function processMask(img,x,y,z){
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  const bitmap=typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap;
+  if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
+  ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
+  const im=ctx.getImageData(0,0,256,256),d=im.data;let w=0;
+  for(let py=0;py<256;py++)for(let px=0;px<256;px++){
+   const i=(py*256+px)*4;
+   if((px&3)===0){const p=K.pixelLatLon(z,x,y,px,py);w=K.diskWeight(p.lat,p.lon,MSG.sub);}
+   const a=w>0?K.maskAlpha(d[i],d[i+1],d[i+2],d[i+3])*w:0;
+   d[i]=d[i+1]=d[i+2]=235;d[i+3]=Math.round(255*a);
+  }
+  ctx.putImageData(im,0,0);
+  if(!bitmap)return c;
+  const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.translate(0,256);g.scale(1,-1);g.drawImage(c,0,0);
+  return createImageBitmap(o);
+ }
+ function msgProvider(time){
+  const p=new C.WebMapServiceImageryProvider({url:EUMV+'ows',layers:MSG.layer,parameters:{format:'image/png',transparent:true,styles:'',time},tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...MSG.disk),credit:new C.Credit('Clouds over Europe and Africa: contains modified EUMETSAT Meteosat data 2026 (cloud mask, '+time.slice(0,16).replace('T',' ')+' UTC, CC BY 4.0)')});
+  const base=p.requestImage.bind(p);
+  p.requestImage=(x,y,level,request)=>{const r=base(x,y,level,request);return r&&r.then(img=>processMask(img,x,y,level));};
+  return p;
  }
  function modisProvider(day){
   const p=new C.UrlTemplateImageryProvider({url:GIBS+MODIS+'/default/'+day+'/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...GAP),credit:new C.Credit('NASA MODIS Aqua cloud-top temperature via NASA GIBS · '+day+' (daily)')});
@@ -116,14 +152,15 @@ window.EarthClouds=function(C,viewer){
   try{
    if(!lut)lut=K.buildLut(K.parseColormap(await get(COLORMAP)));
    const nt=await surfaceTemps();if(nt)tsfc=nt;
-   const found=await Promise.all(SATS.map(s=>latest(s.id).catch(()=>null)));
-   if(!found.some(Boolean))throw Error('no imagery');
+   const [found,mt]=await Promise.all([Promise.all(SATS.map(s=>latest(s.id).catch(()=>null))),latestMsg().catch(()=>null)]);
+   if(!found.some(Boolean)&&!mt)throw Error('no imagery');
    if(!ctt)ctt=await get(MODIS_COLORMAP).then(x=>K.parseRangeColormap(x,'Cloud Top Temperature')).catch(()=>null);
    const day=ctt?modisDate():null;
-   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay;
+   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay||mt!==msgTime;
    if(!changed&&layers.length)return;
    const next=[];
-   modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
+   msgTime=mt;modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
+   if(mt)next.push(viewer.imageryLayers.addImageryProvider(msgProvider(mt)));
    SATS.forEach((s,i)=>{if(!found[i])return;times[s.id]=found[i];for(const r of rects(s.disk))next.push(viewer.imageryLayers.addImageryProvider(provider(s,found[i],r)));});
    for(const l of layers)viewer.imageryLayers.remove(l,true);
    layers=next;onChange(layers,status());
@@ -131,9 +168,9 @@ window.EarthClouds=function(C,viewer){
  }
  function status(err){
   const t=Object.entries(times);
-  if(!t.length)return err?'Live clouds unavailable':'';
+  if(!t.length&&!msgTime)return err?'Live clouds unavailable':'';
   const oldest=t.map(([,v])=>v).sort()[0];
-  return 'Clouds: GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC'+(tsfc?'':' · deep cloud only')+' · Europe, Africa, polar: '+(modisDay?'NASA MODIS daily pass '+modisDay+' (delayed)':'no coverage');
+  return 'Clouds: '+(oldest?'GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC'+(tsfc?'':' · deep cloud only'):'GOES · Himawari unavailable')+' · Europe, Africa: '+(msgTime?'EUMETSAT Meteosat cloud mask '+msgTime.slice(11,16)+' UTC (contains modified EUMETSAT Meteosat data, CC BY 4.0)':'Meteosat unavailable')+' · polar: '+(modisDay?'NASA MODIS daily pass '+modisDay+' (delayed)':'no coverage');
  }
  return {
   start(cb){onChange=cb;void refresh();setInterval(refresh,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});},

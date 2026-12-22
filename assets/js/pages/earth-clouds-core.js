@@ -166,7 +166,11 @@ function valueFromPixel(entries,r,g,b){
    low warm tops thinner, high cold tops nearly opaque. */
 const modisAlpha=k=>Number.isFinite(k)?.5+.45*smooth(285,225,k):0;
 // Share of a point covered by none of the geostationary disks (0..1).
+/* EUMETSAT cloud mask WMS pixel -> cloud opacity 0..1. The default style paints cloud white
+   (255,255,255), clear land green (1,192,1) and clear water blue (1,1,255); resampled edge pixels are
+   blends with white, so the smallest channel measures the cloud share of the pixel. */
+function maskAlpha(r,g,b,a){if(!a)return 0;return Math.max(0,Math.min(1,(Math.min(r,g,b)-1)/254));}
 const gapWeight=(lat,lon,subs)=>1-Math.max(0,...subs.map(s=>diskWeight(lat,lon,s)));
-const api={parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+const api={maskAlpha,parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);
