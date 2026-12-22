@@ -40,7 +40,7 @@ function parseCsv0(text){
 function parseRelay(j){
  if(!j||typeof j!=='object')throw Error('relay schema');
  const {time,level,lat0,dlat,lon0,dlon,nlat,nlon,scale}=j;
- if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\dZ?/.test(time)||![250,500,850].includes(level))throw Error('relay schema');
+ if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\dZ?/.test(time)||![200,250,300,500,700,850].includes(level))throw Error('relay schema');
  if(![lat0,dlat,lon0,dlon,scale].every(Number.isFinite)||!(dlat<0)||!(dlon>0)||!(scale>0)||!(nlat>=3)||!(nlon>=3))throw Error('relay grid');
  if(!Array.isArray(j.u)||!Array.isArray(j.v)||j.u.length!==nlat*nlon||j.v.length!==nlat*nlon)throw Error('relay grid incomplete');
  const u=new Float32Array(nlat*nlon),v=new Float32Array(nlat*nlon);let bad=0;

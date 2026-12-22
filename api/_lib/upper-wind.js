@@ -2,7 +2,7 @@
    JSON the Earth page reads. Shared by the relay function and the AE-V1 regression tests. */
 'use strict';
 const {read}=require('./netcdf3.js');
-const LEVELS=[250,500,850];
+const LEVELS=[200,250,300,500,700,850];
 const U='u-component_of_wind_isobaric',V='v-component_of_wind_isobaric';
 // "Hour since 2026-11-22T00:00:00Z" (or the CF/UDUNITS form "hours since 2026-11-22 00:00:00")
 // + value -> ISO time (whole minutes).

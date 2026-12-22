@@ -21,9 +21,9 @@ async function readCapped(r){
 module.exports=async function handler(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='GET'&&req.method!=='HEAD'){res.setHeader('Allow','GET, HEAD');res.statusCode=405;return res.end();}
- // Only the exact spellings "250", "500", "850": one CDN cache entry per level.
+ // Only the exact spellings of LEVELS ("250", not "0250" or "250.0"): one CDN cache entry per level.
  let raw=null;try{raw=new URL(req.url,'http://relay').searchParams.get('level');}catch(_){}
- const level=/^(250|500|850)$/.test(raw||'')?Number(raw):NaN;
+ const level=LEVELS.map(String).includes(raw)?Number(raw):NaN;
  if(!LEVELS.includes(level)){
   res.statusCode=400;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','public, max-age=3600');
   return res.end(JSON.stringify({error:'level must be one of '+LEVELS.join(', ')}));

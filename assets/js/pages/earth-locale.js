@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -123,7 +123,10 @@ const values={
     "Sea ice",
     "colour-band resolution",
     "Day & night",
-    "Real sun position · sun and moon"
+    "Real sun position · sun and moon",
+    "700 hPa · about 3 km",
+    "300 hPa · about 9 km",
+    "200 hPa · about 12 km"
   ],
   "zh-CN": [
     "探索地球",
@@ -245,7 +248,10 @@ const values={
     "海冰",
     "色阶分辨率",
     "昼夜",
-    "真实太阳位置 · 太阳与月亮"
+    "真实太阳位置 · 太阳与月亮",
+    "700 百帕 · 约 3 公里",
+    "300 百帕 · 约 9 公里",
+    "200 百帕 · 约 12 公里"
   ],
   "zh-TW": [
     "探索地球",
@@ -367,7 +373,10 @@ const values={
     "海冰",
     "色階解析度",
     "晝夜",
-    "真實太陽位置 · 太陽與月亮"
+    "真實太陽位置 · 太陽與月亮",
+    "700 百帕 · 約 3 公里",
+    "300 百帕 · 約 9 公里",
+    "200 百帕 · 約 12 公里"
   ],
   "es": [
     "Explorar la Tierra",
@@ -489,7 +498,10 @@ const values={
     "Hielo marino",
     "resolución de la escala de color",
     "Día y noche",
-    "Posición real del sol · sol y luna"
+    "Posición real del sol · sol y luna",
+    "700 hPa · unos 3 km",
+    "300 hPa · unos 9 km",
+    "200 hPa · unos 12 km"
   ],
   "fr": [
     "Explorer la Terre",
@@ -611,7 +623,10 @@ const values={
     "Glace de mer",
     "résolution de l’échelle de couleurs",
     "Jour et nuit",
-    "Position réelle du soleil · soleil et lune"
+    "Position réelle du soleil · soleil et lune",
+    "700 hPa · environ 3 km",
+    "300 hPa · environ 9 km",
+    "200 hPa · environ 12 km"
   ],
   "ja": [
     "地球を探索",
@@ -733,7 +748,10 @@ const values={
     "海氷",
     "色段階の分解能",
     "昼と夜",
-    "実際の太陽位置 · 太陽と月"
+    "実際の太陽位置 · 太陽と月",
+    "700 hPa · 約3 km",
+    "300 hPa · 約9 km",
+    "200 hPa · 約12 km"
   ],
   "ko": [
     "지구 탐험",
@@ -855,7 +873,10 @@ const values={
     "해빙",
     "색상 단계 해상도",
     "낮과 밤",
-    "실제 태양 위치 · 해와 달"
+    "실제 태양 위치 · 해와 달",
+    "700 hPa · 약 3 km",
+    "300 hPa · 약 9 km",
+    "200 hPa · 약 12 km"
   ]
 };
 const select=document.getElementById('earth-language');

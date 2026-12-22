@@ -8,7 +8,7 @@ const ERDDAP='https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global';
 const K=()=>window.EarthWindCore;
 let field=null,revision=0,busy=false,tried='',level=10;
 // Upper levels come through the site's own relay (api/earth-upper-wind), cached for 3 hours.
-const LEVEL_TEXT={10:'10 m wind',850:'850 hPa wind (about 1.5 km)',500:'500 hPa wind (about 5.5 km)',250:'250 hPa wind (about 10 km, jet stream)'};
+const LEVEL_TEXT={10:'10 m wind',850:'850 hPa wind (about 1.5 km)',700:'700 hPa wind (about 3 km)',500:'500 hPa wind (about 5.5 km)',300:'300 hPa wind (about 9 km)',250:'250 hPa wind (about 10 km, jet stream)',200:'200 hPa wind (about 12 km)'};
 const status=msg=>document.querySelectorAll('.wind-status').forEach(el=>el.textContent=msg);
 const slot=(offsetSlots=0)=>new Date((Math.floor(Date.now()/10800000)-offsetSlots)*10800000).toISOString().replace('.000','');
 const get=url=>fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.text():Promise.reject(Error('wind HTTP '+r.status)));
@@ -48,7 +48,7 @@ async function updateUpper(){
  finally{busy=false;}
 }
 function setLevel(l){
- l=Number(l);if(![10,850,500,250].includes(l)||l===level)return;
+ l=Number(l);if(!(l in LEVEL_TEXT)||l===level)return;
  level=l;tried='';busy=false;void update();
 }
 // Model values at one grid cell (nearest 0.5 degree point), for the location query panel.
