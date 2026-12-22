@@ -129,6 +129,18 @@ window.EarthQuery=function(C,viewer,host,surface){
    if(wx.wind)row(dl,t('qStationWind'),fmt(wx.wind.speed,1)+' m/s · '+window.EarthWindCore.compass(wx.wind.from)+' ('+fmt(wx.wind.from)+'°)'+(wx.wind.gust!==null?' · '+t('qGust')+' '+fmt(wx.wind.gust,1)+' m/s':''),src(wx.wind));
    if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
   }
+  const mt=state.metar;
+  if(mt?.failed)row(dl,t('qMetar'),t('qUnavailable'),'NOAA AWC METAR');
+  else if(mt===null)row(dl,t('qMetar'),t('qMetarNone'),'NOAA AWC METAR');
+  else if(mt){
+   const src=t('qObserved')+' · METAR '+mt.id+' ('+fmt(mt.km,0)+' km) · '+mt.time.replace('T',' ').slice(0,16)+' UTC · NOAA Aviation Weather Center';
+   const parts=[mt.tempC!==null&&fmt(mt.tempC,1)+' °C',mt.dewC!==null&&t('qDewPoint')+' '+fmt(mt.dewC,1)+' °C',mt.rh!==null&&mt.rh+' % RH ('+t('qRhComputed')+')',mt.pres&&fmt(mt.pres.hPa,1)+' hPa ('+(mt.pres.kind==='slp'?t('qSlp'):'QNH')+')'].filter(Boolean);
+   row(dl,t('qMetar'),parts.length?parts.join(' · '):t('qUnavailable'),src);
+   if(mt.windMs!==null)row(dl,t('qStationWind'),mt.windMs===0?'0 m/s':fmt(mt.windMs,1)+' m/s'+(mt.windFrom!==null&&mt.windFrom>0?' · '+window.EarthWindCore.compass(mt.windFrom)+' ('+fmt(mt.windFrom)+'°)':mt.windMs>0&&/ VRB\d/.test(mt.raw)?' · VRB':'')+(mt.gustMs!==null?' · '+t('qGust')+' '+fmt(mt.gustMs,1)+' m/s':''),src);
+   row(dl,t('qVisibility'),mt.vis?(mt.vis.atLeast?'≥ ':'')+fmt(mt.vis.km,mt.vis.km<5?2:1)+' km':t('qUnavailable'),src);
+   row(dl,t('qPresentWx'),(mt.kind==='none'?t('wxNone'):t('wx_'+mt.kind))+(mt.wx?' ('+mt.wx+')':''),src);
+   row(dl,t('qRawReport'),mt.raw,src);
+  }
   const sn=state.snow;
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),'NOAA-20 VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
@@ -173,6 +185,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
    fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
+   fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;})]);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.

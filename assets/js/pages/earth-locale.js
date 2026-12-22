@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -171,7 +171,23 @@ const values={
     "Station wind",
     "Visibility",
     "sensor limit",
-    "gust"
+    "gust",
+    "Airport weather",
+    "METAR reports · airports only · NOAA AWC",
+    "Airport observation",
+    "No reporting airport within 60 km",
+    "dew point",
+    "computed",
+    "sea-level pressure",
+    "Present weather",
+    "Raw report",
+    "No significant weather",
+    "Thunderstorm",
+    "Freezing precipitation or fog",
+    "Fog",
+    "Snow or ice pellets",
+    "Rain or drizzle",
+    "Mist, haze, smoke or dust"
   ],
   "zh-CN": [
     "探索地球",
@@ -341,7 +357,23 @@ const values={
     "气象站风",
     "能见度",
     "传感器上限",
-    "阵风"
+    "阵风",
+    "机场天气",
+    "METAR 实测 · 仅限机场 · NOAA AWC",
+    "机场实测",
+    "60 公里内没有报告的机场",
+    "露点",
+    "计算值",
+    "海平面气压",
+    "当前天气现象",
+    "原始报文",
+    "无显著天气",
+    "雷暴",
+    "冻雨或冻雾",
+    "雾",
+    "雪或冰粒",
+    "雨或毛毛雨",
+    "轻雾、霾、烟或尘"
   ],
   "zh-TW": [
     "探索地球",
@@ -511,7 +543,23 @@ const values={
     "氣象站風",
     "能見度",
     "感測器上限",
-    "陣風"
+    "陣風",
+    "機場天氣",
+    "METAR 實測 · 僅限機場 · NOAA AWC",
+    "機場實測",
+    "60 公里內沒有報告的機場",
+    "露點",
+    "計算值",
+    "海平面氣壓",
+    "目前天氣現象",
+    "原始報文",
+    "無顯著天氣",
+    "雷暴",
+    "凍雨或凍霧",
+    "霧",
+    "雪或冰珠",
+    "雨或毛毛雨",
+    "輕霧、霾、煙或塵"
   ],
   "es": [
     "Explorar la Tierra",
@@ -681,7 +729,23 @@ const values={
     "Viento de la estación",
     "Visibilidad",
     "límite del sensor",
-    "ráfaga"
+    "ráfaga",
+    "Tiempo en aeropuertos",
+    "Informes METAR · solo aeropuertos · NOAA AWC",
+    "Observación de aeropuerto",
+    "Ningún aeropuerto informa a menos de 60 km",
+    "punto de rocío",
+    "calculada",
+    "presión a nivel del mar",
+    "Tiempo presente",
+    "Informe original",
+    "Sin fenómenos significativos",
+    "Tormenta eléctrica",
+    "Precipitación o niebla engelante",
+    "Niebla",
+    "Nieve o hielo granulado",
+    "Lluvia o llovizna",
+    "Neblina, calima, humo o polvo"
   ],
   "fr": [
     "Explorer la Terre",
@@ -851,7 +915,23 @@ const values={
     "Vent à la station",
     "Visibilité",
     "limite du capteur",
-    "rafale"
+    "rafale",
+    "Météo des aéroports",
+    "Messages METAR · aéroports seulement · NOAA AWC",
+    "Observation d’aéroport",
+    "Aucun aéroport ne transmet à moins de 60 km",
+    "point de rosée",
+    "calculée",
+    "pression au niveau de la mer",
+    "Temps présent",
+    "Message brut",
+    "Pas de phénomène significatif",
+    "Orage",
+    "Précipitation ou brouillard givrants",
+    "Brouillard",
+    "Neige ou granules de glace",
+    "Pluie ou bruine",
+    "Brume, brume sèche, fumée ou poussière"
   ],
   "ja": [
     "地球を探索",
@@ -1021,7 +1101,23 @@ const values={
     "観測所の風",
     "視程",
     "センサー上限",
-    "突風"
+    "突風",
+    "空港の天気",
+    "METAR 観測 · 空港のみ · NOAA AWC",
+    "空港観測",
+    "60 km 以内に通報している空港がありません",
+    "露点",
+    "計算値",
+    "海面気圧",
+    "現在天気",
+    "通報原文",
+    "顕著な天気なし",
+    "雷電",
+    "着氷性の降水または霧",
+    "霧",
+    "雪または凍雨",
+    "雨または霧雨",
+    "もや、煙霧、煙またはちり"
   ],
   "ko": [
     "지구 탐험",
@@ -1191,7 +1287,23 @@ const values={
     "관측소 바람",
     "시정",
     "센서 상한",
-    "돌풍"
+    "돌풍",
+    "공항 날씨",
+    "METAR 실측 · 공항만 · NOAA AWC",
+    "공항 관측",
+    "60 km 이내에 보고하는 공항이 없음",
+    "이슬점",
+    "계산값",
+    "해면 기압",
+    "현재 일기",
+    "원문 보고",
+    "특이 기상 없음",
+    "뇌우",
+    "어는 강수 또는 어는 안개",
+    "안개",
+    "눈 또는 얼음싸라기",
+    "비 또는 이슬비",
+    "박무, 연무, 연기 또는 먼지"
   ]
 };
 const select=document.getElementById('earth-language');
