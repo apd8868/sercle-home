@@ -204,12 +204,17 @@ function syncSeafloor(){
   seaLayer=viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:8,credit:new C.Credit('Sea-floor relief: NASA Blue Marble shaded relief and bathymetry (NASA Earth Observatory, GIBS)')}));
   if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);
  }else if(!on('seafloor')&&seaLayer){viewer.imageryLayers.remove(seaLayer,true);seaLayer=null;viewer.scene.verticalExaggeration=1;}
+ const row=clarityInput?.closest('.layer-range');if(row)row.hidden=!on('seafloor');
  fadeSeafloor(altitude());viewer.scene.requestRender();
 }
+// Water transparency: 0 shows the sea surface imagery, 100 the sea-floor relief.
+const clarityInput=document.querySelector('[data-sea-clarity]');
+const clarity=()=>clarityInput?Number(clarityInput.value)/100:.92;
+clarityInput?.addEventListener('input',()=>{const o=clarityInput.parentElement.querySelector('output');if(o)o.textContent=clarityInput.value+'%';fadeSeafloor(altitude());viewer?.scene.requestRender();});
 function fadeSeafloor(h){
  if(!seaLayer)return;
  const f=Math.max(0,Math.min(1,(h-40e3)/(220e3-40e3)));
- seaLayer.alpha=.92*f;seaLayer.show=f>0;
+ seaLayer.alpha=clarity()*f;seaLayer.show=f>0&&clarity()>0;
  const ve=1+5*f;if(Math.abs(viewer.scene.verticalExaggeration-ve)>.01)viewer.scene.verticalExaggeration=ve;
 }
 function syncGround(){

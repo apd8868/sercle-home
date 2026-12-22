@@ -112,3 +112,5 @@ body.earth-explorer{background:#040910;color:#e7edf3;font:14px/1.45 system-ui,sa
  .earth-query{top:auto;bottom:8px;right:8px;left:8px;width:auto;max-height:55%}
  .earth-cursor{display:none}
 }
+
+.layer-range{display:flex;align-items:center;gap:10px;padding:0 0 10px 34px;font-size:12px;color:#a9b7c3}.layer-range[hidden]{display:none}.layer-range input{flex:1;accent-color:#4da3a7;min-width:0}.layer-range output{width:38px;text-align:right;font-variant-numeric:tabular-nums;color:#edf0f3}
