@@ -195,6 +195,7 @@ function syncEvents(){
 function sync(){
  fadeKey='';if(viewer)fadeAtmosphere(altitude());
  for(const {entity,p} of placeLabels){entity.show=on('labels');entity.label.text=window.EarthLocale.place(p.name);}
+ void window.EarthNatural?.sync(C,viewer,on('labels'),window.EarthLocale?.language?.()||'en');
  for(const e of wind)e.show=on('wind');
  syncEvents();viewer.scene.requestRender();
 }
