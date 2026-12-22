@@ -72,8 +72,18 @@ function blend(a,idx,w){let s=0;for(let k=0;k<4;k++){if(w[k]===0)continue;const 
 // Bilinear sample of u and v (m/s) at a point; longitude wraps on global grids; outside the grid's
 // latitude range, or next to an invalid cell that carries weight, the result is null.
 function sample(f,lat,lon){
- // A finer regional grid (f.detail, GFS native 0.5°) wins inside its own bounds.
- if(f.detail){const d=sample(f.detail,lat,lon);if(d)return d;}
+ // A finer regional grid (f.detail, GFS native 0.5°) wins inside its bounds; over its outer 2° it is
+ // blended linearly into the coarse field, so values (and the particle flow) have no seam at the edge.
+ if(f.detail){
+  const D=f.detail,d=sample(D,lat,lon);
+  if(d){
+   const x=(((lon-D.lon0)%360)+360)%360,edge=Math.min(D.lat0-lat,lat-(D.lat0+(D.nlat-1)*D.dlat),x,(D.nlon-1)*D.dlon-x);
+   const w=Math.max(0,Math.min(1,edge/2));
+   if(w>=1)return d;
+   const g=sample({...f,detail:null},lat,lon);
+   return g?{u:w*d.u+(1-w)*g.u,v:w*d.v+(1-w)*g.v}:d;
+  }
+ }
  const y=(lat-f.lat0)/f.dlat;
  if(y<0||y>f.nlat-1)return null;
  let x=((lon-f.lon0)%360+360)%360/f.dlon;
