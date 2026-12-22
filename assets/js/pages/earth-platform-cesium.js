@@ -211,7 +211,14 @@ function fadeAtmosphere(h){
 // Sea-floor mode redraws the ocean at its measured depth instead of the sea surface.
 // NASA Blue Marble shaded relief with bathymetry (GIBS, public domain) shows the relief that
 // height-map terrain cannot shade; exaggeration grows with distance so streets stay true to scale.
-let seaLayer=null,oceanLayers=null,oceanBusy=false;
+let seaLayer=null,oceanLayers=null,oceanBusy=false,sky=null,skyOn=false;
+function syncSky(){
+ const want=on('daynight');if(want===skyOn||!window.EarthSky)return;skyOn=want;
+ sky=sky||window.EarthSky(C,viewer);
+ const st=document.querySelector('.sky-status');
+ sky.set(want,s=>{if(st){st.textContent=sky.text(s);st.hidden=false;}});
+ if(!want&&st)st.hidden=true;
+}
 // Sea surface temperature and sea ice (daily analysis), below precipitation and clouds.
 async function syncOcean(){
  const want=on('ocean'),st=document.querySelector('.ocean-status');
@@ -327,7 +334,7 @@ async function start(){
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
  document.querySelector('[data-wind-level]')?.addEventListener('change',e=>window.EarthWind?.setLevel(e.target.value));
- document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}

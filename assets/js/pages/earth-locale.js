@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -121,7 +121,9 @@ const values={
     "NASA JPL MUR daily analysis · about 1 day behind",
     "Sea surface temperature",
     "Sea ice",
-    "colour-band resolution"
+    "colour-band resolution",
+    "Day & night",
+    "Real sun position · sun and moon"
   ],
   "zh-CN": [
     "探索地球",
@@ -241,7 +243,9 @@ const values={
     "NASA JPL MUR 每日分析 · 约延迟 1 天",
     "海表温度",
     "海冰",
-    "色阶分辨率"
+    "色阶分辨率",
+    "昼夜",
+    "真实太阳位置 · 太阳与月亮"
   ],
   "zh-TW": [
     "探索地球",
@@ -361,7 +365,9 @@ const values={
     "NASA JPL MUR 每日分析 · 約延遲 1 天",
     "海表溫度",
     "海冰",
-    "色階解析度"
+    "色階解析度",
+    "晝夜",
+    "真實太陽位置 · 太陽與月亮"
   ],
   "es": [
     "Explorar la Tierra",
@@ -481,7 +487,9 @@ const values={
     "Análisis diario NASA JPL MUR · con 1 día de retraso",
     "Temperatura superficial del mar",
     "Hielo marino",
-    "resolución de la escala de color"
+    "resolución de la escala de color",
+    "Día y noche",
+    "Posición real del sol · sol y luna"
   ],
   "fr": [
     "Explorer la Terre",
@@ -601,7 +609,9 @@ const values={
     "Analyse quotidienne NASA JPL MUR · environ 1 jour de retard",
     "Température de surface de la mer",
     "Glace de mer",
-    "résolution de l’échelle de couleurs"
+    "résolution de l’échelle de couleurs",
+    "Jour et nuit",
+    "Position réelle du soleil · soleil et lune"
   ],
   "ja": [
     "地球を探索",
@@ -721,7 +731,9 @@ const values={
     "NASA JPL MUR 日次解析 · 約1日遅れ",
     "海面水温",
     "海氷",
-    "色段階の分解能"
+    "色段階の分解能",
+    "昼と夜",
+    "実際の太陽位置 · 太陽と月"
   ],
   "ko": [
     "지구 탐험",
@@ -841,7 +853,9 @@ const values={
     "NASA JPL MUR 일일 분석 · 약 1일 지연",
     "해수면 온도",
     "해빙",
-    "색상 단계 해상도"
+    "색상 단계 해상도",
+    "낮과 밤",
+    "실제 태양 위치 · 해와 달"
   ]
 };
 const select=document.getElementById('earth-language');
