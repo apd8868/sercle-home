@@ -101,17 +101,22 @@ function openTerrain(C){
 // Colour corrections measured against Sentinel-2 over the same tiles (z13 means,
 // spread and saturation), applied about three quarters of the way so seams soften
 // while each source keeps its own detail.
-const TONE={eox:{brightness:1.12,contrast:1.05,saturation:.9},usgs:{brightness:.96,contrast:1.2,saturation:1.3},gsi:{brightness:.88,contrast:1,saturation:.78},ign:{brightness:.82,contrast:1,saturation:1.3},hk:{brightness:1.25,contrast:.8,saturation:.86}};
-function layer(C,{url,rect,maximumLevel,minimumLevel=0,credit,tone,minimumTerrainLevel=10}){
+const TONE={eox:{brightness:1.12,contrast:1.05,saturation:.9},usgs:{brightness:.96,contrast:1.2,saturation:1.3},gsi:{brightness:.88,contrast:1,saturation:.78},ign:{brightness:.82,contrast:1,saturation:1.3},hk:{brightness:1.25,contrast:.8,saturation:.86},bmng:{brightness:1.05,contrast:1.05,saturation:.95,gamma:1.45}};
+function layer(C,{url,rect,maximumLevel,minimumLevel=0,credit,tone,minimumTerrainLevel=10,maximumTerrainLevel}){
  // Regional sources are credited by regionalCredits() only while actually drawn.
  const provider=new C.UrlTemplateImageryProvider({url,tilingScheme:new C.WebMercatorTilingScheme(),rectangle:rect&&C.Rectangle.fromDegrees(...rect),minimumLevel,maximumLevel,credit:rect?undefined:new C.Credit(credit)});
- return new C.ImageryLayer(provider,{...TONE[tone],minimumTerrainLevel:rect?minimumTerrainLevel:undefined});
+ return new C.ImageryLayer(provider,{...TONE[tone],minimumTerrainLevel:rect?minimumTerrainLevel:undefined,maximumTerrainLevel});
 }
 // Open orthoimagery, best available per area. Each regional source is keyless,
 // permits commercial use with attribution, and sends CORS headers.
 const SOURCES=[
  // Sentinel-2 cloudless 2016 (CC BY 4.0), about 10 m per pixel worldwide.
  {tone:'eox',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',maximumLevel:14,credit:'Sentinel-2 cloudless 2016 – s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0'},
+ // NASA Blue Marble Next Generation (500 m, public domain) via GIBS, drawn above Sentinel-2 at
+ // continental and regional zoom only (terrain level 8, its native 500 m, and coarser). The 2016 Sentinel-2 mosaic
+ // shows swath stripes, haze and residual snow there in parts of Asia; newer EOX mosaics are
+ // licensed for non-commercial use only.
+ {tone:'bmng',url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',maximumLevel:8,maximumTerrainLevel:8,credit:'NASA Blue Marble Next Generation via NASA GIBS'},
  // USGS National Map orthoimagery (public domain), about 0.6 m in the contiguous US.
  {tone:'usgs',url:'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',rect:[-125,24.3,-66.8,49.5],maximumLevel:19,credit:'USDA, USGS The National Map: Orthoimagery'},
  // GSI seamless aerial photographs of Japan.
