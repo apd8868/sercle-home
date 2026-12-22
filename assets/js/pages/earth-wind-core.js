@@ -72,6 +72,8 @@ function blend(a,idx,w){let s=0;for(let k=0;k<4;k++){if(w[k]===0)continue;const 
 // Bilinear sample of u and v (m/s) at a point; longitude wraps on global grids; outside the grid's
 // latitude range, or next to an invalid cell that carries weight, the result is null.
 function sample(f,lat,lon){
+ // A finer regional grid (f.detail, GFS native 0.5°) wins inside its own bounds.
+ if(f.detail){const d=sample(f.detail,lat,lon);if(d)return d;}
  const y=(lat-f.lat0)/f.dlat;
  if(y<0||y>f.nlat-1)return null;
  let x=((lon-f.lon0)%360+360)%360/f.dlon;

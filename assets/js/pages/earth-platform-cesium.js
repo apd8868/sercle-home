@@ -315,6 +315,8 @@ async function start(){
  viewer.scene.renderError.addEventListener((_,e)=>{console.warn('Earth render error',e?.message);buildings?.disable();buildings=null;if(!viewer.isDestroyed())viewer.useDefaultRenderLoop=true;});
  flyToFullEarth(C,viewer,0);
  // Above country scale keep the planet centred: an oblique camera zoomed out would face empty space.
+ const windDetail=()=>{if(!on('wind'))return;const c=center();void window.EarthWind?.focus?.(c.lat,c.lon,altitude());};
+ viewer.camera.moveEnd.addEventListener(windDetail);document.addEventListener('earth-wind-change',()=>{if(!window.EarthWind?.get().field?.detail)windDetail();});
  viewer.camera.moveEnd.addEventListener(()=>{const cam=viewer.camera,c=cam.positionCartographic;if(c.height>1.5e6&&Math.abs(C.Math.toDegrees(cam.pitch)+90)>3)cam.flyTo({destination:C.Cartesian3.fromRadians(c.longitude,c.latitude,Math.min(c.height,40e6)),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:.6});});
  viewer.scene.postRender.addEventListener(syncGround);
  geographicLabels();illustrativeSnow();syncWind();sync();

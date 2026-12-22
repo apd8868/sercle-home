@@ -61,7 +61,29 @@ async function point(lat,lon){
  const [tmp,rh,p,pr,u,w]=c.slice(3).map(Number);
  return {time:t,lat:+c[1],lon:+c[2]>180?+c[2]-360:+c[2],temperature:tmp-273.15,humidity:rh,pressure:p/100,precipitation:pr*3600,u,v:w};
 }
-window.EarthWind={setLevel,level:()=>level,get:()=>({field,stamp:field?.time||null,revision}),sample:(lat,lon)=>field&&K()?K().sample(field,lat,lon):null,point};
+// Closer in, the native 0.5° grid for the region in view (about 25° x 33°, ~130 kB) refines the
+// global 1° field; elsewhere the global field is used. 10 m wind only; regions do not cross 0°.
+let detailKey='',detailBusy=false;
+async function focus(lat,lon,alt){
+ if(level!==10||!field||field.level!==undefined||!K()||detailBusy||!(alt<3.5e6)||Math.abs(lat)>80)return;
+ const snap=v=>Math.round(v*2)/2,la1=Math.min(89.5,snap(lat+12)),la0=Math.max(-89.5,snap(lat-12));
+ let lo=((lon%360)+360)%360,lo0=snap(lo-16),lo1=snap(lo+16);
+ if(lo0<0){lo1-=lo0;lo0=0;}if(lo1>359.5){lo0-=lo1-359.5;lo1=359.5;}
+ const d=field.detail,key=field.time+':'+la0+':'+lo0;
+ if(key===detailKey)return;
+ // Still well inside the current detail grid: keep it.
+ if(d&&d.time===field.time&&lat<d.lat0-4&&lat>d.lat0+(d.nlat-1)*d.dlat+4&&lo>d.lon0+5&&lo<d.lon0+(d.nlon-1)*d.dlon-5)return;
+ detailBusy=true;detailKey=key;const f=field;
+ try{
+  const r='%5B('+f.time+')%5D%5B('+la1+'):1:('+la0+')%5D%5B('+lo0+'):1:('+lo1+')%5D';
+  const g=K().parseCsv0(await get(ERDDAP+'.csv0?ugrd10m'+r+',vgrd10m'+r));
+  if(g.time!==f.time||field!==f)return;
+  g.wraps=false;f.detail=g;revision++;
+  document.dispatchEvent(new Event('earth-wind-change'));
+ }catch(_){detailKey='';}
+ finally{detailBusy=false;}
+}
+window.EarthWind={focus,setLevel,level:()=>level,get:()=>({field,stamp:field?.time||null,revision}),sample:(lat,lon)=>field&&K()?K().sample(field,lat,lon):null,point};
 update();setInterval(update,600000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void update();});
 })();
