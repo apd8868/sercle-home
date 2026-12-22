@@ -47,14 +47,18 @@ function brightnessAt(lut,d,i,w){
  const r=d[i],g=d[i+1],b=d[i+2],t=brightness(lut,r,g,b);
  if(!lut.cold||!isGrey(r,g,b)||r>=250)return t;
  const n=d.length;
- for(const o of [4,-4,w*4,-w*4,8,-8,w*8,-w*8]){
-  const j=i+o;if(j<0||j>=n||d[j+3]===0)continue;
+ const col=(i>>2)%w;
+ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]]){
+  if(col+dx<0||col+dx>=w)continue;
+  const j=i+(dy*w+dx)*4;if(j<0||j>=n||d[j+3]===0)continue;
   const R=d[j],G=d[j+1],B=d[j+2];
   if(!isGrey(R,G,B)&&brightness(lut,R,G,B)<-60){const c=lut.cold[Math.round((r+g+b)/3)];return Number.isFinite(c)?c:t;}
  }
  return t;
 }
-// ERDDAP .csv0 "time,lat,lon,value" rows -> regular grid (rows north to south, columns from lon 0).
+/* ERDDAP .csv0 "time,lat,lon,value" rows -> regular grid (rows north to south, columns from lon 0).
+   Values are returned as in the file (GFS tmpsfc is in kelvin): convert before cloudAlpha, which
+   takes degrees Celsius. */
 function parseScalarCsv0(text){
  const rows=text.trim().split(/\r?\n/).map(l=>l.split(','));
  if(!rows.length||rows[0].length!==4)throw Error('scalar schema');
@@ -62,14 +66,25 @@ function parseScalarCsv0(text){
  for(const r of rows){if(r.length!==4||r[0]!==time)throw Error('scalar schema');const a=+r[1],o=+r[2];if(!sl.has(a)){sl.add(a);lats.push(a);}if(!so.has(o)){so.add(o);lons.push(o);}}
  const nlat=lats.length,nlon=lons.length;
  if(nlat<3||nlon<3||nlat*nlon!==rows.length)throw Error('scalar grid incomplete');
+ const dlat=lats[1]-lats[0],dlon=lons[1]-lons[0];
+ if(!(dlat<0)||!(dlon>0))throw Error('scalar grid order');
+ for(let i=0;i<nlat;i++)if(Math.abs(lats[i]-(lats[0]+i*dlat))>1e-6)throw Error('scalar grid spacing');
+ for(let i=0;i<nlon;i++)if(Math.abs(lons[i]-(lons[0]+i*dlon))>1e-6)throw Error('scalar grid spacing');
+ for(let i=0;i<rows.length;i++)if(+rows[i][1]!==lats[Math.floor(i/nlon)]||+rows[i][2]!==lons[i%nlon])throw Error('scalar grid order');
  const v=new Float32Array(rows.length);for(let i=0;i<rows.length;i++){const x=+rows[i][3];v[i]=Number.isFinite(x)?x:NaN;}
- return {time,lat0:lats[0],dlat:lats[1]-lats[0],lon0:lons[0],dlon:lons[1]-lons[0],nlat,nlon,v};
+ return {time,lat0:lats[0],dlat,lon0:lons[0],dlon,nlat,nlon,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
 }
+// Bilinear sample; longitude wraps only on a global grid; NaN outside the grid or next to an
+// invalid cell that carries weight.
 function sampleScalar(f,lat,lon){
- const y=(lat-f.lat0)/f.dlat;if(y<0||y>f.nlat-1)return NaN;
- const x=((lon-f.lon0)%360+360)%360/f.dlon,r0=Math.min(f.nlat-2,Math.floor(y)),fy=y-r0,c0=Math.floor(x)%f.nlon,c1=(c0+1)%f.nlon,fx=x-Math.floor(x);
- const a=f.v[r0*f.nlon+c0],b=f.v[r0*f.nlon+c1],c=f.v[(r0+1)*f.nlon+c0],d=f.v[(r0+1)*f.nlon+c1];
- return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+ const y=(lat-f.lat0)/f.dlat;if(!(y>=0&&y<=f.nlat-1))return NaN;
+ const x=((lon-f.lon0)%360+360)%360/f.dlon,r0=Math.min(f.nlat-2,Math.floor(y)),fy=y-r0,fx=x-Math.floor(x);
+ let c0=Math.floor(x),c1=c0+1;
+ if(f.wraps===false){if(c0>f.nlon-1||(c0===f.nlon-1&&fx>0))return NaN;if(c1>f.nlon-1)c1=c0;}
+ c0%=f.nlon;c1%=f.nlon;
+ const idx=[r0*f.nlon+c0,r0*f.nlon+c1,(r0+1)*f.nlon+c0,(r0+1)*f.nlon+c1],w=[(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy];
+ let s=0;for(let k=0;k<4;k++){if(w[k]===0)continue;const v=f.v[idx[k]];if(!Number.isFinite(v))return NaN;s+=v*w[k];}
+ return s;
 }
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 /* Cloud opacity 0..1 from brightness temperature bt and surface temperature tsfc (both degC).

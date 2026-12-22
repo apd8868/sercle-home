@@ -71,7 +71,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else{
    const W=window.EarthWindCore.speedDirection(m.u,m.v);
    row(dl,t('qTempHum'),fmt(m.temperature,1)+' °C · '+fmt(m.humidity)+' % RH','NOAA GFS model · '+m.time.slice(0,16).replace('T',' ')+' UTC · grid '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°');
-   row(dl,t('qWind'),fmt(W.speed,1)+' m/s · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)');
+   row(dl,t('qWind'),fmt(W.speed,1)+' m/s'+(Number.isFinite(W.from)?' · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)':''));
    row(dl,t('qPressure'),fmt(m.pressure,1)+' hPa · '+fmt(m.precipitation,1)+' mm/h');
   }
   panel.append(dl);

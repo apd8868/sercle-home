@@ -22,6 +22,10 @@ function parseCsv0(text){
  if(nlat<3||nlon<3||nlat*nlon!==rows.length)throw Error('wind grid incomplete');
  const dlat=lats[1]-lats[0],dlon=lons[1]-lons[0];
  if(!(dlat<0)||!(dlon>0))throw Error('wind grid order');
+ // Rows must be latitude-major with longitude inner, on a uniform grid (no missing rows).
+ for(let i=0;i<nlat;i++)if(Math.abs(lats[i]-(lats[0]+i*dlat))>1e-6)throw Error('wind grid spacing');
+ for(let i=0;i<nlon;i++)if(Math.abs(lons[i]-(lons[0]+i*dlon))>1e-6)throw Error('wind grid spacing');
+ for(let i=0;i<rows.length;i++)if(+rows[i][1]!==lats[Math.floor(i/nlon)]||+rows[i][2]!==lons[i%nlon])throw Error('wind grid order');
  const u=new Float32Array(nlat*nlon),v=new Float32Array(nlat*nlon);
  let bad=0;
  for(let i=0;i<rows.length;i++){
@@ -47,7 +51,10 @@ function parseRelay(j){
  if(bad>u.length*.02)throw Error('relay values invalid');
  return {time,level,lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
 }
-// Bilinear sample of u and v (m/s) at a point; longitude wraps, latitude clamps. NaN cells give null.
+// Weighted sum over corners with weight > 0 only, so an invalid neighbour does not void an exact hit.
+function blend(a,idx,w){let s=0;for(let k=0;k<4;k++){if(w[k]===0)continue;const x=a[idx[k]];if(!Number.isFinite(x))return NaN;s+=x*w[k];}return s;}
+// Bilinear sample of u and v (m/s) at a point; longitude wraps on global grids; outside the grid's
+// latitude range, or next to an invalid cell that carries weight, the result is null.
 function sample(f,lat,lon){
  const y=(lat-f.lat0)/f.dlat;
  if(y<0||y>f.nlat-1)return null;
@@ -58,24 +65,24 @@ function sample(f,lat,lon){
  if(c1>=f.nlon){if(!f.wraps)return null;c1-=f.nlon;}
  if(c0>=f.nlon){if(!f.wraps)return null;c0-=f.nlon;}
  const i00=r0*f.nlon+c0,i01=r0*f.nlon+c1,i10=(r0+1)*f.nlon+c0,i11=(r0+1)*f.nlon+c1;
- const w00=(1-fx)*(1-fy),w01=fx*(1-fy),w10=(1-fx)*fy,w11=fx*fy;
- const u=f.u[i00]*w00+f.u[i01]*w01+f.u[i10]*w10+f.u[i11]*w11;
- const v=f.v[i00]*w00+f.v[i01]*w01+f.v[i10]*w10+f.v[i11]*w11;
+ const idx=[i00,i01,i10,i11],w=[(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy];
+ const u=blend(f.u,idx,w),v=blend(f.v,idx,w);
  return Number.isFinite(u)&&Number.isFinite(v)?{u,v}:null;
 }
 // Speed (m/s) and meteorological direction: the compass bearing the wind blows FROM.
 function speedDirection(u,v){
  const speed=Math.hypot(u,v);
- const from=(Math.atan2(-u,-v)/D+360)%360;
+ // Calm air has no direction.
+ const from=speed>0?(Math.atan2(-u,-v)/D+360)%360:NaN;
  return {speed,from};
 }
 const COMPASS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-const compass=deg=>COMPASS[Math.round(((deg%360)+360)%360/22.5)%16];
+const compass=deg=>!Number.isFinite(deg)?'':COMPASS[Math.round(((deg%360)+360)%360/22.5)%16];
 // Move a particle by (u,v) for dt seconds of model wind, scaled by k (visual time compression).
 function advect(lat,lon,u,v,dt,k){
  const m=dt*k,dLat=v*m/111320,dLon=u*m/(111320*Math.max(.05,Math.cos(lat*D)));
- let nlon=lon+dLon;if(nlon>180)nlon-=360;else if(nlon<-180)nlon+=360;
- return {lat:lat+dLat,lon:nlon};
+ // Longitude normalised to [-180, 180); latitude held just short of the poles.
+ return {lat:Math.max(-89.9,Math.min(89.9,lat+dLat)),lon:((lon+dLon+180)%360+360)%360-180};
 }
 const api={parseCsv0,parseRelay,sample,speedDirection,compass,advect};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthWindCore=api;

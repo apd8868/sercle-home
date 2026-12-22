@@ -8,7 +8,7 @@
 const D=Math.PI/180,MAX_LAT=85.0511;
 function tileXY(lat,lon,z,size=256){
  const n=2**z,la=Math.max(-MAX_LAT,Math.min(MAX_LAT,lat))*D;
- const fx=(lon+180)/360*n,fy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
+ const L=((lon+180)%360+360)%360,fx=L/360*n,fy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
  const x=Math.min(n-1,Math.max(0,Math.floor(fx))),y=Math.min(n-1,Math.max(0,Math.floor(fy)));
  return {x,y,px:(fx-x)*size,py:(fy-y)*size};
 }
