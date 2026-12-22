@@ -5,16 +5,31 @@
    that is a limit of infrared imagery, stated in the interface. */
 (function(root){
 'use strict';
-// <ColorMapEntry rgb="r,g,b" ... value="(lo,hi]"/> -> [{r,g,b,t}] with t the band midpoint in degC.
+/* GIBS colour-map XML, read in any attribute order (XML does not fix the order):
+   [{title, entries:[{r,g,b,value,transparent,nodata}]}]. A band "[a,b)" or "(a,b]" gives its
+   midpoint, "[a]" gives a, and an open end ("-INF"/"+INF") gives the finite bound. */
+const xmlAttrs=tag=>{const o={};for(const m of tag.matchAll(/([A-Za-z_:][\w:.-]*)\s*=\s*"([^"]*)"/g))o[m[1]]=m[2];return o;};
+function band(text){
+ const v=/^\s*[\[(]([^,\])]*)(?:,([^\])]*))?[\])]\s*$/.exec(text||'');if(!v)return NaN;
+ const lo=parseFloat(v[1]),hi=v[2]===undefined?lo:parseFloat(v[2]);
+ return Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:Number.isFinite(lo)?lo:hi;
+}
+function colorMaps(xml){
+ const maps=[];
+ for(const m of String(xml).matchAll(/<ColorMap\b([^>]*)>([\s\S]*?)<\/ColorMap>/g)){
+  const entries=[];
+  for(const e of m[2].matchAll(/<ColorMapEntry\b([^>]*?)\/?>/g)){
+   const a=xmlAttrs(e[1]),rgb=/^(\d+),(\d+),(\d+)$/.exec(a.rgb||'');if(!rgb)continue;
+   entries.push({r:+rgb[1],g:+rgb[2],b:+rgb[3],value:band(a.value),transparent:a.transparent==='true',nodata:a.nodata==='true'});
+  }
+  maps.push({title:xmlAttrs(m[1]).title||'',entries});
+ }
+ return maps;
+}
+// Infrared window colour map -> [{r,g,b,t}] with t the band midpoint in degC.
 function parseColormap(xml){
  const out=[];
- for(const m of xml.matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
-  const attrs=m[4];if(/nodata="true"/.test(attrs))continue;
-  const v=/\svalue="([\[(])([^,]*),([^\])]*)[\])]"/.exec(attrs);if(!v)continue;
-  const lo=parseFloat(v[2]),hi=parseFloat(v[3]);
-  const t=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:Number.isFinite(lo)?lo:hi;
-  if(Number.isFinite(t))out.push({r:+m[1],g:+m[2],b:+m[3],t});
- }
+ for(const cm of colorMaps(xml))for(const e of cm.entries)if(!e.nodata&&Number.isFinite(e.value))out.push({r:e.r,g:e.g,b:e.b,t:e.value});
  if(out.length<50)throw Error('colormap incomplete');
  return out;
 }
@@ -117,15 +132,9 @@ function closeAlpha(a,w,h){
    (rate = band midpoint, mm/h; open-ended top band = its lower bound). */
 function parsePrecipColormap(xml){
  const out={rain:[],snow:[]};
- for(const m of xml.matchAll(/<ColorMap\s+title="(Rain Rate|Snow Rate)"[^>]*>([\s\S]*?)<\/ColorMap>/g)){
-  const key=m[1]==='Rain Rate'?'rain':'snow';
-  for(const e of m[2].matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
-   if(/transparent="true"/.test(e[4]))continue;
-   const v=/\svalue="[\[(]([^,]*),([^\])]*)[\])]"/.exec(e[4]);if(!v)continue;
-   const lo=parseFloat(v[1]),hi=parseFloat(v[2]);
-   const rate=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:lo;
-   if(Number.isFinite(rate))out[key].push({r:+e[1],g:+e[2],b:+e[3],rate});
-  }
+ for(const cm of colorMaps(xml)){
+  const key=cm.title==='Rain Rate'?'rain':cm.title==='Snow Rate'?'snow':null;if(!key)continue;
+  for(const e of cm.entries)if(!e.transparent&&Number.isFinite(e.value))out[key].push({r:e.r,g:e.g,b:e.b,rate:e.value});
  }
  if(out.rain.length<50||out.snow.length<20)throw Error('precip colormap incomplete');
  return out;
@@ -141,17 +150,9 @@ function precipFromPixel(cm,r,g,b,a){
 /* A GIBS colour map whose ColorMap has the given title, with value ranges "[a,b)":
    entries {r,g,b,value} (band midpoint). Used for MODIS cloud-top temperature (K). */
 function parseRangeColormap(xml,title){
- const m=new RegExp('<ColorMap\\s+title="'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"[^>]*>([\\s\\S]*?)</ColorMap>').exec(xml);
- if(!m)throw Error('colormap '+title+' missing');
- const out=[];
- for(const e of m[1].matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
-  if(/transparent="true"/.test(e[4]))continue;
-  // "[a,b)" -> midpoint; "[a]" -> a; open end "[-INF,b)" / "[a,+INF)" -> the finite bound.
-  const v=/\svalue="[\[(]([^,\])]*)(?:,([^\])]*))?[\])]"/.exec(e[4]);if(!v)continue;
-  const lo=parseFloat(v[1]),hi=v[2]===undefined?lo:parseFloat(v[2]);
-  const value=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:Number.isFinite(lo)?lo:hi;
-  if(Number.isFinite(value))out.push({r:+e[1],g:+e[2],b:+e[3],value});
- }
+ const cm=colorMaps(xml).find(c=>c.title===title);
+ if(!cm)throw Error('colormap '+title+' missing');
+ const out=cm.entries.filter(e=>!e.transparent&&Number.isFinite(e.value)).map(e=>({r:e.r,g:e.g,b:e.b,value:e.value}));
  if(out.length<50)throw Error('colormap '+title+' incomplete');
  return out;
 }

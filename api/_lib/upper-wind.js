@@ -4,12 +4,13 @@
 const {read}=require('./netcdf3.js');
 const LEVELS=[250,500,850];
 const U='u-component_of_wind_isobaric',V='v-component_of_wind_isobaric';
-// "Hour since 2026-11-22T00:00:00Z" + value -> ISO time (whole minutes).
+// "Hour since 2026-11-22T00:00:00Z" (or the CF/UDUNITS form "hours since 2026-11-22 00:00:00")
+// + value -> ISO time (whole minutes).
 function isoTime(units,value){
- const m=/^(hour|hours|minute|minutes|second|seconds) since (\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?Z?)$/i.exec(String(units||'').trim());
+ const m=/^(hour|hours|minute|minutes|second|seconds) since (\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?(?:Z| ?UTC)?)$/i.exec(String(units||'').trim());
  if(!m||!Number.isFinite(value))throw Error('upper wind: time units');
  const unit=/^hour/i.test(m[1])?3600000:/^minute/i.test(m[1])?60000:1000;
- const base=Date.parse(m[2].endsWith('Z')?m[2]:m[2]+'Z');if(!Number.isFinite(base))throw Error('upper wind: time base');
+ const base=Date.parse(m[2].replace(' ','T').replace(/ ?UTC$/,'').replace(/Z?$/,'Z'));if(!Number.isFinite(base))throw Error('upper wind: time base');
  return new Date(Math.round((base+value*unit)/60000)*60000).toISOString().replace('.000','');
 }
 function convert(buffer,level){

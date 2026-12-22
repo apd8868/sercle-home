@@ -3,6 +3,8 @@
    does not understand rather than guessing. */
 'use strict';
 const TYPES={1:[1,'getInt8'],2:[1,'getUint8'],3:[2,'getInt16'],4:[4,'getInt32'],5:[4,'getFloat32'],6:[8,'getFloat64']};
+// netCDF default fill values, used when a variable has no _FillValue attribute.
+const DEFAULT_FILL={1:-127,3:-32767,4:-2147483647,5:Math.fround(9.9692099683868690e36),6:9.9692099683868690e36};
 function read(buffer){
  const u8=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer);
  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
@@ -41,21 +43,28 @@ function read(buffer){
   vars[vname]={name:vname,dims:ids.map(id=>dims[id].name),shape:ids.map(id=>dims[id].length||numrecs),attrs:a,type,vsize,begin,record};
  }
  const recVars=Object.values(vars).filter(v=>v.record);
- const recsize=recVars.length===1?recVars[0].vsize:recVars.reduce((s,v)=>s+v.vsize,0);
+ // A lone record variable is stored without the 4-byte padding its header vsize includes.
+ const unpadded=v=>v.shape.slice(1).reduce((a,b)=>a*b,1)*TYPES[v.type][0];
+ const recsize=recVars.length===1?unpadded(recVars[0]):recVars.reduce((s,v)=>s+v.vsize,0);
  // Values of a variable as a Float64Array in C order, with scale_factor/add_offset applied and
- // _FillValue / missing_value / valid range outside values as NaN.
+ // _FillValue (or the netCDF default fill), missing_value and values outside valid_range /
+ // valid_min / valid_max (compared as stored, per CF) as NaN. CF _Unsigned="true" is honoured.
  function data(vname){
   const v=vars[vname];if(!v)throw Error('netcdf: no variable '+vname);
   const [size,getter]=TYPES[v.type];if(v.type===2)throw Error('netcdf: char data');
   const per=v.shape.slice(v.record?1:0).reduce((a,b)=>a*b,1),recs=v.record?numrecs:1,out=new Float64Array(per*recs);
   const scale=Number.isFinite(v.attrs.scale_factor)?v.attrs.scale_factor:1,offset=Number.isFinite(v.attrs.add_offset)?v.attrs.add_offset:0;
-  const fills=[v.attrs._FillValue,v.attrs.missing_value].flat().filter(x=>x!==undefined);
+  const A=v.attrs,unsigned=String(A._Unsigned).toLowerCase()==='true'&&(v.type===1||v.type===3);
+  const uns=x=>unsigned&&x<0?x+(v.type===1?256:65536):x;
+  const fills=[A._FillValue!==undefined?A._FillValue:DEFAULT_FILL[v.type],A.missing_value].flat().filter(x=>x!==undefined).map(uns);
+  const vr=[A.valid_range].flat().filter(Number.isFinite).map(uns);
+  const lo=vr.length===2?vr[0]:Number.isFinite(A.valid_min)?uns(A.valid_min):-Infinity,hi=vr.length===2?vr[1]:Number.isFinite(A.valid_max)?uns(A.valid_max):Infinity;
   for(let r=0;r<recs;r++){
    const base=v.begin+(v.record?r*recsize:0);
    if(base+per*size>u8.length)throw Error('netcdf: data outside file');
    for(let i=0;i<per;i++){
-    const raw=dv[getter](base+i*size);
-    out[r*per+i]=fills.some(f=>f===raw||(Number.isNaN(f)&&Number.isNaN(raw)))?NaN:raw*scale+offset;
+    const raw=uns(dv[getter](base+i*size));
+    out[r*per+i]=fills.some(f=>f===raw||(Number.isNaN(f)&&Number.isNaN(raw)))||raw<lo||raw>hi?NaN:raw*scale+offset;
    }
   }
   return out;
