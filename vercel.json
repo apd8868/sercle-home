@@ -316,5 +316,8 @@
   ],
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node scripts/build-earth-runtime.mjs",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "functions": {
+    "api/earth-upper-wind.js": { "maxDuration": 25 }
+  }
 }

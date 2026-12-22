@@ -9,7 +9,11 @@ window.EarthWindFlow=function(C,viewer,isOn){
  const COUNT=coarse?900:2200,TRAIL=10,HEIGHT=9000,MAX_AGE=110;
  const lines=viewer.scene.primitives.add(new C.PolylineCollection());
  const view=new C.Rectangle(),parts=[];
- const colors=[[0,'#5ab4e8'],[5,'#62d6e0'],[10,'#9ff0c9'],[15,'#f3e48a'],[22,'#f6b65d'],[30,'#f2785c']].map(([s,c])=>[s,C.Color.fromCssColorString(c)]);
+ const ramp=stops=>stops.map(([s,c])=>[s,C.Color.fromCssColorString(c)]);
+ const surface=ramp([[0,'#5ab4e8'],[5,'#62d6e0'],[10,'#9ff0c9'],[15,'#f3e48a'],[22,'#f6b65d'],[30,'#f2785c']]);
+ // Upper air: jet cores reach 60-110 m/s, so the same colours span a wider range.
+ const upper=ramp([[0,'#5ab4e8'],[15,'#62d6e0'],[30,'#9ff0c9'],[45,'#f3e48a'],[60,'#f6b65d'],[75,'#f2785c'],[95,'#d45bc4']]);
+ let colors=surface;
  const colorFor=s=>{let c=colors[0][1];for(const [k,v] of colors)if(s>=k)c=v;return c;};
  let running=false,last=0,visible=0,seed=1;
  const rnd=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
@@ -40,7 +44,9 @@ window.EarthWindFlow=function(C,viewer,isOn){
   if(!on){if(visible){for(const p of parts)p.line.show=false;visible=0;viewer.scene.requestRender();}return;}
   const b=bounds();if(!b)return;
   // Visual time compression scales with the view: a 10 m/s wind crosses the view in about 20 s.
-  const k=(b.n-b.s)*111320/200;
+  const up=!!field.level;colors=up?upper:surface;
+  // Upper-level winds are about three times faster; slow the time compression to match.
+  const k=(b.n-b.s)*111320/(up?600:200);
   visible=0;
   for(const p of parts){
    if(!p.trail.length||p.age++>MAX_AGE||p.lat<b.s||p.lat>b.n){spawn(p,b);}

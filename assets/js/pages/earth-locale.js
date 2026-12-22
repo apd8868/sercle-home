@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -106,7 +106,12 @@ const values={
     "Air temperature · humidity (2 m)",
     "Live infrared: GOES and Himawari, every 10 min",
     "Water transparency",
-    "Last report"
+    "Last report",
+    "Height",
+    "10 m (surface)",
+    "850 hPa · about 1.5 km",
+    "500 hPa · about 5.5 km",
+    "250 hPa · jet stream"
   ],
   "zh-CN": [
     "探索地球",
@@ -211,7 +216,12 @@ const values={
     "气温 · 湿度（2 米）",
     "实时红外：GOES 与向日葵卫星，每 10 分钟",
     "海水透明度",
-    "最后报告"
+    "最后报告",
+    "高度",
+    "10 米（地面）",
+    "850 百帕 · 约 1.5 公里",
+    "500 百帕 · 约 5.5 公里",
+    "250 百帕 · 急流"
   ],
   "zh-TW": [
     "探索地球",
@@ -316,7 +326,12 @@ const values={
     "氣溫 · 濕度（2 公尺）",
     "即時紅外：GOES 與向日葵衛星，每 10 分鐘",
     "海水透明度",
-    "最後報告"
+    "最後報告",
+    "高度",
+    "10 公尺（地面）",
+    "850 百帕 · 約 1.5 公里",
+    "500 百帕 · 約 5.5 公里",
+    "250 百帕 · 噴流"
   ],
   "es": [
     "Explorar la Tierra",
@@ -421,7 +436,12 @@ const values={
     "Temperatura · humedad (2 m)",
     "Infrarrojo en vivo: GOES y Himawari, cada 10 min",
     "Transparencia del agua",
-    "Último informe"
+    "Último informe",
+    "Altura",
+    "10 m (superficie)",
+    "850 hPa · unos 1,5 km",
+    "500 hPa · unos 5,5 km",
+    "250 hPa · corriente en chorro"
   ],
   "fr": [
     "Explorer la Terre",
@@ -526,7 +546,12 @@ const values={
     "Température · humidité (2 m)",
     "Infrarouge en direct : GOES et Himawari, toutes les 10 min",
     "Transparence de l’eau",
-    "Dernier bulletin"
+    "Dernier bulletin",
+    "Altitude",
+    "10 m (surface)",
+    "850 hPa · environ 1,5 km",
+    "500 hPa · environ 5,5 km",
+    "250 hPa · courant-jet"
   ],
   "ja": [
     "地球を探索",
@@ -631,7 +656,12 @@ const values={
     "気温 · 湿度（2 m）",
     "ライブ赤外：GOES・ひまわり、10 分ごと",
     "海水の透明度",
-    "最終報告"
+    "最終報告",
+    "高度",
+    "10 m（地上）",
+    "850 hPa · 約 1.5 km",
+    "500 hPa · 約 5.5 km",
+    "250 hPa · ジェット気流"
   ],
   "ko": [
     "지구 탐험",
@@ -736,7 +766,12 @@ const values={
     "기온 · 습도 (2 m)",
     "실시간 적외선: GOES·히마와리, 10분마다",
     "바닷물 투명도",
-    "마지막 보고"
+    "마지막 보고",
+    "고도",
+    "10 m (지상)",
+    "850 hPa · 약 1.5 km",
+    "500 hPa · 약 5.5 km",
+    "250 hPa · 제트기류"
   ]
 };
 const select=document.getElementById('earth-language');

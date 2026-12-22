@@ -31,6 +31,22 @@ function parseCsv0(text){
  if(bad>rows.length*.02)throw Error('wind values invalid');
  return {time,lat0:lats[0],dlat,lon0:lons[0],dlon,nlat,nlon,u,v,wraps:Math.abs(lons[0]+nlon*dlon-360-lons[0])<1e-6};
 }
+/* Upper-air relay JSON (api/earth-upper-wind) -> the same field shape as parseCsv0, plus level (hPa).
+   Values are integers in units of scale m/s; null cells become NaN. */
+function parseRelay(j){
+ if(!j||typeof j!=='object')throw Error('relay schema');
+ const {time,level,lat0,dlat,lon0,dlon,nlat,nlon,scale}=j;
+ if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\dZ?/.test(time)||![250,500,850].includes(level))throw Error('relay schema');
+ if(![lat0,dlat,lon0,dlon,scale].every(Number.isFinite)||!(dlat<0)||!(dlon>0)||!(scale>0)||!(nlat>=3)||!(nlon>=3))throw Error('relay grid');
+ if(!Array.isArray(j.u)||!Array.isArray(j.v)||j.u.length!==nlat*nlon||j.v.length!==nlat*nlon)throw Error('relay grid incomplete');
+ const u=new Float32Array(nlat*nlon),v=new Float32Array(nlat*nlon);let bad=0;
+ for(let i=0;i<u.length;i++){
+  const a=j.u[i],b=j.v[i];
+  if(!Number.isFinite(a)||!Number.isFinite(b)||Math.hypot(a*scale,b*scale)>150){u[i]=v[i]=NaN;bad++;}else{u[i]=a*scale;v[i]=b*scale;}
+ }
+ if(bad>u.length*.02)throw Error('relay values invalid');
+ return {time,level,lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
+}
 // Bilinear sample of u and v (m/s) at a point; longitude wraps, latitude clamps. NaN cells give null.
 function sample(f,lat,lon){
  const y=(lat-f.lat0)/f.dlat;
@@ -61,6 +77,6 @@ function advect(lat,lon,u,v,dt,k){
  let nlon=lon+dLon;if(nlon>180)nlon-=360;else if(nlon<-180)nlon+=360;
  return {lat:lat+dLat,lon:nlon};
 }
-const api={parseCsv0,sample,speedDirection,compass,advect};
+const api={parseCsv0,parseRelay,sample,speedDirection,compass,advect};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthWindCore=api;
 })(typeof window!=='undefined'?window:globalThis);
