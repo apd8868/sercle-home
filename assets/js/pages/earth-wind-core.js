@@ -51,6 +51,22 @@ function parseRelay(j){
  if(bad>u.length*.02)throw Error('relay values invalid');
  return {time,level,lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
 }
+/* Ocean-currents relay JSON -> the same field shape as parseRelay (m/s). Land cells are null and
+   stay NaN; at least 40 % of cells must be ocean values. */
+function parseCurrents(j){
+ if(!j||typeof j!=='object'||j.kind!=='currents')throw Error('currents schema');
+ const {time,lat0,dlat,lon0,dlon,nlat,nlon,scale}=j;
+ if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\dZ?/.test(time))throw Error('currents schema');
+ if(![lat0,dlat,lon0,dlon,scale].every(Number.isFinite)||!(dlat<0)||!(dlon>0)||!(scale>0)||!(nlat>=3)||!(nlon>=3))throw Error('currents grid');
+ if(!Array.isArray(j.u)||!Array.isArray(j.v)||j.u.length!==nlat*nlon||j.v.length!==nlat*nlon)throw Error('currents grid incomplete');
+ const u=new Float32Array(nlat*nlon),v=new Float32Array(nlat*nlon);let ocean=0;
+ for(let i=0;i<u.length;i++){
+  const a=j.u[i],b=j.v[i];
+  if(a===null||b===null||!Number.isFinite(a)||!Number.isFinite(b)||Math.hypot(a*scale,b*scale)>5){u[i]=v[i]=NaN;}else{u[i]=a*scale;v[i]=b*scale;ocean++;}
+ }
+ if(ocean<u.length*.4)throw Error('currents values invalid');
+ return {time,kind:'currents',lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
+}
 // Weighted sum over corners with weight > 0 only, so an invalid neighbour does not void an exact hit.
 function blend(a,idx,w){let s=0;for(let k=0;k<4;k++){if(w[k]===0)continue;const x=a[idx[k]];if(!Number.isFinite(x))return NaN;s+=x*w[k];}return s;}
 // Bilinear sample of u and v (m/s) at a point; longitude wraps on global grids; outside the grid's
@@ -84,6 +100,6 @@ function advect(lat,lon,u,v,dt,k){
  // Longitude normalised to [-180, 180); latitude held just short of the poles.
  return {lat:Math.max(-89.9,Math.min(89.9,lat+dLat)),lon:((lon+dLon+180)%360+360)%360-180};
 }
-const api={parseCsv0,parseRelay,sample,speedDirection,compass,advect};
+const api={parseCsv0,parseRelay,parseCurrents,sample,speedDirection,compass,advect};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthWindCore=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -211,7 +211,7 @@ function fadeAtmosphere(h){
 // Sea-floor mode redraws the ocean at its measured depth instead of the sea surface.
 // NASA Blue Marble shaded relief with bathymetry (GIBS, public domain) shows the relief that
 // height-map terrain cannot shade; exaggeration grows with distance so streets stay true to scale.
-let seaLayer=null,oceanLayers=null,oceanBusy=false,sky=null,skyOn=false;
+let currentFlow=null,seaLayer=null,oceanLayers=null,oceanBusy=false,sky=null,skyOn=false;
 function syncSky(){
  const want=on('daynight');if(want===skyOn||!window.EarthSky)return;skyOn=want;
  sky=sky||window.EarthSky(C,viewer);
@@ -293,6 +293,9 @@ async function start(){
  if(!surface.buildings&&window.EarthBuildings)buildings=window.EarthBuildings(C,viewer,surface.heightAt,()=>on('buildings')&&!plateau?.covers());
  if(window.EarthRoads)roads=window.EarthRoads(C,viewer,()=>on('roads'));
  if(window.EarthWindFlow)flow=window.EarthWindFlow(C,viewer,()=>on('wind'));
+ // Ocean currents: same particle renderer on the currents field; 0.5 m/s crosses the view in about 6 s,
+ // and slow water is fainter so the strong currents stand out.
+ if(window.EarthWindFlow&&window.EarthCurrents)currentFlow=window.EarthWindFlow(C,viewer,()=>on('currents'),{source:()=>window.EarthCurrents.get().field,ramp:[[0,'#3d7fd1'],[.1,'#4fb6d8'],[.25,'#7ee0c3'],[.5,'#e8e27a'],[.8,'#f4a24c'],[1.2,'#ef5a4c']],scale:(f,b)=>(b.n-b.s)*111320/3,minSpeed:.04,height:2500,count:c=>c?900:2400,trail:22,width:2,alphaFor:s=>Math.min(1,.25+s/.35)});
  if(window.EarthQuery&&surface.kind==='open')window.EarthQuery(C,viewer,host,window.EarthSurface);
  const osmCredit=new C.Credit('OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',true);
  viewer.scene.preRender.addEventListener(()=>{if(buildings?.active()||roads?.active())viewer.creditDisplay.addCreditToNextFrame(osmCredit);});
@@ -334,7 +337,7 @@ async function start(){
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
  document.querySelector('[data-wind-level]')?.addEventListener('change',e=>window.EarthWind?.setLevel(e.target.value));
- document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();if(on('currents'))window.EarthCurrents?.start();else window.EarthCurrents?.stop();currentFlow?.sync();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}

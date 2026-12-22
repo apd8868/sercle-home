@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -126,7 +126,11 @@ const values={
     "Real sun position · sun and moon",
     "700 hPa · about 3 km",
     "300 hPa · about 9 km",
-    "200 hPa · about 12 km"
+    "200 hPa · about 12 km",
+    "Ocean currents",
+    "NOAA AOML satellite altimetry · daily",
+    "Surface current",
+    "toward"
   ],
   "zh-CN": [
     "探索地球",
@@ -251,7 +255,11 @@ const values={
     "真实太阳位置 · 太阳与月亮",
     "700 百帕 · 约 3 公里",
     "300 百帕 · 约 9 公里",
-    "200 百帕 · 约 12 公里"
+    "200 百帕 · 约 12 公里",
+    "洋流",
+    "NOAA AOML 卫星测高 · 每日",
+    "表层洋流",
+    "流向"
   ],
   "zh-TW": [
     "探索地球",
@@ -376,7 +384,11 @@ const values={
     "真實太陽位置 · 太陽與月亮",
     "700 百帕 · 約 3 公里",
     "300 百帕 · 約 9 公里",
-    "200 百帕 · 約 12 公里"
+    "200 百帕 · 約 12 公里",
+    "洋流",
+    "NOAA AOML 衛星測高 · 每日",
+    "表層洋流",
+    "流向"
   ],
   "es": [
     "Explorar la Tierra",
@@ -501,7 +513,11 @@ const values={
     "Posición real del sol · sol y luna",
     "700 hPa · unos 3 km",
     "300 hPa · unos 9 km",
-    "200 hPa · unos 12 km"
+    "200 hPa · unos 12 km",
+    "Corrientes oceánicas",
+    "Altimetría satelital NOAA AOML · diaria",
+    "Corriente superficial",
+    "hacia"
   ],
   "fr": [
     "Explorer la Terre",
@@ -626,7 +642,11 @@ const values={
     "Position réelle du soleil · soleil et lune",
     "700 hPa · environ 3 km",
     "300 hPa · environ 9 km",
-    "200 hPa · environ 12 km"
+    "200 hPa · environ 12 km",
+    "Courants océaniques",
+    "Altimétrie satellitaire NOAA AOML · quotidien",
+    "Courant de surface",
+    "vers"
   ],
   "ja": [
     "地球を探索",
@@ -751,7 +771,11 @@ const values={
     "実際の太陽位置 · 太陽と月",
     "700 hPa · 約3 km",
     "300 hPa · 約9 km",
-    "200 hPa · 約12 km"
+    "200 hPa · 約12 km",
+    "海流",
+    "NOAA AOML 衛星高度計 · 日次",
+    "表層海流",
+    "流れの向き"
   ],
   "ko": [
     "지구 탐험",
@@ -876,7 +900,11 @@ const values={
     "실제 태양 위치 · 해와 달",
     "700 hPa · 약 3 km",
     "300 hPa · 약 9 km",
-    "200 hPa · 약 12 km"
+    "200 hPa · 약 12 km",
+    "해류",
+    "NOAA AOML 위성 고도계 · 일일",
+    "표층 해류",
+    "흐름 방향"
   ]
 };
 const select=document.getElementById('earth-language');

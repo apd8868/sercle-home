@@ -100,6 +100,8 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(o===undefined)row(dl,t('qPrecipObs'),t('qLoading'));
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
+  const cur=window.EarthCurrents?.point(state.lat,state.lon);
+  if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic · '+cur.time.slice(0,10)+' · 1° grid');
   const sea=state.ocean;
   if(sea){
    const src='NASA JPL MUR GHRSST L4 · '+sea.day+' daily analysis';

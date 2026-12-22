@@ -318,6 +318,7 @@
   "buildCommand": "node scripts/build-earth-runtime.mjs",
   "outputDirectory": ".",
   "functions": {
-    "api/earth-upper-wind.js": { "maxDuration": 25 }
+    "api/earth-upper-wind.js": { "maxDuration": 25 },
+    "api/earth-currents.js": { "maxDuration": 25 }
   }
 }

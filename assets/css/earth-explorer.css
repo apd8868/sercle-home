@@ -97,7 +97,7 @@ body.earth-explorer{background:#040910;color:#e7edf3;font:14px/1.45 system-ui,sa
 }
 
 /* Location query panel and cursor readout. */
-.swatch.seafloor{background:#2a6f9e;color:#2a6f9e}.swatch.daynight{background:linear-gradient(90deg,#ffd36b 50%,#1b2840 50%);color:#ffd36b}.swatch.ocean{background:linear-gradient(135deg,#2c7bb6,#fdae61,#d7191c);color:#fdae61}
+.swatch.seafloor{background:#2a6f9e;color:#2a6f9e}.swatch.daynight{background:linear-gradient(90deg,#ffd36b 50%,#1b2840 50%);color:#ffd36b}.swatch.currents{background:#4fb6d8;color:#7ee0c3}.swatch.ocean{background:linear-gradient(135deg,#2c7bb6,#fdae61,#d7191c);color:#fdae61}
 .earth-query{position:absolute;top:64px;right:64px;z-index:6;width:min(330px,calc(100% - 90px));max-height:calc(100% - 170px);overflow:auto;background:rgba(10,18,28,.92);border:1px solid #354756;border-radius:12px;padding:12px 14px;color:#e8eef3;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .earth-query header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .earth-query h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em}
