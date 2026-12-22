@@ -15,32 +15,42 @@ async function colours(){
   entries=window.EarthCloudsCore.parseRangeColormap(await r.text(),'Normalized Difference Snow Index');lookup=new Map(entries.map(e=>[(e.r<<16)|(e.g<<8)|e.b,e.value]));}
  return lookup;
 }
-function recolour(img,map){
- const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
- const d=x.getImageData(0,0,c.width,c.height),a=d.data;
- for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const v=map.get((a[i]<<16)|(a[i+1]<<8)|a[i+2]);
-  if(v===undefined){a[i+3]=0;continue;}a[i]=244;a[i+1]=249;a[i+2]=255;a[i+3]=Math.round(70+v*1.75);}
- x.putImageData(d,0,0);
- // Cesium uploads ImageBitmaps as decoded (already flipped) but flips canvases; the recolouring is
- // per pixel, so keep the input's kind and orientation.
- return typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap?createImageBitmap(c):c;
+// imgs: the same tile for each day, newest first (null where a day failed). Each pixel takes the
+// newest day whose pixel is opaque and in the colour map.
+function composite(imgs,map){
+ const first=imgs.find(Boolean);if(!first)return undefined;
+ const W=first.width,H=first.height;
+ const canvas=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return [c,c.getContext('2d',{willReadFrequently:true})];};
+ const data=imgs.map(img=>{if(!img||img.width!==W||img.height!==H)return null;const [,x]=canvas();x.drawImage(img,0,0);return x.getImageData(0,0,W,H).data;});
+ const [c,x]=canvas(),out=x.getImageData(0,0,W,H),o=out.data;
+ for(let i=0;i<o.length;i+=4){
+  for(const a of data){if(!a||!a[i+3])continue;const v=map.get((a[i]<<16)|(a[i+1]<<8)|a[i+2]);if(v===undefined)continue;
+   o[i]=244;o[i+1]=249;o[i+2]=255;o[i+3]=Math.round(70+v*1.75);break;}
+ }
+ x.putImageData(out,0,0);
+ // Cesium uploads ImageBitmaps as decoded (already flipped) but flips canvases; compositing is per
+ // pixel, so keep the inputs' kind and orientation.
+ return typeof ImageBitmap!=='undefined'&&first instanceof ImageBitmap?createImageBitmap(c):c;
 }
+let gen=0;
 async function sync(C,viewer,on){
  const ds=days(),key=ds[0];
- if(!on||shownFor!==key){for(const l of layers)viewer.imageryLayers.remove(l,true);layers=[];shownFor='';}
+ if(on&&layers.length&&shownFor===key)return;
+ const g=++gen;
+ for(const l of layers)viewer.imageryLayers.remove(l,true);layers=[];shownFor='';
  if(!on){status('');viewer.scene.requestRender();return;}
- if(layers.length)return;
  try{
-  const map=await colours();if(layers.length)return;
-  for(const d of [...ds].reverse()){
-   const p=new C.UrlTemplateImageryProvider({url:tpl(d),maximumLevel:8,tileWidth:256,tileHeight:256,credit:new C.Credit('Snow cover: NASA GIBS, NOAA-20 VIIRS NDSI')});
-   const base=p.requestImage.bind(p);
-   p.requestImage=(x,y,l,req)=>{const q=base(x,y,l,req);return q&&Promise.resolve(q).then(img=>img?recolour(img,map):img);};
-   const l=viewer.imageryLayers.addImageryProvider(p);l.alpha=.95;layers.push(l);
-  }
+  const map=await colours();if(g!==gen)return;
+  const mk=d=>new C.UrlTemplateImageryProvider({url:tpl(d),maximumLevel:8,tileWidth:256,tileHeight:256,credit:new C.Credit('Snow cover: NASA GIBS, NOAA-20 VIIRS NDSI')});
+  const [p,...older]=ds.map(mk);
+  const base=p.requestImage.bind(p);
+  p.requestImage=(x,y,l,req)=>{const q=base(x,y,l,req);if(!q)return q;
+   const rest=older.map(o=>Promise.resolve(o.requestImage(x,y,l)).catch(()=>null));
+   return Promise.all([Promise.resolve(q).catch(()=>null),...rest]).then(imgs=>composite(imgs,map));};
+  const lay=viewer.imageryLayers.addImageryProvider(p);lay.alpha=.95;layers.push(lay);
   shownFor=key;
   status('Snow cover: NOAA-20 VIIRS satellite (observed) · newest clear daytime view of '+ds[2]+' to '+ds[0]+' UTC · brighter = more snow');
- }catch(_){status('Snow cover unavailable');}
+ }catch(_){if(g===gen)status('Snow cover unavailable');}
  viewer.scene.requestRender();
 }
 // {day, ndsi} for the newest day with a snow value at the point, else {day:null} (no snow seen, or no clear view).
