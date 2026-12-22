@@ -20,6 +20,20 @@ function visibility(s){
  const m=/^(\d+(?:\.\d+)?)(\+)?$/.exec(t);if(!m)return null;
  return {km:Math.round(+m[1]*1.609344*100)/100,atLeast:!!m[2]};
 }
+/* Metric reports state visibility in metres ("0800", "9999" = 10 km or more, CAVOK = 10 km or more);
+   the AWC CSV converts these to statute miles and caps them at "6+" (9.66 km), which would understate
+   them, so the raw group is used when present. Statute-mile (US/Canada "SM") reports keep the CSV value. */
+function rawVisibility(raw){
+ const body=String(raw||'').split(' RMK')[0].split(/\s+/);
+ for(let i=2;i<body.length;i++){
+  const t=body[i];
+  if(t==='CAVOK')return {km:10,atLeast:true};
+  if(/SM$/.test(t))return null;
+  const m=/^(\d{4})(NDV|[NSEW]{1,2})?$/.exec(t);
+  if(m)return m[1]==='9999'?{km:10,atLeast:true}:{km:+m[1]/1000,atLeast:false};
+ }
+ return null;
+}
 function convert(text,now=Date.now()){
  const lines=String(text).split(/\r?\n/).filter(l=>l.trim());
  // The file starts with a few comment/summary lines before the header in some versions.
@@ -41,7 +55,7 @@ function convert(text,now=Date.now()){
   best.set(id,{t,row:[id,Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,new Date(t).toISOString().slice(0,16)+'Z',
    num(r[C.temp_c]),num(r[C.dewpoint_c]),
    kt===null?null:Math.round(kt*0.514444*10)/10,dir,g===null?null:Math.round(g*0.514444*10)/10,
-   visibility(r[C.visibility_statute_mi]),
+   rawVisibility(r[C.raw_text])||visibility(r[C.visibility_statute_mi]),
    slp!==null?{hPa:slp,kind:'slp'}:alt!==null?{hPa:Math.round(alt*33.8639*10)/10,kind:'altimeter'}:null,
    String(r[C.wx_string]||'').trim()||null,num(r[C.elevation_m]),String(r[C.raw_text]||'').slice(0,240)]});
  }
@@ -51,4 +65,4 @@ function convert(text,now=Date.now()){
   fields:['id','lat','lon','time','tempC','dewC','windMs','windFromDeg','gustMs','visibility{km,atLeast}','pressure{hPa,kind}','weather','elevM','raw'],stations};
 }
 const UPSTREAM='https://aviationweather.gov/data/cache/metars.cache.csv.gz';
-module.exports={convert,splitCsv,visibility,UPSTREAM,SOURCE};
+module.exports={convert,splitCsv,visibility,rawVisibility,UPSTREAM,SOURCE};
