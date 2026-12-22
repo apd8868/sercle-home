@@ -80,7 +80,8 @@ function sample(f,lat,lon){
  const r0=Math.min(f.nlat-2,Math.floor(y)),fy=y-r0;
  let c0=Math.floor(x),fx=x-c0;
  let c1=c0+1;
- if(c1>=f.nlon){if(!f.wraps)return null;c1-=f.nlon;}
+ // On the east edge of a non-wrapping grid the right-hand column carries no weight.
+ if(c1>=f.nlon){if(f.wraps)c1-=f.nlon;else if(c0===f.nlon-1&&fx<1e-9)c1=c0;else return null;}
  if(c0>=f.nlon){if(!f.wraps)return null;c0-=f.nlon;}
  const i00=r0*f.nlon+c0,i01=r0*f.nlon+c1,i10=(r0+1)*f.nlon+c0,i11=(r0+1)*f.nlon+c1;
  const idx=[i00,i01,i10,i11],w=[(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy];
