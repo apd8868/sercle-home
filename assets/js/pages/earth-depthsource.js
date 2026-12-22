@@ -23,14 +23,18 @@ function sync(C,viewer,on){
  viewer.scene.requestRender();
 }
 async function centre(name,lat,lon){
- const d=.1,u=WMS+'?service=WMS&version=1.1.1&request=GetMap&styles=&srs=EPSG:4326&format=image/png&transparent=true&width=48&height=48&layers='+name+'&bbox='+[lon-d,lat-d,lon+d,lat+d].map(v=>v.toFixed(5)).join(',');
+ // GEBCO cells are 15" (1/240 deg). Ask for 49 x 49 px over 49 x 49 cells centred on the cell that
+ // holds the point, so every pixel is exactly one cell (no resampling) and pixel 24 is that cell.
+ const C=240,ci=Math.floor((lon+180)*C),cj=Math.floor((lat+90)*C),x0=(ci-24)/C-180,y0=(cj-24)/C-90,x1=(ci+25)/C-180,y1=(cj+25)/C-90;
+ const u=WMS+'?service=WMS&version=1.1.1&request=GetMap&styles=&srs=EPSG:4326&format=image/png&transparent=true&width=49&height=49&layers='+name+'&bbox='+[x0,y0,x1,y1].map(v=>v.toFixed(6)).join(',');
  const r=await fetch(u,{...opt,signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('gebco '+r.status);
  const b=await createImageBitmap(await r.blob()),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d');x.drawImage(b,0,0);
  return [...x.getImageData(b.width>>1,b.height>>1,1,1).data];
 }
 // {measured:bool, code:int|null, name} for the GEBCO cell at lat, lon; null if GEBCO cannot be read.
 async function point(lat,lon){
- const [m,t]=await Promise.all([centre('GEBCO_LATEST_TID',lat,lon),centre('GEBCO_LATEST_TID_2',lat,lon)]);
+ let m,t;
+ try{[m,t]=await Promise.all([centre('GEBCO_LATEST_TID',lat,lon),centre('GEBCO_LATEST_TID_2',lat,lon)]);}catch(_){return null;}
  let code=COLOURS[t.slice(0,3).join(',')];if(code===undefined||t[3]===0)code=null;
  const measured=m[3]>0;
  if(code!==null&&MEASURED.has(code)!==measured)code=null;

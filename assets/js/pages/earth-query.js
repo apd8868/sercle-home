@@ -107,7 +107,8 @@ window.EarthQuery=function(C,viewer,host,surface){
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic · '+cur.time.slice(0,10)+' · 1° grid');
   const td=state.tide;
-  if(td){const when=s=>s.slice(11,16)+' UTC';
+  if(td?.unavailable)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km)');
+  else if(td){const when=s=>s.slice(11,16)+' UTC';
    row(dl,t('qTideObs'),fmt(td.observed.v,2)+' m ('+td.datum+')',t('qObserved')+' · NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km) · '+td.observed.t.slice(0,10)+' '+when(td.observed.t)+' · '+td.observed.quality);
    if(td.predicted)row(dl,t('qTidePred'),fmt(td.predicted.v,2)+' m · '+t('qResidual')+' '+(td.residual>=0?'+':'')+fmt(td.residual,2)+' m',t('qPrediction')+' · NOAA CO-OPS · '+when(td.predicted.t));
    if(td.next.length)row(dl,t('qTideNext'),td.next.map(p=>(p.type==='H'?t('qHigh'):t('qLow'))+' '+when(p.t)+' '+fmt(p.v,2)+' m').join(' · '),t('qPrediction')+' · NOAA CO-OPS');}
