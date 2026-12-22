@@ -41,11 +41,15 @@ window.EarthQuery=function(C,viewer,host,surface){
   return [t('qElevation'),fmt(r.elevation)+' m'];
  }
  async function noaa(lat,lon){
-  const u=NOAA+'?geometry='+lon.toFixed(6)+','+lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=false&f=json';
+  // Source items only (no overviews), finest first, so the catalog item named is the one that gave the value.
+  const rule=encodeURIComponent(JSON.stringify({mosaicMethod:'esriMosaicAttribute',sortField:'LowPS',sortValue:'0',ascending:true,where:'Category=1'}));
+  const u=NOAA+'?geometry='+lon.toFixed(6)+','+lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=true&f=json&mosaicRule='+rule;
   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
   if(!r.ok)throw Error('noaa '+r.status);
-  const j=await r.json(),v=Number(j.value);
-  return Number.isFinite(v)&&Math.abs(v)<12000?v:null;
+  const j=await r.json(),v=Number(j.value),a=j.catalogItems?.features?.[0]?.attributes||{};
+  if(!(Number.isFinite(v)&&Math.abs(v)<12000))return null;
+  const ps=Number(a.LowPS);
+  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size
  }
  // Observed precipitation: the IMERG tile pixel under the point (z6), read back through the
  // published GIBS colour map. Same image the rain layer shows; no interpolation.
@@ -79,7 +83,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ref=state.reference;
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
-  else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · ETOPO 2022 15″');}
+  else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+l+' · '+t('qGrid')+' ≈ '+fmt(state.local.resolution)+' m');}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    const H=state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
@@ -132,7 +136,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   render(state);viewer.scene.requestRender();
   const [local,reference,model,obs,sea,waves,depthSource,tide,snowAt]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null,window.EarthDepthSource?window.EarthDepthSource.point(p.lat,p.lon).catch(()=>null):null,window.EarthTides&&document.querySelector('[data-layer="tides"]')?.checked?window.EarthTides.point(p.lat,p.lon).catch(()=>null):null,window.EarthSnow&&document.querySelector('[data-layer="snow"]')?.checked?window.EarthSnow.point(p.lat,p.lon,pixel).catch(()=>null):null]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;state.tide=tide||null;state.snow=snowAt||null;render(state);
+  state.local=local;state.reference=reference?reference.v:null;state.refSource=reference?.source||'';state.refCell=reference?.cell??null;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;state.tide=tide||null;state.snow=snowAt||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;
