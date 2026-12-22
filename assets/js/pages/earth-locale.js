@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -151,7 +151,13 @@ const values={
     "high",
     "low",
     "prediction",
-    "observed"
+    "observed",
+    "Weather map",
+    "NOAA GFS model · 3-hourly forecast",
+    "Field",
+    "Air temperature",
+    "Sea-level pressure",
+    "Relative humidity"
   ],
   "zh-CN": [
     "探索地球",
@@ -301,7 +307,13 @@ const values={
     "高潮",
     "低潮",
     "预报",
-    "实测"
+    "实测",
+    "气象场",
+    "NOAA GFS 模式 · 3 小时预报",
+    "要素",
+    "气温",
+    "海平面气压",
+    "相对湿度"
   ],
   "zh-TW": [
     "探索地球",
@@ -451,7 +463,13 @@ const values={
     "高潮",
     "低潮",
     "預報",
-    "實測"
+    "實測",
+    "氣象場",
+    "NOAA GFS 模式 · 3 小時預報",
+    "要素",
+    "氣溫",
+    "海平面氣壓",
+    "相對濕度"
   ],
   "es": [
     "Explorar la Tierra",
@@ -601,7 +619,13 @@ const values={
     "pleamar",
     "bajamar",
     "predicción",
-    "observado"
+    "observado",
+    "Mapa del tiempo",
+    "Modelo NOAA GFS · pronóstico cada 3 h",
+    "Variable",
+    "Temperatura del aire",
+    "Presión a nivel del mar",
+    "Humedad relativa"
   ],
   "fr": [
     "Explorer la Terre",
@@ -751,7 +775,13 @@ const values={
     "pleine mer",
     "basse mer",
     "prédiction",
-    "observé"
+    "observé",
+    "Carte météo",
+    "Modèle NOAA GFS · prévision toutes les 3 h",
+    "Champ",
+    "Température de l'air",
+    "Pression au niveau de la mer",
+    "Humidité relative"
   ],
   "ja": [
     "地球を探索",
@@ -901,7 +931,13 @@ const values={
     "満潮",
     "干潮",
     "推算",
-    "実測"
+    "実測",
+    "気象場",
+    "NOAA GFS モデル · 3時間ごとの予報",
+    "要素",
+    "気温",
+    "海面気圧",
+    "相対湿度"
   ],
   "ko": [
     "지구 탐험",
@@ -1051,7 +1087,13 @@ const values={
     "만조",
     "간조",
     "예측",
-    "관측"
+    "관측",
+    "기상장",
+    "NOAA GFS 모델 · 3시간 예보",
+    "요소",
+    "기온",
+    "해면기압",
+    "상대습도"
   ]
 };
 const select=document.getElementById('earth-language');
