@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -105,7 +105,8 @@ const values={
     "Sea-level pressure · rain rate",
     "Air temperature · humidity (2 m)",
     "Live infrared: GOES and Himawari, every 10 min",
-    "Water transparency"
+    "Water transparency",
+    "Last report"
   ],
   "zh-CN": [
     "探索地球",
@@ -209,7 +210,8 @@ const values={
     "海平面气压 · 降水率",
     "气温 · 湿度（2 米）",
     "实时红外：GOES 与向日葵卫星，每 10 分钟",
-    "海水透明度"
+    "海水透明度",
+    "最后报告"
   ],
   "zh-TW": [
     "探索地球",
@@ -313,7 +315,8 @@ const values={
     "海平面氣壓 · 降水率",
     "氣溫 · 濕度（2 公尺）",
     "即時紅外：GOES 與向日葵衛星，每 10 分鐘",
-    "海水透明度"
+    "海水透明度",
+    "最後報告"
   ],
   "es": [
     "Explorar la Tierra",
@@ -417,7 +420,8 @@ const values={
     "Presión a nivel del mar · lluvia",
     "Temperatura · humedad (2 m)",
     "Infrarrojo en vivo: GOES y Himawari, cada 10 min",
-    "Transparencia del agua"
+    "Transparencia del agua",
+    "Último informe"
   ],
   "fr": [
     "Explorer la Terre",
@@ -521,7 +525,8 @@ const values={
     "Pression au niveau de la mer · pluie",
     "Température · humidité (2 m)",
     "Infrarouge en direct : GOES et Himawari, toutes les 10 min",
-    "Transparence de l’eau"
+    "Transparence de l’eau",
+    "Dernier bulletin"
   ],
   "ja": [
     "地球を探索",
@@ -625,7 +630,8 @@ const values={
     "海面気圧 · 降水強度",
     "気温 · 湿度（2 m）",
     "ライブ赤外：GOES・ひまわり、10 分ごと",
-    "海水の透明度"
+    "海水の透明度",
+    "最終報告"
   ],
   "ko": [
     "지구 탐험",
@@ -729,7 +735,8 @@ const values={
     "해면 기압 · 강수 강도",
     "기온 · 습도 (2 m)",
     "실시간 적외선: GOES·히마와리, 10분마다",
-    "바닷물 투명도"
+    "바닷물 투명도",
+    "마지막 보고"
   ]
 };
 const select=document.getElementById('earth-language');

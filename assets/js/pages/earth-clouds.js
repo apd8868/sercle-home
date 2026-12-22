@@ -14,7 +14,7 @@ const SATS=[
  {id:'GOES-West_ABI_Band13_Clean_Infrared',name:'GOES-West',sub:-137.2},
  {id:'GOES-East_ABI_Band13_Clean_Infrared',name:'GOES-East',sub:-75.2},
  {id:'Himawari_AHI_Band13_Clean_Infrared',name:'Himawari',sub:140.7}
-].map(s=>({...s,disk:[s.sub-60,-60,s.sub+60,60].map((v,i)=>i%2===0&&v<-180?v+360:v)}));
+].map(s=>{const w=((s.sub-60+540)%360)-180;return {...s,disk:[w,-60,w+120,60]};});
 // Split a disk that crosses the antimeridian into Cesium rectangles.
 const rects=([w,s,e,n])=>e<=180?[[w,s,e,n]]:w>=180?[[w-360,s,e-360,n]]:[[w,s,180,n],[-180,s,e-360,n]];
 const opts={credentials:'omit',referrerPolicy:'no-referrer'};
@@ -47,19 +47,21 @@ window.EarthClouds=function(C,viewer){
   if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
   ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
   const im=ctx.getImageData(0,0,256,256),d=im.data;
+  const A=new Float32Array(65536),V=new Uint8Array(65536);
   for(let py=0;py<256;py++){
    let ts=NaN,edge=0;
    for(let px=0;px<256;px++){
-    const i=(py*256+px)*4;
-    if(d[i+3]===0){continue;}
+    const k=py*256+px,i=k*4;
+    if(d[i+3]===0)continue;
     if((px&1)===0){const p=K.pixelLatLon(z,x,y,px,py);ts=tsfc?K.sampleScalar(tsfc,p.lat,p.lon):NaN;edge=K.diskWeight(p.lat,p.lon,sub);}
     const bt=K.brightnessAt(lut,d,i,256);
-    const a=K.cloudAlpha(bt,ts)*edge;
+    A[k]=K.cloudAlpha(bt,ts)*edge;
     // Colder (higher) tops are brighter white; thin or low tops a little grey.
-    const v=Math.round(205+50*Math.max(0,Math.min(1,(-bt-10)/50)));
-    d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.round(255*a);
+    V[k]=Math.round(205+50*Math.max(0,Math.min(1,(-bt-10)/50)));
    }
   }
+  K.closeAlpha(A,256,256);
+  for(let k=0;k<65536;k++){const i=k*4;d[i]=d[i+1]=d[i+2]=V[k]||235;d[i+3]=Math.round(255*A[k]);}
   ctx.putImageData(im,0,0);
   if(!bitmap)return c;
   const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.translate(0,256);g.scale(1,-1);g.drawImage(c,0,0);

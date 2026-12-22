@@ -25,10 +25,13 @@ async function refreshEvents(){
   try{
     const r=await fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=severeStorms,volcanoes',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
     if(!r.ok)throw Error('feed');const data=await r.json();if(!Array.isArray(data.events))throw Error('events');
-        for(const ev of data.events){
-      const geometry=(ev.geometry||[]).filter(g=>g.type==='Point'&&Array.isArray(g.coordinates)&&g.coordinates.length>=2).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
-      if(!geometry||!geometry.coordinates.slice(0,2).every(Number.isFinite))continue;
-      const [lon,lat]=geometry.coordinates, item=[lat,lon,ev.title,geometry.date];
+    const storms=[],volcanoes=[];
+    for(const ev of data.events){
+      const points=(ev.geometry||[]).filter(g=>g.type==='Point'&&Array.isArray(g.coordinates)&&g.coordinates.length>=2&&g.coordinates.slice(0,2).every(Number.isFinite)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+      const geometry=points[0];if(!geometry)continue;
+      // Item: [lat, lon, title, date, track oldest-first as [lat, lon, date, knots|null], knots|null]
+      const kts=g=>g.magnitudeUnit==='kts'&&Number.isFinite(g.magnitudeValue)?g.magnitudeValue:null;
+      const [lon,lat]=geometry.coordinates, item=[lat,lon,ev.title,geometry.date,points.slice().reverse().map(g=>[g.coordinates[1],g.coordinates[0],g.date,kts(g)]),kts(geometry)];
       const ids=(ev.categories||[]).map(c=>c.id);
       if(ids.includes('severeStorms'))storms.push(item);
       if(ids.includes('volcanoes'))volcanoes.push(item);

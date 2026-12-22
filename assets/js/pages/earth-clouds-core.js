@@ -91,6 +91,13 @@ function diskWeight(lat,lon,subLon,inner=50,outer=60){
  const D=Math.PI/180,c=Math.acos(Math.max(-1,Math.min(1,Math.cos(lat*D)*Math.cos((lon-subLon)*D))))/D;
  return Math.max(0,Math.min(1,(outer-c)/(outer-inner)));
 }
-const api={diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+/* Morphological closing (3x3 max, then 3x3 min) of an opacity grid in place. Tiles are resampled
+   by GIBS, so palette colours blend at colour-zone edges and read as warm specks inside cloud;
+   closing fills holes up to 2 px without growing cloud edges. */
+function closeAlpha(a,w,h){
+ const pass=(src,dst,f)=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=src[y*w+x];for(let dy=-1;dy<=1;dy++){const Y=y+dy;if(Y<0||Y>=h)continue;for(let dx=-1;dx<=1;dx++){const X=x+dx;if(X<0||X>=w)continue;v=f(v,src[Y*w+X]);}}dst[y*w+x]=v;}};
+ const t=new Float32Array(a.length);pass(a,t,Math.max);pass(t,a,Math.min);return a;
+}
+const api={closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);
