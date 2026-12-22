@@ -1,8 +1,9 @@
-{"source":"Officially surveyed summit heights, only where the surveying authority is named; coordinates and heights as cited on each summit's English Wikipedia infobox (retrieved 2026-12-22). Shown beside, never instead of, the DEM grid value.",
+{"source":"Officially surveyed summit heights, only where the surveying authority is named; coordinates and heights as cited on each summit's English Wikipedia infobox (retrieved 2026-12-22), except Mount Fuji, read directly from the GSI list (gsi.go.jp/KOKUJYOHO/MOUNTAIN/1003zan20260331.csv). Shown beside, never instead of, the DEM grid value.",
 "fields":["name","lat","lon","heightM","authority"],
 "summits":[
 ["Mount Everest (Qomolangma / Sagarmatha)",27.98833,86.92528,8848.86,"China–Nepal joint survey, 2020"],
 ["Denali",63.06917,-151.00639,6190,"USGS / NOAA NGS survey, 2015 (NAVD 88)"],
 ["Mount Whitney",36.578581,-118.291995,4421,"NOAA NGS datasheet (NAVD 88)"],
-["Ben Nevis",56.79685,-5.003508,1344.527,"Ordnance Survey, 2016"]
+["Ben Nevis",56.79685,-5.003508,1344.527,"Ordnance Survey, 2016"],
+["Mount Fuji (Kengamine)",35.360738,138.727373,3776,"Geospatial Information Authority of Japan (GSI), 1,003-mountain list 2026-03-31"]
 ]}
