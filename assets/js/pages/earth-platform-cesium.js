@@ -165,7 +165,7 @@ function syncWind(){
  viewer.scene.requestRender();
 }
 function illustrativeSnow(){
- for(let lon=-180;lon<180;lon+=18)for(const lat of [-65,-58,58,65])snow.push(viewer.entities.add({show:on('snow'),position:C.Cartesian3.fromDegrees(lon,lat,22000),point:{pixelSize:3,color:C.Color.WHITE.withAlpha(.75),distanceDisplayCondition:new C.DistanceDisplayCondition(900000,50e6)}}));
+ // Snow is the observed VIIRS snow-cover layer (earth-snow.js).
 }
 // Tropical cyclone category from the latest reported 1-minute sustained wind (JTWC/NHC, knots).
 function stormClass(k){return k==null?'':k<34?'TD':k<64?'TS':k<83?'Cat 1':k<96?'Cat 2':k<113?'Cat 3':k<137?'Cat 4':'Cat 5';}
@@ -195,7 +195,7 @@ function syncEvents(){
 function sync(){
  fadeKey='';if(viewer)fadeAtmosphere(altitude());
  for(const {entity,p} of placeLabels){entity.show=on('labels');entity.label.text=window.EarthLocale.place(p.name);}
- for(const e of wind)e.show=on('wind');for(const e of snow)e.show=on('snow');
+ for(const e of wind)e.show=on('wind');
  syncEvents();viewer.scene.requestRender();
 }
 let fadeKey='',lastBuildings=0;
@@ -338,7 +338,7 @@ async function start(){
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
  document.querySelector('[data-wind-level]')?.addEventListener('change',e=>window.EarthWind?.setLevel(e.target.value));
  document.querySelector('[data-weathermap-field]')?.addEventListener('change',e=>window.EarthWeatherMap?.setField(C,viewer,e.target.value));
- document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();window.EarthDepthSource?.sync(C,viewer,on('depthsource'));void window.EarthTides?.sync(C,viewer,on('tides'));{const wr=document.querySelector('[data-weathermap-field]')?.closest('.layer-range');if(wr)wr.hidden=!on('weathermap');}void window.EarthWeatherMap?.sync(C,viewer,on('weathermap')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});void window.EarthWaves?.sync(C,viewer,on('waves')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});if(on('currents'))window.EarthCurrents?.start();else window.EarthCurrents?.stop();currentFlow?.sync();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();window.EarthDepthSource?.sync(C,viewer,on('depthsource'));void window.EarthTides?.sync(C,viewer,on('tides'));void window.EarthSnow?.sync(C,viewer,on('snow')).then(()=>{for(const l of [cloudLayer,...liveClouds])if(l)viewer.imageryLayers.raiseToTop(l);});{const wr=document.querySelector('[data-weathermap-field]')?.closest('.layer-range');if(wr)wr.hidden=!on('weathermap');}void window.EarthWeatherMap?.sync(C,viewer,on('weathermap')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});void window.EarthWaves?.sync(C,viewer,on('waves')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});if(on('currents'))window.EarthCurrents?.start();else window.EarthCurrents?.stop();currentFlow?.sync();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}

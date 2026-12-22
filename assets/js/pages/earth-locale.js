@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -157,7 +157,12 @@ const values={
     "Field",
     "Air temperature",
     "Sea-level pressure",
-    "Relative humidity"
+    "Relative humidity",
+    "Snow cover",
+    "NOAA-20 VIIRS satellite · observed, past 3 days",
+    "Wind, waves and weather maps are model forecasts; clouds, rain, snow and sea temperature are satellite observations. Reported natural events are not emergency alerts.",
+    "NDSI snow cover (0–100, higher = more snow)",
+    "no snow seen (clear view without snow, or cloud or night all 3 days)"
   ],
   "zh-CN": [
     "探索地球",
@@ -313,7 +318,12 @@ const values={
     "要素",
     "气温",
     "海平面气压",
-    "相对湿度"
+    "相对湿度",
+    "积雪覆盖",
+    "NOAA-20 VIIRS 卫星 · 实测，近 3 天",
+    "风、海浪和气象场为模式预报；云、降水、积雪和海温为卫星观测。自然事件报告不是应急警报。",
+    "NDSI 积雪指数（0–100，越高雪越多）",
+    "未见积雪（晴空无雪，或 3 天均为云或夜间）"
   ],
   "zh-TW": [
     "探索地球",
@@ -469,7 +479,12 @@ const values={
     "要素",
     "氣溫",
     "海平面氣壓",
-    "相對濕度"
+    "相對濕度",
+    "積雪覆蓋",
+    "NOAA-20 VIIRS 衛星 · 實測，近 3 天",
+    "風、海浪和氣象場為模式預報；雲、降水、積雪和海溫為衛星觀測。自然事件報告不是應急警報。",
+    "NDSI 積雪指數（0–100，越高雪越多）",
+    "未見積雪（晴空無雪，或 3 天均為雲或夜間）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -625,7 +640,12 @@ const values={
     "Variable",
     "Temperatura del aire",
     "Presión a nivel del mar",
-    "Humedad relativa"
+    "Humedad relativa",
+    "Cubierta de nieve",
+    "Satélite NOAA-20 VIIRS · observada, últimos 3 días",
+    "Viento, oleaje y mapas del tiempo son pronósticos de modelos; nubes, lluvia, nieve y temperatura del mar son observaciones por satélite. Los eventos naturales no son alertas de emergencia.",
+    "índice de nieve NDSI (0–100, más alto = más nieve)",
+    "sin nieve vista (cielo despejado sin nieve, o nubes o noche los 3 días)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -781,7 +801,12 @@ const values={
     "Champ",
     "Température de l'air",
     "Pression au niveau de la mer",
-    "Humidité relative"
+    "Humidité relative",
+    "Couverture neigeuse",
+    "Satellite NOAA-20 VIIRS · observée, 3 derniers jours",
+    "Vent, vagues et cartes météo sont des prévisions de modèle ; nuages, pluie, neige et température de la mer sont des observations satellite. Les événements naturels ne sont pas des alertes.",
+    "indice de neige NDSI (0–100, plus haut = plus de neige)",
+    "pas de neige vue (ciel clair sans neige, ou nuages ou nuit les 3 jours)"
   ],
   "ja": [
     "地球を探索",
@@ -937,7 +962,12 @@ const values={
     "要素",
     "気温",
     "海面気圧",
-    "相対湿度"
+    "相対湿度",
+    "積雪域",
+    "NOAA-20 VIIRS 衛星 · 観測、過去3日",
+    "風・波浪・気象場はモデル予報、雲・降水・積雪・海面水温は衛星観測です。自然現象の報告は緊急警報ではありません。",
+    "NDSI 積雪指数（0–100、高いほど雪が多い）",
+    "積雪は見られない（晴天で雪なし、または3日とも雲か夜間）"
   ],
   "ko": [
     "지구 탐험",
@@ -1093,7 +1123,12 @@ const values={
     "요소",
     "기온",
     "해면기압",
-    "상대습도"
+    "상대습도",
+    "적설 면적",
+    "NOAA-20 VIIRS 위성 · 관측, 최근 3일",
+    "바람, 파랑, 기상장은 모델 예보이며 구름, 강수, 눈, 해수면 온도는 위성 관측입니다. 자연 현상 보고는 긴급 경보가 아닙니다.",
+    "NDSI 적설 지수 (0–100, 높을수록 눈이 많음)",
+    "눈이 보이지 않음 (맑은 날 눈 없음, 또는 3일 모두 구름이나 밤)"
   ]
 };
 const select=document.getElementById('earth-language');

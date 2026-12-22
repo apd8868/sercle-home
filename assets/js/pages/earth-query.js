@@ -107,6 +107,8 @@ window.EarthQuery=function(C,viewer,host,surface){
    row(dl,t('qTideObs'),fmt(td.observed.v,2)+' m ('+td.datum+')',t('qObserved')+' · NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km) · '+td.observed.t.slice(0,10)+' '+when(td.observed.t)+' · '+td.observed.quality);
    if(td.predicted)row(dl,t('qTidePred'),fmt(td.predicted.v,2)+' m · '+t('qResidual')+' '+(td.residual>=0?'+':'')+fmt(td.residual,2)+' m',t('qPrediction')+' · NOAA CO-OPS · '+when(td.predicted.t));
    if(td.next.length)row(dl,t('qTideNext'),td.next.map(p=>(p.type==='H'?t('qHigh'):t('qLow'))+' '+when(p.t)+' '+fmt(p.v,2)+' m').join(' · '),t('qPrediction')+' · NOAA CO-OPS');}
+  const sn=state.snow;
+  if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),'NOAA-20 VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
   if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ cell');
   const wv=state.waves;
@@ -128,9 +130,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
   render(state);viewer.scene.requestRender();
-  const [local,reference,model,obs,sea,waves,depthSource,tide]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null,window.EarthDepthSource?window.EarthDepthSource.point(p.lat,p.lon).catch(()=>null):null,window.EarthTides&&document.querySelector('[data-layer="tides"]')?.checked?window.EarthTides.point(p.lat,p.lon).catch(()=>null):null]);
+  const [local,reference,model,obs,sea,waves,depthSource,tide,snowAt]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null,window.EarthDepthSource?window.EarthDepthSource.point(p.lat,p.lon).catch(()=>null):null,window.EarthTides&&document.querySelector('[data-layer="tides"]')?.checked?window.EarthTides.point(p.lat,p.lon).catch(()=>null):null,window.EarthSnow&&document.querySelector('[data-layer="snow"]')?.checked?window.EarthSnow.point(p.lat,p.lon,pixel).catch(()=>null):null]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;state.tide=tide||null;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;state.depthSource=depthSource||null;state.tide=tide||null;state.snow=snowAt||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;
