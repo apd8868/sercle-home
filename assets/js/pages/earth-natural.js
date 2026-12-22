@@ -17,18 +17,25 @@ const WATER='#a8d8ff',STYLE={
 // Camera distance (m) within which a name shows: oceans from far away, minor features only close in.
 function range(cls,rank){
  if(cls==='ocean')return [2.5e6,4.5e7];
- if(rank<=1)return [4e5,1.2e7];
+ if(rank<=1)return [0,1.2e7];
  if(rank<=3)return [1.5e5,5e6];
  return [0,1.8e6];
 }
 const lineRange=rank=>rank<=2?1.2e7:rank<=4?5e6:2.2e6;
-let data=null,loading=null,labels=[],lines=[],lang='';
+let data=null,loading=null,labels=[],lines=[],lang='',built=null,want=false;
 function load(){
  if(data)return Promise.resolve(data);
  loading=loading||fetch(SRC,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error('natural features '+r.status))).then(d=>(data=d)).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function nameFor(l,code){const i=Math.max(0,(data.langs||[]).indexOf(code));const n=l[4][i]||l[4][0];return l[0]==='peak'?'▲ '+n:n;}
+// Exact site code first, then by script/primary language (zh-Hant, zh-HK -> zh-TW; ja-JP -> ja).
+function langIndex(code){
+ const L=data.langs||[],c=String(code||'en');let i=L.indexOf(c);if(i>=0)return i;
+ const lc=c.toLowerCase();if(lc.startsWith('zh'))return L.indexOf(/hant|tw|hk|mo/.test(lc)?'zh-TW':'zh-CN');
+ i=L.indexOf(lc.split('-')[0]);return i<0?0:i;
+}
+function clear(){for(const {entity} of labels)built?.entities.remove(entity);for(const e of lines)built?.entities.remove(e);labels=[];lines=[];lang='';built=null;}
+function nameFor(l,code){const i=Math.max(0,langIndex(code));const n=l[4][i]||l[4][0];return l[0]==='peak'?'▲ '+n:n;}
 function build(C,viewer){
  for(const [rank,coords] of data.rivers){
   lines.push(viewer.entities.add({polyline:{positions:C.Cartesian3.fromDegreesArray(coords.flat()),width:rank<=2?2:1.4,clampToGround:true,
@@ -43,12 +50,16 @@ function build(C,viewer){
  }
 }
 async function sync(C,viewer,on,code){
+ want=!!on;
  if(!on){for(const {entity} of labels)entity.show=false;for(const e of lines)e.show=false;viewer.scene.requestRender();return;}
  try{await load();}catch(_){return;}
- if(!labels.length)build(C,viewer);
+ // Switched off (or to another viewer) while the data loaded: do nothing now.
+ if(!want)return;
+ if(built&&built!==viewer)clear();
+ if(!labels.length){build(C,viewer);built=viewer;}
  if(code!==lang){lang=code;for(const {entity,l} of labels)entity.label.text=nameFor(l,code);}
  for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
  viewer.scene.requestRender();
 }
-window.EarthNatural={sync,source:()=>data?.source||''};
+window.EarthNatural={sync,destroy:clear,source:()=>data?.source||''};
 })();
