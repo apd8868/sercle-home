@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -116,7 +116,12 @@ const values={
     "rain",
     "snow",
     "None detected (below 0.1 mm/h)",
-    "satellite coverage incomplete beyond 60°"
+    "satellite coverage incomplete beyond 60°",
+    "Sea temperature & ice",
+    "NASA JPL MUR daily analysis · about 1 day behind",
+    "Sea surface temperature",
+    "Sea ice",
+    "colour-band resolution"
   ],
   "zh-CN": [
     "探索地球",
@@ -231,7 +236,12 @@ const values={
     "雨",
     "雪",
     "未探测到（低于 0.1 毫米/小时）",
-    "60° 以外卫星覆盖不完整"
+    "60° 以外卫星覆盖不完整",
+    "海温与海冰",
+    "NASA JPL MUR 每日分析 · 约延迟 1 天",
+    "海表温度",
+    "海冰",
+    "色阶分辨率"
   ],
   "zh-TW": [
     "探索地球",
@@ -346,7 +356,12 @@ const values={
     "雨",
     "雪",
     "未偵測到（低於 0.1 毫米/小時）",
-    "60° 以外衛星覆蓋不完整"
+    "60° 以外衛星覆蓋不完整",
+    "海溫與海冰",
+    "NASA JPL MUR 每日分析 · 約延遲 1 天",
+    "海表溫度",
+    "海冰",
+    "色階解析度"
   ],
   "es": [
     "Explorar la Tierra",
@@ -461,7 +476,12 @@ const values={
     "lluvia",
     "nieve",
     "No detectada (menos de 0,1 mm/h)",
-    "cobertura satelital incompleta más allá de 60°"
+    "cobertura satelital incompleta más allá de 60°",
+    "Temperatura del mar y hielo",
+    "Análisis diario NASA JPL MUR · con 1 día de retraso",
+    "Temperatura superficial del mar",
+    "Hielo marino",
+    "resolución de la escala de color"
   ],
   "fr": [
     "Explorer la Terre",
@@ -576,7 +596,12 @@ const values={
     "pluie",
     "neige",
     "Aucune détectée (moins de 0,1 mm/h)",
-    "couverture satellite incomplète au-delà de 60°"
+    "couverture satellite incomplète au-delà de 60°",
+    "Température de la mer et glace",
+    "Analyse quotidienne NASA JPL MUR · environ 1 jour de retard",
+    "Température de surface de la mer",
+    "Glace de mer",
+    "résolution de l’échelle de couleurs"
   ],
   "ja": [
     "地球を探索",
@@ -691,7 +716,12 @@ const values={
     "雨",
     "雪",
     "検出なし（0.1 mm/h 未満）",
-    "60° 以遠は衛星観測が不完全"
+    "60° 以遠は衛星観測が不完全",
+    "海面水温・海氷",
+    "NASA JPL MUR 日次解析 · 約1日遅れ",
+    "海面水温",
+    "海氷",
+    "色段階の分解能"
   ],
   "ko": [
     "지구 탐험",
@@ -806,7 +836,12 @@ const values={
     "비",
     "눈",
     "감지되지 않음 (0.1 mm/h 미만)",
-    "60° 이상은 위성 관측이 불완전"
+    "60° 이상은 위성 관측이 불완전",
+    "해수온·해빙",
+    "NASA JPL MUR 일일 분석 · 약 1일 지연",
+    "해수면 온도",
+    "해빙",
+    "색상 단계 해상도"
   ]
 };
 const select=document.getElementById('earth-language');

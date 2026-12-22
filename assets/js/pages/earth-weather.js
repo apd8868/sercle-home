@@ -2,7 +2,7 @@
    latency. Failed or transparent responses are never replaced with invented rain. */
 (function(){
 'use strict';
-let image=null, stamp=null, revision=0, busy=false, template=null;
+let image=null, stamp=null, revision=0, busy=false, template=null, retries=0;
 const LAYER='IMERG_Precipitation_Rate_30min';
 const WMTS='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
 // Newest half-hour IMERG early-run slot GIBS has (typically 5-7 h behind real time). Only on the
@@ -20,7 +20,7 @@ function status(message){getStatus().forEach(el=>{el.textContent=message;});}
 function loadImage(time){
  return new Promise((resolve,reject)=>{
   const image=new Image();image.crossOrigin='anonymous';image.referrerPolicy='no-referrer';
-  const timeout=setTimeout(()=>{image.onload=null;image.onerror=null;reject(Error('weather timeout'));},11000);
+  const timeout=setTimeout(()=>{image.onload=null;image.onerror=null;reject(Error('weather timeout'));},20000);
   image.onload=()=>{clearTimeout(timeout);resolve(image);};
   image.onerror=()=>{clearTimeout(timeout);reject(Error('weather unavailable'));};
   const params=new URLSearchParams({SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',LAYERS:'IMERG_Precipitation_Rate_30min',STYLES:'',SRS:'EPSG:4326',BBOX:'-180,-90,180,90',WIDTH:'1024',HEIGHT:'512',FORMAT:'image/png',TRANSPARENT:'TRUE',TIME:time});
@@ -42,7 +42,10 @@ async function update(){
   image=candidate;stamp=time;template=WMTS+LAYER+'/default/'+time+'/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png';revision++;
   const hours=Math.max(0,Math.round((Date.now()-Date.parse(time))/3600000));
   status('NASA IMERG · '+time.slice(0,16).replace('T',' ')+' UTC'+(Number.isFinite(hours)?' · '+hours+' h ago':''));
- }catch(_){if(!image)status('Precipitation data unavailable');}
+ retries=0;
+ }catch(_){if(!image)status('Precipitation data unavailable');
+  // A slow or failed GIBS response is retried after 1, 2, 4 and 8 minutes, not left for 30.
+  if(retries<4)setTimeout(()=>void update(),60000*2**retries++);}
  finally{busy=false;}
 }
 window.EarthWeather={get:()=>({image,revision,stamp,template})};update();setInterval(update,1800000);

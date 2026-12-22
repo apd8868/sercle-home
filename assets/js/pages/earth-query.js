@@ -49,18 +49,22 @@ window.EarthQuery=function(C,viewer,host,surface){
  }
  // Observed precipitation: the IMERG tile pixel under the point (z6), read back through the
  // published GIBS colour map. Same image the rain layer shows; no interpolation.
+ // RGBA of the pixel under a point in a GIBS Web Mercator tile (no interpolation).
+ async function pixel(template,lat,lon,z){
+  const E=window.EarthElevationCore,tile=E.tileXY(lat,lon,z);
+  const r=await fetch(template.replace('{z}',z).replace('{x}',tile.x).replace('{y}',tile.y),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('tile '+r.status);
+  const bmp=await createImageBitmap(await r.blob());
+  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bmp,0,0);
+  const s=bmp.width/256;
+  return ctx.getImageData(Math.min(bmp.width-1,Math.floor(tile.px*s)),Math.min(bmp.height-1,Math.floor(tile.py*s)),1,1).data;
+ }
  async function observed(lat,lon){
   const w=window.EarthWeather?.get(),K=window.EarthCloudsCore,E=window.EarthElevationCore;
   if(!w?.template||!K||!E)return null;
   const opt={credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)};
   if(!gpmColormap)gpmColormap=fetch(GPM_COLORMAP,opt).then(r=>r.ok?r.text():Promise.reject(Error('colormap'))).then(K.parsePrecipColormap).catch(e=>{gpmColormap=null;throw e;});
-  const cm=await gpmColormap,tile=E.tileXY(lat,lon,6);
-  const r=await fetch(w.template.replace('{z}',6).replace('{x}',tile.x).replace('{y}',tile.y),opt);
-  if(!r.ok)throw Error('imerg tile '+r.status);
-  const bmp=await createImageBitmap(await r.blob());
-  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bmp,0,0);
-  const s=bmp.width/256,px=Math.min(bmp.width-1,Math.floor(tile.px*s)),py=Math.min(bmp.height-1,Math.floor(tile.py*s));
-  const d=ctx.getImageData(px,py,1,1).data,v=K.precipFromPixel(cm,d[0],d[1],d[2],d[3]);
+  const cm=await gpmColormap,d=await pixel(w.template,lat,lon,6),v=K.precipFromPixel(cm,d[0],d[1],d[2],d[3]);
   return v?{...v,time:w.stamp}:null;
  }
  function render(state){
@@ -96,6 +100,12 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(o===undefined)row(dl,t('qPrecipObs'),t('qLoading'));
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
+  const sea=state.ocean;
+  if(sea){
+   const src='NASA JPL MUR GHRSST L4 · '+sea.day+' daily analysis';
+   if(sea.sst!==null)row(dl,t('qSst'),(sea.sst<=0?'< 0':sea.sst>=32?'≥ 32':fmt(sea.sst,1))+' °C',src+' · ±0.1 °C '+t('qColourBand'));
+   if(sea.ice!==null)row(dl,t('qSeaIce'),fmt(sea.ice)+' %',src);
+  }
   panel.append(dl);
   const note=document.createElement('p');note.className='earth-query-note';note.textContent=t('qDatum');panel.append(note);
   panel.hidden=false;
@@ -107,9 +117,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
   render(state);viewer.scene.requestRender();
-  const [local,reference,model,obs]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null)]);
+  const [local,reference,model,obs,sea]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;

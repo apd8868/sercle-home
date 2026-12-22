@@ -146,9 +146,11 @@ function parseRangeColormap(xml,title){
  const out=[];
  for(const e of m[1].matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
   if(/transparent="true"/.test(e[4]))continue;
-  const v=/\svalue="[\[(]([^,]*),([^\])]*)[\])]"/.exec(e[4]);if(!v)continue;
-  const lo=parseFloat(v[1]),hi=parseFloat(v[2]);
-  if(Number.isFinite(lo)&&Number.isFinite(hi))out.push({r:+e[1],g:+e[2],b:+e[3],value:(lo+hi)/2});
+  // "[a,b)" -> midpoint; "[a]" -> a; open end "[-INF,b)" / "[a,+INF)" -> the finite bound.
+  const v=/\svalue="[\[(]([^,\])]*)(?:,([^\])]*))?[\])]"/.exec(e[4]);if(!v)continue;
+  const lo=parseFloat(v[1]),hi=v[2]===undefined?lo:parseFloat(v[2]);
+  const value=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:Number.isFinite(lo)?lo:hi;
+  if(Number.isFinite(value))out.push({r:+e[1],g:+e[2],b:+e[3],value});
  }
  if(out.length<50)throw Error('colormap '+title+' incomplete');
  return out;

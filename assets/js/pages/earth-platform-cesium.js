@@ -211,7 +211,24 @@ function fadeAtmosphere(h){
 // Sea-floor mode redraws the ocean at its measured depth instead of the sea surface.
 // NASA Blue Marble shaded relief with bathymetry (GIBS, public domain) shows the relief that
 // height-map terrain cannot shade; exaggeration grows with distance so streets stay true to scale.
-let seaLayer=null;
+let seaLayer=null,oceanLayers=null,oceanBusy=false;
+// Sea surface temperature and sea ice (daily analysis), below precipitation and clouds.
+async function syncOcean(){
+ const want=on('ocean'),st=document.querySelector('.ocean-status');
+ if(!want&&oceanLayers){for(const l of oceanLayers)viewer.imageryLayers.remove(l,true);oceanLayers=null;if(st)st.hidden=true;viewer.scene.requestRender();return;}
+ if(!want||oceanLayers||oceanBusy||!window.EarthOcean)return;
+ oceanBusy=true;
+ try{
+  const p=await window.EarthOcean.providers(C);
+  if(!on('ocean'))return;
+  const sst=viewer.imageryLayers.addImageryProvider(p.sst);sst.alpha=.82;
+  const ice=viewer.imageryLayers.addImageryProvider(p.ice);
+  oceanLayers=[sst,ice];
+  for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);
+  if(st){st.textContent='Sea temperature and ice: NASA JPL MUR · '+p.day+' (daily analysis) · ice shown at 15 % and above';st.hidden=false;}
+ }catch(e){if(st){st.textContent='Sea temperature unavailable';st.hidden=false;}}
+ finally{oceanBusy=false;viewer.scene.requestRender();}
+}
 function syncSeafloor(){
  const S=window.EarthSurface;if(!S||surface?.kind!=='open'||S.seafloor()===on('seafloor'))return;
  S.setSeafloor(on('seafloor'));viewer.scene.terrainProvider=S.openTerrain(C);
@@ -310,7 +327,7 @@ async function start(){
  viewer.clock.onTick.addEventListener(()=>{const now=performance.now();if(auto&&!document.hidden&&!wrap.hidden){viewer.camera.rotate(C.Cartesian3.UNIT_Z,Math.min(80,now-prevTick)*.000014);viewer.scene.requestRender();}prevTick=now;});
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
  document.querySelector('[data-wind-level]')?.addEventListener('change',e=>window.EarthWind?.setLevel(e.target.value));
- document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
  setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}
