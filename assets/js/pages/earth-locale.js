@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -163,7 +163,8 @@ const values={
     "Wind, waves and weather maps are model forecasts; clouds, rain, snow and sea temperature are satellite observations. Reported natural events are not emergency alerts.",
     "NDSI snow cover (0–100, higher = more snow)",
     "no snow seen (clear view without snow, or cloud or night all 3 days)",
-    "differs from the terrain-tile reading by"
+    "differs from the terrain-tile reading by",
+    "tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)"
   ],
   "zh-CN": [
     "探索地球",
@@ -325,7 +326,8 @@ const values={
     "风、海浪和气象场为模式预报；云、降水、积雪和海温为卫星观测。自然事件报告不是应急警报。",
     "NDSI 积雪指数（0–100，越高雪越多）",
     "未见积雪（晴空无雪，或 3 天均为云或夜间）",
-    "与地形瓦片读数相差"
+    "与地形瓦片读数相差",
+    "瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）"
   ],
   "zh-TW": [
     "探索地球",
@@ -487,7 +489,8 @@ const values={
     "風、海浪和氣象場為模式預報；雲、降水、積雪和海溫為衛星觀測。自然事件報告不是應急警報。",
     "NDSI 積雪指數（0–100，越高雪越多）",
     "未見積雪（晴空無雪，或 3 天均為雲或夜間）",
-    "與地形瓦片讀數相差"
+    "與地形瓦片讀數相差",
+    "圖磚取樣間距（來源高程資料解析度依地區而異：SRTM、3DEP、ETOPO 等）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -649,7 +652,8 @@ const values={
     "Viento, oleaje y mapas del tiempo son pronósticos de modelos; nubes, lluvia, nieve y temperatura del mar son observaciones por satélite. Los eventos naturales no son alertas de emergencia.",
     "índice de nieve NDSI (0–100, más alto = más nieve)",
     "sin nieve vista (cielo despejado sin nieve, o nubes o noche los 3 días)",
-    "difiere de la lectura de teselas de relieve en"
+    "difiere de la lectura de teselas de relieve en",
+    "espaciado de muestreo de la tesela (la resolución del MDE de origen varía según la región: SRTM, 3DEP, ETOPO y otros)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -811,7 +815,8 @@ const values={
     "Vent, vagues et cartes météo sont des prévisions de modèle ; nuages, pluie, neige et température de la mer sont des observations satellite. Les événements naturels ne sont pas des alertes.",
     "indice de neige NDSI (0–100, plus haut = plus de neige)",
     "pas de neige vue (ciel clair sans neige, ou nuages ou nuit les 3 jours)",
-    "diffère de la lecture des tuiles de relief de"
+    "diffère de la lecture des tuiles de relief de",
+    "pas d’échantillonnage de la tuile (la résolution du MNT source varie selon la région : SRTM, 3DEP, ETOPO, etc.)"
   ],
   "ja": [
     "地球を探索",
@@ -973,7 +978,8 @@ const values={
     "風・波浪・気象場はモデル予報、雲・降水・積雪・海面水温は衛星観測です。自然現象の報告は緊急警報ではありません。",
     "NDSI 積雪指数（0–100、高いほど雪が多い）",
     "積雪は見られない（晴天で雪なし、または3日とも雲か夜間）",
-    "地形タイルの読み取り値との差"
+    "地形タイルの読み取り値との差",
+    "タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）"
   ],
   "ko": [
     "지구 탐험",
@@ -1135,7 +1141,8 @@ const values={
     "바람, 파랑, 기상장은 모델 예보이며 구름, 강수, 눈, 해수면 온도는 위성 관측입니다. 자연 현상 보고는 긴급 경보가 아닙니다.",
     "NDSI 적설 지수 (0–100, 높을수록 눈이 많음)",
     "눈이 보이지 않음 (맑은 날 눈 없음, 또는 3일 모두 구름이나 밤)",
-    "지형 타일 판독값과의 차이"
+    "지형 타일 판독값과의 차이",
+    "타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)"
   ]
 };
 const select=document.getElementById('earth-language');
