@@ -113,6 +113,31 @@ function closeAlpha(a,w,h){
  const pass=(src,dst,f)=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=src[y*w+x];for(let dy=-1;dy<=1;dy++){const Y=y+dy;if(Y<0||Y>=h)continue;for(let dx=-1;dx<=1;dx++){const X=x+dx;if(X<0||X>=w)continue;v=f(v,src[Y*w+X]);}}dst[y*w+x]=v;}};
  const t=new Float32Array(a.length);pass(a,t,Math.max);pass(t,a,Math.min);return a;
 }
-const api={closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+/* NASA GIBS GPM_Precipitation_Rate colour map -> {rain:[...], snow:[...]} entries {r,g,b,rate}
+   (rate = band midpoint, mm/h; open-ended top band = its lower bound). */
+function parsePrecipColormap(xml){
+ const out={rain:[],snow:[]};
+ for(const m of xml.matchAll(/<ColorMap\s+title="(Rain Rate|Snow Rate)"[^>]*>([\s\S]*?)<\/ColorMap>/g)){
+  const key=m[1]==='Rain Rate'?'rain':'snow';
+  for(const e of m[2].matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
+   if(/transparent="true"/.test(e[4]))continue;
+   const v=/\svalue="[\[(]([^,]*),([^\])]*)[\])]"/.exec(e[4]);if(!v)continue;
+   const lo=parseFloat(v[1]),hi=parseFloat(v[2]);
+   const rate=Number.isFinite(lo)&&Number.isFinite(hi)?(lo+hi)/2:lo;
+   if(Number.isFinite(rate))out[key].push({r:+e[1],g:+e[2],b:+e[3],rate});
+  }
+ }
+ if(out.rain.length<50||out.snow.length<20)throw Error('precip colormap incomplete');
+ return out;
+}
+/* One IMERG tile pixel -> {phase:'rain'|'snow', rate} for an exact (or near, distance^2 <= 48)
+   palette colour, {phase:'none', rate:0} for a transparent pixel (below 0.1 mm/h), null otherwise. */
+function precipFromPixel(cm,r,g,b,a){
+ if(a===0)return {phase:'none',rate:0};
+ let best=null,bd=49;
+ for(const phase of ['rain','snow'])for(const e of cm[phase]){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<bd){bd=d;best={phase,rate:e.rate};}}
+ return best;
+}
+const api={parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);

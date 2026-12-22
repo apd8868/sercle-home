@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -111,7 +111,12 @@ const values={
     "10 m (surface)",
     "850 hPa · about 1.5 km",
     "500 hPa · about 5.5 km",
-    "250 hPa · jet stream"
+    "250 hPa · jet stream",
+    "Observed precipitation",
+    "rain",
+    "snow",
+    "None detected (below 0.1 mm/h)",
+    "satellite coverage incomplete beyond 60°"
   ],
   "zh-CN": [
     "探索地球",
@@ -221,7 +226,12 @@ const values={
     "10 米（地面）",
     "850 百帕 · 约 1.5 公里",
     "500 百帕 · 约 5.5 公里",
-    "250 百帕 · 急流"
+    "250 百帕 · 急流",
+    "实测降水",
+    "雨",
+    "雪",
+    "未探测到（低于 0.1 毫米/小时）",
+    "60° 以外卫星覆盖不完整"
   ],
   "zh-TW": [
     "探索地球",
@@ -331,7 +341,12 @@ const values={
     "10 公尺（地面）",
     "850 百帕 · 約 1.5 公里",
     "500 百帕 · 約 5.5 公里",
-    "250 百帕 · 噴流"
+    "250 百帕 · 噴流",
+    "實測降水",
+    "雨",
+    "雪",
+    "未偵測到（低於 0.1 毫米/小時）",
+    "60° 以外衛星覆蓋不完整"
   ],
   "es": [
     "Explorar la Tierra",
@@ -441,7 +456,12 @@ const values={
     "10 m (superficie)",
     "850 hPa · unos 1,5 km",
     "500 hPa · unos 5,5 km",
-    "250 hPa · corriente en chorro"
+    "250 hPa · corriente en chorro",
+    "Precipitación observada",
+    "lluvia",
+    "nieve",
+    "No detectada (menos de 0,1 mm/h)",
+    "cobertura satelital incompleta más allá de 60°"
   ],
   "fr": [
     "Explorer la Terre",
@@ -551,7 +571,12 @@ const values={
     "10 m (surface)",
     "850 hPa · environ 1,5 km",
     "500 hPa · environ 5,5 km",
-    "250 hPa · courant-jet"
+    "250 hPa · courant-jet",
+    "Précipitations observées",
+    "pluie",
+    "neige",
+    "Aucune détectée (moins de 0,1 mm/h)",
+    "couverture satellite incomplète au-delà de 60°"
   ],
   "ja": [
     "地球を探索",
@@ -661,7 +686,12 @@ const values={
     "10 m（地上）",
     "850 hPa · 約 1.5 km",
     "500 hPa · 約 5.5 km",
-    "250 hPa · ジェット気流"
+    "250 hPa · ジェット気流",
+    "観測降水",
+    "雨",
+    "雪",
+    "検出なし（0.1 mm/h 未満）",
+    "60° 以遠は衛星観測が不完全"
   ],
   "ko": [
     "지구 탐험",
@@ -771,7 +801,12 @@ const values={
     "10 m (지상)",
     "850 hPa · 약 1.5 km",
     "500 hPa · 약 5.5 km",
-    "250 hPa · 제트기류"
+    "250 hPa · 제트기류",
+    "관측 강수",
+    "비",
+    "눈",
+    "감지되지 않음 (0.1 mm/h 미만)",
+    "60° 이상은 위성 관측이 불완전"
   ]
 };
 const select=document.getElementById('earth-language');

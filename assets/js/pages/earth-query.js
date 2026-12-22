@@ -6,6 +6,8 @@
 // NOAA NCEI DEM Global Mosaic: ETOPO 2022 (15 arc-seconds) worldwide, finer NOAA coastal DEMs
 // where they exist. Public domain. One request per click, never on pointer move.
 const NOAA='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
+const GPM_COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/GPM_Precipitation_Rate.xml';
+let gpmColormap=null;
 window.EarthQuery=function(C,viewer,host,surface){
  const t=(k,...a)=>window.EarthLocale?.t(k,...a)||k;
  const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString(window.EarthLocale?.language?.()||'en',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
@@ -45,6 +47,22 @@ window.EarthQuery=function(C,viewer,host,surface){
   const j=await r.json(),v=Number(j.value);
   return Number.isFinite(v)&&Math.abs(v)<12000?v:null;
  }
+ // Observed precipitation: the IMERG tile pixel under the point (z6), read back through the
+ // published GIBS colour map. Same image the rain layer shows; no interpolation.
+ async function observed(lat,lon){
+  const w=window.EarthWeather?.get(),K=window.EarthCloudsCore,E=window.EarthElevationCore;
+  if(!w?.template||!K||!E)return null;
+  const opt={credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)};
+  if(!gpmColormap)gpmColormap=fetch(GPM_COLORMAP,opt).then(r=>r.ok?r.text():Promise.reject(Error('colormap'))).then(K.parsePrecipColormap).catch(e=>{gpmColormap=null;throw e;});
+  const cm=await gpmColormap,tile=E.tileXY(lat,lon,6);
+  const r=await fetch(w.template.replace('{z}',6).replace('{x}',tile.x).replace('{y}',tile.y),opt);
+  if(!r.ok)throw Error('imerg tile '+r.status);
+  const bmp=await createImageBitmap(await r.blob());
+  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bmp,0,0);
+  const s=bmp.width/256,px=Math.min(bmp.width-1,Math.floor(tile.px*s)),py=Math.min(bmp.height-1,Math.floor(tile.py*s));
+  const d=ctx.getImageData(px,py,1,1).data,v=K.precipFromPixel(cm,d[0],d[1],d[2],d[3]);
+  return v?{...v,time:w.stamp}:null;
+ }
  function render(state){
   last=state;panel.replaceChildren();
   const head=document.createElement('header');
@@ -74,6 +92,10 @@ window.EarthQuery=function(C,viewer,host,surface){
    row(dl,t('qWind'),fmt(W.speed,1)+' m/s'+(Number.isFinite(W.from)?' · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)':''));
    row(dl,t('qPressure'),fmt(m.pressure,1)+' hPa · '+fmt(m.precipitation,1)+' mm/h');
   }
+  const o=state.observed;
+  if(o===undefined)row(dl,t('qPrecipObs'),t('qLoading'));
+  else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
+  else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   panel.append(dl);
   const note=document.createElement('p');note.className='earth-query-note';note.textContent=t('qDatum');panel.append(note);
   panel.hidden=false;
@@ -85,9 +107,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
   render(state);viewer.scene.requestRender();
-  const [local,reference,model]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null)]);
+  const [local,reference,model,obs]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null)]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;
