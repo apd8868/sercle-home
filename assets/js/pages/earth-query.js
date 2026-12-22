@@ -3,6 +3,10 @@
    anything without a reliable source shows "Not available". */
 (function(){
 'use strict';
+// Officially surveyed summit heights (assets/data/earth/summits.json), shown within 1.5 km of a summit
+// beside the DEM value, which is a grid-cell value and reads low on sharp peaks.
+let summits=[];fetch('assets/data/earth/summits.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.summits))summits=j.summits;}).catch(()=>{});
+function nearSummit(lat,lon){const D=Math.PI/180;let best=null,bd=1.5;for(const s of summits){const d=6371*Math.acos(Math.min(1,Math.sin(lat*D)*Math.sin(s[1]*D)+Math.cos(lat*D)*Math.cos(s[1]*D)*Math.cos((lon-s[2])*D)));if(d<=bd){bd=d;best=s;}}return best;}
 // NOAA NCEI DEM Global Mosaic: ETOPO 2022 (15 arc-seconds) worldwide, finer NOAA coastal DEMs
 // where they exist. Public domain. One request per click, never on pointer move.
 const NOAA='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
@@ -90,6 +94,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
+  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles (open data) · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    const H=state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
