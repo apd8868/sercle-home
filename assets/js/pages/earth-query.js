@@ -102,6 +102,8 @@ window.EarthQuery=function(C,viewer,host,surface){
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic · '+cur.time.slice(0,10)+' · 1° grid');
+  const wv=state.waves;
+  if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
   const sea=state.ocean;
   if(sea){
    const src='NASA JPL MUR GHRSST L4 · '+sea.day+' daily analysis';
@@ -119,9 +121,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(marker)viewer.entities.remove(marker);
   marker=viewer.entities.add({position:p.position,point:{pixelSize:9,color:C.Color.fromCssColorString('#ffd36b'),outlineColor:C.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
   render(state);viewer.scene.requestRender();
-  const [local,reference,model,obs,sea]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null]);
+  const [local,reference,model,obs,sea,waves]=await Promise.all([surface.elevationAt(p.lat,p.lon,14).catch(()=>null),noaa(p.lat,p.lon).catch(()=>null),window.EarthWind?.point(p.lat,p.lon).catch(()=>null),observed(p.lat,p.lon).catch(()=>null),window.EarthOcean?window.EarthOcean.point(p.lat,p.lon,pixel).catch(()=>null):null,window.EarthWaves?window.EarthWaves.point(p.lat,p.lon).catch(()=>null):null]);
   if(id!==seq)return;
-  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;render(state);
+  state.local=local;state.reference=reference;state.model=model||null;state.observed=obs||null;state.ocean=sea||null;state.waves=waves||null;render(state);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;

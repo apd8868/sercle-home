@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -130,7 +130,13 @@ const values={
     "Ocean currents",
     "NOAA AOML satellite altimetry · daily",
     "Surface current",
-    "toward"
+    "toward",
+    "Ocean waves",
+    "NOAA WaveWatch III model · hourly forecast",
+    "Waves (height · period)",
+    "from",
+    "model forecast",
+    "model cell"
   ],
   "zh-CN": [
     "探索地球",
@@ -259,7 +265,13 @@ const values={
     "洋流",
     "NOAA AOML 卫星测高 · 每日",
     "表层洋流",
-    "流向"
+    "流向",
+    "海浪",
+    "NOAA WaveWatch III 模式 · 逐时预报",
+    "海浪（波高 · 周期）",
+    "来自",
+    "模式预报",
+    "模式格点"
   ],
   "zh-TW": [
     "探索地球",
@@ -388,7 +400,13 @@ const values={
     "洋流",
     "NOAA AOML 衛星測高 · 每日",
     "表層洋流",
-    "流向"
+    "流向",
+    "海浪",
+    "NOAA WaveWatch III 模式 · 逐時預報",
+    "海浪（波高 · 週期）",
+    "來自",
+    "模式預報",
+    "模式格點"
   ],
   "es": [
     "Explorar la Tierra",
@@ -517,7 +535,13 @@ const values={
     "Corrientes oceánicas",
     "Altimetría satelital NOAA AOML · diaria",
     "Corriente superficial",
-    "hacia"
+    "hacia",
+    "Oleaje",
+    "Modelo NOAA WaveWatch III · pronóstico horario",
+    "Oleaje (altura · periodo)",
+    "desde",
+    "pronóstico del modelo",
+    "celda del modelo"
   ],
   "fr": [
     "Explorer la Terre",
@@ -646,7 +670,13 @@ const values={
     "Courants océaniques",
     "Altimétrie satellitaire NOAA AOML · quotidien",
     "Courant de surface",
-    "vers"
+    "vers",
+    "Vagues",
+    "Modèle NOAA WaveWatch III · prévision horaire",
+    "Vagues (hauteur · période)",
+    "venant du",
+    "prévision du modèle",
+    "maille du modèle"
   ],
   "ja": [
     "地球を探索",
@@ -775,7 +805,13 @@ const values={
     "海流",
     "NOAA AOML 衛星高度計 · 日次",
     "表層海流",
-    "流れの向き"
+    "流れの向き",
+    "波浪",
+    "NOAA WaveWatch III モデル · 毎時予報",
+    "波浪（波高 · 周期）",
+    "から",
+    "モデル予報",
+    "モデル格子点"
   ],
   "ko": [
     "지구 탐험",
@@ -904,7 +940,13 @@ const values={
     "해류",
     "NOAA AOML 위성 고도계 · 일일",
     "표층 해류",
-    "흐름 방향"
+    "흐름 방향",
+    "파랑",
+    "NOAA WaveWatch III 모델 · 매시 예보",
+    "파랑 (높이 · 주기)",
+    "에서",
+    "모델 예보",
+    "모델 격자점"
   ]
 };
 const select=document.getElementById('earth-language');
