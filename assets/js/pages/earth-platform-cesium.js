@@ -143,7 +143,7 @@ async function loadClouds(){
 }
 async function weather(){
  if(weatherBusy)return;const data=window.EarthWeather?.get();if(!data?.image||data.revision===revision)return;
- weatherBusy=true;try{const provider=await layerImage(data.image);if(weatherLayer)viewer.imageryLayers.remove(weatherLayer,true);weatherLayer=viewer.imageryLayers.addImageryProvider(provider);revision=data.revision;fadeKey='';fadeAtmosphere(altitude());viewer.scene.requestRender();}catch(_){}finally{weatherBusy=false;}
+ weatherBusy=true;try{const provider=data.template?new C.UrlTemplateImageryProvider({url:data.template,tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,credit:new C.Credit('Precipitation: NASA GPM IMERG early run via NASA GIBS, '+String(data.stamp).slice(0,16).replace('T',' ')+' UTC')}):await layerImage(data.image);if(weatherLayer)viewer.imageryLayers.remove(weatherLayer,true);weatherLayer=viewer.imageryLayers.addImageryProvider(provider);revision=data.revision;fadeKey='';fadeAtmosphere(altitude());viewer.scene.requestRender();}catch(_){}finally{weatherBusy=false;}
 }
 // Draw GFS model vectors according to their east/north components and speed.
 function syncWind(){
