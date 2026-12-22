@@ -2,11 +2,16 @@
    every 10 minutes, typically 20-40 minutes behind real time). Each tile's colour-mapped brightness
    temperature is compared with the NOAA GFS model surface temperature; only pixels clearly colder
    than the surface are drawn as cloud. There is no geostationary coverage here for Europe, Africa
-   and the western Indian Ocean, and that gap is stated rather than filled with old imagery. */
+   and the western Indian Ocean: there the newest daily NASA MODIS Aqua cloud-top temperature
+   (one afternoon overpass, about 13:30 local solar time) fills in, labelled as delayed; it also
+   covers the polar regions beyond the geostationary view. */
 (function(){
 'use strict';
 const GIBS='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
 const COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/Clean_Longwave_Infrared_Window_Band.xml';
+const MODIS='MODIS_Aqua_Cloud_Top_Temp_Day';
+const MODIS_COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_Cloud_Top_Temp.xml';
+const GAP=[-180,-85.05,180,85.05];
 const TSFC='https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.csv0?tmpsfc';
 // Usable disk of each satellite (degrees), away from the limb.
 // Sub-satellite longitudes; each image is used to 60 degrees from that point (see diskWeight).
@@ -21,7 +26,7 @@ const opts={credentials:'omit',referrerPolicy:'no-referrer'};
 const get=(u,type='text')=>fetch(u,{...opts,signal:AbortSignal.timeout(30000)}).then(r=>r.ok?r[type]():Promise.reject(Error(String(r.status))));
 window.EarthClouds=function(C,viewer){
  const K=window.EarthCloudsCore;
- let lut=null,tsfc=null,layers=[],times={},onChange=()=>{};
+ let lut=null,tsfc=null,layers=[],times={},onChange=()=>{},ctt=null,modisDay=null;
  async function latest(id){
   const d=new Date(),day=s=>s.toISOString().slice(0,10);
   const from=day(new Date(d-86400000))+'T00:00:00Z',to=day(d)+'T23:59:59Z';
@@ -67,6 +72,38 @@ window.EarthClouds=function(C,viewer){
   const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.translate(0,256);g.scale(1,-1);g.drawImage(c,0,0);
   return createImageBitmap(o);
  }
+ // MODIS tiles are already cloud-masked (clear sky transparent). Drawn only where no
+ // geostationary disk reaches, blending across the disk edge.
+ function processModis(img,x,y,z){
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  const bitmap=typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap;
+  if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
+  ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
+  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=SATS.map(s=>s.sub);
+  let gw=0;
+  for(let py=0;py<256;py++)for(let px=0;px<256;px++){
+   const i=(py*256+px)*4;
+   if((px&3)===0){const p=K.pixelLatLon(z,x,y,px,py);gw=K.gapWeight(p.lat,p.lon,subs);}
+   if(d[i+3]===0||gw<=0){d[i+3]=0;continue;}
+   const k=K.valueFromPixel(ctt,d[i],d[i+1],d[i+2]);
+   d[i]=d[i+1]=d[i+2]=Number.isFinite(k)?Math.round(205+50*Math.max(0,Math.min(1,(270-k)/50))):235;
+   d[i+3]=Math.round(255*K.modisAlpha(k)*gw);
+  }
+  ctx.putImageData(im,0,0);
+  if(!bitmap)return c;
+  const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.translate(0,256);g.scale(1,-1);g.drawImage(c,0,0);
+  return createImageBitmap(o);
+ }
+ function modisProvider(day){
+  const p=new C.UrlTemplateImageryProvider({url:GIBS+MODIS+'/default/'+day+'/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...GAP),credit:new C.Credit('NASA MODIS Aqua cloud-top temperature via NASA GIBS · '+day+' (daily)')});
+  const base=p.requestImage.bind(p);
+  p.requestImage=(x,y,level,request)=>{const r=base(x,y,level,request);return r&&r.then(img=>processModis(img,x,y,level));};
+  return p;
+ }
+ // Aqua crosses the gap (30W-100E) around 06:00-14:00 UTC; take the newest UTC day whose pass
+ // over it is complete.
+ const modisDate=()=>new Date(Date.now()-15*3600000).toISOString().slice(0,10);
  function provider(sat,time,rect){
   const sub=sat.sub;
   const p=new C.UrlTemplateImageryProvider({url:GIBS+sat.id+'/default/'+time+'/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...rect),credit:new C.Credit('Clouds: '+sat.name+' infrared via NASA GIBS, '+time.slice(0,16).replace('T',' ')+' UTC; surface temperature NOAA GFS')});
@@ -81,9 +118,12 @@ window.EarthClouds=function(C,viewer){
    const nt=await surfaceTemps();if(nt)tsfc=nt;
    const found=await Promise.all(SATS.map(s=>latest(s.id).catch(()=>null)));
    if(!found.some(Boolean))throw Error('no imagery');
-   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id]);
+   if(!ctt)ctt=await get(MODIS_COLORMAP).then(x=>K.parseRangeColormap(x,'Cloud Top Temperature')).catch(()=>null);
+   const day=ctt?modisDate():null;
+   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay;
    if(!changed&&layers.length)return;
    const next=[];
+   modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
    SATS.forEach((s,i)=>{if(!found[i])return;times[s.id]=found[i];for(const r of rects(s.disk))next.push(viewer.imageryLayers.addImageryProvider(provider(s,found[i],r)));});
    for(const l of layers)viewer.imageryLayers.remove(l,true);
    layers=next;onChange(layers,status());
@@ -93,7 +133,7 @@ window.EarthClouds=function(C,viewer){
   const t=Object.entries(times);
   if(!t.length)return err?'Live clouds unavailable':'';
   const oldest=t.map(([,v])=>v).sort()[0];
-  return 'Clouds: GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC · cold cloud tops only, no live coverage over Europe and Africa'+(tsfc?'':' · deep cloud only');
+  return 'Clouds: GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC'+(tsfc?'':' · deep cloud only')+' · Europe, Africa, polar: '+(modisDay?'NASA MODIS daily pass '+modisDay+' (delayed)':'no coverage');
  }
  return {
   start(cb){onChange=cb;void refresh();setInterval(refresh,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});},

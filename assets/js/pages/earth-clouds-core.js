@@ -138,6 +138,32 @@ function precipFromPixel(cm,r,g,b,a){
  for(const phase of ['rain','snow'])for(const e of cm[phase]){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<bd){bd=d;best={phase,rate:e.rate};}}
  return best;
 }
-const api={parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+/* A GIBS colour map whose ColorMap has the given title, with value ranges "[a,b)":
+   entries {r,g,b,value} (band midpoint). Used for MODIS cloud-top temperature (K). */
+function parseRangeColormap(xml,title){
+ const m=new RegExp('<ColorMap\\s+title="'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"[^>]*>([\\s\\S]*?)</ColorMap>').exec(xml);
+ if(!m)throw Error('colormap '+title+' missing');
+ const out=[];
+ for(const e of m[1].matchAll(/<ColorMapEntry\s+rgb="(\d+),(\d+),(\d+)"([^>]*)>/g)){
+  if(/transparent="true"/.test(e[4]))continue;
+  const v=/\svalue="[\[(]([^,]*),([^\])]*)[\])]"/.exec(e[4]);if(!v)continue;
+  const lo=parseFloat(v[1]),hi=parseFloat(v[2]);
+  if(Number.isFinite(lo)&&Number.isFinite(hi))out.push({r:+e[1],g:+e[2],b:+e[3],value:(lo+hi)/2});
+ }
+ if(out.length<50)throw Error('colormap '+title+' incomplete');
+ return out;
+}
+// Nearest colour-map value for a pixel (distance^2 <= 48), else NaN.
+function valueFromPixel(entries,r,g,b){
+ let best=NaN,bd=49;
+ for(const e of entries){const d=(e.r-r)**2+(e.g-g)**2+(e.b-b)**2;if(d<bd){bd=d;best=e.value;}}
+ return best;
+}
+/* Opacity of a pixel that MODIS already classed as cloud, from its cloud-top temperature (K):
+   low warm tops thinner, high cold tops nearly opaque. */
+const modisAlpha=k=>Number.isFinite(k)?.5+.45*smooth(285,225,k):0;
+// Share of a point covered by none of the geostationary disks (0..1).
+const gapWeight=(lat,lon,subs)=>1-Math.max(0,...subs.map(s=>diskWeight(lat,lon,s)));
+const api={parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);
