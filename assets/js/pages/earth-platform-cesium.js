@@ -243,9 +243,12 @@ function syncSeafloor(){
  if(on('seafloor')&&!seaLayer){
   seaLayer=viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:8,credit:new C.Credit('Sea-floor relief: NASA Blue Marble shaded relief and bathymetry (NASA Earth Observatory, GIBS)')}));
   // Closer in: GEBCO 2026 grid, colour-shaded (15 arc-seconds, about 460 m), so ridges, fracture
-  // zones, trenches and shelf edges are sharp. Levels 7-10 only (finer tiles add no detail); toned
-  // to sit with the NASA relief used for the whole-globe view.
-  gebcoLayer=viewer.imageryLayers.addImageryProvider(new C.WebMapServiceImageryProvider({url:'https://wms.gebco.net/mapserv',layers:'GEBCO_LATEST_2',parameters:{format:'image/png',transparent:false,version:'1.3.0'},crs:'EPSG:3857',tilingScheme:new C.WebMercatorTilingScheme(),minimumLevel:7,maximumLevel:10,credit:new C.Credit('Sea-floor relief: GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa) · not for navigation')}));
+  // zones, trenches and shelf edges are sharp. Drawn on terrain level 7 and finer only (layer
+  // minimumTerrainLevel), up to tile level 10 (finer tiles add no detail); a provider minimumLevel of 7
+  // made Cesium request every level-7 tile of the visible globe (about 15,000) from a whole-globe view.
+  // Toned to sit with the NASA relief used for the whole-globe view.
+  gebcoLayer=new C.ImageryLayer(new C.WebMapServiceImageryProvider({url:'https://wms.gebco.net/mapserv',layers:'GEBCO_LATEST_2',parameters:{format:'image/png',transparent:false,version:'1.3.0'},crs:'EPSG:3857',tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:10,credit:new C.Credit('Sea-floor relief: GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa) · not for navigation')}),{minimumTerrainLevel:7});
+  viewer.imageryLayers.add(gebcoLayer);
   Object.assign(gebcoLayer,{brightness:.5,contrast:1.55,saturation:.75,hue:-.3,gamma:1.15});
   if(weatherLayer)viewer.imageryLayers.raiseToTop(weatherLayer);
  }else if(!on('seafloor')&&seaLayer){viewer.imageryLayers.remove(seaLayer,true);seaLayer=null;if(gebcoLayer){viewer.imageryLayers.remove(gebcoLayer,true);gebcoLayer=null;}viewer.scene.verticalExaggeration=1;}
