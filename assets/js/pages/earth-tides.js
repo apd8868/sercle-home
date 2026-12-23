@@ -27,7 +27,7 @@ async function sync(C,viewer,on){
  viewer.scene.requestRender();
 }
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x));};
-async function get(q){const r=await fetch(API+q,{...opt,signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('coops '+r.status);const j=await r.json();if(j.error)throw Error(j.error.message||'coops');return j;}
+async function get(q,ms=15000){const r=await fetch(API+q,{...opt,signal:AbortSignal.timeout(ms)});if(!r.ok)throw Error('coops '+r.status);const j=await r.json();if(j.error)throw Error(j.error.message||'coops');return j;}
 const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,'');
 // Nearest gauge within maxKm: {id,name,km,datum,observed:{t,v,quality},predicted:{t,v}|null,residual|null,next:[{t,v,type}]}
 async function point(lat,lon,maxKm=30){
@@ -56,13 +56,14 @@ async function point(lat,lon,maxKm=30){
 // sensor, which reads at most 10 km (atLimit). Nothing is filled in from other sources.
 let met=null;
 async function weather(lat,lon,maxKm=50){
- if(!met){const r=await fetch('assets/data/earth/met-stations.json',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('met stations '+r.status);met=await r.json();}
+ // List (static, same site) 8 s + products 12 s = 20 s, inside the query panel's 25 s limit.
+ if(!met){const r=await fetch('assets/data/earth/met-stations.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('met stations '+r.status);met=await r.json();}
  let best=null;
  for(const s of met.stations){const d=km(lat,lon,s[2],s[3]);if(d<=maxKm&&(!best||d<best.d))best={s,d};}
  if(!best)return null;
  const [id,name,,,hasVis]=best.s,q='&station='+id+'&date=latest';
  const num=x=>x===''||x==null?NaN:+x,iso=t=>t.replace(' ','T')+':00Z';
- const one=async(product,pick)=>{const j=await get(q+'&product='+product).catch(()=>null),o=j?.data?.[0];if(!o)return null;const r=pick(o);return r?{t:iso(o.t),...r}:null;};
+ const one=async(product,pick)=>{const j=await get(q+'&product='+product,12000).catch(()=>null),o=j?.data?.[0];if(!o)return null;const r=pick(o);return r?{t:iso(o.t),...r}:null;};
  const val=o=>Number.isFinite(num(o.v))?{v:num(o.v)}:null;
  const [airTemp,pressure,humidity,visibility,wind]=await Promise.all([
   one('air_temperature',val),one('air_pressure',val),one('humidity',val),

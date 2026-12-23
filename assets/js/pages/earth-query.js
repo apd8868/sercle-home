@@ -137,9 +137,13 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(wx?.failed)row(dl,t('qStationWx'),t('qUnavailable'),'NOAA CO-OPS');
   else if(wx){
    const src=x=>t('qObserved')+' · NOAA CO-OPS '+wx.name+' ('+wx.id+', '+fmt(wx.km,0)+' km) · '+x.t.slice(0,10)+' '+x.t.slice(11,16)+' UTC';
-   const parts=[wx.airTemp&&fmt(wx.airTemp.v,1)+' °C',wx.humidity&&fmt(wx.humidity.v)+' % RH',wx.pressure&&fmt(wx.pressure.v,1)+' hPa'].filter(Boolean),first=wx.airTemp||wx.humidity||wx.pressure;
-   row(dl,t('qStationWx'),parts.length?parts.join(' · '):t('qUnavailable'),first?src(first):'NOAA CO-OPS '+wx.name+' ('+wx.id+', '+fmt(wx.km,0)+' km)');
-   if(wx.wind)row(dl,t('qStationWind'),fmt(wx.wind.speed,1)+' m/s · '+window.EarthWindCore.compass(wx.wind.from)+' ('+fmt(wx.wind.from)+'°)'+(wx.wind.gust!==null?' · '+t('qGust')+' '+fmt(wx.wind.gust,1)+' m/s':''),src(wx.wind));
+   // Humidity keeps the sensor's 0.1 % (99.9 must not read as saturated 100 %). A value observed at a
+   // different time from the first one gets its own UTC time in the note, so none sits under another's time.
+   const first=wx.airTemp||wx.humidity||wx.pressure;
+   const parts=[wx.airTemp&&fmt(wx.airTemp.v,1)+' °C',wx.humidity&&fmt(wx.humidity.v,1)+' % RH',wx.pressure&&fmt(wx.pressure.v,1)+' hPa'].filter(Boolean);
+   const other=[[wx.humidity,'% RH'],[wx.pressure,'hPa']].filter(([x])=>x&&first&&x.t!==first.t).map(([x,u])=>u+' '+x.t.slice(0,10)+' '+x.t.slice(11,16)+' UTC').join(' · ');
+   row(dl,t('qStationWx'),parts.length?parts.join(' · '):t('qUnavailable'),first?src(first)+(other?' · '+other:''):'NOAA CO-OPS '+wx.name+' ('+wx.id+', '+fmt(wx.km,0)+' km)');
+   if(wx.wind)row(dl,t('qStationWind'),fmt(wx.wind.speed,1)+' m/s'+(Number.isFinite(wx.wind.from)?' · '+window.EarthWindCore.compass(wx.wind.from)+' ('+fmt(wx.wind.from)+'°)':'')+(wx.wind.gust!==null?' · '+t('qGust')+' '+fmt(wx.wind.gust,1)+' m/s':''),src(wx.wind));
    if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
   }
   const lt=state.lightning;
