@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -199,7 +199,9 @@ const values={
     "flashes",
     "latest",
     "Surveyed summit height",
-    "official survey, not the DEM grid value (a grid cell averages the summit and reads lower)"
+    "official survey, not the DEM grid value (a grid cell averages the summit and reads lower)",
+    "Snow cover: NOAA-20 and NOAA-21 VIIRS satellites (observed) · newest clear daytime view of {0} to {1} UTC · brighter = more snow",
+    "Snow cover unavailable"
   ],
   "zh-CN": [
     "探索地球",
@@ -397,7 +399,9 @@ const values={
     "次闪电",
     "最近一次",
     "官方测量峰顶高度",
-    "官方实测值，非数字高程网格值（网格单元会平均峰顶，读数偏低）"
+    "官方实测值，非数字高程网格值（网格单元会平均峰顶，读数偏低）",
+    "积雪：NOAA-20 与 NOAA-21 VIIRS 卫星（实测）· {0} 至 {1} UTC 最新的晴空白天观测 · 越亮积雪越多",
+    "积雪数据不可用"
   ],
   "zh-TW": [
     "探索地球",
@@ -595,7 +599,9 @@ const values={
     "次閃電",
     "最近一次",
     "官方測量峰頂高度",
-    "官方實測值，非數值高程網格值（網格單元會平均峰頂，讀數偏低）"
+    "官方實測值，非數值高程網格值（網格單元會平均峰頂，讀數偏低）",
+    "積雪：NOAA-20 與 NOAA-21 VIIRS 衛星（實測）· {0} 至 {1} UTC 最新的晴空白天觀測 · 越亮積雪越多",
+    "積雪資料無法取得"
   ],
   "es": [
     "Explorar la Tierra",
@@ -793,7 +799,9 @@ const values={
     "destellos",
     "último",
     "Altura medida de la cumbre",
-    "medición oficial, no el valor de la malla DEM (la celda promedia la cumbre y da menos)"
+    "medición oficial, no el valor de la malla DEM (la celda promedia la cumbre y da menos)",
+    "Nieve: satélites NOAA-20 y NOAA-21 VIIRS (observada) · vista diurna despejada más reciente del {0} al {1} UTC · más brillante = más nieve",
+    "Cobertura de nieve no disponible"
   ],
   "fr": [
     "Explorer la Terre",
@@ -991,7 +999,9 @@ const values={
     "éclairs",
     "dernier",
     "Altitude mesurée du sommet",
-    "relevé officiel, pas la valeur de grille du MNT (la cellule moyenne le sommet et donne moins)"
+    "relevé officiel, pas la valeur de grille du MNT (la cellule moyenne le sommet et donne moins)",
+    "Neige : satellites NOAA-20 et NOAA-21 VIIRS (observée) · vue de jour dégagée la plus récente du {0} au {1} UTC · plus clair = plus de neige",
+    "Couverture neigeuse indisponible"
   ],
   "ja": [
     "地球を探索",
@@ -1189,7 +1199,9 @@ const values={
     "回の発雷",
     "最新",
     "公式測量による山頂標高",
-    "公式測量値。DEM格子値ではありません（格子は山頂を平均するため低く出ます）"
+    "公式測量値。DEM格子値ではありません（格子は山頂を平均するため低く出ます）",
+    "積雪：NOAA-20・NOAA-21 VIIRS 衛星（観測）· {0}～{1} UTC の最新の晴天日中観測 · 明るいほど積雪が多い",
+    "積雪データを利用できません"
   ],
   "ko": [
     "지구 탐험",
@@ -1387,7 +1399,9 @@ const values={
     "회 섬광",
     "최근",
     "공식 측량 정상 고도",
-    "공식 측량값이며 DEM 격자값이 아닙니다(격자는 정상을 평균하여 낮게 나옵니다)"
+    "공식 측량값이며 DEM 격자값이 아닙니다(격자는 정상을 평균하여 낮게 나옵니다)",
+    "적설: NOAA-20 및 NOAA-21 VIIRS 위성(관측) · {0}~{1} UTC 최신 맑은 주간 관측 · 밝을수록 눈이 많음",
+    "적설 데이터를 사용할 수 없음"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1430,12 +1444,14 @@ function translatedStatus(source){
  if(source==='NASA EONET unavailable')return t('unavailableEvents');
  if(source==='Wind data unavailable')return t('windUnavailable');
  if(source==='Precipitation data unavailable')return t('unavailableRain');
+ if(source==='Snow cover unavailable')return t('snowUnavailable');
+ {const s=source.match(/^Snow cover: NOAA-20 and NOAA-21 VIIRS satellites \(observed\) · newest clear daytime view of (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d) UTC · brighter = more snow$/);if(s)return t('snowStatus',s[1],s[2]);}
  let m=source.match(/^Earthquakes: USGS · (\d+) events( · last available)?$/);if(m)return t('quakeCount',m[1])+(m[2]?t('stale'):'');
  m=source.match(/^NASA EONET · (\d+) storms, (\d+) volcano events( · last available)?$/);if(m)return t('eventCount',m[1],m[2])+(m[3]?t('stale'):'');
  return source;
 }
 function refreshStatus(el){const previous=originals.get(el);const source=previous&&el.textContent===previous.rendered?previous.source:el.textContent;const rendered=translatedStatus(source);originals.set(el,{source,rendered});if(el.textContent!==rendered)el.textContent=rendered;}
-const statusElements=[...document.querySelectorAll('.quake-status,.event-status,.rain-status,.wind-status')];
+const statusElements=[...document.querySelectorAll('.quake-status,.event-status,.rain-status,.wind-status,.snow-status')];
 const observer=new MutationObserver(records=>{for(const el of new Set(records.map(r=>r.target.nodeType===3?r.target.parentElement:r.target)))if(statusElements.includes(el))refreshStatus(el);});
 statusElements.forEach(el=>observer.observe(el,{childList:true,characterData:true,subtree:true}));
 function apply(){

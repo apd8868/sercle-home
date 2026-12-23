@@ -60,11 +60,15 @@ async function sync(C,viewer,on){
  viewer.scene.requestRender();
 }
 // {day, sat, ndsi} for the newest view with a snow value at the point, else {day:null} (no snow seen, or no clear view).
+// {failed:true} when no source could be read at all (nothing was observed, so no claim is made).
+// The day range is fixed once, so the reply names the days actually searched even across UTC midnight.
 async function point(lat,lon,pixel){
- const map=await colours();
- for(const {d,layer} of sources(days())){const p=await pixel(tpl(d,layer),lat,lon,8).catch(()=>null);
-  if(p&&p[3]){const v=map.get((p[0]<<16)|(p[1]<<8)|p[2]);if(v!==undefined)return {day:d,sat:layer.includes('NOAA21')?'NOAA-21':'NOAA-20',ndsi:v};}}
- return {day:null,ndsi:null,from:days()[2],to:days()[0]};
+ const map=await colours(),ds=days();let read=0;
+ for(const {d,layer} of sources(ds)){const p=await pixel(tpl(d,layer),lat,lon,8).catch(()=>null);
+  if(!p)continue;read++;
+  if(p[3]){const v=map.get((p[0]<<16)|(p[1]<<8)|p[2]);if(v!==undefined)return {day:d,sat:layer.includes('NOAA21')?'NOAA-21':'NOAA-20',ndsi:v};}}
+ if(!read)return {failed:true};
+ return {day:null,ndsi:null,from:ds[2],to:ds[0]};
 }
 window.EarthSnow={sync,point};
 })();
