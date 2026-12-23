@@ -2,15 +2,15 @@ window.SERCLE_WORLDS = [
   { id:'loop',      name:'Loop',      copy:'A social world for discovering and sharing video.',  status:'live',   publicUrl:'https://loop.sercle.com',
     notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' },
   { id:'aeon',      name:'Aeon',      copy:'Explore Earth across time.',                         status:'live',   publicUrl:'https://aeon.sercle.com' },
-  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', directEntry:true, statusLabel:'Preview' },
+  { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', statusLabel:'Preview' },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
-  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'live',   publicUrl:'https://stage.sercle.com', directEntry:true, statusLabel:'Preview' },
+  { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'live',   publicUrl:'https://stage.sercle.com', statusLabel:'Preview' },
   { id:'audio',     name:'Audio',     copy:'Voice, sound, and acoustic intelligence.',           status:'live',   publicUrl:'https://audio.sercle.com',
     statusLabel:'Available', enterLabel:'Open Audio', webRelease:'Available', desktopRelease:'Not yet available' },
   { id:'narrative', name:'Narrative', copy:'A workspace for shaping stories.',                   status:'live',   publicUrl:'https://narrative.sercle.com' },
   { id:'books',     name:'Books',     copy:'Read, listen, publish, and discover new worlds.',   status:'live',   publicUrl:'https://books.sercle.com' }
 ];
-window.worldCardHref = function (w) { return w.directEntry && w.status === 'live' && w.publicUrl ? w.publicUrl : 'world.html#' + w.id; };
+window.worldCardHref = function (w) { return w.status === 'live' && w.publicUrl ? w.publicUrl : 'world.html#' + w.id; };
 window.SERCLE_STATUS = {
   live:   { label:'Live',           cls:'s-live',   help:'Open to the public today.' },
   soon:   { label:'Coming soon',    cls:'s-soon',   help:'Announced; not yet open.' },
