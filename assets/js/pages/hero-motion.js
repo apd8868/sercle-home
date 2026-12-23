@@ -46,7 +46,7 @@
     if (now - last >= 1000 / 30) {
       elapsed += Math.min((now - last) / 1000, .12);
       last = now; orbit(elapsed);
-      if (renderer) renderer.draw(elapsed);
+      if (renderer && !(exploring && window.EarthView?.native)) renderer.draw(elapsed);
       if(dust) dust(elapsed);
     }
     frame = requestAnimationFrame(tick);
@@ -279,7 +279,7 @@
     document.querySelector("[data-zoom-out]").onclick=()=>zoom(-.25);
     document.querySelector("[data-reset]").onclick=()=>{view.phase=initialPhase;view.pitch=.13;view.zoom=1;view.auto=false;document.querySelector("[data-auto]")?.setAttribute("aria-pressed","false");redraw();};
     document.querySelector("[data-auto]").onclick=e=>{if(view.auto)view.phase-=elapsed/105;else view.phase+=elapsed/105;view.auto=!view.auto;e.currentTarget.setAttribute("aria-pressed",String(view.auto));redraw();};
-    document.addEventListener("earth-layer-change",redraw);window.EarthView={location,zoomTo:value=>{view.zoom=clamp(value,1,2.6);redraw();},center:()=>({lat:view.pitch*180/Math.PI,lon:((view.phase-(view.auto?elapsed/105:0))*360+540)%360-180}),redraw};
+    document.addEventListener("earth-layer-change",redraw);if(!window.EarthView?.native)window.EarthView={location,zoomTo:value=>{view.zoom=clamp(value,1,2.6);redraw();},center:()=>({lat:view.pitch*180/Math.PI,lon:((view.phase-(view.auto?elapsed/105:0))*360+540)%360-180}),redraw};
   }
   update(); if(exploring&&reduce.matches)void init();
 })();

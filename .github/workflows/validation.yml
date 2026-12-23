@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
+      - run: node scripts/build-earth-runtime.mjs
       - run: node --test scripts/public-health-identity.test.mjs
       - run: node --test scripts/mysercle-commerce-060.test.mjs
       - run: node --test scripts/mysercle-pay-resume-030.test.mjs

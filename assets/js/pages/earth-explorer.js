@@ -6,23 +6,28 @@ const picker=document.getElementById('place-select'),readout=document.getElement
 const places=window.EarthGeography?.places||[];
 const t=(key)=>window.EarthLocale?.t(key)||key;
 const current=()=>selected||window.EarthView?.center()||{lat:37.7749,lon:-122.4194};
+function updateMapLinks(lat,lon){
+  osm.href='https://www.openstreetmap.org/#map=16/'+lat.toFixed(5)+'/'+lon.toFixed(5);
+  window.EarthMapLinks?.update(lat,lon);
+}
 function showMap(){
   const p=current();
   const lat=Math.max(-80,Math.min(80,p.lat)),lon=((p.lon+540)%360)-180;
   const dx=.012/Math.max(.25,Math.cos(lat*Math.PI/180)),dy=.009;
   const bbox=[lon-dx,lat-dy,lon+dx,lat+dy].map(x=>x.toFixed(5)).join(',');
   frame.src='https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(bbox)+'&layer=mapnik';
-  osm.href='https://www.openstreetmap.org/#map=16/'+lat.toFixed(5)+'/'+lon.toFixed(5);
-  window.EarthMapLinks?.update(lat,lon);
+  updateMapLinks(lat,lon);
+  window.EarthVectorMap?.open(lat,lon,updateMapLinks);
 }
+document.addEventListener('earth-vector-ready',()=>{if(mode==='map')showMap();});
 function setMode(m){mode=m;globe.hidden=m!=='globe';map.hidden=m!=='map';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===m);b.setAttribute('aria-pressed',String(b.dataset.mode===m));});if(m==='map')showMap();else window.EarthView?.redraw();}
 function updateReadout(){if(mode!=='globe'||!window.EarthView)return;const {lat,lon}=window.EarthView.center();readout.textContent=t('latitude')+' '+lat.toFixed(3)+'°  ·  '+t('longitude')+' '+lon.toFixed(3)+'°';}
 function choose(place,button=null){
   selected={lat:place.lat,lon:place.lon};
   picker.value=place.id||'';
   document.querySelectorAll('[data-place]').forEach(x=>x.classList.toggle('active',x===button));
-  window.EarthView?.location(place.lat,place.lon);
-  if(place.cameraHeight)window.EarthView?.zoomTo(2.25);
+  window.EarthView?.location(place.lat,place.lon,place.cameraHeight);
+  if(place.cameraHeight&&!window.EarthView?.native)window.EarthView?.zoomTo(2.25);
   if(mode==='map')showMap();updateReadout();
 }
 for(const p of places){const option=document.createElement('option');option.value=p.id;option.dataset.placeName=p.name;option.textContent=p.name;picker.append(option);}
@@ -35,6 +40,7 @@ document.querySelectorAll('[data-place]').forEach(b=>{
 });
 function clearSelected(){selected=null;picker.value='';document.querySelectorAll('[data-place]').forEach(x=>x.classList.remove('active'));}
 document.querySelector('.explorer-globe').addEventListener('pointerdown',clearSelected);
+document.getElementById('cesium-globe')?.addEventListener('pointerdown',clearSelected);
 document.querySelectorAll('[data-reset],[data-auto]').forEach(b=>b.addEventListener('click',clearSelected));
 document.getElementById('street-button').onclick=()=>setMode('map');
 document.addEventListener('earth-language-change',()=>{updateReadout();window.EarthView?.redraw();});
