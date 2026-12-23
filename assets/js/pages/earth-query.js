@@ -159,8 +159,8 @@ window.EarthQuery=function(C,viewer,host,surface){
    row(dl,t('qRawReport'),mt.raw,src);
   }
   const sn=state.snow;
-  if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20 VIIRS NDSI');
-  else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),'NOAA-20 VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
+  if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
+  else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
   if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ cell');
   const wv=state.waves;
