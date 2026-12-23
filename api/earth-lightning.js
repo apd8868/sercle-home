@@ -10,17 +10,25 @@
 const L=require('./_lib/lightning.js');
 const {readGlmFlashes}=require('./_lib/hdf5-glm.js');
 const MAX=512*1024;
+// The overall deadline is hard: no request starts after it, and each request's timeout ends at it.
+// The 512 KB cap is applied while the body streams in, so an oversized body is never buffered.
 async function bytes(url,deadline){
- const ms=Math.max(1000,Math.min(8000,deadline-Date.now()));
- const r=await fetch(url,{signal:AbortSignal.timeout(ms),headers:{'User-Agent':'sercle-earth-relay'}});
- if(!r.ok)throw Error('HTTP '+r.status);
- if(Number(r.headers.get('content-length'))>MAX)throw Error('too large');
- const b=Buffer.from(await r.arrayBuffer());if(b.length>MAX)throw Error('too large');
- return b;
+ const ms=Math.min(8000,deadline-Date.now());if(!(ms>0))throw Error('deadline');
+ const ac=new AbortController(),signal=AbortSignal.any([AbortSignal.timeout(ms),ac.signal]);
+ try{
+  const r=await fetch(url,{signal,headers:{'User-Agent':'sercle-earth-relay'}});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  if(Number(r.headers.get('content-length'))>MAX)throw Error('too large');
+  if(!r.body){const b=Buffer.from(await r.arrayBuffer());if(b.length>MAX)throw Error('too large');return b;}
+  const parts=[];let n=0;const rd=r.body.getReader();
+  for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>MAX){ac.abort();throw Error('too large');}parts.push(Buffer.from(value));}
+  return Buffer.concat(parts,n);
+ }finally{ac.abort();}
 }
 const text=(url,deadline)=>bytes(url,deadline).then(b=>b.toString('utf8'));
 // One file's flashes: the NetCDF4 file on S3 first, THREDDS text for the same file if that fails.
 async function flashes(f,deadline){
+ if(Date.now()>=deadline)throw Error('deadline');
  try{const x=readGlmFlashes(await bytes(L.fileUrl(f),deadline));return {lat:Array.from(x.flash_lat),lon:Array.from(x.flash_lon),via:'s3'};}
  catch(_){return {...L.parseAscii(await text(L.opendapUrl(f),deadline)),via:'thredds'};}
 }
