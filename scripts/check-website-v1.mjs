@@ -29,17 +29,27 @@ for (const host of ['forge', 'lens', 'render', 'cinema']) {
   if ((data + world + Object.values(pages).join('')).includes(`${host}.sercle.com`)) fail(`Unresolved public host: ${host}.sercle.com`);
 }
 
-// Cast and Stage cards open their public previews; other cards retain their preview routes.
+// Available platforms link directly to their public sites; Cinema retains its preview route.
 const worldRegistry = { window: {} };
 runInNewContext(data, worldRegistry);
 for (const entry of worldRegistry.window.SERCLE_WORLDS) {
-  const href = entry.id === 'cast' ? 'https://cast.sercle.com' : entry.id === 'stage' ? 'https://stage.sercle.com' : 'world.html#' + entry.id;
+  const href = entry.status === 'live' && entry.publicUrl ? entry.publicUrl : 'world.html#' + entry.id;
   if (worldRegistry.window.worldCardHref(entry) !== href) fail('Unexpected World card link: ' + entry.id);
 }
 for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
   if (!(await read(page)).includes('worldCardHref(w)')) fail('Missing World card destination: ' + page);
 }
 
+// Each task shortcut has the same real destination as its platform card.
+const quick = [...pages['index.html'].matchAll(/class="quick-link" data-platform="([a-z]+)" href="([^"]+)"/g)];
+if (quick.length !== expected.length || new Set(quick.map(m => m[1])).size !== expected.length) fail('Homepage task shortcuts missing or duplicated');
+for (const [, id, href] of quick) {
+  const entry = worldRegistry.window.SERCLE_WORLDS.find(w => w.id === id);
+  if (!entry || worldRegistry.window.worldCardHref(entry) !== href) fail('Incorrect task shortcut: ' + id);
+}
+for (const token of ['Cast · Preview', 'Stage · Preview', 'Cinema · Future', 'Loop · New members paused']) {
+  if (!pages['index.html'].includes(token)) fail('Missing shortcut status: ' + token);
+}
 // Cast is a public preview only (Owner, SERCLE-SECURITY-001, 2026-12-21): labelled Preview, never a sign-in return origin.
 if (!/id:'cast'[^}]*statusLabel:'Preview'/.test(data)) fail('Cast must be labelled Preview');
 if (!/id:'stage'[^}]*statusLabel:'Preview'/.test(data)) fail('Stage must be labelled Preview');
@@ -80,11 +90,11 @@ const code = (src) => src.split('\n').filter((l) => !/^\s*\/\//.test(l)).map((l)
 if (/LOCAL WEBSITE CANDIDATE|NOT PRODUCTION|not in this candidate|this candidate/i.test(code(chrome) + code(world) + code(na) + code(data))) fail('Candidate marker in scripts');
 if (!/function banner\(\) \{\s*return '';/.test(chrome)) fail('Candidate banner is rendered');
 
-// Homepage keeps the search and social-preview metadata the previous homepage published.
+// Homepage search and social-preview metadata describe the platform ecosystem.
 for (const tag of [
-  '<meta name="description" content="Sercle is the quiet connective space where worlds become discoverable.">',
-  '<meta property="og:title" content="Sercle — Every world begins with curiosity.">',
-  '<meta property="og:description" content="Discover the worlds of Sercle.">',
+  '<meta name="description" content="Sercle brings together creative tools and digital worlds to write stories, create music and characters, make films, explore Earth, read, publish and share videos.">',
+  '<meta property="og:title" content="Sercle — Create. Explore. Connect.">',
+  '<meta property="og:description" content="Sercle brings together creative tools and digital worlds to write stories, create music and characters, make films, explore Earth, read, publish and share videos.">',
   '<meta property="og:type" content="website">',
   '<meta property="og:url" content="https://sercle.com/">',
   '<meta name="twitter:card" content="summary">',
