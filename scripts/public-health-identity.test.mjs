@@ -6,22 +6,23 @@ import { assertWebsiteV1Identity } from './public-health-identity.mjs';
 
 const currentWebsiteV1 = `<!doctype html>
 <html><head>
-<title>Sercle — Every world begins with curiosity.</title>
+<title>Sercle — Create. Explore. Connect.</title>
 <link rel="canonical" href="https://sercle.com/">
 <script src="assets/js/worlds-data.js"></script>
-</head><body><h1 id="hero-title">Every world<br> begins with<br> <em>curiosity.</em></h1></body></html>`;
+</head><body><h1 id="hero-title">Create.<br>Explore.<br><em>Connect.</em></h1></body></html>`;
 
 const rejectedPages = {
+  'previous curiosity homepage': `<!doctype html><html><head><title>Sercle — Every world begins with curiosity.</title><link rel="canonical" href="https://sercle.com/"><script src="assets/js/worlds-data.js"></script></head><body><h1 id="hero-title">Every world<br> begins with<br> <em>curiosity.</em></h1></body></html>`,
   'previous Design V1 R6 homepage': `<!doctype html><html><head>
     <link rel="canonical" href="https://sercle.com/">
-    <title>Sercle — Every world begins with curiosity.</title>
+    <title>Sercle — Create. Explore. Connect.</title>
     </head><body><h1 id="hero-title">Every world begins with curiosity.</h1></body></html>`,
   'local candidate build': `<!doctype html><html><head>
-    <title>Sercle — Every world begins with curiosity.</title>
+    <title>Sercle — Create. Explore. Connect.</title>
     <link rel="canonical" href="https://sercle.com/">
     <script src="assets/js/worlds-data.js"></script>
     </head><body><aside>LOCAL WEBSITE CANDIDATE — NOT PRODUCTION</aside>
-    <h1 id="hero-title">Every world<br> begins with<br> <em>curiosity.</em></h1></body></html>`,
+    <h1 id="hero-title">Create.<br>Explore.<br><em>Connect.</em></h1></body></html>`,
   'obsolete Sercle homepage': `<!doctype html><html><head>
     <link rel="canonical" href="https://sercle.com/">
     <title>Sercle — Ideas become worlds</title>

@@ -3,7 +3,7 @@
   window.SERCLE_LOGO = LOGO;
   var NAV = [
     { href: 'index.html', label: 'Home', key: 'home', mobileOnly: true },
-    { href: 'worlds.html', label: 'Worlds', key: 'worlds' },
+    { href: 'worlds.html', label: 'Platforms', key: 'worlds' },
     { href: 'about.html', label: 'About', key: 'about' },
     { href: 'community.html', label: 'Community', key: 'community' },
     { href: 'not-in-prototype.html#pricing', label: 'Pricing', key: 'pricing', unavailable: true },
