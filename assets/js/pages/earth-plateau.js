@@ -32,7 +32,9 @@ const WARDS=[
  [13122,2,[139.8134,35.7122,139.8905,35.7966],'75/8a1ab9-084d-4d29-9ac9-3591a73267c8/13122_katsushika-ku_pref_2025_citygml_1_op_bldg_3dtiles_13122_katsushika-ku_lod2/tileset.json'],
  [13123,2,[139.8337,35.6379,139.9175,35.7505],'ab/8f247e-adad-49c8-8ead-038bf23c8f00/13123_edogawa-ku_pref_2025_citygml_1_op_bldg_3dtiles_13123_edogawa-ku_lod2/tileset.json']
 ];
-const NEAR=7000,PAD=.004;
+// A ward tileset not wanted for IDLE ms is destroyed (each may hold up to cacheBytes of tiles, and
+// hidden tilesets keep theirs), so leaving Tokyo releases its memory; short trips out keep them.
+const NEAR=7000,PAD=.004,IDLE=90000;
 window.EarthPlateau=function(C,viewer,isOn){
  const coarse=matchMedia('(pointer:coarse)').matches,MAX=coarse?2:4,sets=new Map();
  const credit=new C.Credit('出典：国土交通省 Project PLATEAU（3D都市モデル）',true);
@@ -55,6 +57,7 @@ window.EarthPlateau=function(C,viewer,isOn){
   visible=false;
   for(const [id,e] of sets){if(e.tileset){e.tileset.show=ids.has(id);visible||=e.tileset.show;}}
   if(sets.size>MAX)for(const [id,e] of [...sets].sort((a,b)=>a[1].used-b[1].used)){if(sets.size<=MAX)break;if(ids.has(id))continue;if(e.tileset)viewer.scene.primitives.remove(e.tileset);sets.delete(id);}
+  for(const [id,e] of sets)if(!ids.has(id)&&e.tileset&&now-e.used>IDLE){viewer.scene.primitives.remove(e.tileset);sets.delete(id);}
  }
  viewer.scene.preRender.addEventListener(()=>{if(visible)viewer.creditDisplay.addCreditToNextFrame(credit);});
  return {update,covers:()=>covered,active:()=>visible};
