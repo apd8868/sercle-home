@@ -1,7 +1,8 @@
 /* Pure helpers for the lightning relay, shared with the AE-V1 regression tests. Source: NOAA GOES-R
    Geostationary Lightning Mapper Level-2 flashes (GLM-L2-LCFA, one file per 20 s). File names come
    from NOAA's open-data S3 hourly listing (noaa-goes19 = GOES-East, noaa-goes18 = GOES-West); the
-   flash centroids of each file are read as text through UCAR THREDDS OPeNDAP. */
+   flash centroids of each file are read from the NetCDF4 file itself on S3 (hdf5-glm.js), with
+   UCAR THREDDS OPeNDAP text as the fallback. */
 'use strict';
 const SATS={19:{bucket:'noaa-goes19',region:'east',lon:-75.2},18:{bucket:'noaa-goes18',region:'west',lon:-137.0}};
 const NAME=/^OR_GLM-L2-LCFA_G(18|19)_s(\d{4})(\d{3})(\d{2})(\d{2})(\d{2})(\d)_e\d{14}_c\d{14}\.nc$/;
@@ -15,6 +16,7 @@ function parseList(xml,sat){
  return out;
 }
 function recent(files,now,minutes=10){return files.filter(f=>f.t>now-minutes*60000&&f.t<=now).sort((a,b)=>a.t-b.t);}
+const fileUrl=f=>'https://'+SATS[f.sat].bucket+'.s3.amazonaws.com/'+hourPrefix(f.t)+f.name;
 const opendapUrl=f=>'https://thredds.ucar.edu/thredds/dodsC/satellite/goes/'+SATS[f.sat].region+'/grb/GLM/LCFA/current/'+f.name+'.ascii?flash_lat,flash_lon';
 // OPeNDAP ASCII response -> {lat:[],lon:[]}.
 function parseAscii(text){
@@ -41,4 +43,4 @@ function combine(parts){
  }
  return out;
 }
-module.exports={SATS,hourPrefix,listUrl,start,parseList,recent,opendapUrl,parseAscii,fromSub,combine};
+module.exports={SATS,hourPrefix,listUrl,start,parseList,recent,fileUrl,opendapUrl,parseAscii,fromSub,combine};

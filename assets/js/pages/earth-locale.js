@@ -215,7 +215,7 @@ const values={
     "Waves: NOAA WaveWatch III model · significant height {0}:00 UTC (forecast) · colour 0 m blue to 10 m dark red",
     "NOAA GFS model · 10 m wind · valid {0} UTC",
     "Airport weather: NOAA Aviation Weather Center METAR · {0} airports reporting in the last 6 h (retrieved {1} UTC) · thunderstorm {2} · fog {3} · snow {4} · freezing {5} · colours: yellow thunderstorm, pink freezing, white fog, cyan snow, green rain or drizzle, tan mist or haze, small blue none · airports only: no reports over open ocean, sparse in Africa and polar regions",
-    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4} · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific)",
+    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4} · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered",
     " · {0} of {1} files unavailable"
   ],
   "zh-CN": [
@@ -430,7 +430,7 @@ const values={
     "海浪：NOAA WaveWatch III 模式 · 有效波高 {0}:00 UTC（预报）· 颜色 0 m 蓝至 10 m 深红",
     "NOAA GFS 模式 · 10 m 风 · 有效时间 {0} UTC",
     "机场天气：NOAA 航空气象中心 METAR · 近 6 小时 {0} 个机场有报告（获取于 {1} UTC）· 雷暴 {2} · 雾 {3} · 雪 {4} · 冻雨 {5} · 颜色：黄 雷暴，粉 冻雨，白 雾，青 雪，绿 雨或毛毛雨，棕 轻雾或霾，小蓝点 无 · 仅限机场：开阔海域无报告，非洲和极地稀疏",
-    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4} · 仅覆盖虚线圆内（美洲、大西洋、东太平洋和中太平洋）",
+    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4} · 仅覆盖虚线圆内（美洲、大西洋、东太平洋和中太平洋）；欧洲、非洲大部、亚洲和澳大利亚不在覆盖范围内",
     " · {1} 个文件中 {0} 个不可用"
   ],
   "zh-TW": [
@@ -645,7 +645,7 @@ const values={
     "海浪：NOAA WaveWatch III 模式 · 示性波高 {0}:00 UTC（預報）· 顏色 0 m 藍至 10 m 深紅",
     "NOAA GFS 模式 · 10 m 風 · 有效時間 {0} UTC",
     "機場天氣：NOAA 航空氣象中心 METAR · 近 6 小時 {0} 個機場有報告（取得於 {1} UTC）· 雷暴 {2} · 霧 {3} · 雪 {4} · 凍雨 {5} · 顏色：黃 雷暴，粉 凍雨，白 霧，青 雪，綠 雨或毛毛雨，棕 輕霧或霾，小藍點 無 · 僅限機場：開闊海域無報告，非洲和極地稀疏",
-    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4} · 僅涵蓋虛線圓內（美洲、大西洋、東太平洋和中太平洋）",
+    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4} · 僅涵蓋虛線圓內（美洲、大西洋、東太平洋和中太平洋）；歐洲、非洲大部、亞洲和澳洲不在涵蓋範圍內",
     " · {1} 個檔案中 {0} 個無法取得"
   ],
   "es": [
@@ -860,7 +860,7 @@ const values={
     "Oleaje: modelo NOAA WaveWatch III · altura significativa {0}:00 UTC (pronóstico) · color de 0 m azul a 10 m rojo oscuro",
     "Modelo NOAA GFS · viento a 10 m · válido {0} UTC",
     "Tiempo en aeropuertos: METAR del NOAA Aviation Weather Center · {0} aeropuertos con informes en las últimas 6 h (obtenido {1} UTC) · tormenta {2} · niebla {3} · nieve {4} · engelante {5} · colores: amarillo tormenta, rosa engelante, blanco niebla, cian nieve, verde lluvia o llovizna, canela neblina o calima, azul pequeño nada · solo aeropuertos: sin informes en mar abierto, escasos en África y regiones polares",
-    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico oriental y central)",
+    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico oriental y central); Europa, la mayor parte de África, Asia y Australia no están cubiertas",
     " · {0} de {1} archivos no disponibles"
   ],
   "fr": [
@@ -1075,7 +1075,7 @@ const values={
     "Vagues : modèle NOAA WaveWatch III · hauteur significative {0}:00 UTC (prévision) · couleur de 0 m bleu à 10 m rouge foncé",
     "Modèle NOAA GFS · vent à 10 m · valide {0} UTC",
     "Météo des aéroports : METAR du NOAA Aviation Weather Center · {0} aéroports ayant émis un message ces 6 dernières heures (récupéré {1} UTC) · orage {2} · brouillard {3} · neige {4} · verglaçant {5} · couleurs : jaune orage, rose verglaçant, blanc brouillard, cyan neige, vert pluie ou bruine, beige brume ou brume sèche, petit bleu rien · aéroports seulement : aucun message en haute mer, rares en Afrique et dans les régions polaires",
-    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4} · couverture seulement dans les cercles pointillés (Amériques, Atlantique, Pacifique est et central)",
+    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4} · couverture seulement dans les cercles pointillés (Amériques, Atlantique, Pacifique est et central) ; l’Europe, la majeure partie de l’Afrique, l’Asie et l’Australie ne sont pas couvertes",
     " · {0} fichiers sur {1} indisponibles"
   ],
   "ja": [
@@ -1290,7 +1290,7 @@ const values={
     "波浪：NOAA WaveWatch III モデル · 有義波高 {0}:00 UTC（予報）· 色 0 m 青～10 m 濃い赤",
     "NOAA GFS モデル · 10 m 風 · 有効時刻 {0} UTC",
     "空港の天気：NOAA 航空気象センター METAR · 過去 6 時間に通報のあった空港 {0} か所（取得 {1} UTC）· 雷雨 {2} · 霧 {3} · 雪 {4} · 着氷性 {5} · 色：黄 雷雨、ピンク 着氷性、白 霧、シアン 雪、緑 雨・霧雨、黄褐 もや・煙霧、小さい青 なし · 空港のみ：外洋には通報なし、アフリカと極域はまばら",
-    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4} · 破線の円内のみ観測（南北アメリカ、大西洋、東部・中部太平洋）",
+    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4} · 破線の円内のみ観測（南北アメリカ、大西洋、東部・中部太平洋）；ヨーロッパ、アフリカの大部分、アジア、オーストラリアは観測範囲外",
     " · {1} ファイル中 {0} 件を利用できません"
   ],
   "ko": [
@@ -1505,7 +1505,7 @@ const values={
     "파랑: NOAA WaveWatch III 모델 · 유의파고 {0}:00 UTC(예보) · 색 0 m 파랑 ~ 10 m 진한 빨강",
     "NOAA GFS 모델 · 10 m 바람 · 유효 시각 {0} UTC",
     "공항 날씨: NOAA 항공기상센터 METAR · 최근 6시간 보고 공항 {0}곳(수신 {1} UTC) · 뇌우 {2} · 안개 {3} · 눈 {4} · 어는 강수 {5} · 색: 노랑 뇌우, 분홍 어는 강수, 흰색 안개, 청록 눈, 초록 비·이슬비, 황갈 박무·연무, 작은 파랑 없음 · 공항만: 먼 바다는 보고 없음, 아프리카와 극지방은 드묾",
-    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4} · 점선 원 안만 관측(아메리카, 대서양, 동·중부 태평양)",
+    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4} · 점선 원 안만 관측(아메리카, 대서양, 동·중부 태평양); 유럽, 아프리카 대부분, 아시아, 호주는 관측 범위 밖",
     " · 파일 {1}개 중 {0}개 사용 불가"
   ]
 };
@@ -1555,7 +1555,7 @@ function translatedStatus(source){
   if((d=source.match(/^Waves: NOAA WaveWatch III model · significant height (\S+ \d\d):00 UTC \(forecast\) · colour 0 m blue to 10 m dark red$/)))return t('stWaves',d[1]);
   if((d=source.match(/^NOAA GFS model · 10 m wind · valid (\S+ \S+) UTC$/)))return t('stWind10',d[1]);
   if((d=source.match(/^Airport weather: NOAA Aviation Weather Center METAR · (\d+) airports reporting in the last 6 h \(retrieved (\S+ \S+) UTC\) · thunderstorm (\d+) · fog (\d+) · snow (\d+) · freezing (\d+) · colours: .* · airports only: no reports over open ocean, sparse in Africa and polar regions$/)))return t('stMetar',d[1],d[2],d[3],d[4],d[5],d[6]);
-  if((d=source.match(/^Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)? · coverage only inside the dashed circles \(Americas, Atlantic, eastern and central Pacific\)$/)))return t('stGlm',d[1],d[2]||'',d[3]||'',d[4],d[5]?t('stGlmMiss',d[6],d[7]):'');}
+  if((d=source.match(/^Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)? · coverage only inside the dashed circles \(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered$/)))return t('stGlm',d[1],d[2]||'',d[3]||'',d[4],d[5]?t('stGlmMiss',d[6],d[7]):'');}
  {const fixed={"Airport weather (METAR) unavailable":"stMetarOff","Airport weather: loading NOAA METAR reports…":"stMetarLoad","Lightning (GOES GLM) unavailable":"stGlmOff","Lightning: loading NOAA GOES GLM flashes…":"stGlmLoad","Ocean currents unavailable":"stCurrentsOff","Tide gauge data unavailable":"stTidesOff","Upper-air wind unavailable":"stUpperOff","Wave data unavailable":"stWavesOff","Weather map unavailable":"stWxMapOff"};if(fixed[source])return t(fixed[source]);}
  {const s=source.match(/^Snow cover: NOAA-20 and NOAA-21 VIIRS satellites \(observed\) · newest clear daytime view of (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d) UTC · brighter = more snow$/);if(s)return t('snowStatus',s[1],s[2]);}
  let m=source.match(/^Earthquakes: USGS · (\d+) events( · last available)?$/);if(m)return t('quakeCount',m[1])+(m[2]?t('stale'):'');
