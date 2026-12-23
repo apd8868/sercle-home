@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 
 // Sercle website V1 homepage identity (replaces the Design V1 R6 identity at release).
-const websiteV1Title = '<title>Sercle — Every world begins with curiosity.</title>';
+const websiteV1Title = '<title>Sercle — Create. Explore. Connect.</title>';
 const canonicalIdentity = '<link rel="canonical" href="https://sercle.com/">';
-const websiteV1Heading = '<h1 id="hero-title">Every world<br> begins with<br> <em>curiosity.</em></h1>';
+const websiteV1Heading = '<h1 id="hero-title">Create.<br>Explore.<br><em>Connect.</em></h1>';
 const websiteV1Directory = '<script src="assets/js/worlds-data.js"></script>';
 
 export function assertWebsiteV1Identity(html) {
