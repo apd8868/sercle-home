@@ -42,6 +42,7 @@ for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
 
 // Each task shortcut has the same real destination as its platform card.
 const quick = [...pages['index.html'].matchAll(/class="quick-link" data-platform="([a-z]+)" href="([^"]+)"/g)];
+if (quick[0]?.[1] !== 'aeon' || !/data-platform="aeon"[^\n]*<span class="quick-label">Play games<\/span>/.test(pages['index.html'])) fail('Aeon games shortcut must be first');
 if (quick.length !== expected.length || new Set(quick.map(m => m[1])).size !== expected.length) fail('Homepage task shortcuts missing or duplicated');
 for (const [, id, href] of quick) {
   const entry = worldRegistry.window.SERCLE_WORLDS.find(w => w.id === id);
