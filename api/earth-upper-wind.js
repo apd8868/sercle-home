@@ -1,4 +1,4 @@
-/* Relay for NOAA GFS upper-air wind (250, 500, 850 hPa) for the Earth page. UCAR THREDDS serves
+/* Relay for NOAA GFS upper-air wind (200, 250, 300, 500, 700, 850 hPa) for the Earth page. UCAR THREDDS serves
    the data keyless but without CORS, so the browser cannot read it directly. This function makes
    one fixed upstream query per level (no caller-supplied URL or parameters beyond the level),
    converts the 2-degree grid to compact JSON, and lets the Vercel CDN cache it for 3 hours.
