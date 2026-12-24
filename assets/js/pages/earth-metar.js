@@ -18,10 +18,14 @@ function classify(wx,vis){
  const w=String(wx||'');
  if(/(^|\s)[-+]?(VC)?TS/.test(w)||/TS(RA|SN|GR|GS|PL)/.test(w))return 'thunder';
  if(/FZ(RA|DZ|FG)/.test(w))return 'freezing';
- if(/(^|\s)(MI|BC|PR|VC)?FG/.test(w)||(vis&&!vis.atLeast&&vis.km<1))return 'fog';
+ // Fog = FG reported. Visibility under 1 km counts as fog only when no other weather is recognised
+ // (checked last): snow, rain or haze reported with low visibility keep their own class (WMO/ICAO
+ // METAR rules report FG only for fog; 20 of 58 low-visibility reports on 2026-12-24 named another cause).
+ if(/(^|\s)(MI|BC|PR|VC)?FG/.test(w))return 'fog';
  if(/SN|SG|PL|GR|GS/.test(w))return 'snow';
  if(/RA|DZ|UP/.test(w))return 'rain';
  if(/BR|HZ|FU|DU|SA|SS|DS|VA/.test(w))return 'haze';
+ if(vis&&!vis.atLeast&&vis.km<1)return 'fog';
  return 'none';
 }
 const COL={thunder:'#ffd23f',freezing:'#ff6bd6',fog:'#e9edf2',snow:'#7fd3ff',rain:'#4fd16b',haze:'#b9a98a',none:'#5d7ea8'};
