@@ -1,5 +1,5 @@
 /* Weather map: NOAA GFS model fields (0.5 degree, 3-hourly) served by PacIOOS ERDDAP: 2 m air
-   temperature, mean sea-level pressure or 2 m relative humidity for the current 3-hour slot. Colours
+   temperature, mean sea-level pressure or 2 m relative humidity for the nearest 3-hour step. Colours
    are ERDDAP's rendering; the legend shown is ERDDAP's own colour bar for the same field and time,
    so the scale always matches the picture. Labelled as a model forecast. */
 (function(){
@@ -10,7 +10,7 @@ const FIELDS={temperature:{v:'tmp2m',bar:'|C|Linear|243|313|',text:'2 m air temp
  pressure:{v:'prmslmsl',bar:'|C|Linear|97000|104000|',text:'mean sea-level pressure (Pa; 101325 Pa = 1013.25 hPa)'},
  humidity:{v:'rh2m',bar:'|C|Linear|0|100|',text:'2 m relative humidity (%)'}};
 const enc=s=>s.replace(/\[/g,'%5B').replace(/\]/g,'%5D').replace(/\|/g,'%7C');
-const slot=()=>new Date(Math.floor(Date.now()/10800000)*10800000).toISOString().replace('.000','');
+const slot=()=>new Date(Math.round(Date.now()/10800000)*10800000).toISOString().replace('.000','');
 let layers=[],shown='',busy=false,timer=null,field='temperature',gen=0;
 const status=m=>document.querySelectorAll('.weathermap-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
 const legend=src=>document.querySelectorAll('.weathermap-legend').forEach(e=>{if(src)e.src=src;e.hidden=!src;});

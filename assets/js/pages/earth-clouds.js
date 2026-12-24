@@ -41,7 +41,7 @@ window.EarthClouds=function(C,viewer){
   return last.replace(/\.\d+Z$/,'Z');
  }
  async function surfaceTemps(){
-  const t=new Date(Math.floor(Date.now()/10800000)*10800000).toISOString().replace('.000','');
+  const t=new Date(Math.round(Date.now()/10800000)*10800000).toISOString().replace('.000','');
   for(const tt of [t,new Date(Date.parse(t)-10800000).toISOString().replace('.000','')]){
    try{const f=K.parseScalarCsv0(await get(TSFC+'%5B('+tt+')%5D%5B(90):4:(-90)%5D%5B(0):4:(359.5)%5D'));for(let i=0;i<f.v.length;i++)f.v[i]-=273.15;return f;}catch(_){}
   }

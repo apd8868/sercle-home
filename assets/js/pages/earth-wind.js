@@ -10,7 +10,8 @@ let field=null,revision=0,busy=false,tried='',level=10;
 // Upper levels come through the site's own relay (api/earth-upper-wind), cached for 3 hours.
 const LEVEL_TEXT={10:'10 m wind',850:'850 hPa wind (about 1.5 km)',700:'700 hPa wind (about 3 km)',500:'500 hPa wind (about 5.5 km)',300:'300 hPa wind (about 9 km)',250:'250 hPa wind (about 10 km, jet stream)',200:'200 hPa wind (about 12 km)'};
 const status=msg=>document.querySelectorAll('.wind-status').forEach(el=>el.textContent=msg);
-const slot=(offsetSlots=0)=>new Date((Math.floor(Date.now()/10800000)-offsetSlots)*10800000).toISOString().replace('.000','');
+// Nearest 3-hourly GFS step (the dataset holds forecasts days ahead), not the step before now.
+const slot=(offsetSlots=0)=>new Date((Math.round(Date.now()/10800000)-offsetSlots)*10800000).toISOString().replace('.000','');
 const get=url=>fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.text():Promise.reject(Error('wind HTTP '+r.status)));
 async function update(){
  if(busy||document.hidden||!K())return;
@@ -51,15 +52,18 @@ function setLevel(l){
  l=Number(l);if(!(l in LEVEL_TEXT)||l===level)return;
  level=l;tried='';busy=false;void update();
 }
-// Model values at one grid cell (nearest 0.5 degree point), for the location query panel.
+// Model values at one grid cell (nearest 0.5 degree point), for the location query panel, linearly
+// interpolated in time between the 3-hourly steps either side of now (the step before now alone could
+// be up to 3 h old: 2026-12-24 airport check, Europe 1-2.5 °C cold at 11 UTC from the 09 UTC step).
 async function point(lat,lon){
- const t=field?.time||slot(),la=Math.max(-90,Math.min(90,lat)).toFixed(2),lo=(((lon%360)+360)%360).toFixed(2);
- const v=['tmp2m','rh2m','prmslmsl','pratesfc','ugrd10m','vgrd10m'].map(n=>n+'%5B('+t+')%5D%5B('+la+')%5D%5B('+lo+')%5D').join(',');
- const text=await get(ERDDAP+'.csv0?'+v);
- const c=text.trim().split(',');
- if(c.length!==9||c[0]!==t)throw Error('point schema');
- const [tmp,rh,p,pr,u,w]=c.slice(3).map(Number);
- return {time:t,lat:+c[1],lon:+c[2]>180?+c[2]-360:+c[2],temperature:tmp-273.15,humidity:rh,pressure:p/100,precipitation:pr*3600,u,v:w};
+ const H=10800000,now=Date.now(),a=Math.floor(now/H)*H,iso=x=>new Date(x).toISOString().replace('.000','');
+ const t0=iso(a),t1=iso(a+H),la=Math.max(-90,Math.min(90,lat)).toFixed(2),lo=(((lon%360)+360)%360).toFixed(2);
+ const v=['tmp2m','rh2m','prmslmsl','pratesfc','ugrd10m','vgrd10m'].map(n=>n+'%5B('+t0+'):1:('+t1+')%5D%5B('+la+')%5D%5B('+lo+')%5D').join(',');
+ const rows=(await get(ERDDAP+'.csv0?'+v)).trim().split('\n').map(r=>r.trim().split(','));
+ if(!rows.length||rows.some(c=>c.length!==9)||rows[0][0]!==t0||(rows[1]&&rows[1][0]!==t1))throw Error('point schema');
+ const A=rows[0].slice(3).map(Number),B=rows[1]?rows[1].slice(3).map(Number):null,f=B?(now-a)/H:0;
+ const [tmp,rh,p,pr,u,w]=A.map((x,i)=>B?x+(B[i]-x)*f:x),c=rows[0];
+ return {time:B?iso(Math.floor(now/60000)*60000):t0,between:B?[t0,t1]:null,lat:+c[1],lon:+c[2]>180?+c[2]-360:+c[2],temperature:tmp-273.15,humidity:rh,pressure:p/100,precipitation:pr*3600,u,v:w};
 }
 // Closer in, the native 0.5° grid for the region in view (24° x 32°, ~130 kB) refines the global
 // 1° field; elsewhere the global field is used, blended over the outer 2° of the box (EarthWindCore).

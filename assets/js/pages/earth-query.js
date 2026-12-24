@@ -107,7 +107,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!m)row(dl,t('qWeather'),t('qUnavailable'));
   else{
    const W=window.EarthWindCore.speedDirection(m.u,m.v);
-   const gfs='NOAA GFS model · '+t('qForecast')+' · '+m.time.slice(0,16).replace('T',' ')+' UTC · grid '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°';
+   const gfs='NOAA GFS model · '+t('qForecast')+' · '+m.time.slice(0,16).replace('T',' ')+' UTC'+(m.between?' (linear between '+m.between[0].slice(11,16)+' and '+m.between[1].slice(11,16)+' UTC)':'')+' · grid '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°';
    row(dl,t('qTempHum'),fmt(m.temperature,1)+' °C · '+fmt(m.humidity)+' % RH',gfs);
    row(dl,t('qWind'),fmt(W.speed,1)+' m/s'+(Number.isFinite(W.from)?' · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)':''),gfs+' · 10 m');
    row(dl,t('qPressure'),fmt(m.pressure,1)+' hPa · '+fmt(m.precipitation,1)+' mm/h',gfs);
