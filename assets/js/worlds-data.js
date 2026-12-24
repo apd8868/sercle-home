@@ -1,7 +1,7 @@
 window.SERCLE_WORLDS = [
   { id:'loop',      name:'Loop',      copy:'A social world for discovering and sharing video.',  status:'live',   publicUrl:'https://loop.sercle.com',
     notice:'Loop is not accepting new members right now. Existing members can sign in as usual.' },
-  { id:'inversiege',      name:'INVERSIEGE',      copy:'Two worlds. One survives. Choose Veyra or Terra.',                         status:'live',   publicUrl:'https://inversiege.sercle.com' },
+  { id:'inversiege',      name:'INVERSIEGE',      copy:'Two worlds. One survives. Choose Veyra or Terra.',                         status:'live',   publicUrl:'https://inversiege.com/' },
   { id:'cast',      name:'Cast',      copy:'Actors, identity, behavior, and performance.',       status:'live',   publicUrl:'https://cast.sercle.com', statusLabel:'Preview' },
   { id:'cinema',    name:'Cinema',    copy:'A place for finished films and stories.',            status:'future' },
   { id:'stage',     name:'Stage',     copy:'Turn stories into audiovisual productions.',         status:'live',   publicUrl:'https://stage.sercle.com', statusLabel:'Preview' },
