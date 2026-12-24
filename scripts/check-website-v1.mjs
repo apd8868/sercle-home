@@ -43,8 +43,10 @@ for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
 // Each task shortcut has the same real destination as its platform card.
 const quick = [...pages['index.html'].matchAll(/class="quick-link" data-platform="([a-z]+)" href="([^"]+)"/g)];
 if (quick[0]?.[1] !== 'inversiege' || !/data-platform="inversiege"[^\n]*<span class="quick-label">Play games<\/span>/.test(pages['index.html'])) fail('INVERSIEGE games shortcut must be first');
-if (quick.length !== expected.length || new Set(quick.map(m => m[1])).size !== expected.length) fail('Homepage task shortcuts missing or duplicated');
+if (quick[1]?.[1] !== 'panorae' || quick[1]?.[2] !== 'https://panorae.sercle.com/' || !pages['index.html'].includes('<span class="quick-label">Learn &amp; research</span><span class="quick-platform">Panorae · Preview</span>')) fail('Panorae learning and research shortcut must be second and labelled Preview');
+if (quick.length !== expected.length + 1 || new Set(quick.map(m => m[1])).size !== expected.length + 1) fail('Homepage task shortcuts missing or duplicated');
 for (const [, id, href] of quick) {
+  if (id === 'panorae') continue; // Public preview also reached from the Earth hero, outside the eight-card registry.
   const entry = worldRegistry.window.SERCLE_WORLDS.find(w => w.id === id);
   if (!entry || worldRegistry.window.worldCardHref(entry) !== href) fail('Incorrect task shortcut: ' + id);
 }
