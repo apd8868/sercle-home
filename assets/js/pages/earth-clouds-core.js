@@ -170,7 +170,12 @@ const modisAlpha=k=>Number.isFinite(k)?.5+.45*smooth(285,225,k):0;
    (255,255,255), clear land green (1,192,1) and clear water blue (1,1,255); resampled edge pixels are
    blends with white, so the smallest channel measures the cloud share of the pixel. */
 function maskAlpha(r,g,b,a){if(!a)return 0;return Math.max(0,Math.min(1,(Math.min(r,g,b)-1)/254));}
+/* EUMETView msg_fes:ir108 (SEVIRI 10.8 um) pixel grey -> brightness temperature (deg C), for display
+   only. The WMS default style has no documented temperature scale, so this line was fitted to GOES-East
+   ABI Band 13 (GIBS colour map) over the overlap 10S-15N, 45-20W on 2026-12-24 (Meteosat 11:15, GOES
+   11:20 UTC; n=35,656, r=-0.94, residual SD 5.9 C). No temperature value is shown from it. */
+const meteosatIrBt=g=>26.6-.329*g;
 const gapWeight=(lat,lon,subs)=>1-Math.max(0,...subs.map(s=>diskWeight(lat,lon,s)));
-const api={maskAlpha,parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+const api={maskAlpha,meteosatIrBt,parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);
