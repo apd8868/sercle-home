@@ -38,13 +38,18 @@ const NEAR=7000,PAD=.004,IDLE=90000;
 window.EarthPlateau=function(C,viewer,isOn){
  const coarse=matchMedia('(pointer:coarse)').matches,MAX=coarse?2:4,sets=new Map();
  const credit=new C.Credit('出典：国土交通省 Project PLATEAU（3D都市モデル）',true);
- let covered=false,visible=false;
+ let covered=false,visible=false,serial=0;
  const inside=(w,lat,lon,pad=PAD)=>lon>=w[2][0]-pad&&lon<=w[2][2]+pad&&lat>=w[2][1]-pad&&lat<=w[2][3]+pad;
  async function load(w){
   const entry={tileset:null,used:performance.now()};sets.set(w[0],entry);
   try{
    const t=await C.Cesium3DTileset.fromUrl(BASE+w[3],{maximumScreenSpaceError:coarse?24:12,dynamicScreenSpaceError:true,cacheBytes:(coarse?96:256)*1024*1024,skipLevelOfDetail:true,preferLeaves:false,showCreditsOnScreen:false});
    if(sets.get(w[0])!==entry){t.destroy();return;}
+   // Cesium's Scene.updateHeight keys each ground-clamped label's per-tileset callback by
+   // tileset.id, which Cesium3DTileset does not define: with several wards loaded, all but one
+   // callback were never removed, so destroyed street-name labels piled up (about 1,500 per
+   // view cycle, 2026-12-23). A unique id per tileset lets every callback be removed.
+   t.id='earth-plateau-'+w[0]+'-'+(++serial);
    entry.tileset=viewer.scene.primitives.add(t);t.show=false;viewer.scene.requestRender();
   }catch(e){sets.delete(w[0]);}
  }
