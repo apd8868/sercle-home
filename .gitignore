@@ -8,3 +8,7 @@ node_modules
 npm-debug.log*
 
 .env*
+
+/assets/vendor/cesium/
+/assets/vendor/maplibre/
+/assets/vendor/earth-runtime/

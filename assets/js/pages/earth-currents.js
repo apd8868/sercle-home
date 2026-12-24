@@ -1,0 +1,31 @@
+/* Ocean surface currents: NOAA AOML near-real-time geostrophic currents from satellite altimetry
+   (daily, 1 degree, 64.5S-64.5N), read through the site's relay. Geostrophic currents leave out
+   wind-driven (Ekman) and tidal flow, and are not defined near the equator, so they are labelled as
+   such. Fetched only while the layer is on; refreshed every 6 hours. */
+(function(){
+'use strict';
+let field=null,busy=false,tried=0,revision=0;
+const status=m=>document.querySelectorAll('.currents-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
+async function update(){
+ if(busy||Date.now()-tried<6*3600000&&field)return;busy=true;tried=Date.now();
+ try{
+  const r=await fetch('/api/earth-currents',{credentials:'omit',signal:AbortSignal.timeout(25000)});
+  if(!r.ok)throw Error('currents '+r.status);
+  field=window.EarthWindCore.parseCurrents(await r.json());revision++;
+  status('Ocean currents: NOAA AOML geostrophic (satellite altimetry) · '+field.time.slice(0,10)+' (daily analysis) · not tidal or wind-driven flow');
+ }catch(_){tried=Date.now()-6*3600000+120000;if(!field)status('Ocean currents unavailable');}
+ finally{busy=false;}
+}
+window.EarthCurrents={
+ get:()=>({field,revision}),
+ start(){void update();},
+ stop(){status('');},
+ // Speed and direction at a point (bilinear on the 1-degree grid), or null on land / outside.
+ point(lat,lon){
+  if(!field)return null;const w=window.EarthWindCore.sample(field,lat,lon);if(!w)return null;
+  const speed=Math.hypot(w.u,w.v),to=(Math.atan2(w.u,w.v)*180/Math.PI+360)%360;
+  return {speed,to,time:field.time};
+ }
+};
+setInterval(()=>{if(field&&!document.hidden)void update();},3600000);
+})();

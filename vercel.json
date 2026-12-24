@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/((?!account$|account/|earth$|earth\\.html$|index\\.html$).+)",
+      "source": "/((?!account$|account/|earth$|earth\\.html$|index\\.html$|assets/vendor/).+)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -107,7 +107,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://gibs.earthdata.nasa.gov; font-src 'self'; connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://api.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://wms.gebco.net https://view.eumetsat.int; font-src 'self'; connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org https://pae-paha.pacioos.hawaii.edu https://s3.amazonaws.com https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://gis.ngdc.noaa.gov https://wms.gebco.net https://api.tidesandcurrents.noaa.gov https://view.eumetsat.int; worker-src 'self' blob:; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         },
         {
           "key": "Strict-Transport-Security",
@@ -136,7 +136,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://gibs.earthdata.nasa.gov; font-src 'self'; connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://api.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://wms.gebco.net https://view.eumetsat.int; font-src 'self'; connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org https://pae-paha.pacioos.hawaii.edu https://s3.amazonaws.com https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://gis.ngdc.noaa.gov https://wms.gebco.net https://api.tidesandcurrents.noaa.gov https://view.eumetsat.int; worker-src 'self' blob:; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         },
         {
           "key": "Strict-Transport-Security",
@@ -195,6 +195,35 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' https://www.paypal.com https://pay.google.com; style-src 'self'; img-src 'self' data: https://www.paypalobjects.com https://www.gstatic.com; font-src 'self'; connect-src 'self' https://accounts.sercle.com https://commerce.sercle.com https://www.sandbox.paypal.com https://google.com; frame-src https://www.sandbox.paypal.com https://pay.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/assets/vendor/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
         },
         {
           "key": "Strict-Transport-Security",
@@ -284,5 +313,15 @@
       "source": "/atmos/terms",
       "destination": "/atmos/terms.html"
     }
-  ]
+  ],
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "node scripts/build-earth-runtime.mjs",
+  "outputDirectory": ".",
+  "functions": {
+    "api/earth-upper-wind.js": { "maxDuration": 25 },
+    "api/earth-currents.js": { "maxDuration": 25 },
+    "api/earth-metar.js": { "maxDuration": 25 },
+    "api/earth-sealevel.js": { "maxDuration": 20 },
+    "api/earth-lightning.js": { "maxDuration": 25 }
+  }
 }

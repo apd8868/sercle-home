@@ -134,19 +134,22 @@ for (const token of ['prefers-reduced-motion: reduce', 'webglcontextlost', 'Inte
 }
 if (/https?:\/\//.test(heroMotion)) fail('Homepage motion must use only local assets');
 // Earth data sources are separate from the rendering code, narrowly scoped.
-const earthJs = [await read('assets/js/pages/earth-layers.js'), await read('assets/js/pages/earth-weather.js'), await read('assets/js/pages/earth-explorer.js')].join('\n');
+const earthJs = [await read('assets/js/pages/earth-layers.js'), await read('assets/js/pages/earth-weather.js'), await read('assets/js/pages/earth-explorer.js'), await read('assets/js/pages/earth-vector-map.mjs'), await read('assets/js/pages/earth-wind.js'), await read('assets/js/pages/earth-surface.js'), await read('assets/js/pages/earth-buildings.js'), await read('assets/js/pages/earth-vectortiles.js'), await read('assets/js/pages/earth-roads.js'), await read('assets/js/pages/earth-plateau.js'), await read('assets/js/pages/earth-query.js'), await read('assets/js/pages/earth-elevation-core.js'), await read('assets/js/pages/earth-wind-core.js'), await read('assets/js/pages/earth-flowlines.js'), await read('assets/js/pages/earth-windflow.js'), await read('assets/js/pages/earth-clouds-core.js'), await read('assets/js/pages/earth-clouds.js'), await read('assets/js/pages/earth-ocean.js'), await read('assets/js/pages/earth-sky.js'), await read('assets/js/pages/earth-currents.js'), await read('assets/js/pages/earth-waves.js'), await read('assets/js/pages/earth-depthsource.js'), await read('assets/js/pages/earth-tides.js'), await read('assets/js/pages/earth-weathermap.js'), await read('assets/js/pages/earth-snow.js'), await read('assets/js/pages/earth-natural.js'), await read('assets/js/pages/earth-metar.js'), await read('assets/js/pages/earth-lightning.js')].join('\n');
 const earthOrigins = [...new Set([...earthJs.matchAll(/https:\/\/[^/\s'"]+/g)].map(m => m[0]))].sort();
-const expectedEarthOrigins = ['https://earthquake.usgs.gov','https://eonet.gsfc.nasa.gov','https://gibs.earthdata.nasa.gov','https://www.openstreetmap.org'].sort();
+// Surface imagery and terrain: open keyless sources; Cesium ion hosts are reached only through the engine with an Owner token.
+const surfaceOrigins = ['https://s3.amazonaws.com','https://tiles.maps.eox.at','https://basemap.nationalmap.gov','https://cyberjapandata.gsi.go.jp','https://data.geopf.fr','https://mapapi.hkmapservice.gov.hk','https://api.hkmapservice.gov.hk','https://assets.cms.plateau.reearth.io','https://gis.ngdc.noaa.gov','https://wms.gebco.net','https://api.tidesandcurrents.noaa.gov','https://view.eumetsat.int'];
+const expectedEarthOrigins = ['https://earthquake.usgs.gov','https://eonet.gsfc.nasa.gov','https://gibs.earthdata.nasa.gov','https://www.openstreetmap.org','https://tiles.openfreemap.org','https://pae-paha.pacioos.hawaii.edu',...surfaceOrigins].sort();
 if (JSON.stringify(earthOrigins) !== JSON.stringify(expectedEarthOrigins)) fail('Earth data hosts must be exact and limited');
 for (const [f, html] of Object.entries(pages)) {
   const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)||[])[1]||'';
   for (const host of expectedEarthOrigins) {
-    const wanted = f === 'earth.html' || (f === 'index.html' && host !== 'https://www.openstreetmap.org');
+    const wanted = f === 'earth.html' || (f === 'index.html' && !['https://www.openstreetmap.org','https://tiles.openfreemap.org','https://pae-paha.pacioos.hawaii.edu',...surfaceOrigins].includes(host));
     if (csp.includes(host) !== wanted) fail('Earth CSP origin scope wrong: '+f+' '+host);
   }
 }
 if (!/class="hero-earth earth-link" href="earth.html"/.test(pages['index.html'])) fail('Earth homepage link missing');
-if (!pages['earth.html'].includes('id="street-frame"') || !pages['earth.html'].includes('Illustrative animation')) fail('Earth map or data labels missing');
+if (!pages['earth.html'].includes('id="cesium-globe"') || !pages['earth.html'].includes('earth-vector-map.mjs')) fail('Native Earth runtime or vector map missing');
+if (!pages['earth.html'].includes('id="street-frame"') || !pages['earth.html'].includes('illustrative swirl') || !pages['earth.html'].includes('are model forecasts; clouds, rain, snow and sea temperature are satellite observations')) fail('Earth map or data labels missing');
 
 // Earth Explorer language menu and reused geographic catalog. No new data-provider
 // permissions; Google map links are navigation-only and must never load an SDK.
@@ -378,10 +381,13 @@ for (const p of rasters) {
     const vj = JSON.parse(vercel), cspOf = (r) => (r.headers.find((h) => h.key === 'Content-Security-Policy') || {}).value;
     const bySource = Object.fromEntries(vj.headers.map((r) => [r.source, cspOf(r)]));
     const scoped = commerceOn;   // Account and Earth have disjoint, exact path-scoped policies.
-    const generalEarthSource = '/((?!account$|account/|earth$|earth\\.html$|index\\.html$).+)';
+    const generalEarthSource = '/((?!account$|account/|earth$|earth\\.html$|index\\.html$|assets/vendor/).+)';
     const earthHomeHost = generalHost.replace("img-src 'self' data:;", "img-src 'self' data: https://gibs.earthdata.nasa.gov;").replace("connect-src 'self' https://accounts.sercle.com;", "connect-src 'self' https://accounts.sercle.com https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov;");
-    const earthExploreHost = earthHomeHost.replace("frame-ancestors", "frame-src https://www.openstreetmap.org; frame-ancestors");
-    const want = { [generalEarthSource]: generalHost, '/': earthHomeHost, '/index.html': earthHomeHost, '/earth': earthExploreHost, '/earth.html': earthExploreHost, ...(scoped ? {'/account': accountHost, '/account/(.*)': accountHost} : {}) };
+    const earthExploreHost = earthHomeHost.replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval';").replace("img-src 'self' data:", "img-src 'self' data: blob:").replace("https://gibs.earthdata.nasa.gov;", "https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org;").replace("https://eonet.gsfc.nasa.gov;", "https://eonet.gsfc.nasa.gov https://gibs.earthdata.nasa.gov https://tiles.openfreemap.org https://pae-paha.pacioos.hawaii.edu; worker-src 'self' blob:;").replace("frame-ancestors", "frame-src https://www.openstreetmap.org; frame-ancestors")
+      // Satellite imagery and terrain hosts. Cesium ion hosts are added only with an Owner-approved token.
+      .replace("https://tiles.openfreemap.org;", "https://tiles.openfreemap.org https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://api.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://wms.gebco.net https://view.eumetsat.int;").replace("https://pae-paha.pacioos.hawaii.edu;", "https://pae-paha.pacioos.hawaii.edu https://s3.amazonaws.com https://tiles.maps.eox.at https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://data.geopf.fr https://mapapi.hkmapservice.gov.hk https://assets.cms.plateau.reearth.io https://gis.ngdc.noaa.gov https://wms.gebco.net https://api.tidesandcurrents.noaa.gov https://view.eumetsat.int;");
+    const earthVendorHost = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'";
+    const want = { [generalEarthSource]: generalHost, '/': earthHomeHost, '/index.html': earthHomeHost, '/earth': earthExploreHost, '/earth.html': earthExploreHost, '/assets/vendor/(.*)': earthVendorHost, ...(scoped ? {'/account': accountHost, '/account/(.*)': accountHost} : {}) };
     if (JSON.stringify(Object.keys(bySource).sort()) !== JSON.stringify(Object.keys(want).sort())) fail(`vercel.json header rules must be exactly ${Object.keys(want).join(', ')}`);
     for (const [src, v] of Object.entries(want)) if (bySource[src] !== v) fail(`vercel.json CSP for ${src} must be exactly "${v}"`);
     const others = vj.headers.map((r) => JSON.stringify(r.headers.filter((h) => h.key !== 'Content-Security-Policy')));

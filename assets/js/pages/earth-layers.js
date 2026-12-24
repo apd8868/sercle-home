@@ -7,7 +7,7 @@ let seed=8472;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const winds=Array.from({length:850},()=>({lat:(random()-.5)*158,lon:random()*360-180,speed:.6+random()*1.4,offset:random()*10}));
 const snow=Array.from({length:95},()=>({lat:55+random()*21,lon:random()*360-180,offset:random()*10}));
-let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds','labels']);
+let enabled=new Set(['wind','storms','rain','earthquakes','volcanoes','clouds','labels','buildings','roads']);
 function status(){
   document.querySelectorAll('.quake-status').forEach(e=>e.textContent=earthquakeReady?'Earthquakes: USGS · '+earthquakeData.length+' events'+(quakeFresh?'':' · last available'):'Earthquakes: '+(quakeAttempted?'feed unavailable':'connecting to USGS…'));
 }
@@ -25,10 +25,13 @@ async function refreshEvents(){
   try{
     const r=await fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=severeStorms,volcanoes',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
     if(!r.ok)throw Error('feed');const data=await r.json();if(!Array.isArray(data.events))throw Error('events');
-        for(const ev of data.events){
-      const geometry=(ev.geometry||[]).filter(g=>g.type==='Point'&&Array.isArray(g.coordinates)&&g.coordinates.length>=2).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
-      if(!geometry||!geometry.coordinates.slice(0,2).every(Number.isFinite))continue;
-      const [lon,lat]=geometry.coordinates, item=[lat,lon,ev.title,geometry.date];
+    const storms=[],volcanoes=[];
+    for(const ev of data.events){
+      const points=(ev.geometry||[]).filter(g=>g.type==='Point'&&Array.isArray(g.coordinates)&&g.coordinates.length>=2&&g.coordinates.slice(0,2).every(Number.isFinite)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+      const geometry=points[0];if(!geometry)continue;
+      // Item: [lat, lon, title, date, track oldest-first as [lat, lon, date, knots|null], knots|null]
+      const kts=g=>g.magnitudeUnit==='kts'&&Number.isFinite(g.magnitudeValue)?g.magnitudeValue:null;
+      const [lon,lat]=geometry.coordinates, item=[lat,lon,ev.title,geometry.date,points.slice().reverse().map(g=>[g.coordinates[1],g.coordinates[0],g.date,kts(g)]),kts(geometry)];
       const ids=(ev.categories||[]).map(c=>c.id);
       if(ids.includes('severeStorms'))storms.push(item);
       if(ids.includes('volcanoes'))volcanoes.push(item);
@@ -38,7 +41,7 @@ async function refreshEvents(){
   document.querySelectorAll('.event-status').forEach(e=>e.textContent=eventReady?'NASA EONET · '+stormEvents.length+' storms, '+volcanoEvents.length+' volcano events'+(eventFresh?'':' · last available'):'NASA EONET unavailable');
 }
 refresh();refreshEvents();setInterval(()=>{if(!document.hidden)refresh()},60000);setInterval(()=>{if(!document.hidden)refreshEvents()},600000);
-window.EarthLayerControl={isOn:name=>enabled.has(name),set(name,on){if(on)enabled.add(name);else enabled.delete(name);document.dispatchEvent(new CustomEvent('earth-layer-change'));},getQuakes:()=>({live:earthquakeReady,data:earthquakeData})};
+window.EarthLayerControl={isOn:name=>enabled.has(name),set(name,on){if(on)enabled.add(name);else enabled.delete(name);document.dispatchEvent(new CustomEvent('earth-layer-change'));},getQuakes:()=>({live:earthquakeReady,data:earthquakeData}),getEvents:()=>({live:eventReady,storms:stormEvents,volcanoes:volcanoEvents})};
 window.EarthLayers=function(canvas,explore){
   if(!canvas)return null;const ctx=canvas.getContext('2d');if(!ctx)return null;
   function draw(t,view){
@@ -53,7 +56,7 @@ window.EarthLayers=function(canvas,explore){
     function stroke(a,b,color,width){if(a.z<.075||b.z<.075)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
     ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,r,0,D);ctx.clip();
     if(enabled.has('snow'))for(const q of snow){const a=p(q.lat-(t*.7+q.offset)%2,q.lon);if(a.z<.1)continue;ctx.fillStyle='rgba(215,236,255,'+(.50*a.z)+')';ctx.beginPath();ctx.arc(a.x,a.y,1.1,0,D);ctx.fill();}
-    if(enabled.has('wind'))for(let i=0;i<winds.length;i++){
+    if(!explore&&enabled.has('wind'))for(let i=0;i<winds.length;i++){
       if(!explore&&i>=640)break; const q=winds[i],east=Math.abs(q.lat)>26&&Math.abs(q.lat)<66?1:-1;
       const lon=q.lon+t*east*q.speed*2.5,lat=q.lat+3.3*Math.sin((lon+q.offset*20)*rad*2);
       const a=p(lat,lon),b=p(lat+.34*Math.cos(lon*rad),lon-east*(1.7+q.speed*2.1));
