@@ -145,7 +145,7 @@ for (const [f, html] of Object.entries(pages)) {
     if (csp.includes(host) !== wanted) fail('Earth CSP origin scope wrong: '+f+' '+host);
   }
 }
-if (!/class="hero-earth earth-link" href="earth.html"/.test(pages['index.html'])) fail('Earth homepage link missing');
+if (!pages['index.html'].includes('class="hero-earth earth-link" href="https://panorae.sercle.com/"')) fail('Panorae homepage link missing');
 if (!pages['earth.html'].includes('id="street-frame"') || !pages['earth.html'].includes('Illustrative animation')) fail('Earth map or data labels missing');
 
 // Earth Explorer language menu and reused geographic catalog. No new data-provider
