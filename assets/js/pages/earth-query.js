@@ -95,10 +95,10 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
-  if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles (open data) · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
+  if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    const H=state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
-   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m','EGM96 N = '+fmt(state.local.geoid,1)+' m (1° grid, ±2 m typical)');
+   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m','EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
   }
   row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
   row(dl,t('qSolar'),solarTime(state.lon));
@@ -107,7 +107,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!m)row(dl,t('qWeather'),t('qUnavailable'));
   else{
    const W=window.EarthWindCore.speedDirection(m.u,m.v);
-   const gfs='NOAA GFS model · '+t('qForecast')+' · '+m.time.slice(0,16).replace('T',' ')+' UTC'+(m.between?' ('+t('qLinearBetween',m.between[0].slice(11,16),m.between[1].slice(11,16))+')':'')+' · grid '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°';
+   const gfs='NOAA GFS · '+t('qForecast')+' · '+m.time.slice(0,16).replace('T',' ')+' UTC'+(m.between?' ('+t('qLinearBetween',m.between[0].slice(11,16),m.between[1].slice(11,16))+')':'')+' · '+t('qGridNote')+' '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°';
    row(dl,t('qTempHum'),fmt(m.temperature,1)+' °C · '+fmt(m.humidity)+' % RH',gfs);
    row(dl,t('qWind'),fmt(W.speed,1)+' m/s'+(Number.isFinite(W.from)?' · '+window.EarthWindCore.compass(W.from)+' ('+fmt(W.from)+'°)':''),gfs+' · 10 m');
    row(dl,t('qPressure'),fmt(m.pressure,1)+' hPa · '+fmt(m.precipitation,1)+' mm/h',gfs);
@@ -117,7 +117,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
-  if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic (satellite altimetry) · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° grid');
+  if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic (satellite altimetry) · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
   const td=state.tide;
   if(td?.failed)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS');
   else if(td?.unavailable)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km)');
@@ -132,7 +132,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const sl=state.sla;
   if(sl?.failed)row(dl,t('qSla'),t('qUnavailable'),'NOAA/NESDIS altimetry');
   else if(sl){const days=Math.round((Date.now()-Date.parse(sl.time))/86400000);
-   row(dl,t('qSla'),(sl.sla>=0?'+':'')+fmt(sl.sla,2)+' m',t('qObserved')+' · NOAA/NESDIS multi-mission altimetry · '+sl.time.slice(0,10)+' ('+days+' d '+t('qAgo')+') · 0.25° cell '+fmt(sl.lat,3)+'°, '+fmt(sl.lon,3)+'°');}
+   row(dl,t('qSla'),(sl.sla>=0?'+':'')+fmt(sl.sla,2)+' m',t('qObserved')+' · NOAA/NESDIS multi-mission altimetry · '+sl.time.slice(0,10)+' ('+days+' d '+t('qAgo')+') · 0.25° '+t('qCell')+' '+fmt(sl.lat,3)+'°, '+fmt(sl.lon,3)+'°');}
   const wx=state.station;
   if(wx?.failed)row(dl,t('qStationWx'),t('qUnavailable'),'NOAA CO-OPS');
   else if(wx){
@@ -166,7 +166,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
-  if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ cell');
+  if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ '+t('qCell'));
   const wv=state.waves;
   if(wv?.failed)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
