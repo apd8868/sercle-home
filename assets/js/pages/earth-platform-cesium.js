@@ -8,7 +8,7 @@
 const C=window.Cesium,host=document.getElementById('cesium-globe'),status=document.getElementById('earth-engine-status'),wrap=document.getElementById('globe-view');
 const legend=document.getElementById('precipitation-key');
 const control=window.EarthLayerControl;
-const fallback=()=>{host.hidden=true;wrap.classList.remove('cesium-ready');status.dataset.i18n='engineFallback';window.EarthLocale?.apply();};
+const fallback=(key='engineFallback')=>{host.hidden=true;wrap.classList.remove('cesium-ready');status.dataset.i18n=key;window.EarthLocale?.apply();};
 if(!C||!host||!control){fallback();return;}
 let viewer,surface=null,buildings=null,roads=null,plateau=null,glide=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1,flow=null;
 const on=name=>control.isOn(name);
@@ -292,6 +292,9 @@ async function start(){
  // No default ion imagery, geocoder or geolocation; ion only with an Owner token.
  viewer=new C.CesiumWidget(host,{baseLayer:false,terrainProvider:new C.EllipsoidTerrainProvider(),skyBox:false,contextOptions:{webgl:{alpha:true}},requestRenderMode:true,showRenderLoopErrors:false});
  viewer.scene.backgroundColor=C.Color.TRANSPARENT;
+ // Cesium cannot rebuild its GPU resources after the browser drops the WebGL context (GPU reset,
+ // driver update, sleep). Without this the globe freezes silently: fall back to the basic globe and say why.
+ viewer.scene.canvas.addEventListener('webglcontextlost',()=>{console.warn('Earth 3D context lost');if(window.EarthView?.native)window.EarthView=undefined;const v=viewer;viewer=null;try{if(v&&!v.isDestroyed())v.destroy();}catch(e){}fallback('engineContextLost');},{once:true});
  configureBaseEarthScene(C,viewer);
  viewer.imageryLayers.add(await createCleanGlobalReliefLayer(C));
  const planet=await C.SingleTileImageryProvider.fromUrl('assets/img/earth-day-2048.jpg',{credit:'NASA/NOAA Earth imagery'});
@@ -319,7 +322,7 @@ async function start(){
  flyToFullEarth(C,viewer,0);
  // Above country scale keep the planet centred: an oblique camera zoomed out would face empty space.
  const windDetail=()=>{if(!on('wind'))return;const c=center();void window.EarthWind?.focus?.(c.lat,c.lon,altitude());};
- viewer.camera.moveEnd.addEventListener(windDetail);document.addEventListener('earth-wind-change',()=>{if(!window.EarthWind?.get().field?.detail)windDetail();});
+ viewer.camera.moveEnd.addEventListener(windDetail);document.addEventListener('earth-wind-change',()=>{if(!viewer)return;if(!window.EarthWind?.get().field?.detail)windDetail();});
  viewer.camera.moveEnd.addEventListener(()=>{const cam=viewer.camera,c=cam.positionCartographic;if(c.height>1.5e6&&Math.abs(C.Math.toDegrees(cam.pitch)+90)>3)cam.flyTo({destination:C.Cartesian3.fromRadians(c.longitude,c.latitude,Math.min(c.height,40e6)),orientation:{heading:0,pitch:-Math.PI/2,roll:0},duration:.6});});
  viewer.scene.postRender.addEventListener(syncGround);
  geographicLabels();illustrativeSnow();syncWind();sync();
@@ -350,8 +353,8 @@ async function start(){
  window.EarthView={native:true,tilesLoaded:()=>viewer.scene.globe.tilesLoaded,location:locate,street,stage:()=>stage(altitude()),center,redraw:()=>{viewer.resize();viewer.scene.requestRender();},zoomTo:()=>{}};
  document.querySelector('[data-wind-level]')?.addEventListener('change',e=>window.EarthWind?.setLevel(e.target.value));
  document.querySelector('[data-weathermap-field]')?.addEventListener('change',e=>window.EarthWeatherMap?.setField(C,viewer,e.target.value));
- document.addEventListener('earth-layer-change',()=>{const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();window.EarthDepthSource?.sync(C,viewer,on('depthsource'));void window.EarthTides?.sync(C,viewer,on('tides'));void window.EarthMetar?.sync(C,viewer,on('metar'));void window.EarthLightning?.sync(C,viewer,on('lightning'));void window.EarthSnow?.sync(C,viewer,on('snow')).then(()=>{for(const l of [cloudLayer,...liveClouds])if(l)viewer.imageryLayers.raiseToTop(l);});{const wr=document.querySelector('[data-weathermap-field]')?.closest('.layer-range');if(wr)wr.hidden=!on('weathermap');}void window.EarthWeatherMap?.sync(C,viewer,on('weathermap')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});void window.EarthWaves?.sync(C,viewer,on('waves')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});if(on('currents'))window.EarthCurrents?.start();else window.EarthCurrents?.stop();currentFlow?.sync();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
- setInterval(()=>{if(!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
+ document.addEventListener('earth-layer-change',()=>{if(!viewer)return;const wl=document.querySelector('[data-wind-level]')?.closest('.layer-range');if(wl)wl.hidden=!on('wind');syncSeafloor();void syncOcean();syncSky();window.EarthDepthSource?.sync(C,viewer,on('depthsource'));void window.EarthTides?.sync(C,viewer,on('tides'));void window.EarthMetar?.sync(C,viewer,on('metar'));void window.EarthLightning?.sync(C,viewer,on('lightning'));void window.EarthSnow?.sync(C,viewer,on('snow')).then(()=>{for(const l of [cloudLayer,...liveClouds])if(l)viewer.imageryLayers.raiseToTop(l);});{const wr=document.querySelector('[data-weathermap-field]')?.closest('.layer-range');if(wr)wr.hidden=!on('weathermap');}void window.EarthWeatherMap?.sync(C,viewer,on('weathermap')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});void window.EarthWaves?.sync(C,viewer,on('waves')).then(()=>{for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);});if(on('currents'))window.EarthCurrents?.start();else window.EarthCurrents?.stop();currentFlow?.sync();sync();if(surface?.buildings)surface.buildings.show=on('buildings');lastBuildings=0;roads?.show();viewer.scene.requestRender();});document.addEventListener('earth-wind-change',syncWind);document.addEventListener('earth-language-change',sync);
+ setInterval(()=>{if(viewer&&!document.hidden&&!wrap.hidden){void weather();syncEvents();}},2500);
  void loadClouds();void weather();
  }catch(e){console.warn('Earth engine unavailable',e.message);if(viewer&&!viewer.isDestroyed())viewer.destroy();fallback();}
 }
