@@ -153,14 +153,19 @@ window.EarthClouds=function(C,viewer){
    if(!lut)lut=K.buildLut(K.parseColormap(await get(COLORMAP)));
    const nt=await surfaceTemps();if(nt)tsfc=nt;
    const [found,mt]=await Promise.all([Promise.all(SATS.map(s=>latest(s.id).catch(()=>null))),latestMsg().catch(()=>null)]);
-   if(!found.some(Boolean)&&!mt)throw Error('no imagery');
+   // GIBS back-end nodes answer DescribeDomains with different newest times (GOES-East 10:30, 10:00,
+   // 10:20 within a minute, 2026-12-24), so only move a satellite forward in time, never back. A satellite
+   // whose lookup failed keeps its last image (the status shows the oldest time in use) instead of vanishing.
+   for(let i=0;i<SATS.length;i++){const was=times[SATS[i].id];if(was&&(!found[i]||found[i]<was))found[i]=was;}
+   const mtNew=!mt?msgTime:msgTime&&mt<msgTime?msgTime:mt;
+   if(!found.some(Boolean)&&!mtNew)throw Error('no imagery');
    if(!ctt)ctt=await get(MODIS_COLORMAP).then(x=>K.parseRangeColormap(x,'Cloud Top Temperature')).catch(()=>null);
    const day=ctt?modisDate():null;
-   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay||mt!==msgTime;
+   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay||mtNew!==msgTime;
    if(!changed&&layers.length)return;
    const next=[];
-   msgTime=mt;modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
-   if(mt)next.push(viewer.imageryLayers.addImageryProvider(msgProvider(mt)));
+   msgTime=mtNew;modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
+   if(mtNew)next.push(viewer.imageryLayers.addImageryProvider(msgProvider(mtNew)));
    SATS.forEach((s,i)=>{if(!found[i])return;times[s.id]=found[i];for(const r of rects(s.disk))next.push(viewer.imageryLayers.addImageryProvider(provider(s,found[i],r)));});
    for(const l of layers)viewer.imageryLayers.remove(l,true);
    layers=next;onChange(layers,status());
