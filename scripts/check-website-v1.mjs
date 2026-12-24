@@ -19,7 +19,7 @@ const na = await read('assets/js/pages/na.js');
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
 const expected = ['loop', 'inversiege', 'cast', 'cinema', 'stage', 'audio', 'narrative', 'books'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['inversiege', 'https://inversiege.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com'], ['stage', 'https://stage.sercle.com']]) {
+for (const [id, url] of [['inversiege', 'https://inversiege.com/'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com'], ['stage', 'https://stage.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.

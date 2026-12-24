@@ -18,7 +18,7 @@ for (const retired of ['Forge', 'Render', 'Atmos']) {
   if (platforms.includes(`name:'${retired}'`)) throw new Error(`Retired public platform: ${retired}`);
 }
 
-if (!(home + site).includes('https://inversiege.sercle.com')) throw new Error('Missing INVERSIEGE public URL');
+if (!(home + site).includes('https://inversiege.com/')) throw new Error('Missing INVERSIEGE public URL');
 if ((home + site + platforms).includes('https://atmos.sercle.com')) throw new Error('Atmos must not be advertised in the public world list');
 for (const stale of ['myuvo.sercle.com', 'story.sercle.com', 'iaudio.sercle.com']) {
   if ((home + site).includes(stale) || platforms.includes(stale)) throw new Error(`Stale public host: ${stale}`);
