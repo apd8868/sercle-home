@@ -17,9 +17,9 @@ const na = await read('assets/js/pages/na.js');
 
 // Eight public Worlds, in order, with the live public addresses.
 const ids = [...data.matchAll(/\{ id:'([a-z]+)'/g)].map((m) => m[1]);
-const expected = ['loop', 'two', 'cast', 'cinema', 'stage', 'audio', 'narrative', 'books'];
+const expected = ['loop', 'inversiege', 'cast', 'cinema', 'stage', 'audio', 'narrative', 'books'];
 if (ids.join() !== expected.join()) fail(`World list changed: ${ids.join()}`);
-for (const [id, url] of [['two', 'https://two.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com'], ['stage', 'https://stage.sercle.com']]) {
+for (const [id, url] of [['inversiege', 'https://inversiege.sercle.com'], ['narrative', 'https://narrative.sercle.com'], ['loop', 'https://loop.sercle.com'], ['audio', 'https://audio.sercle.com'], ['books', 'https://books.sercle.com'], ['cast', 'https://cast.sercle.com'], ['stage', 'https://stage.sercle.com']]) {
   if (!new RegExp(`id:'${id}'[^}]*status:'live',\\s*publicUrl:'${url}'`).test(data)) fail(`Live World link missing: ${id}`);
 }
 // Loop new members are paused (Owner Option A′, 2026-12-10): the public site must not invite sign-ups it cannot honour.
@@ -42,7 +42,7 @@ for (const page of ['assets/js/pages/home.js', 'assets/js/pages/worlds.js']) {
 
 // Each task shortcut has the same real destination as its platform card.
 const quick = [...pages['index.html'].matchAll(/class="quick-link" data-platform="([a-z]+)" href="([^"]+)"/g)];
-if (quick[0]?.[1] !== 'two' || !/data-platform="two"[^\n]*<span class="quick-label">Play games<\/span>/.test(pages['index.html'])) fail('TWO games shortcut must be first');
+if (quick[0]?.[1] !== 'inversiege' || !/data-platform="inversiege"[^\n]*<span class="quick-label">Play games<\/span>/.test(pages['index.html'])) fail('INVERSIEGE games shortcut must be first');
 if (quick.length !== expected.length || new Set(quick.map(m => m[1])).size !== expected.length) fail('Homepage task shortcuts missing or duplicated');
 for (const [, id, href] of quick) {
   const entry = worldRegistry.window.SERCLE_WORLDS.find(w => w.id === id);
@@ -182,8 +182,8 @@ const manifest = new Map((await read('scripts/website-v1-assets.sha256')).trim()
 const rasters = (await readdir(new URL('assets/', root), { recursive: true })).map((p) => 'assets/' + p.replaceAll('\\', '/')).filter((p) => /\.(avif|webp|jpe?g|png|gif)$/i.test(p));
 // Every listed World has a complete picture set for its assigned artwork.
 const artwork = {}; artwork.window = artwork; runInNewContext(data, artwork);
-if (artwork.worldArtworkId('two') !== 'render') fail('TWO must use the approved Render artwork');
-const artworkOverrides = { two: 'render', books: 'narrative', narrative: 'narrative-pen' };
+if (artwork.worldArtworkId('inversiege') !== 'render') fail('INVERSIEGE must use the approved Render artwork');
+const artworkOverrides = { inversiege: 'render', books: 'narrative', narrative: 'narrative-pen' };
 for (const id of ids) if (artwork.worldArtworkId(id) !== (artworkOverrides[id] || id)) fail(`Unexpected artwork assignment: ${id}`);
 const pictureSet = rasters.filter((p) => p.includes('/world-aeon-')).map((p) => p.replace('/world-aeon-', '/world-ID-'));
 for (const id of ids) for (const p of pictureSet) if (!rasters.includes(p.replace('ID', artwork.worldArtworkId(id)))) fail(`World picture missing: ${p.replace('ID', artwork.worldArtworkId(id))}`);
