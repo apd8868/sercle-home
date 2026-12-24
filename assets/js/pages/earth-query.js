@@ -173,7 +173,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const sea=state.ocean;
   if(sea?.failed)row(dl,t('qSst'),t('qUnavailable'),'NASA JPL MUR GHRSST L4');
   else if(sea){
-   const src='NASA JPL MUR GHRSST L4 · '+sea.day+' daily analysis';
+   const src='NASA JPL MUR GHRSST L4 · '+sea.day+' '+t('qAnalysis');
    if(sea.sst!==null)row(dl,t('qSst'),(sea.sst<=0?'< 0':sea.sst>=32?'≥ 32':fmt(sea.sst,1))+' °C',src+' · ±0.1 °C '+t('qColourBand'));
    if(sea.ice!==null)row(dl,t('qSeaIce'),fmt(sea.ice)+' %',src);
   }
