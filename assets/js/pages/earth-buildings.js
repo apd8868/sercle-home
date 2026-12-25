@@ -51,14 +51,21 @@ window.EarthBuildings=function(C,viewer,heightAt,isOn){
    viewer.scene.requestRender();
   }catch(e){if(loaded.get(key)===entry)entry.error=true;}
  }
- let idleSince=0;
+ let idleSince=0,idleTimer=0;
+ function release(){
+  if(!idleSince||!loaded.size||Date.now()-idleSince<=IDLE_MS)return;
+  for(const entry of loaded.values())if(entry.primitive)viewer.scene.primitives.remove(entry.primitive);
+  loaded.clear();viewer.scene.requestRender();
+ }
  function update(lat,lon,alt){
   const want=!failed&&isOn()&&alt<MAX_ALT&&!!window.EarthMVT&&Math.abs(lat)<85;
   // Nothing drawn for 3 minutes (globe view, or the layer off): free every cached tile. Their GPU
   // buffers stay allocated while hidden (about 200 MB after a few city visits); tiles load again
-  // on the next street-level visit.
-  if(want)idleSince=0;else if(!idleSince)idleSince=Date.now();
-  if(idleSince&&loaded.size&&Date.now()-idleSince>IDLE_MS){for(const entry of loaded.values())if(entry.primitive)viewer.scene.primitives.remove(entry.primitive);loaded.clear();}
+  // on the next street-level visit. The scene renders on demand, so a still globe calls update()
+  // no more: a timer makes the release happen without a new frame.
+  if(want){idleSince=0;clearTimeout(idleTimer);}
+  else if(!idleSince){idleSince=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(release,IDLE_MS+1000);}
+  release();
   const keep=new Set();
   if(want)for(const [x,y] of VT.around(lat,lon,Z,1)){
    const key=x+'/'+y;keep.add(key);

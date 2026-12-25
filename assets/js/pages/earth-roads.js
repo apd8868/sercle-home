@@ -11,7 +11,13 @@ const RANK=Object.fromEntries(Object.keys(STYLE).map((k,i)=>[k,i]));
 window.EarthRoads=function(C,viewer,isOn){
  const VT=window.EarthVectorTiles,loaded=new Map(),labelsFor=new Map();
  const colors=Object.fromEntries(Object.entries(STYLE).map(([k,[,c,a]])=>[k,C.Color.fromCssColorString(c).withAlpha(a)]));
- let want=new Set(),idleSince=0;
+ let want=new Set(),idleSince=0,idleTimer=0;
+ const IDLE_MS=180000;
+ function release(){
+  if(!idleSince||!loaded.size||Date.now()-idleSince<=IDLE_MS)return;
+  for(const key of [...loaded.keys()])drop(key);
+  viewer.scene.requestRender();
+ }
  const nameKeys=()=>{const l=window.EarthLocale?.language()||'en';return ({'zh-CN':['name:zh-Hans','name:zh','name_zh'],'zh-TW':['name:zh-Hant','name:zh','name_zh'],ja:['name:ja'],ko:['name:ko'],es:['name:es'],fr:['name:fr'],en:['name:en','name_en']}[l]||[]).concat(['name','name_en']);};
  const pick=p=>{for(const k of nameKeys())if(p[k])return String(p[k]);return '';};
  async function load(z,x,y,key){
@@ -73,9 +79,11 @@ window.EarthRoads=function(C,viewer,isOn){
   }
   show();
   // Nothing drawn for 3 minutes (zoomed out past street level, or the layer off): free every
-  // cached tile, as for buildings; they load again when the view returns to street level.
-  if(want.size&&isOn())idleSince=0;else if(!idleSince)idleSince=Date.now();
-  if(idleSince&&loaded.size&&Date.now()-idleSince>180000)for(const key of [...loaded.keys()])drop(key);
+  // cached tile, as for buildings; they load again when the view returns to street level. A timer
+  // does it on a still globe, where the on-demand renderer calls update() no more.
+  if(want.size&&isOn()){idleSince=0;clearTimeout(idleTimer);}
+  else if(!idleSince){idleSince=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(release,IDLE_MS+1000);}
+  release();
   // Keep the wanted tiles and a few recent ones; free the rest.
   const max=matchMedia('(pointer:coarse)').matches?12:24;
   for(const key of [...loaded.keys()]){if(loaded.size<=max)break;if(!want.has(key))drop(key);}
