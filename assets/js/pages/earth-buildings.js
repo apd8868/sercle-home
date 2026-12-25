@@ -4,7 +4,7 @@
    façades or roof shapes. Walls and roofs use separate neutral tones. */
 (function(){
 'use strict';
-const Z=14,MAX_ALT=4500;
+const Z=14,MAX_ALT=4500,IDLE_MS=180000;
 window.EarthBuildings=function(C,viewer,heightAt,isOn){
  const VT=window.EarthVectorTiles,loaded=new Map(),coarse=matchMedia('(pointer:coarse)').matches,MAX_TILES=coarse?12:24;
  let failed=false;
@@ -51,8 +51,14 @@ window.EarthBuildings=function(C,viewer,heightAt,isOn){
    viewer.scene.requestRender();
   }catch(e){if(loaded.get(key)===entry)entry.error=true;}
  }
+ let idleSince=0;
  function update(lat,lon,alt){
   const want=!failed&&isOn()&&alt<MAX_ALT&&!!window.EarthMVT&&Math.abs(lat)<85;
+  // Nothing drawn for 3 minutes (globe view, or the layer off): free every cached tile. Their GPU
+  // buffers stay allocated while hidden (about 200 MB after a few city visits); tiles load again
+  // on the next street-level visit.
+  if(want)idleSince=0;else if(!idleSince)idleSince=Date.now();
+  if(idleSince&&loaded.size&&Date.now()-idleSince>IDLE_MS){for(const entry of loaded.values())if(entry.primitive)viewer.scene.primitives.remove(entry.primitive);loaded.clear();}
   const keep=new Set();
   if(want)for(const [x,y] of VT.around(lat,lon,Z,1)){
    const key=x+'/'+y;keep.add(key);
