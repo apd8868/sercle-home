@@ -108,6 +108,8 @@ body.earth-explorer{background:#040910;color:#e7edf3;font:14px/1.45 system-ui,sa
 .earth-query dd small{display:block;color:#8396a5;font-size:11px;text-align:right}
 .earth-query-note{margin:9px 0 0;color:#8396a5;font-size:11px;line-height:1.4}
 .earth-cursor{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:5;background:rgba(10,18,28,.78);border:1px solid #2c3d4b;border-radius:999px;padding:4px 12px;color:#dfe8ee;font-size:11.5px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* With the location panel open, keep the readout clear of it: right-aligned beside the panel, below the top-left labels, wrapping if long. */
+.earth-query:not([hidden])~.earth-cursor{left:auto;right:408px;top:96px;transform:none;max-width:calc(100% - 424px);white-space:normal;border-radius:12px;text-align:right}
 @media(max-width:680px),(max-height:520px) and (orientation:landscape){
  .earth-query{top:auto;bottom:8px;right:8px;left:8px;width:auto;max-height:55%}
  .earth-cursor{display:none}
