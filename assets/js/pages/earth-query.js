@@ -234,7 +234,7 @@ window.EarthQuery=function(C,viewer,host,surface){
     const alt=viewer.camera.positionCartographic.height,z=Math.max(4,Math.min(13,Math.round(Math.log2(4e7/Math.max(alt,200)))));
     const r=await surface.elevationAt(p.lat,p.lon,z).catch(()=>null);
     const [l,v]=describe(r,t('qElevation'));
-    cursor.textContent=p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'° · '+l+' '+v;
+    cursor.textContent=p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'° · '+l+' '+v+(r&&r.kind!=='none'?' · '+t('qLocalPreview'):'');  // value always names its source
     cursor.hidden=!inside;
    }
    await new Promise(r=>setTimeout(r,120));
