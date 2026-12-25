@@ -105,9 +105,37 @@ function openTerrain(C){
 // spread and saturation), applied about three quarters of the way so seams soften
 // while each source keeps its own detail.
 const TONE={eox:{brightness:1.12,contrast:1.05,saturation:.9},usgs:{brightness:.96,contrast:1.2,saturation:1.3},gsi:{brightness:.88,contrast:1,saturation:.78},ign:{brightness:.82,contrast:1,saturation:1.3},hk:{brightness:1.25,contrast:.8,saturation:.86},bmng:{brightness:1.05,contrast:1.05,saturation:.95,gamma:1.45}};
+// A tile that fails on the network (connection reset, offline, server error) is fetched again after
+// about 2 s, 8 s, 30 s, 1, 2 and 4 min (each once the browser reports it is online), instead of staying
+// failed for the rest of the visit, so tiles lost in an outage of several minutes come back; the globe keeps showing the coarser parent tile meanwhile. Missing tiles (HTTP 4xx) are not
+// retried, retries run at most four at a time per source, and they stop once Cesium cancels the tile.
+const RETRY_MS=[2000,8000,30000,60000,120000,240000];
+function reliable(C,provider){
+ const request=provider.requestImage.bind(provider);let active=0;const queue=[];
+ const slot=()=>active<4?(active++,Promise.resolve()):new Promise(r=>queue.push(r));
+ const free=()=>{const next=queue.shift();if(next)next();else active--;};
+ const online=()=>navigator.onLine?null:new Promise(r=>addEventListener('online',r,{once:true}));
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms*(.75+Math.random()*.5)));
+ const final=(req,error)=>req&&req.state===C.RequestState.CANCELLED||error&&error.statusCode>=400&&error.statusCode<500;
+ provider.requestImage=(x,y,level,req)=>{
+  const first=request(x,y,level,req);
+  if(!first)return first;
+  return Promise.resolve(first).catch(async error=>{
+   for(const ms of RETRY_MS){
+    if(final(req,error))break;
+    await sleep(ms);await online();
+    if(final(req,null))break;
+    await slot();
+    try{const image=await request(x,y,level);if(image)return image;}catch(e){error=e;}finally{free();}
+   }
+   throw error;
+  });
+ };
+ return provider;
+}
 function layer(C,{url,rect,maximumLevel,minimumLevel=0,credit,tone,minimumTerrainLevel=10,maximumTerrainLevel}){
  // Regional sources are credited by regionalCredits() only while actually drawn.
- const provider=new C.UrlTemplateImageryProvider({url,tilingScheme:new C.WebMercatorTilingScheme(),rectangle:rect&&C.Rectangle.fromDegrees(...rect),minimumLevel,maximumLevel,credit:rect?undefined:new C.Credit(credit)});
+ const provider=reliable(C,new C.UrlTemplateImageryProvider({url,tilingScheme:new C.WebMercatorTilingScheme(),rectangle:rect&&C.Rectangle.fromDegrees(...rect),minimumLevel,maximumLevel,credit:rect?undefined:new C.Credit(credit)}));
  return new C.ImageryLayer(provider,{...TONE[tone],minimumTerrainLevel:rect?minimumTerrainLevel:undefined,maximumTerrainLevel});
 }
 // Open orthoimagery, best available per area. Each regional source is keyless,
@@ -130,6 +158,9 @@ const SOURCES=[
  {tone:'hk',url:'https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png',rect:[113.82,22.14,114.45,22.57],maximumLevel:19,credit:'<img src="https://api.hkmapservice.gov.hk/mapapi/landsdlogo.jpg" alt="Lands Department" height="22"> Aerial Photograph from Lands Department, HKSAR Government',onScreen:true}
 ];
 function openImagery(C,viewer){
+ // EOX resets many simultaneous connections (measured 2026-12-25 from one development computer:
+ // 33-38 % of tiles failed at Cesium's default 18 per server, 8-20 % at 6), so its tiles load at most 6 at a time.
+ C.RequestScheduler.requestsByServer['tiles.maps.eox.at:443']=6;
  for(const source of SOURCES)viewer.imageryLayers.add(layer(C,source));
  const regional=SOURCES.filter(s=>s.rect).map(s=>({rect:C.Rectangle.fromDegrees(...s.rect),credit:new C.Credit(s.credit,!!s.onScreen)}));
  const view=new C.Rectangle(),hit=new C.Rectangle();
