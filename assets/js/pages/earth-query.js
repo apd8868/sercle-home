@@ -10,6 +10,7 @@ function nearSummit(lat,lon){const D=Math.PI/180;let best=null,bd=1.5;for(const 
 // NOAA NCEI DEM Global Mosaic: ETOPO 2022 (15 arc-seconds) worldwide, finer NOAA coastal DEMs
 // where they exist. Public domain. One request per click, never on pointer move.
 const NOAA='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
+const GMRT='https://www.gmrt.org/services/PointServer';  // GMRT synthesis (LDEO, CC BY 4.0): multibeam where surveyed
 const GPM_COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/GPM_Precipitation_Rate.xml';
 let gpmColormap=null;
 window.EarthQuery=function(C,viewer,host,surface){
@@ -59,6 +60,14 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ps=Number(a.LowPS);
   return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size
  }
+ // Sea-floor depth from the GMRT synthesis: the highest-resolution data at the point (ship multibeam where
+ // surveyed, otherwise GEBCO), so narrow trench floors are not smoothed away by a 15-arc-second cell.
+ async function gmrt(lat,lon){
+  const r=await fetch(GMRT+'?latitude='+lat.toFixed(5)+'&longitude='+lon.toFixed(5)+'&format=json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('gmrt '+r.status);
+  const v=Number((await r.json())?.elevation);
+  return Number.isFinite(v)&&v<0&&v>-12000?-v:null;  // depth in metres; land points get no row
+ }
  // Observed precipitation: the IMERG tile pixel under the point (z6), read back through the
  // published GIBS colour map. Same image the rain layer shows; no interpolation.
  // RGBA of the pixel under a point in a GIBS Web Mercator tile (no interpolation).
@@ -94,6 +103,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
+  if(state.gmrt)row(dl,t('qMultibeam'),fmt(state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
@@ -198,6 +208,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const fill=(p,set)=>p.then(v=>{if(id!==seq)return;set(v);render(state);});
   await Promise.all([
    fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);}),
+   fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);}),
    fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;}),
    fill(get(window.EarthWind,()=>window.EarthWind.point(p.lat,p.lon)),v=>{state.model=ok(v);}),
    fill(get(true,()=>observed(p.lat,p.lon)),v=>{state.observed=ok(v);}),

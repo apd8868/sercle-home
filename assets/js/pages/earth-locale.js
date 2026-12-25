@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -222,7 +222,9 @@ const values={
     "cell",
     "typical",
     "open data",
-    "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it"
+    "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it",
+    "Depth (multibeam synthesis)",
+    "ship multibeam surveys where they exist, otherwise the GEBCO grid"
   ],
   "zh-CN": [
     "探索地球",
@@ -443,7 +445,9 @@ const values={
     "网格单元",
     "典型值",
     "开放数据",
-    "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复"
+    "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复",
+    "水深（多波束合成）",
+    "有船载多波束测量处采用实测，其余为 GEBCO 网格"
   ],
   "zh-TW": [
     "探索地球",
@@ -664,7 +668,9 @@ const values={
     "網格單元",
     "典型值",
     "開放資料",
-    "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復"
+    "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復",
+    "水深（多波束合成）",
+    "有船載多波束測量處採用實測，其餘為 GEBCO 網格"
   ],
   "es": [
     "Explorar la Tierra",
@@ -885,7 +891,9 @@ const values={
     "celda",
     "típico",
     "datos abiertos",
-    "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla"
+    "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla",
+    "Profundidad (síntesis multihaz)",
+    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1106,7 +1114,9 @@ const values={
     "maille",
     "typique",
     "données ouvertes",
-    "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir"
+    "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir",
+    "Profondeur (synthèse multifaisceau)",
+    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO"
   ],
   "ja": [
     "地球を探索",
@@ -1327,7 +1337,9 @@ const values={
     "セル",
     "標準",
     "オープンデータ",
-    "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください"
+    "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください",
+    "水深（マルチビーム合成）",
+    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子"
   ],
   "ko": [
     "지구 탐험",
@@ -1548,7 +1560,9 @@ const values={
     "셀",
     "일반적",
     "공개 데이터",
-    "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요"
+    "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요",
+    "수심(멀티빔 합성)",
+    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자"
   ]
 };
 const select=document.getElementById('earth-language');
