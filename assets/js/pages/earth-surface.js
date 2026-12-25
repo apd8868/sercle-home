@@ -185,5 +185,5 @@ async function install(C,viewer,token){
  openImagery(C,viewer);
  return {kind:'open',heightAt,buildings:null};
 }
-window.EarthSurface={install,heightAt,elevationAt,openTerrain,seafloor:()=>seafloor,setSeafloor(v){seafloor=!!v;}};
+window.EarthSurface={install,heightAt,elevationAt,openTerrain,reliable,seafloor:()=>seafloor,setSeafloor(v){seafloor=!!v;}};
 })();
