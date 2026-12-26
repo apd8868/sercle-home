@@ -1,0 +1,36 @@
+--- a/earth-runtime/assets/js/pages/earth-wind-display.js
++++ b/earth-runtime/assets/js/pages/earth-wind-display.js
+@@ -1,13 +1,13 @@
+ (()=>{
+ 'use strict';
+ const copy={
+- en:['Wind','Center','From','To','Calm','Forecast','Loading…','Unavailable','Last available'],
+- 'zh-CN':['风场','视图中心','来自','吹向','静风','预报','加载中…','暂无数据','上次可用'],
+- 'zh-TW':['風場','視圖中心','來自','吹向','靜風','預報','載入中…','暫無資料','上次可用'],
+- es:['Viento','Centro','Desde','Hacia','Calma','Pronóstico','Cargando…','Sin datos','Último dato'],
+- fr:['Vent','Centre','De','Vers','Calme','Prévision','Chargement…','Indisponible','Dernière valeur'],
+- ja:['風','画面中央','風上','風下','静穏','予報','読込中…','データなし','前回の値'],
+- ko:['바람','중심','불어오는 방향','향하는 방향','무풍','예보','로딩 중…','데이터 없음','최근 값']
++ en:['Wind','Center','From','To','Calm','Forecast','Loading…','Unavailable','Last available','Analysis'],
++ 'zh-CN':['风场','视图中心','来自','吹向','静风','预报','加载中…','暂无数据','上次可用','分析场'],
++ 'zh-TW':['風場','視圖中心','來自','吹向','靜風','預報','載入中…','暫無資料','上次可用','分析場'],
++ es:['Viento','Centro','Desde','Hacia','Calma','Pronóstico','Cargando…','Sin datos','Último dato','Análisis'],
++ fr:['Vent','Centre','De','Vers','Calme','Prévision','Chargement…','Indisponible','Dernière valeur','Analyse'],
++ ja:['風','画面中央','風上','風下','静穏','予報','読込中…','データなし','前回の値','解析値'],
++ ko:['바람','중심','불어오는 방향','향하는 방향','무풍','예보','로딩 중…','데이터 없음','최근 값','분석']
+ };
+ const names='北 东北偏北 东北 东北偏东 东 东南偏东 东南 东南偏南 南 西南偏南 西南 西南偏西 西 西北偏西 西北 西北偏北'.split(' ');
+ function read(p){
+@@ -16,7 +16,11 @@
+  const lang=window.EarthLocale?.language()||'en',t=copy[lang]||copy.en;
+  const {field,failedLoad}=w.get(),level=w.level(),title=t[0]+' · '+(level===10?'10 m':level+' hPa');
+  const sample=field&&(field.level??10)===level?w.sample(p.lat,p.lon):null;
+- const note='GFS '+t[5]+(field?' · '+field.time.slice(0,16).replace('T',' ')+' UTC':'')+(field&&failedLoad?' · '+t[8]:'');
++ // Upper-air fields carry the model run (relay field run): the analysis when run equals the valid time, otherwise a
++ // forecast of (valid - run) hours. Without run (10 m wind, older relay) the label stays "Forecast".
++ const lead=field&&field.run?Math.round((Date.parse(field.time)-Date.parse(field.run))/3600000):null;
++ const kind=lead===0?t[9]:t[5]+(lead>0?' +'+lead+' h':'');
++ const note='GFS '+kind+(field?' · '+field.time.slice(0,16).replace('T',' ')+' UTC':'')+(field&&failedLoad?' · '+t[8]:'');
+  const base={level,title,note,center:t[1]};
+  if(!sample||!Number.isFinite(sample.u)||!Number.isFinite(sample.v))return {...base,value:t[failedLoad||field?7:6]};
+  const {speed,from}=K.speedDirection(sample.u,sample.v),research=window.PanoraeWindMode==='research';

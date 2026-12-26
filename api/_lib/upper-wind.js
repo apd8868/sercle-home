@@ -32,6 +32,10 @@ function convert(buffer,level,grid=2){
  for(let i=1;i<nlon;i++)if(Math.abs(lon[i]-lon[i-1]-dlon)>1e-3)throw Error('upper wind: irregular longitude');
  if(Math.abs(-dlat-grid)>1e-3||Math.abs(dlon-grid)>1e-3)throw Error('upper wind: wrong grid spacing');
  const time=isoTime(f.vars[tName]?.attrs.units,f.data(tName)[0]);
+ // Model run (reference time) when the file carries it: run === time is the analysis, otherwise a forecast of
+ // (time - run) hours. UCAR "Best" serves the newest run, so the present hour is usually a 0-9 h forecast.
+ let run=null;
+ if(f.vars.reftime){run=isoTime(f.vars.reftime.attrs.units,f.data('reftime')[0]);if(Date.parse(run)>Date.parse(time))throw Error('upper wind: run after valid time');}
  const uu=f.data(U),vv=f.data(V),qu=[],qv=[];let bad=0;
  for(let i=0;i<uu.length;i++){
   const a=uu[i],b=vv[i];
@@ -39,7 +43,7 @@ function convert(buffer,level,grid=2){
   else{qu.push(Math.round(a*100));qv.push(Math.round(b*100));}
  }
  if(bad>uu.length*.02)throw Error('upper wind: values invalid');
- return {source:'NOAA GFS via UCAR THREDDS',level,units:'m/s',scale:.01,time,lat0:lat[0],dlat,lon0:lon[0],dlon,nlat,nlon,u:qu,v:qv};
+ return {source:'NOAA GFS via UCAR THREDDS',level,units:'m/s',scale:.01,time,...(run?{run}:{}),lat0:lat[0],dlat,lon0:lon[0],dlon,nlat,nlon,u:qu,v:qv};
 }
 // Fixed upstream query: the only things a caller chooses are one of LEVELS and one of GRIDS.
 function upstreamUrl(level,grid=2){

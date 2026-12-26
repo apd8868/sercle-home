@@ -49,7 +49,9 @@ function parseRelay(j){
   if(!Number.isFinite(a)||!Number.isFinite(b)||Math.hypot(a*scale,b*scale)>150){u[i]=v[i]=NaN;bad++;}else{u[i]=a*scale;v[i]=b*scale;}
  }
  if(bad>u.length*.02)throw Error('relay values invalid');
- return {time,level,lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
+ // Model run (optional): kept only when it is an ISO time not after the valid time; otherwise left out.
+ const run=typeof j.run==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z$/.test(j.run)&&Date.parse(j.run)<=Date.parse(time)?j.run:undefined;
+ return {time,level,...(run?{run}:{}),lat0,dlat,lon0,dlon,nlat,nlon,u,v,wraps:Math.abs(nlon*dlon-360)<1e-6};
 }
 /* Ocean-currents relay JSON -> the same field shape as parseRelay (m/s). Land cells are null and
    stay NaN; at least 40 % of cells must be ocean values. */
