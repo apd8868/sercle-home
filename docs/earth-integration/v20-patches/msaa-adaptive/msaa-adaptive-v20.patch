@@ -1,0 +1,28 @@
+--- a/earth-runtime/assets/js/pages/earth-platform-cesium.js
++++ b/earth-runtime/assets/js/pages/earth-platform-cesium.js
+@@ -13,6 +13,17 @@
+ if(!C||!host||!control){fallback();return;}
+ let viewer,surface=null,buildings=null,roads=null,plateau=null,glide=null,weatherLayer=null,cloudLayer=null,revision=0,weatherBusy=false,auto=false,prevTick=0,placeLabels=[],wind=[],snow=[],natural=[],signature='',windRevision=-1,flow=null;
+ const on=name=>control.isOn(name);
++// Software WebGL (SwiftShader, Microsoft Basic Render Driver, Mesa llvmpipe/softpipe: no usable GPU) spends most of a
++// whole-globe frame on 4x MSAA, which only smooths polygon edges (measured: 15 -> 23 frames/s on SwiftShader with it off).
++// There, draw with 1 sample. Imagery, terrain resolution and data are unchanged; hardware GPUs keep Cesium's default.
++const SOFTWARE_GL=/SwiftShader|Basic Render Driver|llvmpipe|softpipe/i;
++function adaptAntialiasing(viewer){
++ try{
++  const gl=viewer.scene.context._gl,ext=gl&&gl.getExtension('WEBGL_debug_renderer_info');
++  const renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
++  if(SOFTWARE_GL.test(renderer))viewer.scene.msaaSamples=1;
++ }catch(_){}
++}
+ function configureBaseEarthScene(C,viewer){
+  const {scene}=viewer;
+  scene.globe.baseColor=C.Color.fromCssColorString('#074b7a');
+@@ -322,6 +333,7 @@
+  viewer.scene.canvas.addEventListener('webglcontextlost',graphicsLost,{once:true});
+  viewer.scene.backgroundColor=C.Color.TRANSPARENT;
+  configureBaseEarthScene(C,viewer);
++ adaptAntialiasing(viewer);
+  const relief=await createCleanGlobalReliefLayer(C);if(!viewer)return;viewer.imageryLayers.add(relief);
+  const planet=await C.SingleTileImageryProvider.fromUrl('assets/img/earth-day-2048.jpg',{credit:'NASA/NOAA Earth imagery'});
+  if(!viewer)return;viewer.imageryLayers.addImageryProvider(planet);
