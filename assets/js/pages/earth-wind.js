@@ -35,13 +35,26 @@ async function update(){
  }catch(_){tried='';status(field?'NOAA GFS model · valid '+field.time.slice(0,16).replace('T',' ')+' UTC · last available':'Wind data unavailable');}
  finally{busy=false;}
 }
+// Upper-air relay field: the 1-degree grid first (PANORAE-EARTH-009), then the original 2-degree grid if the
+// 1-degree request fails (network, timeout, HTTP error or a response that does not parse). A relay without the
+// grid option answers grid=1 with the 2-degree grid, which parses and is used as is.
+async function relayField(want){
+ let last=null;
+ for(const [q,ms] of [['&grid=1',20000],['',30000]]){
+  try{
+   const r=await fetch('/api/earth-upper-wind?level='+want+q,{signal:AbortSignal.timeout(ms),credentials:'same-origin'});
+   if(!r.ok)throw Error('relay HTTP '+r.status);
+   const f=K().parseRelay(await r.json());if(f.level!==want)throw Error('level mismatch');
+   return f;
+  }catch(e){last=e;}
+ }
+ throw last;
+}
 async function updateUpper(){
  const want=level,key=want+'@'+slot();if(tried===key&&field?.level===want)return;
  busy=true;tried=key;
  try{
-  const r=await fetch('/api/earth-upper-wind?level='+want,{signal:AbortSignal.timeout(30000),credentials:'same-origin'});
-  if(!r.ok)throw Error('relay HTTP '+r.status);
-  const f=K().parseRelay(await r.json());if(f.level!==want||level!==want)return;
+  const f=await relayField(want);if(level!==want)return;
   field=f;revision++;
   status('NOAA GFS model · '+LEVEL_TEXT[want]+' · valid '+f.time.slice(0,16).replace('T',' ')+' UTC');
   document.dispatchEvent(new Event('earth-wind-change'));

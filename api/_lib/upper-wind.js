@@ -3,6 +3,9 @@
 'use strict';
 const {read}=require('./netcdf3.js');
 const LEVELS=[200,250,300,500,700,850];
+// Grid spacing in degrees. 2 is the original grid, kept as default, control and fallback; 1 is the native GFS
+// one-degree grid (approved 2026-12-26, PANORAE-EARTH-009). Both come from the same fixed dataset.
+const GRIDS=[1,2];
 const U='u-component_of_wind_isobaric',V='v-component_of_wind_isobaric';
 // "Hour since 2026-11-22T00:00:00Z" (or the CF/UDUNITS form "hours since 2026-11-22 00:00:00")
 // + value -> ISO time (whole minutes).
@@ -13,8 +16,9 @@ function isoTime(units,value){
  const base=Date.parse(m[2].replace(' ','T').replace(/ ?UTC$/,'').replace(/Z?$/,'Z'));if(!Number.isFinite(base))throw Error('upper wind: time base');
  return new Date(Math.round((base+value*unit)/60000)*60000).toISOString().replace('.000','');
 }
-function convert(buffer,level){
+function convert(buffer,level,grid=2){
  if(!LEVELS.includes(level))throw Error('upper wind: level');
+ if(!GRIDS.includes(grid))throw Error('upper wind: grid');
  const f=read(buffer),u=f.vars[U],v=f.vars[V];
  if(!u||!v||u.dims.join()!==v.dims.join())throw Error('upper wind: variables');
  const [tName,zName,latName,lonName]=u.dims;
@@ -26,6 +30,7 @@ function convert(buffer,level){
  if(!(dlat<0)||!(dlon>0))throw Error('upper wind: grid order');
  for(let i=1;i<nlat;i++)if(Math.abs(lat[i]-lat[i-1]-dlat)>1e-3)throw Error('upper wind: irregular latitude');
  for(let i=1;i<nlon;i++)if(Math.abs(lon[i]-lon[i-1]-dlon)>1e-3)throw Error('upper wind: irregular longitude');
+ if(Math.abs(-dlat-grid)>1e-3||Math.abs(dlon-grid)>1e-3)throw Error('upper wind: wrong grid spacing');
  const time=isoTime(f.vars[tName]?.attrs.units,f.data(tName)[0]);
  const uu=f.data(U),vv=f.data(V),qu=[],qv=[];let bad=0;
  for(let i=0;i<uu.length;i++){
@@ -36,9 +41,10 @@ function convert(buffer,level){
  if(bad>uu.length*.02)throw Error('upper wind: values invalid');
  return {source:'NOAA GFS via UCAR THREDDS',level,units:'m/s',scale:.01,time,lat0:lat[0],dlat,lon0:lon[0],dlon,nlat,nlon,u:qu,v:qv};
 }
-// Fixed upstream query: the only thing a caller chooses is one of LEVELS.
-function upstreamUrl(level){
+// Fixed upstream query: the only things a caller chooses are one of LEVELS and one of GRIDS.
+function upstreamUrl(level,grid=2){
  if(!LEVELS.includes(level))throw Error('upper wind: level');
- return 'https://thredds.ucar.edu/thredds/ncss/grid/grib/NCEP/GFS/Global_onedeg/Best?var='+U+'&var='+V+'&north=90&south=-90&west=0&east=359&horizStride=2&vertCoord='+level*100+'&time=present&accept=netcdf3';
+ if(!GRIDS.includes(grid))throw Error('upper wind: grid');
+ return 'https://thredds.ucar.edu/thredds/ncss/grid/grib/NCEP/GFS/Global_onedeg/Best?var='+U+'&var='+V+'&north=90&south=-90&west=0&east=359&horizStride='+grid+'&vertCoord='+level*100+'&time=present&accept=netcdf3';
 }
-module.exports={LEVELS,convert,upstreamUrl,isoTime};
+module.exports={LEVELS,GRIDS,convert,upstreamUrl,isoTime};

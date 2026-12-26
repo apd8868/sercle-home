@@ -1,10 +1,11 @@
 /* Relay for NOAA GFS upper-air wind (200, 250, 300, 500, 700, 850 hPa) for the Earth page. UCAR THREDDS serves
    the data keyless but without CORS, so the browser cannot read it directly. This function makes
-   one fixed upstream query per level (no caller-supplied URL or parameters beyond the level),
-   converts the 2-degree grid to compact JSON, and lets the Vercel CDN cache it for 3 hours.
-   Approved by the Owner on 2026-12-21 (EARTH-004). */
+   one fixed upstream query per level (no caller-supplied URL or parameters beyond the level and grid),
+   converts the grid to compact JSON, and lets the Vercel CDN cache it for 3 hours.
+   Approved by the Owner on 2026-12-21 (EARTH-004). Optional grid=1 (native GFS 1-degree grid, 0.63 MB of JSON,
+   0.18 MB gzipped) approved 2026-12-26 (PANORAE-EARTH-009); without it the 2-degree grid, as before. */
 'use strict';
-const {LEVELS,convert,upstreamUrl}=require('./_lib/upper-wind.js');
+const {LEVELS,GRIDS,convert,upstreamUrl}=require('./_lib/upper-wind.js');
 const MAX_BYTES=2*1024*1024;
 // Read the body, stopping as soon as it passes MAX_BYTES (also without Content-Length).
 async function readCapped(r){
@@ -28,12 +29,20 @@ module.exports=async function handler(req,res){
   res.statusCode=400;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','public, max-age=3600');
   return res.end(JSON.stringify({error:'level must be one of '+LEVELS.join(', ')}));
  }
+ // grid: absent (2 degrees, as before) or exactly "1" or "2"; no other parameter changes the upstream query.
+ let grids=[];try{grids=new URL(req.url,'http://relay').searchParams.getAll('grid');}catch(_){}
+ const rawGrid=grids.length?grids[0]:null;
+ const grid=grids.length>1?NaN:rawGrid===null?2:GRIDS.map(String).includes(rawGrid)?Number(rawGrid):NaN;
+ if(!GRIDS.includes(grid)){
+  res.statusCode=400;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','public, max-age=3600');
+  return res.end(JSON.stringify({error:'grid must be one of '+GRIDS.join(', ')}));
+ }
  try{
-  const r=await fetch(upstreamUrl(level),{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'sercle-earth-relay'}});
+  const r=await fetch(upstreamUrl(level,grid),{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'sercle-earth-relay'}});
   if(!r.ok)throw Error('upstream HTTP '+r.status);
   const len=Number(r.headers.get('content-length'));if(len>MAX_BYTES)throw Error('upstream too large');
   const buf=await readCapped(r);
-  const body=JSON.stringify(convert(buf,level));
+  const body=JSON.stringify(convert(buf,level,grid));
   res.statusCode=200;
   res.setHeader('Content-Type','application/json; charset=utf-8');
   res.setHeader('Cache-Control','public, max-age=900, s-maxage=10800, stale-while-revalidate=3600');
