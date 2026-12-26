@@ -1,0 +1,86 @@
+--- a/earth-runtime/assets/js/pages/earth-natural.js
++++ b/earth-runtime/assets/js/pages/earth-natural.js
+@@ -1,5 +1,6 @@
+ /* Natural-feature names on the globe: oceans and seas, lakes, major rivers (with their courses),
+-   mountain ranges, peaks, deserts, plateaus, canyons and valleys. Data: Natural Earth (public
++   mountain ranges, peaks, deserts, plateaus, canyons and valleys, and named undersea features
++   (IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net). Data: Natural Earth (public
+    domain), built into assets/data/earth/natural-features.json. Names only; no heights. Loaded on
+    first use and shown with the place-name layer. */
+ (function(){
+@@ -13,7 +14,9 @@
+  range:{color:'#ecd5a6',font:'600 13px Arial',scale:.88},
+  land:{color:'#e6d9bf',font:'500 13px Arial',scale:.82},
+  canyon:{color:'#f4c79a',font:'600 13px Arial',scale:.88},
+- peak:{color:'#ffe6b8',font:'500 12px Arial',scale:.82}};
++ peak:{color:'#ffe6b8',font:'500 12px Arial',scale:.82},
++ // Undersea features (IHO-IOC GEBCO gazetteer): ridges, trenches, basins, fracture zones; cooler blue than sea names.
++ undersea:{color:'#9cc4dc',font:'italic 500 12px Arial',scale:.82}};
+ // Camera distance (m) within which a name shows: oceans from far away, minor features only close in.
+ function range(cls,rank){
+  if(cls==='ocean')return [2.5e6,4.5e7];
+@@ -23,6 +26,11 @@
+ }
+ const lineRange=rank=>rank<=2?1.2e7:rank<=4?5e6:2.2e6;
+ let data=null,loading=null,labels=[],lines=[],lang='',built=null,want=false;
++// Undersea names (class undersea, 727 features) are not all kept as entities: every label entity costs work in every
++// frame even when out of range (measured on software WebGL: 8.4 -> 4.8 frames/s with all of them). Only those near the
++// view and within their display distance are created, at most SEA_MAX, nearest first, refreshed when the camera stops.
++// They float 100 m above the ellipsoid (above the sea surface everywhere; the geoid stays within about +-110 m).
++const SEA_MAX=120;let sea=[],seaShown=new Map(),seaOff=null;
+ function load(){
+  if(data)return Promise.resolve(data);
+  loading=loading||fetch(SRC,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error('natural features '+r.status))).then(d=>(data=d)).catch(e=>{loading=null;throw e;});
+@@ -34,7 +42,7 @@
+  const lc=c.toLowerCase();if(lc.startsWith('zh'))return L.indexOf(/hant|tw|hk|mo/.test(lc)?'zh-TW':'zh-CN');
+  i=L.indexOf(lc.split('-')[0]);return i<0?0:i;
+ }
+-function clear(){for(const {entity} of labels)built?.entities.remove(entity);for(const e of lines)built?.entities.remove(e);labels=[];lines=[];lang='';built=null;}
++function clear(){for(const {entity} of labels)built?.entities.remove(entity);for(const e of lines)built?.entities.remove(e);seaClear();if(seaOff)seaOff();seaOff=null;sea=[];labels=[];lines=[];lang='';built=null;}
+ function nameFor(l,code){const i=Math.max(0,langIndex(code));const n=l[4][i]||l[4][0];return l[0]==='peak'?'▲ '+n:n;}
+ function build(C,viewer){
+  for(const [rank,coords] of data.rivers){
+@@ -42,6 +50,7 @@
+    material:C.Color.fromCssColorString('#5fb2ff').withAlpha(rank<=2?.7:.5),distanceDisplayCondition:new C.DistanceDisplayCondition(0,lineRange(rank))}}));
+  }
+  for(const l of data.labels){
++  if(l[0]==='undersea'){sea.push(l);continue;}
+   const [cls,lon,lat,rank]=l,s=STYLE[cls]||STYLE.land;
+   const entity=viewer.entities.add({position:C.Cartesian3.fromDegrees(lon,lat,0),label:{text:'',font:s.font,scale:s.scale,
+    fillColor:C.Color.fromCssColorString(s.color).withAlpha(.92),outlineColor:C.Color.BLACK.withAlpha(.72),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,
+@@ -49,15 +58,32 @@
+   labels.push({entity,l});
+  }
+ }
++function seaClear(){for(const e of seaShown.values())built?.entities.remove(e);seaShown.clear();}
++function seaUpdate(C,viewer){
++ if(!want||built!==viewer||!sea.length){seaClear();return;}
++ const cam=viewer.camera.positionCartographic,h=cam.height,lo0=cam.longitude,la0=cam.latitude,R=6371000,pick=[];
++ for(const l of sea){
++  const la=l[2]*Math.PI/180,dl=l[1]*Math.PI/180-lo0,x=Math.sin((la-la0)/2)**2+Math.cos(la)*Math.cos(la0)*Math.sin(dl/2)**2;
++  const d=2*R*Math.asin(Math.min(1,Math.sqrt(x))),far=range('undersea',l[3])[1];
++  if(Math.hypot(h,d)<=far&&d<=Math.max(1.5e6,2.5*h))pick.push([d,l]);
++ }
++ pick.sort((a,b)=>a[0]-b[0]);const keep=new Set(pick.slice(0,SEA_MAX).map(x=>x[1])),s=STYLE.undersea;
++ for(const [l,e] of seaShown)if(!keep.has(l)){viewer.entities.remove(e);seaShown.delete(l);}
++ for(const l of keep)if(!seaShown.has(l))seaShown.set(l,viewer.entities.add({position:C.Cartesian3.fromDegrees(l[1],l[2],100),label:{text:nameFor(l,lang),font:s.font,scale:s.scale,
++  fillColor:C.Color.fromCssColorString(s.color).withAlpha(.92),outlineColor:C.Color.BLACK.withAlpha(.72),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,
++  disableDepthTestDistance:0,distanceDisplayCondition:new C.DistanceDisplayCondition(...range('undersea',l[3]))}}));
++ viewer.scene.requestRender();
++}
+ async function sync(C,viewer,on,code){
+  want=!!on;
+- if(!on){for(const {entity} of labels)entity.show=false;for(const e of lines)e.show=false;viewer.scene.requestRender();return;}
++ if(!on){for(const {entity} of labels)entity.show=false;for(const e of lines)e.show=false;seaClear();viewer.scene.requestRender();return;}
+  try{await load();}catch(_){return;}
+  // Switched off (or to another viewer) while the data loaded: do nothing now.
+  if(!want)return;
+  if(built&&built!==viewer)clear();
+- if(!labels.length){build(C,viewer);built=viewer;}
+- if(code!==lang){lang=code;for(const {entity,l} of labels)entity.label.text=nameFor(l,code);}
++ if(!labels.length){build(C,viewer);built=viewer;seaOff=viewer.camera.moveEnd.addEventListener(()=>seaUpdate(C,viewer));}
++ if(code!==lang){lang=code;for(const {entity,l} of labels)entity.label.text=nameFor(l,code);seaClear();}
++ seaUpdate(C,viewer);
+  for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
+  viewer.scene.requestRender();
+ }
