@@ -176,6 +176,9 @@ function maskAlpha(r,g,b,a){if(!a)return 0;return Math.max(0,Math.min(1,(Math.mi
    11:20 UTC; n=35,656, r=-0.94, residual SD 5.9 C). No temperature value is shown from it. */
 const meteosatIrBt=g=>26.6-.329*g;
 const gapWeight=(lat,lon,subs)=>1-Math.max(0,...subs.map(s=>diskWeight(lat,lon,s)));
-const api={maskAlpha,meteosatIrBt,parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
+// Weight of a gap-filling disk: only the part of its own disk weight that exceeds every other disk in use,
+// so it adds nothing where another satellite already draws fully, and disk + others + gapWeight sum to 1.
+const fillWeight=(lat,lon,sub,others)=>Math.max(0,diskWeight(lat,lon,sub)-Math.max(0,...others.map(s=>diskWeight(lat,lon,s))));
+const api={maskAlpha,meteosatIrBt,fillWeight,parseRangeColormap,valueFromPixel,modisAlpha,gapWeight,parsePrecipColormap,precipFromPixel,closeAlpha,diskWeight,parseColormap,buildLut,brightness,brightnessAt,parseScalarCsv0,sampleScalar,cloudAlpha,pixelLatLon};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.EarthCloudsCore=api;
 })(typeof window!=='undefined'?window:globalThis);

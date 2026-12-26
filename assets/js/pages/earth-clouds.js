@@ -6,7 +6,9 @@
    (every 15 minutes, EUMETView WMS; an Advanced Image Product, Core, CC BY 4.0 under the EUMETSAT Data
    Policy Art. 4-6: 'Contains modified EUMETSAT Meteosat data') goes through the same temperature test,
    its grey scale mapped to brightness temperature by a fit to GOES-East (meteosatIrBt), so the cloud
-   look matches across the junction; faded out beyond 50-60 degrees from 0 E like the other disks. The newest
+   look matches across the junction; faded out beyond 50-60 degrees from 0 E like the other disks. Between that disk and Himawari (about 60-80 E:
+   Arabian Sea, western India, central Indian Ocean) the Meteosat Indian Ocean service (IODC, 45.5 E, same
+   SEVIRI channel, EUMETView layer and fit) fills only what no other disk covers (fillWeight). The newest
    daily NASA MODIS Aqua cloud-top temperature (about 13:30 local solar time) fills only the polar
    regions beyond every geostationary view, labelled as delayed. */
 (function(){
@@ -18,6 +20,7 @@ const MODIS_COLORMAP='https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_Cloud
 const GAP=[-180,-85.05,180,85.05];
 const EUMV='https://view.eumetsat.int/geoserver/';
 const MSG={name:'Meteosat',sub:0,layer:'msg_fes:ir108',disk:[-60,-60,60,60]};
+const IODC={name:'Meteosat IODC',sub:45.5,layer:'msg_iodc:ir108',disk:[-14.5,-60,105.5,60]};
 const TSFC='https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.csv0?tmpsfc';
 // Usable disk of each satellite (degrees), away from the limb.
 // Sub-satellite longitudes; each image is used to 60 degrees from that point (see diskWeight).
@@ -32,7 +35,7 @@ const opts={credentials:'omit',referrerPolicy:'no-referrer'};
 const get=(u,type='text')=>fetch(u,{...opts,signal:AbortSignal.timeout(30000)}).then(r=>r.ok?r[type]():Promise.reject(Error(String(r.status))));
 window.EarthClouds=function(C,viewer){
  const K=window.EarthCloudsCore;
- let lut=null,tsfc=null,layers=[],times={},onChange=()=>{},ctt=null,modisDay=null,msgTime=null;
+ let lut=null,tsfc=null,layers=[],times={},onChange=()=>{},ctt=null,modisDay=null,msgTime=null,iodcTime=null;
  async function latest(id){
   const d=new Date(),day=s=>s.toISOString().slice(0,10);
   const from=day(new Date(d-86400000))+'T00:00:00Z',to=day(d)+'T23:59:59Z';
@@ -49,7 +52,7 @@ window.EarthClouds=function(C,viewer){
   }
   return null;
  }
- function process(img,x,y,z,sub,btOf=(d,i)=>K.brightnessAt(lut,d,i,256)){
+ function process(img,x,y,z,sub,btOf=(d,i)=>K.brightnessAt(lut,d,i,256),weightOf=(lat,lon)=>K.diskWeight(lat,lon,sub)){
   const c=document.createElement('canvas');c.width=c.height=256;
   const ctx=c.getContext('2d',{willReadFrequently:true});
   // Cesium decodes imagery as an ImageBitmap already flipped vertically (and leaves bitmaps
@@ -64,7 +67,7 @@ window.EarthClouds=function(C,viewer){
    for(let px=0;px<256;px++){
     const k=py*256+px,i=k*4;
     if(d[i+3]===0)continue;
-    if((px&1)===0){const p=K.pixelLatLon(z,x,y,px,py);ts=tsfc?K.sampleScalar(tsfc,p.lat,p.lon):NaN;edge=K.diskWeight(p.lat,p.lon,sub);}
+    if((px&1)===0){const p=K.pixelLatLon(z,x,y,px,py);ts=tsfc?K.sampleScalar(tsfc,p.lat,p.lon):NaN;edge=weightOf(p.lat,p.lon);}
     const bt=btOf(d,i);
     A[k]=K.cloudAlpha(bt,ts)*edge;
     // Colder (higher) tops are brighter white; thin or low tops a little grey.
@@ -86,7 +89,7 @@ window.EarthClouds=function(C,viewer){
   const bitmap=typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap;
   if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
   ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
-  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=[...SATS.map(s=>s.sub),...(msgTime?[MSG.sub]:[])];
+  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=[...SATS.map(s=>s.sub),...(msgTime?[MSG.sub]:[]),...(iodcTime?[IODC.sub]:[])];
   let gw=0;
   for(let py=0;py<256;py++)for(let px=0;px<256;px++){
    const i=(py*256+px)*4;
@@ -102,8 +105,8 @@ window.EarthClouds=function(C,viewer){
   return createImageBitmap(o);
  }
  // Newest Meteosat infrared time from the layer's own small capabilities document.
- async function latestMsg(){
-  const xml=await get(EUMV+'msg_fes/ir108/ows?service=WMS&version=1.3.0&request=GetCapabilities');
+ async function latestMsg(layer=MSG.layer){
+  const xml=await get(EUMV+layer.replace(':','/')+'/ows?service=WMS&version=1.3.0&request=GetCapabilities');
   const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(xml);if(!m)throw Error('no time');
   const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop();
   if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last))throw Error('bad time');
@@ -113,6 +116,13 @@ window.EarthClouds=function(C,viewer){
   const p=new C.WebMapServiceImageryProvider({url:EUMV+'ows',layers:MSG.layer,parameters:{format:'image/png',transparent:true,styles:'',time},tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...MSG.disk),credit:new C.Credit('Clouds over Europe and Africa: contains modified EUMETSAT Meteosat data 2026 (SEVIRI infrared 10.8 µm, '+time.slice(0,16).replace('T',' ')+' UTC, CC BY 4.0)')});
   const base=p.requestImage.bind(p);
   p.requestImage=(x,y,level,request)=>{const r=base(x,y,level,request);return r&&r.then(img=>process(img,x,y,level,MSG.sub,(d,i)=>K.meteosatIrBt(d[i])));};
+  return p;
+ }
+ // Indian Ocean Meteosat: same pipeline, weighted by fillWeight against every other disk drawn now.
+ function iodcProvider(time,others){
+  const p=new C.WebMapServiceImageryProvider({url:EUMV+'ows',layers:IODC.layer,parameters:{format:'image/png',transparent:true,styles:'',time},tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(...IODC.disk),credit:new C.Credit('Clouds over the Indian Ocean: contains modified EUMETSAT Meteosat data 2026 (Meteosat IODC SEVIRI infrared 10.8 µm, '+time.slice(0,16).replace('T',' ')+' UTC, CC BY 4.0)')});
+  const base=p.requestImage.bind(p);
+  p.requestImage=(x,y,level,request)=>{const r=base(x,y,level,request);return r&&r.then(img=>process(img,x,y,level,IODC.sub,(d,i)=>K.meteosatIrBt(d[i]),(lat,lon)=>K.fillWeight(lat,lon,IODC.sub,others)));};
   return p;
  }
  function modisProvider(day){
@@ -136,20 +146,21 @@ window.EarthClouds=function(C,viewer){
   try{
    if(!lut)lut=K.buildLut(K.parseColormap(await get(COLORMAP)));
    const nt=await surfaceTemps();if(nt)tsfc=nt;
-   const [found,mt]=await Promise.all([Promise.all(SATS.map(s=>latest(s.id).catch(()=>null))),latestMsg().catch(()=>null)]);
+   const [found,mt,it]=await Promise.all([Promise.all(SATS.map(s=>latest(s.id).catch(()=>null))),latestMsg().catch(()=>null),latestMsg(IODC.layer).catch(()=>null)]);
    // GIBS back-end nodes answer DescribeDomains with different newest times (GOES-East 10:30, 10:00,
    // 10:20 within a minute, 2026-12-24), so only move a satellite forward in time, never back. A satellite
    // whose lookup failed keeps its last image (the status shows the oldest time in use) instead of vanishing.
    for(let i=0;i<SATS.length;i++){const was=times[SATS[i].id];if(was&&(!found[i]||found[i]<was))found[i]=was;}
-   const mtNew=!mt?msgTime:msgTime&&mt<msgTime?msgTime:mt;
-   if(!found.some(Boolean)&&!mtNew)throw Error('no imagery');
+   const mtNew=!mt?msgTime:msgTime&&mt<msgTime?msgTime:mt,itNew=!it?iodcTime:iodcTime&&it<iodcTime?iodcTime:it;
+   if(!found.some(Boolean)&&!mtNew&&!itNew)throw Error('no imagery');
    if(!ctt)ctt=await get(MODIS_COLORMAP).then(x=>K.parseRangeColormap(x,'Cloud Top Temperature')).catch(()=>null);
    const day=ctt?modisDate():null;
-   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay||mtNew!==msgTime;
+   const changed=SATS.some((s,i)=>found[i]&&found[i]!==times[s.id])||day!==modisDay||mtNew!==msgTime||itNew!==iodcTime;
    if(!changed&&layers.length)return;
    const next=[];
-   msgTime=mtNew;modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
+   msgTime=mtNew;iodcTime=itNew;modisDay=day;if(day)next.push(viewer.imageryLayers.addImageryProvider(modisProvider(day)));
    if(mtNew)next.push(viewer.imageryLayers.addImageryProvider(msgProvider(mtNew)));
+   if(itNew)next.push(viewer.imageryLayers.addImageryProvider(iodcProvider(itNew,[...SATS.filter((s,i)=>found[i]).map(s=>s.sub),...(mtNew?[MSG.sub]:[])])));
    SATS.forEach((s,i)=>{if(!found[i])return;times[s.id]=found[i];for(const r of rects(s.disk))next.push(viewer.imageryLayers.addImageryProvider(provider(s,found[i],r)));});
    for(const l of layers)viewer.imageryLayers.remove(l,true);
    layers=next;onChange(layers,status());
@@ -157,9 +168,9 @@ window.EarthClouds=function(C,viewer){
  }
  function status(err){
   const t=Object.entries(times);
-  if(!t.length&&!msgTime)return err?'Live clouds unavailable':'';
+  if(!t.length&&!msgTime&&!iodcTime)return err?'Live clouds unavailable':'';
   const oldest=t.map(([,v])=>v).sort()[0];
-  return 'Clouds: '+(oldest?'GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC'+(tsfc?'':' · deep cloud only'):'GOES · Himawari unavailable')+' · Europe, Africa: '+(msgTime?'EUMETSAT Meteosat infrared 10.8 µm '+msgTime.slice(11,16)+' UTC (contains modified EUMETSAT Meteosat data, CC BY 4.0)':'Meteosat unavailable')+' · polar: '+(modisDay?'NASA MODIS daily pass '+modisDay+' (delayed)':'no coverage');
+  return 'Clouds: '+(oldest?'GOES · Himawari infrared · '+oldest.slice(11,16)+' UTC'+(tsfc?'':' · deep cloud only'):'GOES · Himawari unavailable')+' · Europe, Africa: '+(msgTime?'EUMETSAT Meteosat infrared 10.8 µm '+msgTime.slice(11,16)+' UTC (contains modified EUMETSAT Meteosat data, CC BY 4.0)':'Meteosat unavailable')+' · Indian Ocean: '+(iodcTime?'EUMETSAT Meteosat IODC infrared 10.8 µm '+iodcTime.slice(11,16)+' UTC':'Meteosat IODC unavailable')+' · polar: '+(modisDay?'NASA MODIS daily pass '+modisDay+' (delayed)':'no coverage');
  }
  return {
   start(cb){onChange=cb;void refresh();setInterval(refresh,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});},
