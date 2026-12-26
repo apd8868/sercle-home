@@ -28,8 +28,8 @@
 - const note='GFS '+t[5]+(field?' · '+field.time.slice(0,16).replace('T',' ')+' UTC':'')+(field&&failedLoad?' · '+t[8]:'');
 + // Upper-air fields carry the model run (relay field run): the analysis when run equals the valid time, otherwise a
 + // forecast of (valid - run) hours. Without run (10 m wind, older relay) the label stays "Forecast".
-+ const lead=field&&field.run?Math.round((Date.parse(field.time)-Date.parse(field.run))/3600000):null;
-+ const kind=lead===0?t[9]:t[5]+(lead>0?' +'+lead+' h':'');
++ const lead=field&&field.run?(Date.parse(field.time)-Date.parse(field.run))/3600000:null;
++ const kind=lead===0?t[9]:t[5]+(lead>0?' +'+(Number.isInteger(lead)?lead:lead.toFixed(1))+' h':'');
 + const note='GFS '+kind+(field?' · '+field.time.slice(0,16).replace('T',' ')+' UTC':'')+(field&&failedLoad?' · '+t[8]:'');
   const base={level,title,note,center:t[1]};
   if(!sample||!Number.isFinite(sample.u)||!Number.isFinite(sample.v))return {...base,value:t[failedLoad||field?7:6]};

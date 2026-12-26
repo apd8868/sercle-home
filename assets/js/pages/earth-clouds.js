@@ -82,14 +82,14 @@ window.EarthClouds=function(C,viewer){
   return createImageBitmap(o);
  }
  // MODIS tiles are already cloud-masked (clear sky transparent). Drawn only where no
- // geostationary disk reaches, blending across the disk edge.
+ // geostationary disk in use reaches (a satellite never found leaves its area to MODIS), blending across the disk edge.
  function processModis(img,x,y,z){
   const c=document.createElement('canvas');c.width=c.height=256;
   const ctx=c.getContext('2d',{willReadFrequently:true});
   const bitmap=typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap;
   if(bitmap){ctx.translate(0,256);ctx.scale(1,-1);}
   ctx.drawImage(img,0,0,256,256);ctx.setTransform(1,0,0,1,0,0);
-  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=[...SATS.map(s=>s.sub),...(msgTime?[MSG.sub]:[]),...(iodcTime?[IODC.sub]:[])];
+  const im=ctx.getImageData(0,0,256,256),d=im.data,subs=[...SATS.filter(s=>times[s.id]).map(s=>s.sub),...(msgTime?[MSG.sub]:[]),...(iodcTime?[IODC.sub]:[])];
   let gw=0;
   for(let py=0;py<256;py++)for(let px=0;px<256;px++){
    const i=(py*256+px)*4;

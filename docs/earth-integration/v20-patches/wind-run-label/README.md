@@ -5,7 +5,7 @@
 - **Parts:**
   1. Relay `api/_lib/upper-wind.js` (this branch): adds `run`, the model reference time, read from the file's own `reftime` variable. A run after the valid time is refused. Older clients ignore the field.
   2. `earth-wind-core.js` (V20 and this branch are identical; take the branch file): `parseRelay` keeps `run` when it is an ISO time not after the valid time.
-  3. `earth-wind-display.js` (V20): `wind-run-label-v20.patch`. Shows "GFS Analysis" when run = valid time, or "GFS Forecast +N h". The 10 m wind (no run) stays "GFS Forecast". Adds one word, "Analysis", in the 7 panel languages: 分析场, 分析場, Análisis, Analyse, 解析値, 분석.
+  3. `earth-wind-display.js` (V20): `wind-run-label-v20.patch`. Shows "GFS Analysis" only when run = valid time exactly, or "GFS Forecast +N h" (N with one decimal when not a whole hour). The 10 m wind (no run) stays "GFS Forecast". Adds one word, "Analysis", in the 7 panel languages: 分析场, 分析場, Análisis, Analyse, 解析値, 분석.
 - **Verified (simulated, live V20 with files routed in, relay answer built by the new relay code from live GFS):**
   - en: "GFS Forecast +9 h · 2026-12-26 21:00 UTC".
   - zh-CN: "GFS 预报 +9 h".
