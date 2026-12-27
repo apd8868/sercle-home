@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -192,10 +192,10 @@ const values={
     "Sea-level anomaly (satellite)",
     "ago",
     "Lightning",
-    "NOAA GOES GLM observed · last 10 min · Americas, Atlantic, Pacific only",
+    "NOAA GOES GLM + EUMETSAT MTG LI observed · last 10 min · Americas, Atlantic, Pacific, Europe, Africa",
     "Lightning within 25 km (10 min)",
     "None detected",
-    "Outside GOES lightning coverage",
+    "Outside lightning coverage (GOES GLM, MTG LI)",
     "flashes",
     "latest",
     "Surveyed summit height",
@@ -224,7 +224,8 @@ const values={
     "open data",
     "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it",
     "Depth (multibeam synthesis)",
-    "ship multibeam surveys where they exist, otherwise the GEBCO grid"
+    "ship multibeam surveys where they exist, otherwise the GEBCO grid",
+    "Lightning detected (flash area)"
   ],
   "zh-CN": [
     "探索地球",
@@ -415,10 +416,10 @@ const values={
     "海面高度距平（卫星）",
     "前",
     "雷电",
-    "NOAA GOES GLM 实测 · 最近 10 分钟 · 仅美洲、大西洋、太平洋",
+    "NOAA GOES GLM + EUMETSAT MTG LI 实测 · 最近 10 分钟 · 美洲、大西洋、太平洋、欧洲、非洲",
     "25 公里内雷电（10 分钟）",
     "未探测到",
-    "不在 GOES 雷电探测范围内",
+    "不在雷电探测范围内（GOES GLM、MTG LI）",
     "次闪电",
     "最近一次",
     "官方测量峰顶高度",
@@ -447,7 +448,8 @@ const values={
     "开放数据",
     "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复",
     "水深（多波束合成）",
-    "有船载多波束测量处采用实测，其余为 GEBCO 网格"
+    "有船载多波束测量处采用实测，其余为 GEBCO 网格",
+    "探测到雷电（闪电面积）"
   ],
   "zh-TW": [
     "探索地球",
@@ -638,10 +640,10 @@ const values={
     "海面高度距平（衛星）",
     "前",
     "雷電",
-    "NOAA GOES GLM 實測 · 最近 10 分鐘 · 僅美洲、大西洋、太平洋",
+    "NOAA GOES GLM + EUMETSAT MTG LI 實測 · 最近 10 分鐘 · 美洲、大西洋、太平洋、歐洲、非洲",
     "25 公里內雷電（10 分鐘）",
     "未偵測到",
-    "不在 GOES 雷電偵測範圍內",
+    "不在雷電偵測範圍內（GOES GLM、MTG LI）",
     "次閃電",
     "最近一次",
     "官方測量峰頂高度",
@@ -670,7 +672,8 @@ const values={
     "開放資料",
     "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復",
     "水深（多波束合成）",
-    "有船載多波束測量處採用實測，其餘為 GEBCO 網格"
+    "有船載多波束測量處採用實測，其餘為 GEBCO 網格",
+    "偵測到雷電（閃電面積）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -861,10 +864,10 @@ const values={
     "Anomalía del nivel del mar (satélite)",
     "atrás",
     "Rayos",
-    "NOAA GOES GLM observado · últimos 10 min · solo América, Atlántico y Pacífico",
+    "NOAA GOES GLM + EUMETSAT MTG LI observado · últimos 10 min · América, Atlántico, Pacífico, Europa, África",
     "Rayos a menos de 25 km (10 min)",
     "No se detectaron",
-    "Fuera de la cobertura de rayos GOES",
+    "Fuera de la cobertura de rayos (GOES GLM, MTG LI)",
     "destellos",
     "último",
     "Altura medida de la cumbre",
@@ -893,7 +896,8 @@ const values={
     "datos abiertos",
     "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla",
     "Profundidad (síntesis multihaz)",
-    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO"
+    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO",
+    "Rayos detectados (área de destellos)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1084,10 +1088,10 @@ const values={
     "Anomalie du niveau de la mer (satellite)",
     "plus tôt",
     "Foudre",
-    "NOAA GOES GLM observé · 10 dernières min · Amériques, Atlantique, Pacifique seulement",
+    "NOAA GOES GLM + EUMETSAT MTG LI observé · 10 dernières min · Amériques, Atlantique, Pacifique, Europe, Afrique",
     "Foudre à moins de 25 km (10 min)",
     "Aucun éclair détecté",
-    "Hors de la couverture foudre GOES",
+    "Hors de la couverture foudre (GOES GLM, MTG LI)",
     "éclairs",
     "dernier",
     "Altitude mesurée du sommet",
@@ -1116,7 +1120,8 @@ const values={
     "données ouvertes",
     "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir",
     "Profondeur (synthèse multifaisceau)",
-    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO"
+    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO",
+    "Foudre détectée (zone d’éclairs)"
   ],
   "ja": [
     "地球を探索",
@@ -1307,10 +1312,10 @@ const values={
     "海面高度偏差（衛星）",
     "前",
     "雷",
-    "NOAA GOES GLM 観測 · 直近 10 分 · 南北アメリカ・大西洋・太平洋のみ",
+    "NOAA GOES GLM + EUMETSAT MTG LI 観測 · 直近 10 分 · 南北アメリカ・大西洋・太平洋・ヨーロッパ・アフリカ",
     "25 km 以内の雷（10 分間）",
     "検出なし",
-    "GOES 雷観測の範囲外",
+    "雷観測の範囲外（GOES GLM・MTG LI）",
     "回の発雷",
     "最新",
     "公式測量による山頂標高",
@@ -1339,7 +1344,8 @@ const values={
     "オープンデータ",
     "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください",
     "水深（マルチビーム合成）",
-    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子"
+    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子",
+    "雷を検出（発光域）"
   ],
   "ko": [
     "지구 탐험",
@@ -1530,10 +1536,10 @@ const values={
     "해수면 높이 편차 (위성)",
     "전",
     "번개",
-    "NOAA GOES GLM 실측 · 최근 10분 · 아메리카, 대서양, 태평양만",
+    "NOAA GOES GLM + EUMETSAT MTG LI 실측 · 최근 10분 · 아메리카, 대서양, 태평양, 유럽, 아프리카",
     "25 km 이내 번개 (10분)",
     "감지되지 않음",
-    "GOES 번개 관측 범위 밖",
+    "번개 관측 범위 밖 (GOES GLM, MTG LI)",
     "회 섬광",
     "최근",
     "공식 측량 정상 고도",
@@ -1562,7 +1568,8 @@ const values={
     "공개 데이터",
     "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요",
     "수심(멀티빔 합성)",
-    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자"
+    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자",
+    "번개 감지됨 (섬광 영역)"
   ]
 };
 const select=document.getElementById('earth-language');

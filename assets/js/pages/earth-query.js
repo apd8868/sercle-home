@@ -158,6 +158,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   }
   const lt=state.lightning;
   if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
+  else if(lt?.source==='li')row(dl,t('qLightning'),lt.failed?t('qUnavailable'):lt.seen?t('qLightningSeen'):t('qLightningNone'),(lt.failed?'':t('qObserved')+' · ')+'EUMETSAT MTG Lightning Imager'+(lt.from?' · '+lt.from.slice(11,16)+'–'+lt.to.slice(11,16)+' UTC':''));
   else if(lt){const src=t('qObserved')+' · NOAA GOES-East/West GLM · '+(lt.from||'').slice(11,16)+'–'+(lt.to||'').slice(11,16)+' UTC';
    row(dl,t('qLightning'),!lt.covered?t('qLightningOutside'):lt.count?lt.count+' '+t('qFlashes')+' · '+t('qLatest')+' '+lt.latest.slice(11,19)+' UTC':t('qLightningNone'),src);}
   const mt=state.metar;

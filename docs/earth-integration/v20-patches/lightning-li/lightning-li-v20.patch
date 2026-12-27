@@ -18,7 +18,7 @@
  let data=null,loaded=0,pending=null,points=null,rim=null,timer=null,viewerRef=null,Cref=null;
  const status=m=>document.querySelectorAll('.lightning-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
  async function load(force){
-@@ -28,19 +34,50 @@
+@@ -28,24 +34,79 @@
    window.EarthHorizon(viewer).point(points,{position:C.Cartesian3.fromDegrees(lon,lat,3000),pixelSize:age<2?6:age<5?5:4,color:C.Color.fromCssColorString(age<2?'#ffffff':age<5?'#ffe14d':'#ff8a2b'),outlineColor:C.Color.fromCssColorString('#ff5a00').withAlpha(.5),outlineWidth:age<2?2:0,disableDepthTestDistance:0});}
   if(!rim){rim=viewer.scene.primitives.add(new C.PolylineCollection());for(const s of SUBS)rim.add({positions:circle(C,s),width:1.5,material:C.Material.fromType('PolylineDash',{color:C.Color.fromCssColorString('#ffe14d').withAlpha(.55),dashLength:12})});}
   const miss=j.missingFiles?' · '+j.missingFiles+' of '+(j.satellites[18].expected+j.satellites[19].expected)+' files unavailable':'';
@@ -73,4 +73,216 @@
 + await Promise.all([refresh(false),liRefresh(C,viewer)]);
  }
  // Flashes within km of a point in the loaded 10-minute window: {covered,count,latest(ISO)|null,from,to}.
++// Inside the LI circle (and outside GOES): whether flash-area pixels lie within km in the two LI images, read
++// from a small image of the same layer (no counts are invented); {covered,source:'li',seen|failed,from,to}.
++async function liNear(lat,lon,km){
++ if(angle(lat,lon,LI_SUB)>REACH)return null;
++ if(!liTime)return {covered:true,source:'li',failed:true};
++ const dl=km/111.2,dn=km/(111.2*Math.max(.05,Math.cos(lat*R))),N=32,iso=t=>new Date(t).toISOString().slice(0,19)+'Z';
++ // Each image on its own: the newest time can be listed before its image is served, so one failed image does not
++ // fail the query; the window reported is that of the images actually read.
++ let seen=false;const ok=[];
++ for(const t of [liTime-300000,liTime]){
++  try{
++   const u=EUMV+'ows?service=WMS&version=1.1.1&request=GetMap&layers='+LI_LAYER+'&styles=&srs=EPSG:4326&bbox='+[lon-dn,lat-dl,lon+dn,lat+dl].map(v=>v.toFixed(4)).join(',')+'&width='+N+'&height='+N+'&format=image/png&transparent=true&time='+iso(t);
++   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
++   if(!r.ok||!/^image\//.test(r.headers.get('content-type')||''))throw Error('li image');
++   const bmp=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=N;
++   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,N,N);const d=g.getImageData(0,0,N,N).data;
++   ok.push(t);
++   for(let y=0;y<N&&!seen;y++)for(let x=0;x<N;x++){const dx=(x+.5)/N*2-1,dy=(y+.5)/N*2-1;if(dx*dx+dy*dy<=1&&d[(y*N+x)*4+3]>0){seen=true;break;}}
++  }catch(_){}
++  if(seen)break;
++ }
++ if(!ok.length)throw Error('li images');
++ return {covered:true,source:'li',seen,from:iso(Math.min(...ok)),to:iso(Math.max(...ok)+300000)};
++}
  async function near(lat,lon,km=25){
++ if(!covered(lat,lon)){const l=await liNear(lat,lon,km).catch(()=>({covered:true,source:'li',failed:true}));if(l)return l;const j=await load(false);return {covered:false,from:j.from,to:j.to};}
+  const j=await load(false);
+- if(!covered(lat,lon))return {covered:false,from:j.from,to:j.to};
+  let n=0,latest=0;const r=km/111.2;
+  for(const [a,o,t] of j.flashes){if(Math.abs(a-lat)>r)continue;const x=Math.sin((a-lat)*R/2)**2+Math.cos(lat*R)*Math.cos(a*R)*Math.sin((o-lon)*R/2)**2;if(12742*Math.asin(Math.sqrt(x))<=km){n++;if(t>latest)latest=t;}}
+  return {covered:true,count:n,latest:latest?new Date(latest*1000).toISOString().slice(0,19)+'Z':null,from:j.from,to:j.to};
+--- a/earth-runtime/assets/js/pages/earth-query.js
++++ b/earth-runtime/assets/js/pages/earth-query.js
+@@ -163,6 +163,7 @@
+   }
+   const lt=state.lightning;
+   if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
++  else if(lt?.source==='li')row(dl,t('qLightning'),lt.failed?t('qUnavailable'):lt.seen?t('qLightningSeen'):t('qLightningNone'),(lt.failed?'':t('qObserved')+' · ')+'EUMETSAT MTG Lightning Imager'+(lt.from?' · '+lt.from.slice(11,16)+'–'+lt.to.slice(11,16)+' UTC':''));
+   else if(lt){const src=t('qObserved')+' · NOAA GOES-East/West GLM · '+(lt.from||'').slice(11,16)+'–'+(lt.to||'').slice(11,16)+' UTC';
+    row(dl,t('qLightning'),!lt.covered?t('qLightningOutside'):lt.count?lt.count+' '+t('qFlashes')+' · '+t('qLatest')+' '+lt.latest.slice(11,19)+' UTC':t('qLightningNone'),src);}
+   const mt=state.metar;
+--- a/earth-runtime/assets/js/pages/earth-locale.js
++++ b/earth-runtime/assets/js/pages/earth-locale.js
+@@ -1,7 +1,7 @@
+ /* Explorer-only language preference; local UI and data provenance remain explicit. */
+ (function(){
+ 'use strict';
+-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote'.split(' ');
++const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen'.split(' ');
+ const values={
+   "en": [
+     "Explore Earth",
+@@ -192,10 +192,10 @@
+     "Sea-level anomaly (satellite)",
+     "ago",
+     "Lightning",
+-    "NOAA GOES GLM observed · last 10 min · Americas, Atlantic, Pacific only",
++    "NOAA GOES GLM + EUMETSAT MTG LI observed · last 10 min · Americas, Atlantic, Pacific, Europe, Africa",
+     "Lightning within 25 km (10 min)",
+     "None detected",
+-    "Outside GOES lightning coverage",
++    "Outside lightning coverage (GOES GLM, MTG LI)",
+     "flashes",
+     "latest",
+     "Surveyed summit height",
+@@ -224,7 +224,8 @@
+     "open data",
+     "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it",
+     "Depth (multibeam synthesis)",
+-    "ship multibeam surveys where they exist, otherwise the GEBCO grid"
++    "ship multibeam surveys where they exist, otherwise the GEBCO grid",
++    "Lightning detected (flash area)"
+   ],
+   "zh-CN": [
+     "探索地球",
+@@ -415,10 +416,10 @@
+     "海面高度距平（卫星）",
+     "前",
+     "雷电",
+-    "NOAA GOES GLM 实测 · 最近 10 分钟 · 仅美洲、大西洋、太平洋",
++    "NOAA GOES GLM + EUMETSAT MTG LI 实测 · 最近 10 分钟 · 美洲、大西洋、太平洋、欧洲、非洲",
+     "25 公里内雷电（10 分钟）",
+     "未探测到",
+-    "不在 GOES 雷电探测范围内",
++    "不在雷电探测范围内（GOES GLM、MTG LI）",
+     "次闪电",
+     "最近一次",
+     "官方测量峰顶高度",
+@@ -447,7 +448,8 @@
+     "开放数据",
+     "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复",
+     "水深（多波束合成）",
+-    "有船载多波束测量处采用实测，其余为 GEBCO 网格"
++    "有船载多波束测量处采用实测，其余为 GEBCO 网格",
++    "探测到雷电（闪电面积）"
+   ],
+   "zh-TW": [
+     "探索地球",
+@@ -638,10 +640,10 @@
+     "海面高度距平（衛星）",
+     "前",
+     "雷電",
+-    "NOAA GOES GLM 實測 · 最近 10 分鐘 · 僅美洲、大西洋、太平洋",
++    "NOAA GOES GLM + EUMETSAT MTG LI 實測 · 最近 10 分鐘 · 美洲、大西洋、太平洋、歐洲、非洲",
+     "25 公里內雷電（10 分鐘）",
+     "未偵測到",
+-    "不在 GOES 雷電偵測範圍內",
++    "不在雷電偵測範圍內（GOES GLM、MTG LI）",
+     "次閃電",
+     "最近一次",
+     "官方測量峰頂高度",
+@@ -670,7 +672,8 @@
+     "開放資料",
+     "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復",
+     "水深（多波束合成）",
+-    "有船載多波束測量處採用實測，其餘為 GEBCO 網格"
++    "有船載多波束測量處採用實測，其餘為 GEBCO 網格",
++    "偵測到雷電（閃電面積）"
+   ],
+   "es": [
+     "Explorar la Tierra",
+@@ -861,10 +864,10 @@
+     "Anomalía del nivel del mar (satélite)",
+     "atrás",
+     "Rayos",
+-    "NOAA GOES GLM observado · últimos 10 min · solo América, Atlántico y Pacífico",
++    "NOAA GOES GLM + EUMETSAT MTG LI observado · últimos 10 min · América, Atlántico, Pacífico, Europa, África",
+     "Rayos a menos de 25 km (10 min)",
+     "No se detectaron",
+-    "Fuera de la cobertura de rayos GOES",
++    "Fuera de la cobertura de rayos (GOES GLM, MTG LI)",
+     "destellos",
+     "último",
+     "Altura medida de la cumbre",
+@@ -893,7 +896,8 @@
+     "datos abiertos",
+     "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla",
+     "Profundidad (síntesis multihaz)",
+-    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO"
++    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO",
++    "Rayos detectados (área de destellos)"
+   ],
+   "fr": [
+     "Explorer la Terre",
+@@ -1084,10 +1088,10 @@
+     "Anomalie du niveau de la mer (satellite)",
+     "plus tôt",
+     "Foudre",
+-    "NOAA GOES GLM observé · 10 dernières min · Amériques, Atlantique, Pacifique seulement",
++    "NOAA GOES GLM + EUMETSAT MTG LI observé · 10 dernières min · Amériques, Atlantique, Pacifique, Europe, Afrique",
+     "Foudre à moins de 25 km (10 min)",
+     "Aucun éclair détecté",
+-    "Hors de la couverture foudre GOES",
++    "Hors de la couverture foudre (GOES GLM, MTG LI)",
+     "éclairs",
+     "dernier",
+     "Altitude mesurée du sommet",
+@@ -1116,7 +1120,8 @@
+     "données ouvertes",
+     "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir",
+     "Profondeur (synthèse multifaisceau)",
+-    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO"
++    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO",
++    "Foudre détectée (zone d’éclairs)"
+   ],
+   "ja": [
+     "地球を探索",
+@@ -1307,10 +1312,10 @@
+     "海面高度偏差（衛星）",
+     "前",
+     "雷",
+-    "NOAA GOES GLM 観測 · 直近 10 分 · 南北アメリカ・大西洋・太平洋のみ",
++    "NOAA GOES GLM + EUMETSAT MTG LI 観測 · 直近 10 分 · 南北アメリカ・大西洋・太平洋・ヨーロッパ・アフリカ",
+     "25 km 以内の雷（10 分間）",
+     "検出なし",
+-    "GOES 雷観測の範囲外",
++    "雷観測の範囲外（GOES GLM・MTG LI）",
+     "回の発雷",
+     "最新",
+     "公式測量による山頂標高",
+@@ -1339,7 +1344,8 @@
+     "オープンデータ",
+     "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください",
+     "水深（マルチビーム合成）",
+-    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子"
++    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子",
++    "雷を検出（発光域）"
+   ],
+   "ko": [
+     "지구 탐험",
+@@ -1530,10 +1536,10 @@
+     "해수면 높이 편차 (위성)",
+     "전",
+     "번개",
+-    "NOAA GOES GLM 실측 · 최근 10분 · 아메리카, 대서양, 태평양만",
++    "NOAA GOES GLM + EUMETSAT MTG LI 실측 · 최근 10분 · 아메리카, 대서양, 태평양, 유럽, 아프리카",
+     "25 km 이내 번개 (10분)",
+     "감지되지 않음",
+-    "GOES 번개 관측 범위 밖",
++    "번개 관측 범위 밖 (GOES GLM, MTG LI)",
+     "회 섬광",
+     "최근",
+     "공식 측량 정상 고도",
+@@ -1562,7 +1568,8 @@
+     "공개 데이터",
+     "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요",
+     "수심(멀티빔 합성)",
+-    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자"
++    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자",
++    "번개 감지됨 (섬광 영역)"
+   ]
+ };
+ const select=document.getElementById('earth-language');

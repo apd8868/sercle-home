@@ -80,9 +80,33 @@ async function sync(C,viewer,on){
  await Promise.all([refresh(false),liRefresh(C,viewer)]);
 }
 // Flashes within km of a point in the loaded 10-minute window: {covered,count,latest(ISO)|null,from,to}.
+// Inside the LI circle (and outside GOES): whether flash-area pixels lie within km in the two LI images, read
+// from a small image of the same layer (no counts are invented); {covered,source:'li',seen|failed,from,to}.
+async function liNear(lat,lon,km){
+ if(angle(lat,lon,LI_SUB)>REACH)return null;
+ if(!liTime)return {covered:true,source:'li',failed:true};
+ const dl=km/111.2,dn=km/(111.2*Math.max(.05,Math.cos(lat*R))),N=32,iso=t=>new Date(t).toISOString().slice(0,19)+'Z';
+ // Each image on its own: the newest time can be listed before its image is served, so one failed image does not
+ // fail the query; the window reported is that of the images actually read.
+ let seen=false;const ok=[];
+ for(const t of [liTime-300000,liTime]){
+  try{
+   const u=EUMV+'ows?service=WMS&version=1.1.1&request=GetMap&layers='+LI_LAYER+'&styles=&srs=EPSG:4326&bbox='+[lon-dn,lat-dl,lon+dn,lat+dl].map(v=>v.toFixed(4)).join(',')+'&width='+N+'&height='+N+'&format=image/png&transparent=true&time='+iso(t);
+   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+   if(!r.ok||!/^image\//.test(r.headers.get('content-type')||''))throw Error('li image');
+   const bmp=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=N;
+   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,N,N);const d=g.getImageData(0,0,N,N).data;
+   ok.push(t);
+   for(let y=0;y<N&&!seen;y++)for(let x=0;x<N;x++){const dx=(x+.5)/N*2-1,dy=(y+.5)/N*2-1;if(dx*dx+dy*dy<=1&&d[(y*N+x)*4+3]>0){seen=true;break;}}
+  }catch(_){}
+  if(seen)break;
+ }
+ if(!ok.length)throw Error('li images');
+ return {covered:true,source:'li',seen,from:iso(Math.min(...ok)),to:iso(Math.max(...ok)+300000)};
+}
 async function near(lat,lon,km=25){
+ if(!covered(lat,lon)){const l=await liNear(lat,lon,km).catch(()=>({covered:true,source:'li',failed:true}));if(l)return l;const j=await load(false);return {covered:false,from:j.from,to:j.to};}
  const j=await load(false);
- if(!covered(lat,lon))return {covered:false,from:j.from,to:j.to};
  let n=0,latest=0;const r=km/111.2;
  for(const [a,o,t] of j.flashes){if(Math.abs(a-lat)>r)continue;const x=Math.sin((a-lat)*R/2)**2+Math.cos(lat*R)*Math.cos(a*R)*Math.sin((o-lon)*R/2)**2;if(12742*Math.asin(Math.sqrt(x))<=km){n++;if(t>latest)latest=t;}}
  return {covered:true,count:n,latest:latest?new Date(latest*1000).toISOString().slice(0,19)+'Z':null,from:j.from,to:j.to};
