@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -271,7 +271,16 @@ const values={
     " (forecast, run {0} UTC)",
     "NOAA GFS model · valid {0} UTC{1}",
     "{0} · showing {1}",
-    "NOAA GFS · {0} …"
+    "NOAA GFS · {0} …",
+    "singlebeam echo-sounder",
+    "multibeam echo-sounder",
+    "combined direct measurements",
+    "predicted from satellite gravity",
+    "interpolated by algorithm",
+    "gridded soundings, gravity-guided interpolation",
+    "type not identified",
+    "predicted or interpolated",
+    "geostrophic (satellite altimetry)"
   ],
   "zh-CN": [
     "探索地球",
@@ -541,7 +550,16 @@ const values={
     "（预报，起报时间 {0} UTC）",
     "NOAA GFS 模式 · 有效时间 {0} UTC{1}",
     "{0} · 显示 {1}",
-    "NOAA GFS · {0} · 加载中…"
+    "NOAA GFS · {0} · 加载中…",
+    "单波束测深",
+    "多波束测深",
+    "多种直接测量组合",
+    "由卫星重力推算",
+    "算法插值",
+    "网格化测深，重力引导插值",
+    "类型未识别",
+    "推算或插值",
+    "地转流（卫星测高）"
   ],
   "zh-TW": [
     "探索地球",
@@ -811,7 +829,16 @@ const values={
     "（預報，起報時間 {0} UTC）",
     "NOAA GFS 模式 · 有效時間 {0} UTC{1}",
     "{0} · 顯示 {1}",
-    "NOAA GFS · {0} · 載入中…"
+    "NOAA GFS · {0} · 載入中…",
+    "單波束測深",
+    "多波束測深",
+    "多種直接測量組合",
+    "由衛星重力推算",
+    "演算法內插",
+    "網格化測深，重力引導內插",
+    "類型未識別",
+    "推算或內插",
+    "地轉流（衛星測高）"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1081,7 +1108,16 @@ const values={
     " (pronóstico, pasada de {0} UTC)",
     "Modelo NOAA GFS · válido {0} UTC{1}",
     "{0} · se muestra {1}",
-    "NOAA GFS · {0} · cargando…"
+    "NOAA GFS · {0} · cargando…",
+    "ecosonda monohaz",
+    "ecosonda multihaz",
+    "mediciones directas combinadas",
+    "predicho a partir de la gravimetría satelital",
+    "interpolado por algoritmo",
+    "sondeos en malla, interpolación guiada por gravimetría",
+    "tipo no identificado",
+    "predicho o interpolado",
+    "geostrófica (altimetría satelital)"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1351,7 +1387,16 @@ const values={
     " (prévision, initialisée à {0} UTC)",
     "Modèle NOAA GFS · valide {0} UTC{1}",
     "{0} · affichage : {1}",
-    "NOAA GFS · {0} · chargement…"
+    "NOAA GFS · {0} · chargement…",
+    "sondeur monofaisceau",
+    "sondeur multifaisceau",
+    "mesures directes combinées",
+    "prédit à partir de la gravimétrie satellitaire",
+    "interpolé par algorithme",
+    "sondages maillés, interpolation guidée par la gravimétrie",
+    "type non identifié",
+    "prédit ou interpolé",
+    "géostrophique (altimétrie satellitaire)"
   ],
   "ja": [
     "地球を探索",
@@ -1621,7 +1666,16 @@ const values={
     "（予報、初期時刻 {0} UTC）",
     "NOAA GFS モデル · 有効時刻 {0} UTC{1}",
     "{0} · {1} を表示",
-    "NOAA GFS · {0} · 読み込み中…"
+    "NOAA GFS · {0} · 読み込み中…",
+    "シングルビーム測深",
+    "マルチビーム測深",
+    "直接測定の組み合わせ",
+    "衛星重力から推定",
+    "アルゴリズムによる補間",
+    "格子化測深、重力に基づく補間",
+    "種類不明",
+    "推定または補間",
+    "地衡流（衛星海面高度計）"
   ],
   "ko": [
     "지구 탐험",
@@ -1891,7 +1945,16 @@ const values={
     " (예보, 초기 시각 {0} UTC)",
     "NOAA GFS 모델 · 유효 시각 {0} UTC{1}",
     "{0} · {1} 표시",
-    "NOAA GFS · {0} · 불러오는 중…"
+    "NOAA GFS · {0} · 불러오는 중…",
+    "싱글빔 음향측심",
+    "멀티빔 음향측심",
+    "직접 측정 결합",
+    "위성 중력으로 추정",
+    "알고리즘 보간",
+    "격자화 측심, 중력 기반 보간",
+    "유형 미확인",
+    "추정 또는 보간",
+    "지형류(위성 고도계)"
   ]
 };
 const select=document.getElementById('earth-language');

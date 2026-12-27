@@ -127,7 +127,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
-  if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML geostrophic (satellite altimetry) · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
+  if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML '+t('qGeostrophic')+' · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
   const td=state.tide;
   if(td?.failed)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS');
   else if(td?.unavailable)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS '+td.name+' ('+td.id+', '+fmt(td.km,0)+' km)');
@@ -177,7 +177,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
-  if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+ds.name+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID grid · 15″ '+t('qCell'));
+  if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
   const wv=state.waves;
   if(wv?.failed)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
