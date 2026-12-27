@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -225,7 +225,12 @@ const values={
     "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it",
     "Depth (multibeam synthesis)",
     "ship multibeam surveys where they exist, otherwise the GEBCO grid",
-    "Lightning detected (flash area)"
+    "Lightning detected (flash area)",
+    " · Europe, Africa: EUMETSAT MTG Lightning Imager flash area {0}–{1} UTC (pale yellow 1 to dark red 20+ flashes per 5 min; contains modified EUMETSAT MTG LI data)",
+    " · MTG Lightning Imager unavailable",
+    " · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered",
+    " · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered",
+    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4}{5} · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered"
   ],
   "zh-CN": [
     "探索地球",
@@ -449,7 +454,12 @@ const values={
     "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复",
     "水深（多波束合成）",
     "有船载多波束测量处采用实测，其余为 GEBCO 网格",
-    "探测到雷电（闪电面积）"
+    "探测到雷电（闪电面积）",
+    " · 欧洲、非洲：EUMETSAT MTG 闪电成像仪闪电面积 {0}–{1} UTC（浅黄 1 至深红 20+ 次/5 分钟；含经处理的 EUMETSAT MTG LI 数据）",
+    " · MTG 闪电成像仪不可用",
+    " · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内",
+    " · 仅覆盖虚线圆内（美洲、大西洋、东太平洋和中太平洋）；欧洲、非洲大部、亚洲和澳大利亚不在覆盖范围内",
+    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4}{5} · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内"
   ],
   "zh-TW": [
     "探索地球",
@@ -673,7 +683,12 @@ const values={
     "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復",
     "水深（多波束合成）",
     "有船載多波束測量處採用實測，其餘為 GEBCO 網格",
-    "偵測到雷電（閃電面積）"
+    "偵測到雷電（閃電面積）",
+    " · 歐洲、非洲：EUMETSAT MTG 閃電成像儀閃電面積 {0}–{1} UTC（淺黃 1 至深紅 20+ 次/5 分鐘；含經處理的 EUMETSAT MTG LI 資料）",
+    " · MTG 閃電成像儀無法使用",
+    " · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內",
+    " · 僅涵蓋虛線圓內（美洲、大西洋、東太平洋和中太平洋）；歐洲、非洲大部、亞洲和澳洲不在涵蓋範圍內",
+    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4}{5} · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內"
   ],
   "es": [
     "Explorar la Tierra",
@@ -897,7 +912,12 @@ const values={
     "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla",
     "Profundidad (síntesis multihaz)",
     "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO",
-    "Rayos detectados (área de destellos)"
+    "Rayos detectados (área de destellos)",
+    " · Europa, África: área de destellos del EUMETSAT MTG Lightning Imager {0}–{1} UTC (amarillo pálido 1 a rojo oscuro 20+ destellos por 5 min; contiene datos modificados de EUMETSAT MTG LI)",
+    " · MTG Lightning Imager no disponible",
+    " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas",
+    " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico oriental y central); Europa, la mayor parte de África, Asia y Australia no están cubiertas",
+    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4}{5} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1121,7 +1141,12 @@ const values={
     "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir",
     "Profondeur (synthèse multifaisceau)",
     "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO",
-    "Foudre détectée (zone d’éclairs)"
+    "Foudre détectée (zone d’éclairs)",
+    " · Europe, Afrique : zone d’éclairs EUMETSAT MTG Lightning Imager {0}–{1} UTC (jaune pâle 1 à rouge foncé 20+ éclairs par 5 min ; contient des données EUMETSAT MTG LI modifiées)",
+    " · MTG Lightning Imager indisponible",
+    " · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes",
+    " · couverture seulement dans les cercles pointillés (Amériques, Atlantique, Pacifique est et central) ; l’Europe, la majeure partie de l’Afrique, l’Asie et l’Australie ne sont pas couvertes",
+    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4}{5} · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes"
   ],
   "ja": [
     "地球を探索",
@@ -1345,7 +1370,12 @@ const values={
     "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください",
     "水深（マルチビーム合成）",
     "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子",
-    "雷を検出（発光域）"
+    "雷を検出（発光域）",
+    " · ヨーロッパ・アフリカ：EUMETSAT MTG 雷イメージャ発光域 {0}–{1} UTC（淡黄 1 〜 濃赤 20+ 回/5 分；加工した EUMETSAT MTG LI データを含む）",
+    " · MTG 雷イメージャは利用できません",
+    " · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外",
+    " · 破線の円内のみ観測（南北アメリカ、大西洋、東部・中部太平洋）；ヨーロッパ、アフリカの大部分、アジア、オーストラリアは観測範囲外",
+    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4}{5} · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外"
   ],
   "ko": [
     "지구 탐험",
@@ -1569,7 +1599,12 @@ const values={
     "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요",
     "수심(멀티빔 합성)",
     "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자",
-    "번개 감지됨 (섬광 영역)"
+    "번개 감지됨 (섬광 영역)",
+    " · 유럽, 아프리카: EUMETSAT MTG 번개 영상기 섬광 영역 {0}–{1} UTC (연노랑 1 ~ 진빨강 20+ 회/5분; 가공된 EUMETSAT MTG LI 데이터 포함)",
+    " · MTG 번개 영상기 사용 불가",
+    " · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖",
+    " · 점선 원 안만 관측(아메리카, 대서양, 동·중부 태평양); 유럽, 아프리카 대부분, 아시아, 호주는 관측 범위 밖",
+    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4}{5} · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1618,7 +1653,11 @@ function translatedStatus(source){
   if((d=source.match(/^Waves: NOAA WaveWatch III model · significant height (\S+ \d\d):00 UTC \(forecast\) · colour 0 m blue to 10 m dark red$/)))return t('stWaves',d[1]);
   if((d=source.match(/^NOAA GFS model · 10 m wind · valid (\S+ \S+) UTC$/)))return t('stWind10',d[1]);
   if((d=source.match(/^Airport weather: NOAA Aviation Weather Center METAR · (\d+) airports reporting in the last 6 h \(retrieved (\S+ \S+) UTC\) · thunderstorm (\d+) · fog (\d+) · snow (\d+) · freezing (\d+) · colours: .* · airports only: no reports over open ocean, sparse in Africa and polar regions$/)))return t('stMetar',d[1],d[2],d[3],d[4],d[5],d[6]);
-  if((d=source.match(/^Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)? · coverage only inside the dashed circles \(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered$/)))return t('stGlm',d[1],d[2]||'',d[3]||'',d[4],d[5]?t('stGlmMiss',d[6],d[7]):'');}
+  // Lightning: GLM part (or GLM unavailable) + optional MTG LI part + coverage sentence (GOES only, or with LI).
+  if((d=source.match(/^(?:Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)?|Lightning \(GOES GLM\) unavailable)( · Europe, Africa: EUMETSAT MTG Lightning Imager flash area (\d\d:\d\d)–(\d\d:\d\d) UTC \(pale yellow 1 to dark red 20\+ flashes per 5 min; contains modified EUMETSAT MTG LI data\)| · MTG Lightning Imager unavailable)? · coverage only inside the dashed circles (\(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered|\(Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean\); Asia and Australia are not covered)$/))){
+   const li=d[8]?(d[9]?t('stLi',d[9],d[10]):t('stLiOff')):'',withLi=/western Indian Ocean/.test(d[11]),miss=d[5]?t('stGlmMiss',d[6],d[7]):'';
+   if(d[1]!==undefined)return withLi?t('stGlmLi',d[1],d[2]||'',d[3]||'',d[4],miss,li):t('stGlm',d[1],d[2]||'',d[3]||'',d[4],miss+li);
+   return t('stGlmOff')+li+t(withLi?'stCovLi':'stCovGlm');}}
  {const fixed={"Airport weather (METAR) unavailable":"stMetarOff","Airport weather: loading NOAA METAR reports…":"stMetarLoad","Lightning (GOES GLM) unavailable":"stGlmOff","Lightning: loading NOAA GOES GLM flashes…":"stGlmLoad","Ocean currents unavailable":"stCurrentsOff","Tide gauge data unavailable":"stTidesOff","Upper-air wind unavailable":"stUpperOff","Wave data unavailable":"stWavesOff","Weather map unavailable":"stWxMapOff"};if(fixed[source])return t(fixed[source]);}
  {const s=source.match(/^Snow cover: NOAA-20 and NOAA-21 VIIRS satellites \(observed\) · newest clear daytime view of (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d) UTC · brighter = more snow$/);if(s)return t('snowStatus',s[1],s[2]);}
  let m=source.match(/^Earthquakes: USGS · (\d+) events( · last available)?$/);if(m)return t('quakeCount',m[1])+(m[2]?t('stale'):'');

@@ -157,7 +157,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
   }
   const lt=state.lightning;
-  if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
+  if(lt?.failed&&lt.source!=='li')row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
   else if(lt?.source==='li')row(dl,t('qLightning'),lt.failed?t('qUnavailable'):lt.seen?t('qLightningSeen'):t('qLightningNone'),(lt.failed?'':t('qObserved')+' · ')+'EUMETSAT MTG Lightning Imager'+(lt.from?' · '+lt.from.slice(11,16)+'–'+lt.to.slice(11,16)+' UTC':''));
   else if(lt){const src=t('qObserved')+' · NOAA GOES-East/West GLM · '+(lt.from||'').slice(11,16)+'–'+(lt.to||'').slice(11,16)+' UTC';
    row(dl,t('qLightning'),!lt.covered?t('qLightningOutside'):lt.count?lt.count+' '+t('qFlashes')+' · '+t('qLatest')+' '+lt.latest.slice(11,19)+' UTC':t('qLightningNone'),src);}

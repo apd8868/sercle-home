@@ -11,7 +11,10 @@
 'use strict';
 const SUBS=[-75.2,-137.0],REACH=55;
 const EUMV='https://view.eumetsat.int/geoserver/',LI_LAYER='mtg_fd:li_afa',LI_SUB=0;
-let liLayers=[],liTime=null,liFailed=false,liRim=null,glmText='';
+let liLayers=[],liTime=null,liFailed=false,liRim=null,glmText='',liGen=0;
+// Newest time in a WMS time dimension: comma list of times and/or start/end/period ranges (GeoServer splits
+// the archive into one range per gap), items trimmed; the latest end wins.
+const newestTime=v=>{let best=null;for(const item of String(v).split(',')){const x=item.trim(),end=(x.includes('/')?x.split('/')[1]:x).trim();if(/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(end)&&Number.isFinite(Date.parse(end))&&(!best||Date.parse(end)>Date.parse(best)))best=end;}return best;};
 let data=null,loaded=0,pending=null,points=null,rim=null,timer=null,viewerRef=null,Cref=null;
 const status=m=>document.querySelectorAll('.lightning-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
 async function load(force){
@@ -48,9 +51,8 @@ async function liLatest(){
  const r=await fetch(EUMV+'mtg_fd/li_afa/ows?service=WMS&version=1.3.0&request=GetCapabilities',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});
  if(!r.ok)throw Error('li '+r.status);
  const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(await r.text());if(!m)throw Error('li time');
- const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop(),t=Date.parse(last);
- if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last)||!Number.isFinite(t))throw Error('li time');
- return t;
+ const last=newestTime(m[1]);if(!last)throw Error('li time');
+ return Date.parse(last);
 }
 function liProvider(C,t){
  const time=new Date(t).toISOString().slice(0,19)+'Z';
@@ -58,8 +60,9 @@ function liProvider(C,t){
 }
 // The two newest 5-minute images; time only moves forward; a failed lookup keeps what is shown.
 async function liRefresh(C,viewer){
- let t=null;try{t=await liLatest();liFailed=false;}catch(_){liFailed=!liTime;}
- if(!timer)return;
+ const gen=liGen;let t=null,failed=false;try{t=await liLatest();}catch(_){failed=true;}
+ if(!timer||gen!==liGen)return;
+ liFailed=failed&&!liTime;
  if(t&&(!liTime||t>liTime)){
   const next=[t-300000,t].map(x=>{const l=viewer.imageryLayers.addImageryProvider(liProvider(C,x));l.alpha=.9;return l;});
   for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=next;liTime=t;
@@ -73,8 +76,9 @@ async function refresh(force){
 }
 async function sync(C,viewer,on){
  Cref=C;viewerRef=viewer;
- if(!on){clearInterval(timer);timer=null;for(const p of [points,rim,liRim])if(p)viewer.scene.primitives.remove(p);points=rim=liRim=null;for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=[];liTime=null;liFailed=false;glmText='';status('');viewer.scene.requestRender();return;}
+ if(!on){clearInterval(timer);timer=null;for(const p of [points,rim,liRim])if(p)viewer.scene.primitives.remove(p);points=rim=liRim=null;for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=[];liTime=null;liFailed=false;glmText='';liGen++;status('');viewer.scene.requestRender();return;}
  if(timer)return;
+ liGen++;
  timer=setInterval(()=>{if(!document.hidden){void refresh(true);void liRefresh(C,viewer);}},150000);
  status('Lightning: loading NOAA GOES GLM flashes…');
  await Promise.all([refresh(false),liRefresh(C,viewer)]);

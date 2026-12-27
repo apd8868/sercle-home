@@ -1,6 +1,6 @@
---- a/earth-runtime/assets/js/pages/earth-lightning.js
-+++ b/earth-runtime/assets/js/pages/earth-lightning.js
-@@ -2,10 +2,16 @@
+--- a/assets/js/pages/earth-lightning.js
++++ b/assets/js/pages/earth-lightning.js
+@@ -2,10 +2,19 @@
     last 10 minutes, read through the site's relay (/api/earth-lightning, CDN-cached 5 minutes).
     Coverage is what the two satellites see: about 55 degrees of arc around 75.2 W and 137.0 W (the
     Americas, Atlantic, eastern and central Pacific). The dashed circles mark it; outside them the page
@@ -14,11 +14,14 @@
  'use strict';
  const SUBS=[-75.2,-137.0],REACH=55;
 +const EUMV='https://view.eumetsat.int/geoserver/',LI_LAYER='mtg_fd:li_afa',LI_SUB=0;
-+let liLayers=[],liTime=null,liFailed=false,liRim=null,glmText='';
++let liLayers=[],liTime=null,liFailed=false,liRim=null,glmText='',liGen=0;
++// Newest time in a WMS time dimension: comma list of times and/or start/end/period ranges (GeoServer splits
++// the archive into one range per gap), items trimmed; the latest end wins.
++const newestTime=v=>{let best=null;for(const item of String(v).split(',')){const x=item.trim(),end=(x.includes('/')?x.split('/')[1]:x).trim();if(/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(end)&&Number.isFinite(Date.parse(end))&&(!best||Date.parse(end)>Date.parse(best)))best=end;}return best;};
  let data=null,loaded=0,pending=null,points=null,rim=null,timer=null,viewerRef=null,Cref=null;
  const status=m=>document.querySelectorAll('.lightning-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
  async function load(force){
-@@ -28,24 +34,79 @@
+@@ -28,24 +37,80 @@
    window.EarthHorizon(viewer).point(points,{position:C.Cartesian3.fromDegrees(lon,lat,3000),pixelSize:age<2?6:age<5?5:4,color:C.Color.fromCssColorString(age<2?'#ffffff':age<5?'#ffe14d':'#ff8a2b'),outlineColor:C.Color.fromCssColorString('#ff5a00').withAlpha(.5),outlineWidth:age<2?2:0,disableDepthTestDistance:0});}
   if(!rim){rim=viewer.scene.primitives.add(new C.PolylineCollection());for(const s of SUBS)rim.add({positions:circle(C,s),width:1.5,material:C.Material.fromType('PolylineDash',{color:C.Color.fromCssColorString('#ffe14d').withAlpha(.55),dashLength:12})});}
   const miss=j.missingFiles?' · '+j.missingFiles+' of '+(j.satellites[18].expected+j.satellites[19].expected)+' files unavailable':'';
@@ -37,9 +40,8 @@
 + const r=await fetch(EUMV+'mtg_fd/li_afa/ows?service=WMS&version=1.3.0&request=GetCapabilities',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});
 + if(!r.ok)throw Error('li '+r.status);
 + const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(await r.text());if(!m)throw Error('li time');
-+ const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop(),t=Date.parse(last);
-+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last)||!Number.isFinite(t))throw Error('li time');
-+ return t;
++ const last=newestTime(m[1]);if(!last)throw Error('li time');
++ return Date.parse(last);
 +}
 +function liProvider(C,t){
 + const time=new Date(t).toISOString().slice(0,19)+'Z';
@@ -47,8 +49,9 @@
 +}
 +// The two newest 5-minute images; time only moves forward; a failed lookup keeps what is shown.
 +async function liRefresh(C,viewer){
-+ let t=null;try{t=await liLatest();liFailed=false;}catch(_){liFailed=!liTime;}
-+ if(!timer)return;
++ const gen=liGen;let t=null,failed=false;try{t=await liLatest();}catch(_){failed=true;}
++ if(!timer||gen!==liGen)return;
++ liFailed=failed&&!liTime;
 + if(t&&(!liTime||t>liTime)){
 +  const next=[t-300000,t].map(x=>{const l=viewer.imageryLayers.addImageryProvider(liProvider(C,x));l.alpha=.9;return l;});
 +  for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=next;liTime=t;
@@ -64,9 +67,10 @@
  async function sync(C,viewer,on){
   Cref=C;viewerRef=viewer;
 - if(!on){clearInterval(timer);timer=null;for(const p of [points,rim])if(p)viewer.scene.primitives.remove(p);points=rim=null;status('');viewer.scene.requestRender();return;}
-+ if(!on){clearInterval(timer);timer=null;for(const p of [points,rim,liRim])if(p)viewer.scene.primitives.remove(p);points=rim=liRim=null;for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=[];liTime=null;liFailed=false;glmText='';status('');viewer.scene.requestRender();return;}
++ if(!on){clearInterval(timer);timer=null;for(const p of [points,rim,liRim])if(p)viewer.scene.primitives.remove(p);points=rim=liRim=null;for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=[];liTime=null;liFailed=false;glmText='';liGen++;status('');viewer.scene.requestRender();return;}
   if(timer)return;
 - timer=setInterval(()=>{if(!document.hidden)void refresh(true);},150000);
++ liGen++;
 + timer=setInterval(()=>{if(!document.hidden){void refresh(true);void liRefresh(C,viewer);}},150000);
   status('Lightning: loading NOAA GOES GLM flashes…');
 - await refresh(false);
@@ -104,24 +108,26 @@
   let n=0,latest=0;const r=km/111.2;
   for(const [a,o,t] of j.flashes){if(Math.abs(a-lat)>r)continue;const x=Math.sin((a-lat)*R/2)**2+Math.cos(lat*R)*Math.cos(a*R)*Math.sin((o-lon)*R/2)**2;if(12742*Math.asin(Math.sqrt(x))<=km){n++;if(t>latest)latest=t;}}
   return {covered:true,count:n,latest:latest?new Date(latest*1000).toISOString().slice(0,19)+'Z':null,from:j.from,to:j.to};
---- a/earth-runtime/assets/js/pages/earth-query.js
-+++ b/earth-runtime/assets/js/pages/earth-query.js
-@@ -163,6 +163,7 @@
+--- a/assets/js/pages/earth-query.js
++++ b/assets/js/pages/earth-query.js
+@@ -162,7 +162,8 @@
+    if(wx.vis)row(dl,t('qVisibility'),wx.visibility?(wx.visibility.atLimit?'≥ 10 km ('+t('qSensorLimit')+')':fmt(wx.visibility.v,2)+' km'):t('qUnavailable'),wx.visibility?src(wx.visibility):'NOAA CO-OPS');
    }
    const lt=state.lightning;
-   if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
+-  if(lt?.failed)row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
++  if(lt?.failed&&lt.source!=='li')row(dl,t('qLightning'),t('qUnavailable'),'NOAA GOES GLM');
 +  else if(lt?.source==='li')row(dl,t('qLightning'),lt.failed?t('qUnavailable'):lt.seen?t('qLightningSeen'):t('qLightningNone'),(lt.failed?'':t('qObserved')+' · ')+'EUMETSAT MTG Lightning Imager'+(lt.from?' · '+lt.from.slice(11,16)+'–'+lt.to.slice(11,16)+' UTC':''));
    else if(lt){const src=t('qObserved')+' · NOAA GOES-East/West GLM · '+(lt.from||'').slice(11,16)+'–'+(lt.to||'').slice(11,16)+' UTC';
     row(dl,t('qLightning'),!lt.covered?t('qLightningOutside'):lt.count?lt.count+' '+t('qFlashes')+' · '+t('qLatest')+' '+lt.latest.slice(11,19)+' UTC':t('qLightningNone'),src);}
    const mt=state.metar;
---- a/earth-runtime/assets/js/pages/earth-locale.js
-+++ b/earth-runtime/assets/js/pages/earth-locale.js
+--- a/assets/js/pages/earth-locale.js
++++ b/assets/js/pages/earth-locale.js
 @@ -1,7 +1,7 @@
  /* Explorer-only language preference; local UI and data provenance remain explicit. */
  (function(){
  'use strict';
 -const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote'.split(' ');
-+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen'.split(' ');
++const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi'.split(' ');
  const values={
    "en": [
      "Explore Earth",
@@ -138,17 +144,22 @@
      "flashes",
      "latest",
      "Surveyed summit height",
-@@ -224,7 +224,8 @@
+@@ -224,7 +224,13 @@
      "open data",
      "Basic globe · 3D view stopped after a graphics reset; reload the page to restore it",
      "Depth (multibeam synthesis)",
 -    "ship multibeam surveys where they exist, otherwise the GEBCO grid"
 +    "ship multibeam surveys where they exist, otherwise the GEBCO grid",
-+    "Lightning detected (flash area)"
++    "Lightning detected (flash area)",
++    " · Europe, Africa: EUMETSAT MTG Lightning Imager flash area {0}–{1} UTC (pale yellow 1 to dark red 20+ flashes per 5 min; contains modified EUMETSAT MTG LI data)",
++    " · MTG Lightning Imager unavailable",
++    " · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered",
++    " · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered",
++    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4}{5} · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered"
    ],
    "zh-CN": [
      "探索地球",
-@@ -415,10 +416,10 @@
+@@ -415,10 +421,10 @@
      "海面高度距平（卫星）",
      "前",
      "雷电",
@@ -161,17 +172,22 @@
      "次闪电",
      "最近一次",
      "官方测量峰顶高度",
-@@ -447,7 +448,8 @@
+@@ -447,7 +453,13 @@
      "开放数据",
      "基础地球 · 图形重置后三维视图已停止，请刷新页面恢复",
      "水深（多波束合成）",
 -    "有船载多波束测量处采用实测，其余为 GEBCO 网格"
 +    "有船载多波束测量处采用实测，其余为 GEBCO 网格",
-+    "探测到雷电（闪电面积）"
++    "探测到雷电（闪电面积）",
++    " · 欧洲、非洲：EUMETSAT MTG 闪电成像仪闪电面积 {0}–{1} UTC（浅黄 1 至深红 20+ 次/5 分钟；含经处理的 EUMETSAT MTG LI 数据）",
++    " · MTG 闪电成像仪不可用",
++    " · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内",
++    " · 仅覆盖虚线圆内（美洲、大西洋、东太平洋和中太平洋）；欧洲、非洲大部、亚洲和澳大利亚不在覆盖范围内",
++    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4}{5} · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内"
    ],
    "zh-TW": [
      "探索地球",
-@@ -638,10 +640,10 @@
+@@ -638,10 +650,10 @@
      "海面高度距平（衛星）",
      "前",
      "雷電",
@@ -184,17 +200,22 @@
      "次閃電",
      "最近一次",
      "官方測量峰頂高度",
-@@ -670,7 +672,8 @@
+@@ -670,7 +682,13 @@
      "開放資料",
      "基礎地球 · 圖形重設後三維視圖已停止，請重新整理頁面以恢復",
      "水深（多波束合成）",
 -    "有船載多波束測量處採用實測，其餘為 GEBCO 網格"
 +    "有船載多波束測量處採用實測，其餘為 GEBCO 網格",
-+    "偵測到雷電（閃電面積）"
++    "偵測到雷電（閃電面積）",
++    " · 歐洲、非洲：EUMETSAT MTG 閃電成像儀閃電面積 {0}–{1} UTC（淺黃 1 至深紅 20+ 次/5 分鐘；含經處理的 EUMETSAT MTG LI 資料）",
++    " · MTG 閃電成像儀無法使用",
++    " · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內",
++    " · 僅涵蓋虛線圓內（美洲、大西洋、東太平洋和中太平洋）；歐洲、非洲大部、亞洲和澳洲不在涵蓋範圍內",
++    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4}{5} · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內"
    ],
    "es": [
      "Explorar la Tierra",
-@@ -861,10 +864,10 @@
+@@ -861,10 +879,10 @@
      "Anomalía del nivel del mar (satélite)",
      "atrás",
      "Rayos",
@@ -207,17 +228,22 @@
      "destellos",
      "último",
      "Altura medida de la cumbre",
-@@ -893,7 +896,8 @@
+@@ -893,7 +911,13 @@
      "datos abiertos",
      "Globo básico · la vista 3D se detuvo tras un reinicio gráfico; recarga la página para restaurarla",
      "Profundidad (síntesis multihaz)",
 -    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO"
 +    "levantamientos multihaz de buques donde existen; en otro caso, la malla GEBCO",
-+    "Rayos detectados (área de destellos)"
++    "Rayos detectados (área de destellos)",
++    " · Europa, África: área de destellos del EUMETSAT MTG Lightning Imager {0}–{1} UTC (amarillo pálido 1 a rojo oscuro 20+ destellos por 5 min; contiene datos modificados de EUMETSAT MTG LI)",
++    " · MTG Lightning Imager no disponible",
++    " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas",
++    " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico oriental y central); Europa, la mayor parte de África, Asia y Australia no están cubiertas",
++    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4}{5} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas"
    ],
    "fr": [
      "Explorer la Terre",
-@@ -1084,10 +1088,10 @@
+@@ -1084,10 +1108,10 @@
      "Anomalie du niveau de la mer (satellite)",
      "plus tôt",
      "Foudre",
@@ -230,17 +256,22 @@
      "éclairs",
      "dernier",
      "Altitude mesurée du sommet",
-@@ -1116,7 +1120,8 @@
+@@ -1116,7 +1140,13 @@
      "données ouvertes",
      "Globe de base · la vue 3D s’est arrêtée après une réinitialisation graphique ; rechargez la page pour la rétablir",
      "Profondeur (synthèse multifaisceau)",
 -    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO"
 +    "levés multifaisceaux de navires là où ils existent, sinon la grille GEBCO",
-+    "Foudre détectée (zone d’éclairs)"
++    "Foudre détectée (zone d’éclairs)",
++    " · Europe, Afrique : zone d’éclairs EUMETSAT MTG Lightning Imager {0}–{1} UTC (jaune pâle 1 à rouge foncé 20+ éclairs par 5 min ; contient des données EUMETSAT MTG LI modifiées)",
++    " · MTG Lightning Imager indisponible",
++    " · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes",
++    " · couverture seulement dans les cercles pointillés (Amériques, Atlantique, Pacifique est et central) ; l’Europe, la majeure partie de l’Afrique, l’Asie et l’Australie ne sont pas couvertes",
++    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4}{5} · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes"
    ],
    "ja": [
      "地球を探索",
-@@ -1307,10 +1312,10 @@
+@@ -1307,10 +1337,10 @@
      "海面高度偏差（衛星）",
      "前",
      "雷",
@@ -253,17 +284,22 @@
      "回の発雷",
      "最新",
      "公式測量による山頂標高",
-@@ -1339,7 +1344,8 @@
+@@ -1339,7 +1369,13 @@
      "オープンデータ",
      "簡易地球 · グラフィックのリセットで 3D 表示が停止しました。ページを再読み込みしてください",
      "水深（マルチビーム合成）",
 -    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子"
 +    "船舶マルチビーム測深がある所はその値、それ以外は GEBCO 格子",
-+    "雷を検出（発光域）"
++    "雷を検出（発光域）",
++    " · ヨーロッパ・アフリカ：EUMETSAT MTG 雷イメージャ発光域 {0}–{1} UTC（淡黄 1 〜 濃赤 20+ 回/5 分；加工した EUMETSAT MTG LI データを含む）",
++    " · MTG 雷イメージャは利用できません",
++    " · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外",
++    " · 破線の円内のみ観測（南北アメリカ、大西洋、東部・中部太平洋）；ヨーロッパ、アフリカの大部分、アジア、オーストラリアは観測範囲外",
++    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4}{5} · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外"
    ],
    "ko": [
      "지구 탐험",
-@@ -1530,10 +1536,10 @@
+@@ -1530,10 +1566,10 @@
      "해수면 높이 편차 (위성)",
      "전",
      "번개",
@@ -276,13 +312,31 @@
      "회 섬광",
      "최근",
      "공식 측량 정상 고도",
-@@ -1562,7 +1568,8 @@
+@@ -1562,7 +1598,13 @@
      "공개 데이터",
      "기본 지구 · 그래픽 재설정으로 3D 보기가 중지되었습니다. 페이지를 새로 고쳐 복원하세요",
      "수심(멀티빔 합성)",
 -    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자"
 +    "선박 멀티빔 측량이 있는 곳은 실측, 그 외는 GEBCO 격자",
-+    "번개 감지됨 (섬광 영역)"
++    "번개 감지됨 (섬광 영역)",
++    " · 유럽, 아프리카: EUMETSAT MTG 번개 영상기 섬광 영역 {0}–{1} UTC (연노랑 1 ~ 진빨강 20+ 회/5분; 가공된 EUMETSAT MTG LI 데이터 포함)",
++    " · MTG 번개 영상기 사용 불가",
++    " · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖",
++    " · 점선 원 안만 관측(아메리카, 대서양, 동·중부 태평양); 유럽, 아프리카 대부분, 아시아, 호주는 관측 범위 밖",
++    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4}{5} · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖"
    ]
  };
  const select=document.getElementById('earth-language');
+@@ -1611,7 +1653,11 @@
+   if((d=source.match(/^Waves: NOAA WaveWatch III model · significant height (\S+ \d\d):00 UTC \(forecast\) · colour 0 m blue to 10 m dark red$/)))return t('stWaves',d[1]);
+   if((d=source.match(/^NOAA GFS model · 10 m wind · valid (\S+ \S+) UTC$/)))return t('stWind10',d[1]);
+   if((d=source.match(/^Airport weather: NOAA Aviation Weather Center METAR · (\d+) airports reporting in the last 6 h \(retrieved (\S+ \S+) UTC\) · thunderstorm (\d+) · fog (\d+) · snow (\d+) · freezing (\d+) · colours: .* · airports only: no reports over open ocean, sparse in Africa and polar regions$/)))return t('stMetar',d[1],d[2],d[3],d[4],d[5],d[6]);
+-  if((d=source.match(/^Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)? · coverage only inside the dashed circles \(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered$/)))return t('stGlm',d[1],d[2]||'',d[3]||'',d[4],d[5]?t('stGlmMiss',d[6],d[7]):'');}
++  // Lightning: GLM part (or GLM unavailable) + optional MTG LI part + coverage sentence (GOES only, or with LI).
++  if((d=source.match(/^(?:Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)?|Lightning \(GOES GLM\) unavailable)( · Europe, Africa: EUMETSAT MTG Lightning Imager flash area (\d\d:\d\d)–(\d\d:\d\d) UTC \(pale yellow 1 to dark red 20\+ flashes per 5 min; contains modified EUMETSAT MTG LI data\)| · MTG Lightning Imager unavailable)? · coverage only inside the dashed circles (\(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered|\(Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean\); Asia and Australia are not covered)$/))){
++   const li=d[8]?(d[9]?t('stLi',d[9],d[10]):t('stLiOff')):'',withLi=/western Indian Ocean/.test(d[11]),miss=d[5]?t('stGlmMiss',d[6],d[7]):'';
++   if(d[1]!==undefined)return withLi?t('stGlmLi',d[1],d[2]||'',d[3]||'',d[4],miss,li):t('stGlm',d[1],d[2]||'',d[3]||'',d[4],miss+li);
++   return t('stGlmOff')+li+t(withLi?'stCovLi':'stCovGlm');}}
+  {const fixed={"Airport weather (METAR) unavailable":"stMetarOff","Airport weather: loading NOAA METAR reports…":"stMetarLoad","Lightning (GOES GLM) unavailable":"stGlmOff","Lightning: loading NOAA GOES GLM flashes…":"stGlmLoad","Ocean currents unavailable":"stCurrentsOff","Tide gauge data unavailable":"stTidesOff","Upper-air wind unavailable":"stUpperOff","Wave data unavailable":"stWavesOff","Weather map unavailable":"stWxMapOff"};if(fixed[source])return t(fixed[source]);}
+  {const s=source.match(/^Snow cover: NOAA-20 and NOAA-21 VIIRS satellites \(observed\) · newest clear daytime view of (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d) UTC · brighter = more snow$/);if(s)return t('snowStatus',s[1],s[2]);}
+  let m=source.match(/^Earthquakes: USGS · (\d+) events( · last available)?$/);if(m)return t('quakeCount',m[1])+(m[2]?t('stale'):'');

@@ -108,8 +108,9 @@ window.EarthClouds=function(C,viewer){
  async function latestMsg(layer=MSG.layer){
   const xml=await get(EUMV+layer.replace(':','/')+'/ows?service=WMS&version=1.3.0&request=GetCapabilities');
   const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(xml);if(!m)throw Error('no time');
-  const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop();
-  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last))throw Error('bad time');
+  // Comma list of times and/or ranges (one range per archive gap), items trimmed; the latest end wins.
+  let last=null;for(const item of m[1].split(',')){const x=item.trim(),end=(x.includes('/')?x.split('/')[1]:x).trim();if(/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(end)&&Number.isFinite(Date.parse(end))&&(!last||Date.parse(end)>Date.parse(last)))last=end;}
+  if(!last)throw Error('bad time');
   return last.replace(/\.\d+Z$/,'Z');
  }
  function msgProvider(time){
