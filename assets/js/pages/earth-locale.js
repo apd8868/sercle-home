@@ -1344,7 +1344,7 @@ const values={
     "vent à 10 m",
     "Modèle NOAA GFS · vent en altitude {0} · valide {1} UTC{2}",
     " (analyse)",
-    " (prévision, run de {0} UTC)",
+    " (prévision, initialisée à {0} UTC)",
     "Modèle NOAA GFS · valide {0} UTC{1}",
     "{0} · affichage : {1}"
   ],
