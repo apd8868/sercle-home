@@ -35,7 +35,9 @@ function convert(buffer,level,grid=2){
  // Model run (reference time) when the file carries it: run === time is the analysis, otherwise a forecast of
  // (time - run) hours. UCAR "Best" serves the newest run, so the present hour is usually a 0-9 h forecast.
  let run=null;
- if(f.vars.reftime){run=isoTime(f.vars.reftime.attrs.units,f.data('reftime')[0]);if(Date.parse(run)>Date.parse(time))throw Error('upper wind: run after valid time');}
+ // THREDDS names it after the time dimension (time -> reftime, time1 -> reftime1).
+ const rName=['ref'+tName,'reftime'].find(k=>f.vars[k]);
+ if(rName){const r=f.data(rName);if(r.length!==1)throw Error('upper wind: reftime');run=isoTime(f.vars[rName].attrs.units,r[0]);if(Date.parse(run)>Date.parse(time))throw Error('upper wind: run after valid time');}
  const uu=f.data(U),vv=f.data(V),qu=[],qv=[];let bad=0;
  for(let i=0;i<uu.length;i++){
   const a=uu[i],b=vv[i];
