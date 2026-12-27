@@ -9,7 +9,7 @@ IMERG "N h ago" suffix.
 
 **Change (earth-locale.js only):** `.land-status` watched; matchers for the tide-gauge line (with or without UHSLC), the
 weather-map line (three fields), IMERG age, and V20's event-feed lines (`name · count · HH:MM:SS UTC[ · last available]` or
-`name · unavailable`; EONET names translated, the USGS name kept). 15 keys in 7 languages. Counts, dates and times kept.
+`name · unavailable`; EONET names translated, the USGS name kept). 13 keys in 7 languages (stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand). Counts, dates and times kept.
 
 **Patch:** `status-i18n-2-v20.patch` applies after `../lightning-li/` and `../cloud-status-i18n/`.
 
