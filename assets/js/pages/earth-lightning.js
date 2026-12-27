@@ -2,10 +2,16 @@
    last 10 minutes, read through the site's relay (/api/earth-lightning, CDN-cached 5 minutes).
    Coverage is what the two satellites see: about 55 degrees of arc around 75.2 W and 137.0 W (the
    Americas, Atlantic, eastern and central Pacific). The dashed circles mark it; outside them the page
-   says "outside coverage", never "no lightning". Colour = age of the 20-second file the flash is in. */
+   says "outside coverage", never "no lightning". Colour = age of the 20-second file the flash is in.
+   Europe, Africa and the western Indian Ocean: EUMETSAT MTG-I Lightning Imager Level 2 Accumulated Flash Area
+   (EUMETView layer mtg_fd:li_afa; each image is a 5-minute accumulation of ten 30-second products, colour =
+   flashes per 5 min, 1 to 20+; EUMETSAT Data Store rights: no conditions), the two newest images, so the same
+   10 minutes as GLM; drawn as a raster (no single flash times), with its own dashed circle around 0 E. */
 (function(){
 'use strict';
 const SUBS=[-75.2,-137.0],REACH=55;
+const EUMV='https://view.eumetsat.int/geoserver/',LI_LAYER='mtg_fd:li_afa',LI_SUB=0;
+let liLayers=[],liTime=null,liFailed=false,liRim=null,glmText='';
 let data=null,loaded=0,pending=null,points=null,rim=null,timer=null,viewerRef=null,Cref=null;
 const status=m=>document.querySelectorAll('.lightning-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
 async function load(force){
@@ -28,19 +34,50 @@ function draw(C,viewer,j){
   points.add({position:C.Cartesian3.fromDegrees(lon,lat,3000),pixelSize:age<2?6:age<5?5:4,color:C.Color.fromCssColorString(age<2?'#ffffff':age<5?'#ffe14d':'#ff8a2b'),outlineColor:C.Color.fromCssColorString('#ff5a00').withAlpha(.5),outlineWidth:age<2?2:0,disableDepthTestDistance:Number.POSITIVE_INFINITY});}
  if(!rim){rim=viewer.scene.primitives.add(new C.PolylineCollection());for(const s of SUBS)rim.add({positions:circle(C,s),width:1.5,material:C.Material.fromType('PolylineDash',{color:C.Color.fromCssColorString('#ffe14d').withAlpha(.55),dashLength:12})});}
  const miss=j.missingFiles?' · '+j.missingFiles+' of '+(j.satellites[18].expected+j.satellites[19].expected)+' files unavailable':'';
- status('Lightning: NOAA GOES-East/West GLM · '+j.flashes.length+' flashes '+(j.from||'').slice(11,16)+'–'+(j.to||'').slice(11,16)+' UTC ('+n2+' in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min'+miss+' · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered');
+ glmText=('Lightning: NOAA GOES-East/West GLM · '+j.flashes.length+' flashes '+(j.from||'').slice(11,16)+'–'+(j.to||'').slice(11,16)+' UTC ('+n2+' in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min'+miss);showStatus();
  viewer.scene.requestRender();
 }
+const hhmm=t=>new Date(t).toISOString().slice(11,16);
+function showStatus(){
+ if(!glmText)return;
+ const li=liTime?' · Europe, Africa: EUMETSAT MTG Lightning Imager flash area '+hhmm(liTime-300000)+'–'+hhmm(liTime+300000)+' UTC (pale yellow 1 to dark red 20+ flashes per 5 min; contains modified EUMETSAT MTG LI data)':liFailed?' · MTG Lightning Imager unavailable':'';
+ status(glmText+li+(liTime?' · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered':' · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered'));
+}
+// Newest LI image time from the layer's own small capabilities document.
+async function liLatest(){
+ const r=await fetch(EUMV+'mtg_fd/li_afa/ows?service=WMS&version=1.3.0&request=GetCapabilities',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});
+ if(!r.ok)throw Error('li '+r.status);
+ const m=/<Dimension name="time"[^>]*>([^<]+)<\/Dimension>/.exec(await r.text());if(!m)throw Error('li time');
+ const v=m[1].trim(),last=v.includes('/')?v.split('/')[1]:v.split(',').pop(),t=Date.parse(last);
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(last)||!Number.isFinite(t))throw Error('li time');
+ return t;
+}
+function liProvider(C,t){
+ const time=new Date(t).toISOString().slice(0,19)+'Z';
+ return new C.WebMapServiceImageryProvider({url:EUMV+'ows',layers:LI_LAYER,parameters:{format:'image/png',transparent:true,styles:'',time},tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:6,rectangle:C.Rectangle.fromDegrees(-70,-70,70,70),credit:new C.Credit('Lightning over Europe and Africa: contains modified EUMETSAT MTG Lightning Imager data 2026 (LI accumulated flash area '+time.slice(0,16).replace('T',' ')+' UTC + 5 min)')});
+}
+// The two newest 5-minute images; time only moves forward; a failed lookup keeps what is shown.
+async function liRefresh(C,viewer){
+ let t=null;try{t=await liLatest();liFailed=false;}catch(_){liFailed=!liTime;}
+ if(!timer)return;
+ if(t&&(!liTime||t>liTime)){
+  const next=[t-300000,t].map(x=>{const l=viewer.imageryLayers.addImageryProvider(liProvider(C,x));l.alpha=.9;return l;});
+  for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=next;liTime=t;
+ }
+ for(const l of liLayers)viewer.imageryLayers.raiseToTop(l);
+ if(liTime&&!liRim){liRim=viewer.scene.primitives.add(new C.PolylineCollection());liRim.add({positions:circle(C,LI_SUB),width:1.5,material:C.Material.fromType('PolylineDash',{color:C.Color.fromCssColorString('#ffe14d').withAlpha(.55),dashLength:12})});}
+ showStatus();viewer.scene.requestRender();
+}
 async function refresh(force){
- try{const j=await load(force);if(timer&&viewerRef)draw(Cref,viewerRef,j);}catch(_){if(timer)status('Lightning (GOES GLM) unavailable');}
+ try{const j=await load(force);if(timer&&viewerRef)draw(Cref,viewerRef,j);}catch(_){if(timer){glmText='Lightning (GOES GLM) unavailable';showStatus();}}
 }
 async function sync(C,viewer,on){
  Cref=C;viewerRef=viewer;
- if(!on){clearInterval(timer);timer=null;for(const p of [points,rim])if(p)viewer.scene.primitives.remove(p);points=rim=null;status('');viewer.scene.requestRender();return;}
+ if(!on){clearInterval(timer);timer=null;for(const p of [points,rim,liRim])if(p)viewer.scene.primitives.remove(p);points=rim=liRim=null;for(const l of liLayers)viewer.imageryLayers.remove(l,true);liLayers=[];liTime=null;liFailed=false;glmText='';status('');viewer.scene.requestRender();return;}
  if(timer)return;
- timer=setInterval(()=>{if(!document.hidden)void refresh(true);},150000);
+ timer=setInterval(()=>{if(!document.hidden){void refresh(true);void liRefresh(C,viewer);}},150000);
  status('Lightning: loading NOAA GOES GLM flashes…');
- await refresh(false);
+ await Promise.all([refresh(false),liRefresh(C,viewer)]);
 }
 // Flashes within km of a point in the loaded 10-minute window: {covered,count,latest(ISO)|null,from,to}.
 async function near(lat,lon,km=25){
