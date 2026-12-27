@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -241,7 +241,20 @@ const values={
     " · Indian Ocean: Meteosat IODC unavailable",
     "NASA MODIS daily pass {0} (delayed)",
     "no coverage",
-    "Live clouds unavailable"
+    "Live clouds unavailable",
+    "Tide gauges: NOAA CO-OPS (green/blue, US) · {0} stations (list {1}){2} · click near a gauge for observed level vs predicted tide; open-ocean clicks add the satellite sea-level anomaly (daily, about 3 weeks behind)",
+    " · UHSLC near-real-time (orange) · {0} selected stations, mostly tropical Pacific, Indian Ocean and the Americas (none in Europe north of Portugal, Japan or Australia) · hourly, typically 6-24 h behind",
+    " · UHSLC gauges unavailable",
+    "Weather map: NOAA GFS model · {0} · valid {1}:00 UTC (forecast)",
+    "2 m air temperature (243 K = -30 °C, 313 K = 40 °C)",
+    "mean sea-level pressure (Pa; 101325 Pa = 1013.25 hPa)",
+    "2 m relative humidity (%)",
+    "NASA IMERG · {0} UTC{1}",
+    " · {0} h ago",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · unavailable",
+    "NASA EONET · Storms & volcanoes",
+    "NASA EONET · Floods, fires & landslides · 30 d"
   ],
   "zh-CN": [
     "探索地球",
@@ -481,7 +494,20 @@ const values={
     " · 印度洋：Meteosat IODC 不可用",
     "NASA MODIS 每日过境 {0}（延迟）",
     "无覆盖",
-    "实时云图不可用"
+    "实时云图不可用",
+    "潮位站：NOAA CO-OPS（绿/蓝，美国）· {0} 个站（站表 {1}）{2} · 点击潮位站附近查看实测水位与预报潮位；点击开阔海域另显示卫星海面高度异常（逐日，约滞后 3 周）",
+    " · UHSLC 近实时（橙）· 选取 {0} 个站，多在热带太平洋、印度洋和美洲（葡萄牙以北的欧洲、日本、澳大利亚没有）· 逐时，通常滞后 6–24 小时",
+    " · UHSLC 潮位站不可用",
+    "天气图：NOAA GFS 模式 · {0} · 有效时间 {1}:00 UTC（预报）",
+    "2 米气温（243 K = -30 °C，313 K = 40 °C）",
+    "海平面气压（Pa；101325 Pa = 1013.25 hPa）",
+    "2 米相对湿度（%）",
+    "NASA IMERG · {0} UTC{1}",
+    " · {0} 小时前",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · 不可用",
+    "NASA EONET · 风暴与火山",
+    "NASA EONET · 洪水、火灾与滑坡 · 30 天"
   ],
   "zh-TW": [
     "探索地球",
@@ -721,7 +747,20 @@ const values={
     " · 印度洋：Meteosat IODC 無法使用",
     "NASA MODIS 每日過境 {0}（延遲）",
     "無涵蓋",
-    "即時雲圖無法使用"
+    "即時雲圖無法使用",
+    "潮位站：NOAA CO-OPS（綠/藍，美國）· {0} 個站（站表 {1}）{2} · 點擊潮位站附近查看實測水位與預報潮位；點擊開闊海域另顯示衛星海面高度異常（逐日，約落後 3 週）",
+    " · UHSLC 近即時（橙）· 選取 {0} 個站，多在熱帶太平洋、印度洋和美洲（葡萄牙以北的歐洲、日本、澳洲沒有）· 逐時，通常落後 6–24 小時",
+    " · UHSLC 潮位站無法使用",
+    "天氣圖：NOAA GFS 模式 · {0} · 有效時間 {1}:00 UTC（預報）",
+    "2 公尺氣溫（243 K = -30 °C，313 K = 40 °C）",
+    "海平面氣壓（Pa；101325 Pa = 1013.25 hPa）",
+    "2 公尺相對濕度（%）",
+    "NASA IMERG · {0} UTC{1}",
+    " · {0} 小時前",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · 無法使用",
+    "NASA EONET · 風暴與火山",
+    "NASA EONET · 洪水、火災與山崩 · 30 天"
   ],
   "es": [
     "Explorar la Tierra",
@@ -961,7 +1000,20 @@ const values={
     " · Océano Índico: Meteosat IODC no disponible",
     "NASA MODIS pase diario {0} (con retraso)",
     "sin cobertura",
-    "Nubes en directo no disponibles"
+    "Nubes en directo no disponibles",
+    "Mareógrafos: NOAA CO-OPS (verde/azul, EE. UU.) · {0} estaciones (lista {1}){2} · pulse cerca de un mareógrafo para ver el nivel observado frente a la marea prevista; en mar abierto se añade la anomalía del nivel del mar por satélite (diaria, unas 3 semanas de retraso)",
+    " · UHSLC casi en tiempo real (naranja) · {0} estaciones seleccionadas, sobre todo Pacífico tropical, Índico y América (ninguna en Europa al norte de Portugal, Japón ni Australia) · horarias, normalmente 6-24 h de retraso",
+    " · mareógrafos UHSLC no disponibles",
+    "Mapa meteorológico: modelo NOAA GFS · {0} · válido {1}:00 UTC (pronóstico)",
+    "temperatura del aire a 2 m (243 K = -30 °C, 313 K = 40 °C)",
+    "presión al nivel del mar (Pa; 101325 Pa = 1013,25 hPa)",
+    "humedad relativa a 2 m (%)",
+    "NASA IMERG · {0} UTC{1}",
+    " · hace {0} h",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · no disponible",
+    "NASA EONET · Tormentas y volcanes",
+    "NASA EONET · Inundaciones, incendios y deslizamientos · 30 d"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1201,7 +1253,20 @@ const values={
     " · Océan Indien : Meteosat IODC indisponible",
     "NASA MODIS passage quotidien {0} (différé)",
     "pas de couverture",
-    "Nuages en direct indisponibles"
+    "Nuages en direct indisponibles",
+    "Marégraphes : NOAA CO-OPS (vert/bleu, États-Unis) · {0} stations (liste {1}){2} · cliquez près d’un marégraphe pour le niveau observé et la marée prédite ; en pleine mer, l’anomalie du niveau de la mer par satellite s’ajoute (quotidienne, environ 3 semaines de retard)",
+    " · UHSLC quasi temps réel (orange) · {0} stations sélectionnées, surtout Pacifique tropical, océan Indien et Amériques (aucune en Europe au nord du Portugal, au Japon ni en Australie) · horaires, en général 6 à 24 h de retard",
+    " · marégraphes UHSLC indisponibles",
+    "Carte météo : modèle NOAA GFS · {0} · valide {1}:00 UTC (prévision)",
+    "température de l’air à 2 m (243 K = -30 °C, 313 K = 40 °C)",
+    "pression au niveau de la mer (Pa ; 101325 Pa = 1013,25 hPa)",
+    "humidité relative à 2 m (%)",
+    "NASA IMERG · {0} UTC{1}",
+    " · il y a {0} h",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · indisponible",
+    "NASA EONET · Tempêtes et volcans",
+    "NASA EONET · Inondations, incendies et glissements · 30 j"
   ],
   "ja": [
     "地球を探索",
@@ -1441,7 +1506,20 @@ const values={
     " · インド洋：Meteosat IODC 利用不可",
     "NASA MODIS 日次観測 {0}（遅延）",
     "範囲外",
-    "リアルタイムの雲は利用できません"
+    "リアルタイムの雲は利用できません",
+    "潮位計：NOAA CO-OPS（緑/青、米国）· {0} 地点（一覧 {1}）{2} · 潮位計の近くをクリックすると実測水位と推算潮位、外洋では衛星海面高度偏差も表示（日次、約 3 週間遅れ）",
+    " · UHSLC 準リアルタイム（橙）· 選定 {0} 地点、主に熱帯太平洋・インド洋・南北アメリカ（ポルトガル以北の欧州・日本・豪州はなし）· 毎時、通常 6〜24 時間遅れ",
+    " · UHSLC 潮位計は利用不可",
+    "天気図：NOAA GFS モデル · {0} · 有効 {1}:00 UTC（予報）",
+    "地上 2 m 気温（243 K = -30 °C、313 K = 40 °C）",
+    "海面気圧（Pa；101325 Pa = 1013.25 hPa）",
+    "地上 2 m 相対湿度（%）",
+    "NASA IMERG · {0} UTC{1}",
+    " · {0} 時間前",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · 利用不可",
+    "NASA EONET · 嵐と火山",
+    "NASA EONET · 洪水・火災・地すべり · 30 日"
   ],
   "ko": [
     "지구 탐험",
@@ -1681,7 +1759,20 @@ const values={
     " · 인도양: Meteosat IODC 사용 불가",
     "NASA MODIS 일일 관측 {0} (지연)",
     "관측 없음",
-    "실시간 구름 사용 불가"
+    "실시간 구름 사용 불가",
+    "조위 관측소: NOAA CO-OPS (초록/파랑, 미국) · {0}개 관측소 (목록 {1}){2} · 관측소 근처를 누르면 관측 수위와 예측 조석, 외해에서는 위성 해수면 편차도 표시 (일별, 약 3주 지연)",
+    " · UHSLC 준실시간 (주황) · 선정 {0}개 관측소, 주로 열대 태평양, 인도양, 아메리카 (포르투갈 이북 유럽, 일본, 오스트레일리아 없음) · 매시, 보통 6~24시간 지연",
+    " · UHSLC 관측소 사용 불가",
+    "일기도: NOAA GFS 모델 · {0} · 유효 {1}:00 UTC (예보)",
+    "2 m 기온 (243 K = -30 °C, 313 K = 40 °C)",
+    "해면 기압 (Pa; 101325 Pa = 1013.25 hPa)",
+    "2 m 상대 습도 (%)",
+    "NASA IMERG · {0} UTC{1}",
+    " · {0}시간 전",
+    "{0} · {1} · {2} UTC{3}",
+    "{0} · 사용 불가",
+    "NASA EONET · 폭풍과 화산",
+    "NASA EONET · 홍수, 화재, 산사태 · 30일"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1726,6 +1817,18 @@ function translatedStatus(source){
  if(source==='Precipitation data unavailable')return t('unavailableRain');
  if(source==='Snow cover unavailable')return t('snowUnavailable');
  if(source==='Live clouds unavailable')return t('stCloudsOff');
+ {// Tide gauges (CO-OPS list + optional UHSLC part).
+  const g=source.match(/^Tide gauges: NOAA CO-OPS \(green\/blue, US\) · (\d+) stations \(list (\S+)\)( · UHSLC near-real-time \(orange\) · (\d+) selected stations, mostly tropical Pacific, Indian Ocean and the Americas \(none in Europe north of Portugal, Japan or Australia\) · hourly, typically 6-24 h behind| · UHSLC gauges unavailable) · click near a gauge for observed level vs predicted tide; open-ocean clicks add the satellite sea-level anomaly \(daily, about 3 weeks behind\)$/);
+  if(g)return t('stTides',g[1],g[2],g[4]?t('stTidesU',g[4]):t('stTidesUOff'));}
+ {// Weather map (GFS temperature, pressure or humidity).
+  const w=source.match(/^Weather map: NOAA GFS model · (.+) · valid (\d{4}-\d\d-\d\d \d\d):00 UTC \(forecast\)$/);
+  const wf={'2 m air temperature (243 K = -30 °C, 313 K = 40 °C)':'stWxT','mean sea-level pressure (Pa; 101325 Pa = 1013.25 hPa)':'stWxP','2 m relative humidity (%)':'stWxH'};
+  if(w&&wf[w[1]])return t('stWxMap',t(wf[w[1]]),w[2]);}
+ {const r=source.match(/^NASA IMERG · (\d{4}-\d\d-\d\d \d\d:\d\d) UTC( · (-?\d+) h ago)?$/);if(r)return t('stImerg',r[1],r[2]?t('stAgo',r[3]):'');}
+ {// Panorae event feeds: "name · count · HH:MM:SS UTC[ · last available]" or "name · unavailable".
+  const names={'NASA EONET · Storms & volcanoes':'stEonetStorms','NASA EONET · Floods, fires & landslides · 30 d':'stEonetLand'};
+  const e=source.match(/^(.+?) · (?:(\d+) · (\d\d:\d\d:\d\d) UTC( · last available)?|unavailable)$/);
+  if(e&&(names[e[1]]||/^USGS · M[\d.]+\+ · \d+ h$/.test(e[1]))){const n=names[e[1]]?t(names[e[1]]):e[1];return e[2]!==undefined?t('stFeed',n,e[2],e[3],e[4]?t('stale'):''):t('stFeedOff',n);}}
  {// Live clouds: geostationary GOES/Himawari, Meteosat 0 deg, optional Meteosat IODC, polar MODIS.
   const c=source.match(/^Clouds: (?:GOES · Himawari infrared · (\d\d:\d\d) UTC( · deep cloud only)?|GOES · Himawari unavailable) · Europe, Africa: (?:EUMETSAT Meteosat infrared 10\.8 µm (\d\d:\d\d) UTC \(contains modified EUMETSAT Meteosat data, CC BY 4\.0\)|Meteosat unavailable)( · Indian Ocean: (?:EUMETSAT Meteosat IODC infrared 10\.8 µm (\d\d:\d\d) UTC|Meteosat IODC unavailable))? · polar: (?:NASA MODIS daily pass (\d{4}-\d\d-\d\d) \(delayed\)|no coverage)$/);
   if(c)return t('stClouds',c[1]?t('stCloudGeo',c[1])+(c[2]?t('stCloudDeep'):''):t('stCloudGeoOff'),c[3]?t('stCloudMsg',c[3]):t('stCloudMsgOff'),c[4]?(c[5]?t('stCloudIodc',c[5]):t('stCloudIodcOff')):'',c[6]?t('stCloudModis',c[6]):t('stCloudModisOff'));}
@@ -1746,7 +1849,7 @@ function translatedStatus(source){
  return source;
 }
 function refreshStatus(el){const previous=originals.get(el);const source=previous&&el.textContent===previous.rendered?previous.source:el.textContent;const rendered=translatedStatus(source);originals.set(el,{source,rendered});if(el.textContent!==rendered)el.textContent=rendered;}
-const statusElements=[...document.querySelectorAll('.cloud-status,.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
+const statusElements=[...document.querySelectorAll('.cloud-status,.land-status,.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
 const observer=new MutationObserver(records=>{for(const el of new Set(records.map(r=>r.target.nodeType===3?r.target.parentElement:r.target)))if(statusElements.includes(el))refreshStatus(el);});
 statusElements.forEach(el=>observer.observe(el,{childList:true,characterData:true,subtree:true}));
 function apply(){
