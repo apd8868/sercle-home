@@ -56,7 +56,8 @@ async function updateUpper(){
  try{
   const f=await relayField(want);if(level!==want)return;
   field=f;revision++;
-  status('NOAA GFS model · '+LEVEL_TEXT[want]+' · valid '+f.time.slice(0,16).replace('T',' ')+' UTC');
+  // Label from the relay's model run when it has one: run === valid time is the analysis, otherwise a forecast from that run.
+  status('NOAA GFS model · '+LEVEL_TEXT[want]+' · valid '+f.time.slice(0,16).replace('T',' ')+' UTC'+(f.run?(f.run===f.time?' (analysis)':' (forecast, run '+f.run.slice(0,16).replace('T',' ')+' UTC)'):''));
   document.dispatchEvent(new Event('earth-wind-change'));
  }catch(_){tried='';if(level===want)status('Upper-air wind unavailable'+(field?' · showing '+LEVEL_TEXT[field.level||10]:''));}
  finally{busy=false;}

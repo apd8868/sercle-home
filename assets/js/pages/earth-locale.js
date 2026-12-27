@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -264,7 +264,13 @@ const values={
     "{0}° W",
     "Sea temperature and ice: NASA JPL MUR · {0} (daily analysis) · ice shown at 15 % and above",
     "Sea temperature unavailable",
-    "Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (indirect) · grey satellite-gravity prediction, blue-grey interpolated"
+    "Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (indirect) · grey satellite-gravity prediction, blue-grey interpolated",
+    "10 m wind",
+    "NOAA GFS model · {0} wind · valid {1} UTC{2}",
+    " (analysis)",
+    " (forecast, run {0} UTC)",
+    "NOAA GFS model · valid {0} UTC{1}",
+    "{0} · showing {1}"
   ],
   "zh-CN": [
     "探索地球",
@@ -527,7 +533,13 @@ const values={
     "西经 {0}°",
     "海温与海冰：NASA JPL MUR · {0}（逐日分析）· 海冰显示密集度 15 % 及以上",
     "海温数据不可用",
-    "水深来源：GEBCO_2026 TID · 红色多波束、紫色单波束、黄色混合、绿色测深约束（间接）· 灰色卫星重力预测、蓝灰色插值"
+    "水深来源：GEBCO_2026 TID · 红色多波束、紫色单波束、黄色混合、绿色测深约束（间接）· 灰色卫星重力预测、蓝灰色插值",
+    "10 m 风",
+    "NOAA GFS 模式 · 高空风 {0} · 有效时间 {1} UTC{2}",
+    "（分析）",
+    "（预报，起报时间 {0} UTC）",
+    "NOAA GFS 模式 · 有效时间 {0} UTC{1}",
+    "{0} · 显示 {1}"
   ],
   "zh-TW": [
     "探索地球",
@@ -790,7 +802,13 @@ const values={
     "西經 {0}°",
     "海溫與海冰：NASA JPL MUR · {0}（逐日分析）· 海冰顯示密集度 15 % 以上",
     "海溫資料無法使用",
-    "水深來源：GEBCO_2026 TID · 紅色多波束、紫色單波束、黃色混合、綠色測深約束（間接）· 灰色衛星重力預測、藍灰色內插"
+    "水深來源：GEBCO_2026 TID · 紅色多波束、紫色單波束、黃色混合、綠色測深約束（間接）· 灰色衛星重力預測、藍灰色內插",
+    "10 m 風",
+    "NOAA GFS 模式 · 高空風 {0} · 有效時間 {1} UTC{2}",
+    "（分析）",
+    "（預報，起報時間 {0} UTC）",
+    "NOAA GFS 模式 · 有效時間 {0} UTC{1}",
+    "{0} · 顯示 {1}"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1036,7 +1054,7 @@ const values={
     " · mareógrafos UHSLC no disponibles",
     "Mapa meteorológico: modelo NOAA GFS · {0} · válido {1}:00 UTC (pronóstico)",
     "temperatura del aire a 2 m (243 K = -30 °C, 313 K = 40 °C)",
-    "presión al nivel del mar (Pa; 101325 Pa = 1013,25 hPa)",
+    "presión al nivel del mar (Pa; 101325 Pa = 1013.25 hPa)",
     "humedad relativa a 2 m (%)",
     "NASA IMERG · {0} UTC{1}",
     " · hace {0} h",
@@ -1053,7 +1071,13 @@ const values={
     "{0}° O",
     "Temperatura del mar y hielo: NASA JPL MUR · {0} (análisis diario) · hielo mostrado desde el 15 %",
     "Temperatura del mar no disponible",
-    "Fuentes de profundidad: GEBCO_2026 TID · rojo multihaz, morado monohaz, amarillo combinado, verde con restricción por sondeos (indirecto) · gris predicción por gravimetría satelital, gris azulado interpolado"
+    "Fuentes de profundidad: GEBCO_2026 TID · rojo multihaz, morado monohaz, amarillo combinado, verde con restricción por sondeos (indirecto) · gris predicción por gravimetría satelital, gris azulado interpolado",
+    "viento a 10 m",
+    "Modelo NOAA GFS · viento en altura {0} · válido {1} UTC{2}",
+    " (análisis)",
+    " (pronóstico, pasada de {0} UTC)",
+    "Modelo NOAA GFS · válido {0} UTC{1}",
+    "{0} · se muestra {1}"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1299,7 +1323,7 @@ const values={
     " · marégraphes UHSLC indisponibles",
     "Carte météo : modèle NOAA GFS · {0} · valide {1}:00 UTC (prévision)",
     "température de l’air à 2 m (243 K = -30 °C, 313 K = 40 °C)",
-    "pression au niveau de la mer (Pa ; 101325 Pa = 1013,25 hPa)",
+    "pression au niveau de la mer (Pa ; 101325 Pa = 1013.25 hPa)",
     "humidité relative à 2 m (%)",
     "NASA IMERG · {0} UTC{1}",
     " · il y a {0} h",
@@ -1316,7 +1340,13 @@ const values={
     "{0}° O",
     "Température de la mer et glace : NASA JPL MUR · {0} (analyse quotidienne) · glace affichée à partir de 15 %",
     "Température de la mer indisponible",
-    "Sources de profondeur : GEBCO_2026 TID · rouge multifaisceau, violet monofaisceau, jaune combiné, vert contraint par sondages (indirect) · gris prédiction par gravimétrie satellitaire, gris bleuté interpolé"
+    "Sources de profondeur : GEBCO_2026 TID · rouge multifaisceau, violet monofaisceau, jaune combiné, vert contraint par sondages (indirect) · gris prédiction par gravimétrie satellitaire, gris bleuté interpolé",
+    "vent à 10 m",
+    "Modèle NOAA GFS · vent en altitude {0} · valide {1} UTC{2}",
+    " (analyse)",
+    " (prévision, run de {0} UTC)",
+    "Modèle NOAA GFS · valide {0} UTC{1}",
+    "{0} · affichage : {1}"
   ],
   "ja": [
     "地球を探索",
@@ -1579,7 +1609,13 @@ const values={
     "西経 {0}°",
     "海面水温と海氷：NASA JPL MUR · {0}（日別解析）· 海氷は密接度 15 % 以上を表示",
     "海面水温は利用できません",
-    "水深の出典：GEBCO_2026 TID · 赤 マルチビーム、紫 シングルビーム、黄 複合、緑 測深制約（間接）· 灰 衛星重力推定、青灰 補間"
+    "水深の出典：GEBCO_2026 TID · 赤 マルチビーム、紫 シングルビーム、黄 複合、緑 測深制約（間接）· 灰 衛星重力推定、青灰 補間",
+    "10 m 風",
+    "NOAA GFS モデル · 上空の風 {0} · 有効時刻 {1} UTC{2}",
+    "（解析）",
+    "（予報、初期時刻 {0} UTC）",
+    "NOAA GFS モデル · 有効時刻 {0} UTC{1}",
+    "{0} · {1} を表示"
   ],
   "ko": [
     "지구 탐험",
@@ -1842,7 +1878,13 @@ const values={
     "서경 {0}°",
     "해수면 온도와 해빙: NASA JPL MUR · {0} (일별 분석) · 해빙은 15 % 이상 표시",
     "해수면 온도 사용 불가",
-    "수심 출처: GEBCO_2026 TID · 빨강 멀티빔, 보라 싱글빔, 노랑 복합, 초록 측심 제약(간접) · 회색 위성 중력 추정, 청회색 보간"
+    "수심 출처: GEBCO_2026 TID · 빨강 멀티빔, 보라 싱글빔, 노랑 복합, 초록 측심 제약(간접) · 회색 위성 중력 추정, 청회색 보간",
+    "10 m 바람",
+    "NOAA GFS 모델 · 상층 바람 {0} · 유효 시각 {1} UTC{2}",
+    " (분석)",
+    " (예보, 초기 시각 {0} UTC)",
+    "NOAA GFS 모델 · 유효 시각 {0} UTC{1}",
+    "{0} · {1} 표시"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1912,6 +1954,12 @@ function translatedStatus(source){
   if((d=source.match(/^Ocean currents: NOAA AOML geostrophic \(satellite altimetry\) · (\S+) \(daily analysis\) · not tidal or wind-driven flow$/)))return t('stCurrents',d[1]);
   if((d=source.match(/^Waves: NOAA WaveWatch III model · significant height (\S+ \d\d):00 UTC \(forecast\) · colour 0 m blue to 10 m dark red$/)))return t('stWaves',d[1]);
   if((d=source.match(/^NOAA GFS model · 10 m wind · valid (\S+ \S+) UTC(?: \(forecast\))?$/)))return t('stWind10',d[1]);
+ {// Upper-air wind (earth-wind.js updateUpper), its failure line, and the 10 m "last available" fallback. English is returned as emitted.
+  const windLevels={'10 m wind':'stLv10','850 hPa wind (about 1.5 km)':'windLevel850','700 hPa wind (about 3 km)':'windLevel700','500 hPa wind (about 5.5 km)':'windLevel500','300 hPa wind (about 9 km)':'windLevel300','250 hPa wind (about 10 km, jet stream)':'windLevel250','200 hPa wind (about 12 km)':'windLevel200'};
+  const u=source.match(/^NOAA GFS model · (.+) · valid (\S+ \S+) UTC( \(analysis\)| \(forecast, run (\S+ \S+) UTC\))?$/);
+  if(u&&windLevels[u[1]])return lang==='en'?source:t('stWindUp',t(windLevels[u[1]]),u[2],u[3]?(u[4]?t('stFcRun',u[4]):t('stAnalysis')):'');
+  const l=source.match(/^NOAA GFS model · valid (\S+ \S+) UTC · last available$/);if(l)return lang==='en'?source:t('stWindLast',l[1],t('stale'));
+  const s=source.match(/^Upper-air wind unavailable · showing (.+)$/);if(s&&windLevels[s[1]])return lang==='en'?source:t('stUpperShow',t('stUpperOff'),t(windLevels[s[1]]));}
   if((d=source.match(/^Airport weather: NOAA Aviation Weather Center METAR · (\d+) airports reporting in the last 6 h \(retrieved (\S+ \S+) UTC\) · thunderstorm (\d+) · fog (\d+) · snow (\d+) · freezing (\d+) · colours: .* · airports only: no reports over open ocean, sparse in Africa and polar regions$/)))return t('stMetar',d[1],d[2],d[3],d[4],d[5],d[6]);
   // Lightning: GLM part (or GLM unavailable) + optional MTG LI part + coverage sentence (GOES only, or with LI).
   if((d=source.match(/^(?:Lightning: NOAA GOES-East\/West GLM · (\d+) flashes (\d\d:\d\d)?–(\d\d:\d\d)? UTC \((\d+) in the last 2 min\) · white < 2 min, yellow < 5 min, orange < 10 min( · (\d+) of (\d+) files unavailable)?|Lightning \(GOES GLM\) unavailable)( · Europe, Africa: EUMETSAT MTG Lightning Imager flash area (\d\d:\d\d)–(\d\d:\d\d) UTC \(pale yellow 1 to dark red 20\+ flashes per 5 min; contains modified EUMETSAT MTG LI data\)| · MTG Lightning Imager unavailable)? · coverage only inside the dashed circles (\(Americas, Atlantic, eastern and central Pacific\); Europe, most of Africa, Asia and Australia are not covered|\(Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean\); Asia and Australia are not covered)$/))){
