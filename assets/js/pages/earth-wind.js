@@ -30,7 +30,7 @@ async function update(){
   const f=K().parseCsv0(text);if(f.time!==used)throw Error('wind time');
   if(level!==10)return;
   field=f;revision++;
-  status('NOAA GFS model · 10 m wind · valid '+used.slice(0,16).replace('T',' ')+' UTC');
+  status('NOAA GFS model · 10 m wind · valid '+used.slice(0,16).replace('T',' ')+' UTC (forecast)');
   document.dispatchEvent(new Event('earth-wind-change'));
  }catch(_){tried='';status(field?'NOAA GFS model · valid '+field.time.slice(0,16).replace('T',' ')+' UTC · last available':'Wind data unavailable');}
  finally{busy=false;}
