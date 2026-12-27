@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -270,7 +270,8 @@ const values={
     " (analysis)",
     " (forecast, run {0} UTC)",
     "NOAA GFS model · valid {0} UTC{1}",
-    "{0} · showing {1}"
+    "{0} · showing {1}",
+    "NOAA GFS · {0} …"
   ],
   "zh-CN": [
     "探索地球",
@@ -539,7 +540,8 @@ const values={
     "（分析）",
     "（预报，起报时间 {0} UTC）",
     "NOAA GFS 模式 · 有效时间 {0} UTC{1}",
-    "{0} · 显示 {1}"
+    "{0} · 显示 {1}",
+    "NOAA GFS · {0} · 加载中…"
   ],
   "zh-TW": [
     "探索地球",
@@ -808,7 +810,8 @@ const values={
     "（分析）",
     "（預報，起報時間 {0} UTC）",
     "NOAA GFS 模式 · 有效時間 {0} UTC{1}",
-    "{0} · 顯示 {1}"
+    "{0} · 顯示 {1}",
+    "NOAA GFS · {0} · 載入中…"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1077,7 +1080,8 @@ const values={
     " (análisis)",
     " (pronóstico, pasada de {0} UTC)",
     "Modelo NOAA GFS · válido {0} UTC{1}",
-    "{0} · se muestra {1}"
+    "{0} · se muestra {1}",
+    "NOAA GFS · {0} · cargando…"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1346,7 +1350,8 @@ const values={
     " (analyse)",
     " (prévision, initialisée à {0} UTC)",
     "Modèle NOAA GFS · valide {0} UTC{1}",
-    "{0} · affichage : {1}"
+    "{0} · affichage : {1}",
+    "NOAA GFS · {0} · chargement…"
   ],
   "ja": [
     "地球を探索",
@@ -1615,7 +1620,8 @@ const values={
     "（解析）",
     "（予報、初期時刻 {0} UTC）",
     "NOAA GFS モデル · 有効時刻 {0} UTC{1}",
-    "{0} · {1} を表示"
+    "{0} · {1} を表示",
+    "NOAA GFS · {0} · 読み込み中…"
   ],
   "ko": [
     "지구 탐험",
@@ -1884,7 +1890,8 @@ const values={
     " (분석)",
     " (예보, 초기 시각 {0} UTC)",
     "NOAA GFS 모델 · 유효 시각 {0} UTC{1}",
-    "{0} · {1} 표시"
+    "{0} · {1} 표시",
+    "NOAA GFS · {0} · 불러오는 중…"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1959,6 +1966,7 @@ function translatedStatus(source){
   const u=source.match(/^NOAA GFS model · (.+) · valid (\S+ \S+) UTC( \(analysis\)| \(forecast, run (\S+ \S+) UTC\))?$/);
   if(u&&windLevels[u[1]])return lang==='en'?source:t('stWindUp',t(windLevels[u[1]]),u[2],u[3]?(u[4]?t('stFcRun',u[4]):t('stAnalysis')):'');
   const l=source.match(/^NOAA GFS model · valid (\S+ \S+) UTC · last available$/);if(l)return lang==='en'?source:t('stWindLast',l[1],t('stale'));
+  const g=source.match(/^NOAA GFS · (.+) …$/);if(g&&windLevels[g[1]])return lang==='en'?source:t('stWindLoad',t(windLevels[g[1]]));// V20 setLevel loading line
   const s=source.match(/^Upper-air wind unavailable · showing (.+)$/);if(s&&windLevels[s[1]])return lang==='en'?source:t('stUpperShow',t('stUpperOff'),t(windLevels[s[1]]));}
   if((d=source.match(/^Airport weather: NOAA Aviation Weather Center METAR · (\d+) airports reporting in the last 6 h \(retrieved (\S+ \S+) UTC\) · thunderstorm (\d+) · fog (\d+) · snow (\d+) · freezing (\d+) · colours: .* · airports only: no reports over open ocean, sparse in Africa and polar regions$/)))return t('stMetar',d[1],d[2],d[3],d[4],d[5],d[6]);
   // Lightning: GLM part (or GLM unavailable) + optional MTG LI part + coverage sentence (GOES only, or with LI).
