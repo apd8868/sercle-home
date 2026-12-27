@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -230,7 +230,18 @@ const values={
     " · MTG Lightning Imager unavailable",
     " · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered",
     " · coverage only inside the dashed circles (Americas, Atlantic, eastern and central Pacific); Europe, most of Africa, Asia and Australia are not covered",
-    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4}{5} · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered"
+    "Lightning: NOAA GOES-East/West GLM · {0} flashes {1}–{2} UTC ({3} in the last 2 min) · white < 2 min, yellow < 5 min, orange < 10 min{4}{5} · coverage only inside the dashed circles (Americas, Atlantic, Pacific; Europe, Africa, western Indian Ocean); Asia and Australia are not covered",
+    "Clouds: {0} · Europe, Africa: {1}{2} · polar: {3}",
+    "GOES · Himawari infrared · {0} UTC",
+    " · deep cloud only",
+    "GOES · Himawari unavailable",
+    "EUMETSAT Meteosat infrared 10.8 µm {0} UTC (contains modified EUMETSAT Meteosat data, CC BY 4.0)",
+    "Meteosat unavailable",
+    " · Indian Ocean: EUMETSAT Meteosat IODC infrared 10.8 µm {0} UTC",
+    " · Indian Ocean: Meteosat IODC unavailable",
+    "NASA MODIS daily pass {0} (delayed)",
+    "no coverage",
+    "Live clouds unavailable"
   ],
   "zh-CN": [
     "探索地球",
@@ -459,7 +470,18 @@ const values={
     " · MTG 闪电成像仪不可用",
     " · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内",
     " · 仅覆盖虚线圆内（美洲、大西洋、东太平洋和中太平洋）；欧洲、非洲大部、亚洲和澳大利亚不在覆盖范围内",
-    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4}{5} · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内"
+    "雷电：NOAA GOES 东/西星 GLM · {1}–{2} UTC 共 {0} 次闪电（最近 2 分钟 {3} 次）· 白 < 2 分钟，黄 < 5 分钟，橙 < 10 分钟{4}{5} · 仅覆盖虚线圆内（美洲、大西洋、太平洋；欧洲、非洲、西印度洋）；亚洲和澳大利亚不在覆盖范围内",
+    "云图：{0} · 欧洲、非洲：{1}{2} · 极地：{3}",
+    "GOES · 向日葵 红外 · {0} UTC",
+    " · 仅显示深厚云",
+    "GOES · 向日葵 不可用",
+    "EUMETSAT Meteosat 红外 10.8 µm {0} UTC（含经处理的 EUMETSAT Meteosat 数据，CC BY 4.0）",
+    "Meteosat 不可用",
+    " · 印度洋：EUMETSAT Meteosat IODC 红外 10.8 µm {0} UTC",
+    " · 印度洋：Meteosat IODC 不可用",
+    "NASA MODIS 每日过境 {0}（延迟）",
+    "无覆盖",
+    "实时云图不可用"
   ],
   "zh-TW": [
     "探索地球",
@@ -688,7 +710,18 @@ const values={
     " · MTG 閃電成像儀無法使用",
     " · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內",
     " · 僅涵蓋虛線圓內（美洲、大西洋、東太平洋和中太平洋）；歐洲、非洲大部、亞洲和澳洲不在涵蓋範圍內",
-    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4}{5} · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內"
+    "閃電：NOAA GOES 東/西星 GLM · {1}–{2} UTC 共 {0} 次閃電（最近 2 分鐘 {3} 次）· 白 < 2 分鐘，黃 < 5 分鐘，橙 < 10 分鐘{4}{5} · 僅涵蓋虛線圓內（美洲、大西洋、太平洋；歐洲、非洲、西印度洋）；亞洲和澳洲不在涵蓋範圍內",
+    "雲圖：{0} · 歐洲、非洲：{1}{2} · 極地：{3}",
+    "GOES · 向日葵 紅外線 · {0} UTC",
+    " · 僅顯示深厚雲",
+    "GOES · 向日葵 無法使用",
+    "EUMETSAT Meteosat 紅外線 10.8 µm {0} UTC（含經處理的 EUMETSAT Meteosat 資料，CC BY 4.0）",
+    "Meteosat 無法使用",
+    " · 印度洋：EUMETSAT Meteosat IODC 紅外線 10.8 µm {0} UTC",
+    " · 印度洋：Meteosat IODC 無法使用",
+    "NASA MODIS 每日過境 {0}（延遲）",
+    "無涵蓋",
+    "即時雲圖無法使用"
   ],
   "es": [
     "Explorar la Tierra",
@@ -917,7 +950,18 @@ const values={
     " · MTG Lightning Imager no disponible",
     " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas",
     " · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico oriental y central); Europa, la mayor parte de África, Asia y Australia no están cubiertas",
-    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4}{5} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas"
+    "Rayos: NOAA GOES-Este/Oeste GLM · {0} destellos {1}–{2} UTC ({3} en los últimos 2 min) · blanco < 2 min, amarillo < 5 min, naranja < 10 min{4}{5} · cobertura solo dentro de los círculos discontinuos (América, Atlántico, Pacífico; Europa, África, oeste del Índico); Asia y Australia no están cubiertas",
+    "Nubes: {0} · Europa, África: {1}{2} · polar: {3}",
+    "GOES · Himawari infrarrojo · {0} UTC",
+    " · solo nubes profundas",
+    "GOES · Himawari no disponible",
+    "EUMETSAT Meteosat infrarrojo 10,8 µm {0} UTC (contiene datos modificados de EUMETSAT Meteosat, CC BY 4.0)",
+    "Meteosat no disponible",
+    " · Océano Índico: EUMETSAT Meteosat IODC infrarrojo 10,8 µm {0} UTC",
+    " · Océano Índico: Meteosat IODC no disponible",
+    "NASA MODIS pase diario {0} (con retraso)",
+    "sin cobertura",
+    "Nubes en directo no disponibles"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1146,7 +1190,18 @@ const values={
     " · MTG Lightning Imager indisponible",
     " · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes",
     " · couverture seulement dans les cercles pointillés (Amériques, Atlantique, Pacifique est et central) ; l’Europe, la majeure partie de l’Afrique, l’Asie et l’Australie ne sont pas couvertes",
-    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4}{5} · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes"
+    "Foudre : NOAA GOES-Est/Ouest GLM · {0} éclairs {1}–{2} UTC ({3} ces 2 dernières min) · blanc < 2 min, jaune < 5 min, orange < 10 min{4}{5} · couverture uniquement à l’intérieur des cercles en pointillés (Amériques, Atlantique, Pacifique ; Europe, Afrique, ouest de l’océan Indien) ; l’Asie et l’Australie ne sont pas couvertes",
+    "Nuages : {0} · Europe, Afrique : {1}{2} · polaire : {3}",
+    "GOES · Himawari infrarouge · {0} UTC",
+    " · nuages épais seulement",
+    "GOES · Himawari indisponible",
+    "EUMETSAT Meteosat infrarouge 10,8 µm {0} UTC (contient des données EUMETSAT Meteosat modifiées, CC BY 4.0)",
+    "Meteosat indisponible",
+    " · Océan Indien : EUMETSAT Meteosat IODC infrarouge 10,8 µm {0} UTC",
+    " · Océan Indien : Meteosat IODC indisponible",
+    "NASA MODIS passage quotidien {0} (différé)",
+    "pas de couverture",
+    "Nuages en direct indisponibles"
   ],
   "ja": [
     "地球を探索",
@@ -1375,7 +1430,18 @@ const values={
     " · MTG 雷イメージャは利用できません",
     " · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外",
     " · 破線の円内のみ観測（南北アメリカ、大西洋、東部・中部太平洋）；ヨーロッパ、アフリカの大部分、アジア、オーストラリアは観測範囲外",
-    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4}{5} · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外"
+    "雷：NOAA GOES 東/西 GLM · {1}～{2} UTC の閃光 {0} 回（直近 2 分 {3} 回）· 白 < 2 分、黄 < 5 分、橙 < 10 分{4}{5} · 破線の円内のみ観測（南北アメリカ・大西洋・太平洋、ヨーロッパ・アフリカ・インド洋西部）。アジアとオーストラリアは範囲外",
+    "雲：{0} · ヨーロッパ・アフリカ：{1}{2} · 極域：{3}",
+    "GOES · ひまわり 赤外 · {0} UTC",
+    " · 背の高い雲のみ",
+    "GOES · ひまわり 利用不可",
+    "EUMETSAT Meteosat 赤外 10.8 µm {0} UTC（加工した EUMETSAT Meteosat データを含む、CC BY 4.0）",
+    "Meteosat 利用不可",
+    " · インド洋：EUMETSAT Meteosat IODC 赤外 10.8 µm {0} UTC",
+    " · インド洋：Meteosat IODC 利用不可",
+    "NASA MODIS 日次観測 {0}（遅延）",
+    "範囲外",
+    "リアルタイムの雲は利用できません"
   ],
   "ko": [
     "지구 탐험",
@@ -1604,7 +1670,18 @@ const values={
     " · MTG 번개 영상기 사용 불가",
     " · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖",
     " · 점선 원 안만 관측(아메리카, 대서양, 동·중부 태평양); 유럽, 아프리카 대부분, 아시아, 호주는 관측 범위 밖",
-    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4}{5} · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖"
+    "낙뢰: NOAA GOES 동/서 GLM · {1}–{2} UTC 섬광 {0}회(최근 2분 {3}회) · 흰색 < 2분, 노랑 < 5분, 주황 < 10분{4}{5} · 점선 원 안만 관측 (아메리카, 대서양, 태평양; 유럽, 아프리카, 서인도양); 아시아와 오스트레일리아는 범위 밖",
+    "구름: {0} · 유럽, 아프리카: {1}{2} · 극지: {3}",
+    "GOES · 히마와리 적외 · {0} UTC",
+    " · 두꺼운 구름만",
+    "GOES · 히마와리 사용 불가",
+    "EUMETSAT Meteosat 적외 10.8 µm {0} UTC (가공된 EUMETSAT Meteosat 데이터 포함, CC BY 4.0)",
+    "Meteosat 사용 불가",
+    " · 인도양: EUMETSAT Meteosat IODC 적외 10.8 µm {0} UTC",
+    " · 인도양: Meteosat IODC 사용 불가",
+    "NASA MODIS 일일 관측 {0} (지연)",
+    "관측 없음",
+    "실시간 구름 사용 불가"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1648,6 +1725,10 @@ function translatedStatus(source){
  if(source==='Wind data unavailable')return t('windUnavailable');
  if(source==='Precipitation data unavailable')return t('unavailableRain');
  if(source==='Snow cover unavailable')return t('snowUnavailable');
+ if(source==='Live clouds unavailable')return t('stCloudsOff');
+ {// Live clouds: geostationary GOES/Himawari, Meteosat 0 deg, optional Meteosat IODC, polar MODIS.
+  const c=source.match(/^Clouds: (?:GOES · Himawari infrared · (\d\d:\d\d) UTC( · deep cloud only)?|GOES · Himawari unavailable) · Europe, Africa: (?:EUMETSAT Meteosat infrared 10\.8 µm (\d\d:\d\d) UTC \(contains modified EUMETSAT Meteosat data, CC BY 4\.0\)|Meteosat unavailable)( · Indian Ocean: (?:EUMETSAT Meteosat IODC infrared 10\.8 µm (\d\d:\d\d) UTC|Meteosat IODC unavailable))? · polar: (?:NASA MODIS daily pass (\d{4}-\d\d-\d\d) \(delayed\)|no coverage)$/);
+  if(c)return t('stClouds',c[1]?t('stCloudGeo',c[1])+(c[2]?t('stCloudDeep'):''):t('stCloudGeoOff'),c[3]?t('stCloudMsg',c[3]):t('stCloudMsgOff'),c[4]?(c[5]?t('stCloudIodc',c[5]):t('stCloudIodcOff')):'',c[6]?t('stCloudModis',c[6]):t('stCloudModisOff'));}
  {let d;
   if((d=source.match(/^Ocean currents: NOAA AOML geostrophic \(satellite altimetry\) · (\S+) \(daily analysis\) · not tidal or wind-driven flow$/)))return t('stCurrents',d[1]);
   if((d=source.match(/^Waves: NOAA WaveWatch III model · significant height (\S+ \d\d):00 UTC \(forecast\) · colour 0 m blue to 10 m dark red$/)))return t('stWaves',d[1]);
@@ -1665,7 +1746,7 @@ function translatedStatus(source){
  return source;
 }
 function refreshStatus(el){const previous=originals.get(el);const source=previous&&el.textContent===previous.rendered?previous.source:el.textContent;const rendered=translatedStatus(source);originals.set(el,{source,rendered});if(el.textContent!==rendered)el.textContent=rendered;}
-const statusElements=[...document.querySelectorAll('.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
+const statusElements=[...document.querySelectorAll('.cloud-status,.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
 const observer=new MutationObserver(records=>{for(const el of new Set(records.map(r=>r.target.nodeType===3?r.target.parentElement:r.target)))if(statusElements.includes(el))refreshStatus(el);});
 statusElements.forEach(el=>observer.observe(el,{childList:true,characterData:true,subtree:true}));
 function apply(){
