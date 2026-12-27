@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -254,7 +254,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · unavailable",
     "NASA EONET · Storms & volcanoes",
-    "NASA EONET · Floods, fires & landslides · 30 d"
+    "NASA EONET · Floods, fires & landslides · 30 d",
+    "Sun overhead {0}, {1} · moon {2} % lit, {3} · {4} UTC",
+    "waxing",
+    "waning",
+    "{0}° N",
+    "{0}° S",
+    "{0}° E",
+    "{0}° W",
+    "Sea temperature and ice: NASA JPL MUR · {0} (daily analysis) · ice shown at 15 % and above",
+    "Sea temperature unavailable",
+    "Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (indirect) · grey satellite-gravity prediction, blue-grey interpolated"
   ],
   "zh-CN": [
     "探索地球",
@@ -507,7 +517,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · 不可用",
     "NASA EONET · 风暴与火山",
-    "NASA EONET · 洪水、火灾与滑坡 · 30 天"
+    "NASA EONET · 洪水、火灾与滑坡 · 30 天",
+    "太阳直射点 {0}，{1} · 月亮 {2} % 被照亮，{3} · {4} UTC",
+    "渐盈",
+    "渐亏",
+    "北纬 {0}°",
+    "南纬 {0}°",
+    "东经 {0}°",
+    "西经 {0}°",
+    "海温与海冰：NASA JPL MUR · {0}（逐日分析）· 海冰显示密集度 15 % 及以上",
+    "海温数据不可用",
+    "水深来源：GEBCO_2026 TID · 红色多波束、紫色单波束、黄色混合、绿色测深约束（间接）· 灰色卫星重力预测、蓝灰色插值"
   ],
   "zh-TW": [
     "探索地球",
@@ -760,7 +780,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · 無法使用",
     "NASA EONET · 風暴與火山",
-    "NASA EONET · 洪水、火災與山崩 · 30 天"
+    "NASA EONET · 洪水、火災與山崩 · 30 天",
+    "太陽直射點 {0}，{1} · 月亮 {2} % 被照亮，{3} · {4} UTC",
+    "漸盈",
+    "漸虧",
+    "北緯 {0}°",
+    "南緯 {0}°",
+    "東經 {0}°",
+    "西經 {0}°",
+    "海溫與海冰：NASA JPL MUR · {0}（逐日分析）· 海冰顯示密集度 15 % 以上",
+    "海溫資料無法使用",
+    "水深來源：GEBCO_2026 TID · 紅色多波束、紫色單波束、黃色混合、綠色測深約束（間接）· 灰色衛星重力預測、藍灰色內插"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1013,7 +1043,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · no disponible",
     "NASA EONET · Tormentas y volcanes",
-    "NASA EONET · Inundaciones, incendios y deslizamientos · 30 d"
+    "NASA EONET · Inundaciones, incendios y deslizamientos · 30 d",
+    "Sol en el cénit en {0}, {1} · luna iluminada al {2} %, {3} · {4} UTC",
+    "creciente",
+    "menguante",
+    "{0}° N",
+    "{0}° S",
+    "{0}° E",
+    "{0}° O",
+    "Temperatura del mar y hielo: NASA JPL MUR · {0} (análisis diario) · hielo mostrado desde el 15 %",
+    "Temperatura del mar no disponible",
+    "Fuentes de profundidad: GEBCO_2026 TID · rojo multihaz, morado monohaz, amarillo combinado, verde con restricción por sondeos (indirecto) · gris predicción por gravimetría satelital, gris azulado interpolado"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1266,7 +1306,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · indisponible",
     "NASA EONET · Tempêtes et volcans",
-    "NASA EONET · Inondations, incendies et glissements · 30 j"
+    "NASA EONET · Inondations, incendies et glissements · 30 j",
+    "Soleil au zénith à {0}, {1} · lune éclairée à {2} %, {3} · {4} UTC",
+    "croissante",
+    "décroissante",
+    "{0}° N",
+    "{0}° S",
+    "{0}° E",
+    "{0}° O",
+    "Température de la mer et glace : NASA JPL MUR · {0} (analyse quotidienne) · glace affichée à partir de 15 %",
+    "Température de la mer indisponible",
+    "Sources de profondeur : GEBCO_2026 TID · rouge multifaisceau, violet monofaisceau, jaune combiné, vert contraint par sondages (indirect) · gris prédiction par gravimétrie satellitaire, gris bleuté interpolé"
   ],
   "ja": [
     "地球を探索",
@@ -1519,7 +1569,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · 利用不可",
     "NASA EONET · 嵐と火山",
-    "NASA EONET · 洪水・火災・地すべり · 30 日"
+    "NASA EONET · 洪水・火災・地すべり · 30 日",
+    "太陽直下点 {0}、{1} · 月の輝面 {2} %、{3} · {4} UTC",
+    "満ちていく",
+    "欠けていく",
+    "北緯 {0}°",
+    "南緯 {0}°",
+    "東経 {0}°",
+    "西経 {0}°",
+    "海面水温と海氷：NASA JPL MUR · {0}（日別解析）· 海氷は密接度 15 % 以上を表示",
+    "海面水温は利用できません",
+    "水深の出典：GEBCO_2026 TID · 赤 マルチビーム、紫 シングルビーム、黄 複合、緑 測深制約（間接）· 灰 衛星重力推定、青灰 補間"
   ],
   "ko": [
     "지구 탐험",
@@ -1772,7 +1832,17 @@ const values={
     "{0} · {1} · {2} UTC{3}",
     "{0} · 사용 불가",
     "NASA EONET · 폭풍과 화산",
-    "NASA EONET · 홍수, 화재, 산사태 · 30일"
+    "NASA EONET · 홍수, 화재, 산사태 · 30일",
+    "태양 직하점 {0}, {1} · 달 {2} % 밝음, {3} · {4} UTC",
+    "차오르는 중",
+    "기우는 중",
+    "북위 {0}°",
+    "남위 {0}°",
+    "동경 {0}°",
+    "서경 {0}°",
+    "해수면 온도와 해빙: NASA JPL MUR · {0} (일별 분석) · 해빙은 15 % 이상 표시",
+    "해수면 온도 사용 불가",
+    "수심 출처: GEBCO_2026 TID · 빨강 멀티빔, 보라 싱글빔, 노랑 복합, 초록 측심 제약(간접) · 회색 위성 중력 추정, 청회색 보간"
   ]
 };
 const select=document.getElementById('earth-language');
@@ -1817,6 +1887,12 @@ function translatedStatus(source){
  if(source==='Precipitation data unavailable')return t('unavailableRain');
  if(source==='Snow cover unavailable')return t('snowUnavailable');
  if(source==='Live clouds unavailable')return t('stCloudsOff');
+ if(source==='Sea temperature unavailable')return t('stOceanOff');
+ if(source==="Depth sources: GEBCO_2026 TID · red multibeam, purple singlebeam, yellow combined, green sounding-constrained (indirect) · grey satellite-gravity prediction, blue-grey interpolated")return t('stDepthSrc');
+ {// Sun and moon (earth-sky.js text()).
+  const m=source.match(/^Sun overhead (\d+\.\d)° ([NS]), (\d+\.\d)° ([EW]) · moon (\d+) % lit, (waxing|waning) · (\d\d:\d\d) UTC$/);
+  if(m)return t('stSky',t(m[2]==='N'?'stLatN':'stLatS',m[1]),t(m[4]==='E'?'stLonE':'stLonW',m[3]),m[5],t(m[6]==='waxing'?'stWaxing':'stWaning'),m[7]);}
+ {const o=source.match(/^Sea temperature and ice: NASA JPL MUR · (\d{4}-\d\d-\d\d) \(daily analysis\) · ice shown at 15 % and above$/);if(o)return t('stOcean',o[1]);}
  {// Tide gauges (CO-OPS list + optional UHSLC part).
   const g=source.match(/^Tide gauges: NOAA CO-OPS \(green\/blue, US\) · (\d+) stations \(list (\S+)\)( · UHSLC near-real-time \(orange\) · (\d+) selected stations, mostly tropical Pacific, Indian Ocean and the Americas \(none in Europe north of Portugal, Japan or Australia\) · hourly, typically 6-24 h behind| · UHSLC gauges unavailable) · click near a gauge for observed level vs predicted tide; open-ocean clicks add the satellite sea-level anomaly \(daily, about 3 weeks behind\)$/);
   if(g)return t('stTides',g[1],g[2],g[4]?t('stTidesU',g[4]):t('stTidesUOff'));}
@@ -1849,7 +1925,7 @@ function translatedStatus(source){
  return source;
 }
 function refreshStatus(el){const previous=originals.get(el);const source=previous&&el.textContent===previous.rendered?previous.source:el.textContent;const rendered=translatedStatus(source);originals.set(el,{source,rendered});if(el.textContent!==rendered)el.textContent=rendered;}
-const statusElements=[...document.querySelectorAll('.cloud-status,.land-status,.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
+const statusElements=[...document.querySelectorAll('.sky-status,.ocean-status,.depthsource-status,.cloud-status,.land-status,.quake-status,.event-status,.rain-status,.wind-status,.snow-status,.metar-status,.lightning-status,.currents-status,.tides-status,.waves-status,.weathermap-status')];
 const observer=new MutationObserver(records=>{for(const el of new Set(records.map(r=>r.target.nodeType===3?r.target.parentElement:r.target)))if(statusElements.includes(el))refreshStatus(el);});
 statusElements.forEach(el=>observer.observe(el,{childList:true,characterData:true,subtree:true}));
 function apply(){
