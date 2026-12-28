@@ -104,6 +104,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.gmrt)row(dl,t('qMultibeam'),fmt(state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
+  {const f=state.feature;if(f)row(dl,t('qFeature'),f.name,t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1))+' · '+t('qFeatAway',fmt(f.km,f.km<10?1:0))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'));}
   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
@@ -208,6 +209,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ok=v=>v===FAIL?null:v;
   const fill=(p,set)=>p.then(v=>{if(id!==seq)return;set(v);render(state);});
   await Promise.all([
+   fill(get(!!window.EarthNatural?.nearest,()=>window.EarthNatural.nearest(state.lat,state.lon,window.EarthLocale?.language?.()||'en')),v=>{state.feature=ok(v);}),
    fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);}),
    fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);}),
    fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;}),

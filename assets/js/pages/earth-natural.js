@@ -87,5 +87,16 @@ async function sync(C,viewer,on,code){
  for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
  viewer.scene.requestRender();
 }
-window.EarthNatural={sync,destroy:clear,source:()=>data?.source||''};
+// Nearest named feature for the location query, from the same file: undersea features (IHO-IOC GEBCO gazetteer,
+// all at least 150 km long) within 250 km, summits within 10 km, canyons and valleys within 40 km, lakes within 25 km
+// of the label point. Distance is scaled by the class radius, so a near summit wins over a far trench. Names only.
+const NEAR={undersea:250,peak:10,canyon:40,lake:25};
+async function nearest(lat,lon,code){
+ await load();const R=Math.PI/180;let best=null,score=Infinity;
+ for(const l of data.labels){const r=NEAR[l[0]];if(!r)continue;
+  const km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
+  if(km<=r&&km/r<score){score=km/r;best={cls:l[0],km,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
+ return best;
+}
+window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
 })();

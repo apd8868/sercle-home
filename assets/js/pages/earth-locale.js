@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -280,7 +280,13 @@ const values={
     "gridded soundings, gravity-guided interpolation",
     "type not identified",
     "predicted or interpolated",
-    "geostrophic (satellite altimetry)"
+    "geostrophic (satellite altimetry)",
+    "Nearby named feature",
+    "undersea feature",
+    "summit",
+    "canyon or valley",
+    "lake",
+    "{0} km from its label point"
   ],
   "zh-CN": [
     "探索地球",
@@ -559,7 +565,13 @@ const values={
     "网格化测深，重力引导插值",
     "类型未识别",
     "推算或插值",
-    "地转流（卫星测高）"
+    "地转流（卫星测高）",
+    "附近地名",
+    "海底地名",
+    "山峰",
+    "峡谷或河谷",
+    "湖泊",
+    "距标注点 {0} 公里"
   ],
   "zh-TW": [
     "探索地球",
@@ -838,7 +850,13 @@ const values={
     "網格化測深，重力引導內插",
     "類型未識別",
     "推算或內插",
-    "地轉流（衛星測高）"
+    "地轉流（衛星測高）",
+    "附近地名",
+    "海底地名",
+    "山峰",
+    "峽谷或河谷",
+    "湖泊",
+    "距標註點 {0} 公里"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1117,7 +1135,13 @@ const values={
     "sondeos en malla, interpolación guiada por gravimetría",
     "tipo no identificado",
     "predicho o interpolado",
-    "geostrófica (altimetría satelital)"
+    "geostrófica (altimetría satelital)",
+    "Accidente geográfico cercano",
+    "accidente submarino",
+    "cumbre",
+    "cañón o valle",
+    "lago",
+    "a {0} km de su punto de etiqueta"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1396,7 +1420,13 @@ const values={
     "sondages maillés, interpolation guidée par la gravimétrie",
     "type non identifié",
     "prédit ou interpolé",
-    "géostrophique (altimétrie satellitaire)"
+    "géostrophique (altimétrie satellitaire)",
+    "Lieu nommé proche",
+    "forme sous-marine",
+    "sommet",
+    "canyon ou vallée",
+    "lac",
+    "à {0} km de son point d’étiquette"
   ],
   "ja": [
     "地球を探索",
@@ -1675,7 +1705,13 @@ const values={
     "格子化測深、重力に基づく補間",
     "種類不明",
     "推定または補間",
-    "地衡流（衛星海面高度計）"
+    "地衡流（衛星海面高度計）",
+    "近くの地名",
+    "海底地形名",
+    "山頂",
+    "峡谷・谷",
+    "湖",
+    "ラベル地点から {0} km"
   ],
   "ko": [
     "지구 탐험",
@@ -1954,7 +1990,13 @@ const values={
     "격자화 측심, 중력 기반 보간",
     "유형 미확인",
     "추정 또는 보간",
-    "지형류(위성 고도계)"
+    "지형류(위성 고도계)",
+    "주변 지명",
+    "해저 지명",
+    "봉우리",
+    "협곡 또는 계곡",
+    "호수",
+    "표기 지점에서 {0} km"
   ]
 };
 const select=document.getElementById('earth-language');
