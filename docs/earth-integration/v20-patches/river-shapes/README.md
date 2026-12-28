@@ -26,3 +26,19 @@ The 5 km radius follows the earlier course check against JRC Global Surface Wate
 
 Headless V20 en/zh: Nile, Yangtze (长江), Amazon (亚马孙河), Danube (多瑙河) shown with "river"/"河流"; 0 page errors.
 Grid of 1,080 points: 6.6 ms per query.
+
+## Review earth-048 fixes (2026-12-28)
+
+An independent model review (AE-V1 task earth-048, 7 findings, reproduced locally) led to these data corrections:
+
+| Finding | Fix |
+|---|---|
+| Natural Earth stores the Paraguay River (14.32 S 55.08 W to the Corrientes confluence) as part of "Paraná": Asunción and the Pantanal were named Paraná | That part is left out; the Paraná label (which sat on it, 20.19 S 58.14 W) moves to 30.31 S 59.66 W on the Paraná |
+| "Lancang" runs on to 17.82 N: Luang Prabang was named Lancang / 澜沧江 | Vertices south of 21.14 N (China–Laos–Myanmar tripoint) are the Mekong |
+| Upper Yenisey (Krasnoyarsk) missing | Natural Earth "Verkhniy Yenisey" added |
+| Gap of 177 km at the Great Bend (Medog) | Natural Earth "Dihang" reach added: north of 29.0 N as Yarlung Tsangpo, south as Brahmaputra (an approximate split along the river, not a boundary statement) |
+| Nile stopped at Cairo | Rosetta and Damietta branches added |
+| 12 vertices differed from the drawn course (rounding) | Courses are now the drawn vertices exactly |
+| St. Lawrence below Cornwall; Amazon, Yangtze, Columbia estuaries; Danube delta | Not in Natural Earth 1:50m or 1:10m: left as is (no course invented); clicks there show the delta or sea region, or no feature |
+
+The reviewer's own test, run on the corrected data: 57 checks, the 8 remaining failures are the source gaps of the last row.
