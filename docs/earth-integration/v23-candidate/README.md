@@ -22,7 +22,7 @@ Not deployed, not pushed to any release branch. Candidate files only.
 ## Candidate
 
 `v23-islands.patch` = V23 files + `v20-patches/undersea-land/apply_us.py` + `island-shapes/apply_is.py` +
-`island-shapes/apply_bbox.py` + `island-shapes/apply_grp.py` (1812b5d, island groups on land) + `island-shapes/apply_rv56.py` (22730f6, review earth-056) (all apply to the V23 files without change). Files: earth-runtime/assets/js/pages/
+`island-shapes/apply_bbox.py` + `island-shapes/apply_grp.py` (1812b5d, island groups on land) + `island-shapes/apply_rv56.py` (22730f6, review earth-056) + `island-shapes/apply_rv58.py` (2a19443, review earth-058) (all apply to the V23 files without change). Files: earth-runtime/assets/js/pages/
 earth-natural.js, earth-query.js, earth-locale.js, plus new earth-runtime/assets/data/earth/island-shapes.json and group-shapes.json.
 Sizes and hashes before/after: `candidate-files.json`.
 
