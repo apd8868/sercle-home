@@ -30,3 +30,20 @@ Second check with the outlines (same setup, plus undersea-shapes.json), 0 page e
 | Challenger Deep | Mariana Trench · 海底地名 · 距该地形 5.0 公里 · IHO-IOC GEBCO |
 | Mid-Atlantic Ridge 0.5° N 25° W | Mid-Atlantic Ridge · 海底地名 · 距该地形 16 公里 |
 | open Pacific 20° N 150° W | no row |
+
+## Independent review (earth-029, 2026-12-27) and fixes
+
+A model review on the VM reported 8 findings. All were reproduced with its test script. Fixed:
+
+- Distances near the poles and across the click's antimeridian were wrong in the earlier flat frame. Outline edges are now straight in longitude/latitude as in GeoJSON (the short way across 180°), sampled about every 1 km, with great-circle distances. About 19 ms per click in Node.
+- A smaller undersea area inside a larger one now wins the tie (both read 0 km inside), so the feature is named rather than its basin.
+- Single-point line or area parts count as points, and an unclosed area ring gets its closing edge (both latent; not in the data).
+- earth-locale.js language detection: zh-MO now selects zh-TW, like zh-TW, zh-HK and Hant.
+
+Kept on purpose:
+
+- A label that has no outline entry uses the label-point fallback (all 727 have one).
+- An area wider than 180° of longitude is left out of the inside test when the click's antimeridian splits it (none in the data).
+- Clicking a basin's label point that lies inside a smaller nested feature names the smaller feature.
+
+Headless V20 + patch (simulated, zh), 0 page errors: Challenger Deep → Mariana Trench 5.0 km; 63.9° S 179.9° E → Pitman Fracture Zone 3.2 km; open Pacific → no row.

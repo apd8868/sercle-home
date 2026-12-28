@@ -2016,7 +2016,7 @@ const values={
 const select=document.getElementById('earth-language');
 const dict=Object.fromEntries(Object.entries(values).map(([lang,arr])=>[lang,Object.fromEntries(keys.map((k,i)=>[k,arr[i]]))]));
 let lang='en';
-const match=x=>dict[x]?x:x?.toLowerCase().startsWith('zh')?(/tw|hk|hant/i.test(x)?'zh-TW':'zh-CN'):dict[x?.split('-')[0]]?x.split('-')[0]:'en';
+const match=x=>dict[x]?x:x?.toLowerCase().startsWith('zh')?(/tw|hk|mo|hant/i.test(x)?'zh-TW':'zh-CN'):dict[x?.split('-')[0]]?x.split('-')[0]:'en';
 try{lang=match(localStorage.getItem('sercle-earth-language')||navigator.language);}catch(_){lang=match(navigator.language);}
 function t(key,...args){return (dict[lang]?.[key]||dict.en[key]||key).replace(/\{(\d+)\}/g,(_,i)=>args[i]??'');}
 const cityNames={
