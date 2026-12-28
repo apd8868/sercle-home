@@ -20,7 +20,7 @@ q=rep(q,"  else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,s
 q=rep(q,"   const lake=state.refLake!=null&&!surface.seafloor();\n   const H=state.local.kind==='ocean'&&!surface.seafloor()?0:lake?state.refLake:(ref??state.local.elevation);",
 """   const lake=state.refLake!=null&&!surface.seafloor(),iw=!lake&&ref!=null&&inland(state.feature);
    // Inland water without a known surface level: the height of the grid value, said so (not 0 m for the Caspian).
-   const H=iw?ref:state.local.kind==='ocean'&&!surface.seafloor()?0:lake?state.refLake:(ref??state.local.elevation);""")
+   const H=iw?ref:lake?state.refLake:state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);""")
 q=rep(q,"(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':'')+'EGM96 N = '","(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':iw?t('qInlandH')+' · ':'')+'EGM96 N = '")
 q=rep(q," function describe(r,label){",""" // Inside a lake outline, or the Caspian Sea (an inland sea whose surface is not sea level).
  const inland=f=>!!f&&f.ref==='shape'&&f.km<0.05&&(f.cls==='lake'||(f.cls==='sea'&&/^Caspian/.test(f.en||'')));

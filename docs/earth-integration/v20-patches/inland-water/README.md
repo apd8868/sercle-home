@@ -35,3 +35,5 @@ Headless V20 + patch (simulated), zh and en, 0 page errors:
 - Baikal, Tanganyika, Caspian and the Dead Sea show the new row.
 - Superior keeps its lake-bed row (−72 m, depth 255 m).
 - Challenger Deep and Everest are unchanged.
+
+**Precedence (regression earth-040):** in the ellipsoid row, a known Great Lakes chart datum now comes before the ocean rule (0 m surface). Before, a Great Lakes point whose terrain tile was classed as ocean would have got 0 m. This did not happen at the audited points (Superior 146.7 m), but the order was fragile.
