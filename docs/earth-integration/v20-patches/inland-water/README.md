@@ -37,3 +37,14 @@ Headless V20 + patch (simulated), zh and en, 0 page errors:
 - Challenger Deep and Everest are unchanged.
 
 **Precedence (regression earth-040):** in the ellipsoid row, a known Great Lakes chart datum now comes before the ocean rule (0 m surface). Before, a Great Lakes point whose terrain tile was classed as ocean would have got 0 m. This did not happen at the audited points (Superior 146.7 m), but the order was fragile.
+
+## Part 2: multibeam and terrain-tile rows (`apply_iw2.py`, runs after `apply_iw.py`)
+
+The summary screenshot showed two more Caspian rows still treating it as the ocean:
+
+- **GMRT multibeam row:** it showed "water depth 669 m". Inside inland water, it now shows the elevation (−669 m) labelled "lake-area elevation (multibeam synthesis)". New key qInlandMultibeam, 7 languages.
+- **Terrain-tile row:** it called the −29 m water surface "sea-floor elevation". It now shows the value with the lake-area label.
+
+The Caspian terrain-tile value of −29 m agrees with the HydroLAKES Caspian surface (−29 m).
+
+Headless V20 + patch, zh and en, 0 page errors: Challenger Deep and the sea off Guam are unchanged.
