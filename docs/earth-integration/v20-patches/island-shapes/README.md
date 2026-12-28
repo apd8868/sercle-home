@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -61,3 +61,19 @@ Stornoway, Honolulu, Puerto Ayora returned nothing; Papeete, Mykonos, Naha, Maju
   archipiélago / archipel / 諸島 / 제도.
 - Grid (4,240 points) vs before: 17 none → group, 99 sea/ocean/undersea results gain a group field; no other result
   changed. Headless panel check pending (host CPU 55-90 %).
+
+## Review earth-056 (2026-12-28, AE-V1 model review, 7 findings, all reproduced)
+
+The prefilter had no finding (adversarial points near 180°, the poles and outlines with holes gave identical results).
+
+| Finding | Change |
+|---|---|
+| Jeju outline named "Chuk-to" with Wikidata Q27296123 (an islet 35 km west); ko 제주 아일랜드 | en Jeju Island, fr île de Jeju, ko 제주도, item Q29151 (Wikidata labels; its coordinate is inside the outline) |
+| Oahu, Viti Levu, Okinawa, Tahiti, Malé missing | island groups on land (1812b5d): Honolulu → Oahu, Suva → Viti Levu, Naha → Okinawa, Papeete → Tahiti; Malé left: its group has no full Wikidata labels |
+| On land the panel showed a sea or ocean (Lisbon → Atlantic Ocean 0 km) | `apply_rv56.py`: on land a sea or ocean is not shown; the island group if any, else no row |
+| Korean "I." abbreviations (아키미스키 I.) | 아키미스키섬, 프린스찰스섬, 프린스에드워드섬 |
+| Flores: both records unlinked; Azores fr Florès | the Indonesian Flores keeps Q148440 (my earlier unlinking caught both); Azores fr Flores |
+| Puerto Rico zh-TW 波多黎各 (territory) | 波多黎各島 |
+| Islands in lakes (Isle Royale, Ometepe) not named; Lake Nicaragua has no hole for Ometepe | not changed: no Natural Earth island outline and no lake hole; documented |
+
+Wikidata check after the changes: 262 inside (was 260), 24 within 10 km, 4 near, 3 without an item.

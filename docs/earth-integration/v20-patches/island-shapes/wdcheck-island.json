@@ -1,5 +1,5 @@
 {
- "read": "2026-12-28T19:55:03.805Z",
+ "read": "2026-12-28T21:54:02.264Z",
  "out": [
   {
    "name": "Pentecost Island",
@@ -753,11 +753,12 @@
    "desc": "island in Kara Sea, Russia"
   },
   {
-   "name": "Chuk-to",
-   "wd": "Q27296123",
-   "lat": 33.30778,
-   "lon": 126.15167,
-   "status": "within 10 km 1 km"
+   "name": "Jeju Island",
+   "wd": "Q29151",
+   "lat": 33.38,
+   "lon": 126.55,
+   "status": "inside",
+   "desc": "island south of the Korean peninsula, part of the Jeju Special Autonomous Province of South Korea"
   },
   {
    "name": "West Falkland",
@@ -929,8 +930,11 @@
   },
   {
    "name": "Flores",
-   "wd": null,
-   "status": "no item"
+   "wd": "Q148440",
+   "lat": -8.715,
+   "lon": 121.495555555556,
+   "status": "inside",
+   "desc": "island in East Nusa Tenggara Province, Indonesia"
   },
   {
    "name": "Sumba",
@@ -1765,7 +1769,7 @@
    "desc": "main island in the nation of Sri Lanka"
   },
   {
-   "name": "Mainland Tasmania",
+   "name": "Tasmania",
    "wd": "Q3593416",
    "lat": -42,
    "lon": 147,
