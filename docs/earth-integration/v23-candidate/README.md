@@ -22,8 +22,8 @@ Not deployed, not pushed to any release branch. Candidate files only.
 ## Candidate
 
 `v23-islands.patch` = V23 files + `v20-patches/undersea-land/apply_us.py` + `island-shapes/apply_is.py` +
-`island-shapes/apply_bbox.py` (all three apply to the V23 files without change). Files: earth-runtime/assets/js/pages/
-earth-natural.js, earth-query.js, earth-locale.js, plus new earth-runtime/assets/data/earth/island-shapes.json.
+`island-shapes/apply_bbox.py` + `island-shapes/apply_grp.py` (1812b5d, island groups on land) (all apply to the V23 files without change). Files: earth-runtime/assets/js/pages/
+earth-natural.js, earth-query.js, earth-locale.js, plus new earth-runtime/assets/data/earth/island-shapes.json and group-shapes.json.
 Sizes and hashes before/after: `candidate-files.json`.
 
 Panorae page and controls: Earth runtime (/earth-runtime/) location query panel, row "Nearby named feature" /
@@ -43,6 +43,6 @@ Panorae page and controls: Earth runtime (/earth-runtime/) location query panel,
 ## Rollback
 
 The candidate only adds lines to three runtime files and adds one data file. Rollback = serve the V23 files with the
-hashes `site-a/*` in `candidate-files.json` and remove island-shapes.json. Partial rollback: an undersea result's
+hashes `site-a/*` in `candidate-files.json` and remove island-shapes.json and group-shapes.json. Partial rollback: an undersea result's
 `land` field and the island loop are separate blocks; without island-shapes.json the island loop finds no outlines
 (loadShapes failure is caught) and the panel behaves as V23 plus undersea-land.
