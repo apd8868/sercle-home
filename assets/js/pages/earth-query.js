@@ -41,7 +41,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
  }
  // Inside a lake outline, or the Caspian Sea (an inland sea whose surface is not sea level).
- const inland=f=>!!f&&f.ref==='shape'&&f.km<0.05&&(f.cls==='lake'||(f.cls==='sea'&&/^Caspian/.test(f.en||'')));
+ // Natural Earth "lakes" that are coastal lagoons open to the sea: surface at sea level.
+ const SEA_LAGOON=['Lake Kaliningradskiy Zaliv','Lake Laguna Madre','Lake Syvash'];
+ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&&/^Caspian/.test(f.en||'')));
  function describe(r,label){
   if(!r||r.kind==='none')return [label,t('qUnavailable')];
   if(r.kind==='ocean')return [t('qDepth'),fmt(r.depth)+' m',t('qSeabed')+' '+fmt(r.seabed)+' m'];
@@ -129,10 +131,10 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
-   const lake=state.refLake!=null&&!surface.seafloor(),iw=!lake&&ref!=null&&inland(state.feature);
+   const lake=state.refLake!=null&&!surface.seafloor(),iw=!lake&&inland(state.feature),lagoon=iw&&!surface.seafloor()&&SEA_LAGOON.includes(state.feature.en);
    // Inland water without a known surface level: the height of the grid value, said so (not 0 m for the Caspian).
-   const H=iw?ref:lake?state.refLake:state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
-   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m',(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':iw?t('qInlandH')+' · ':'')+'EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
+   const H=iw?(lagoon?0:(ref??state.local.elevation)):lake?state.refLake:state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
+   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m',(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':lagoon?t('qLagoonLevel')+' · ':iw?t('qInlandH')+' · ':'')+'EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
   }
   row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
   row(dl,t('qSolar'),solarTime(state.lon));

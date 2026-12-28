@@ -48,3 +48,15 @@ The summary screenshot showed two more Caspian rows still treating it as the oce
 The Caspian terrain-tile value of −29 m agrees with the HydroLAKES Caspian surface (−29 m).
 
 Headless V20 + patch, zh and en, 0 page errors: Challenger Deep and the sea off Guam are unchanged.
+
+## Part 3: independent review earth-041 (`apply_iw3.py`, runs after `apply_iw2.py`)
+
+A model review on the VM returned 3 findings. All three are fixed:
+
+- **Risk:** in the Caspian, with no NCEI value (loading or unavailable), the ellipsoid row fell back to the ocean's 0 m surface. The terrain tile classes the Caspian as ocean, as the V20 readout −11.6 m = 0 + N shows. Inland water now uses the terrain-tile value (Caspian about −29 m) with the inland note.
+- **Risk:** three Natural Earth "lakes" are coastal lagoons open to the sea: Lake Kaliningradskiy Zaliv (Vistula Lagoon), Lake Laguna Madre and Lake Syvash. Their ellipsoid row now uses 0 m sea level, with the note qLagoonLevel (7 languages). Excluded after checking: Mirim (behind a lock, above sea level), IJsselmeer (dammed), and low inland lakes (Tai Hu, Gaoyou Hu, Izabal).
+- **Nit:** the inside test is now `km===0`. Before, points up to 50 m off the shore counted as inside.
+
+The reviewer's own test (64 checks) passes on the fixed code. Its harness was extended to read the `SEA_LAGOON` constant.
+
+Headless V20 + patch, zh and en, 0 page errors: the three lagoons show "lake-area elevation" with the ellipsoid on sea level. Caspian, Baikal, Superior and Challenger Deep are unchanged.
