@@ -1,0 +1,717 @@
+{
+ "when": "2026-12-28T09:52:53.576Z",
+ "out": [
+  {
+   "n": "Kodiak harbour",
+   "la": 57.79,
+   "lo": -152.4,
+   "all": {
+    "value": "25.5329",
+    "winner": [
+     "kodiak_mhw",
+     "25.5329"
+    ],
+    "items": [
+     [
+      "kodiak_mhw",
+      "25.5329"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "18.4937"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "18.4937",
+    "winner": [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "18.4937"
+    ],
+    "items": [
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "18.4937"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Hilo bay",
+   "la": 19.73,
+   "lo": -155.07,
+   "all": {
+    "value": "-3.34581",
+    "winner": [
+     "ncei19_n19x75_w155x25_2021v1",
+     "-3.34581"
+    ],
+    "items": [
+     [
+      "ncei19_n19x75_w155x25_2021v1",
+      "-3.34581"
+     ],
+     [
+      "hilo_mhw_public",
+      "-4.59226"
+     ],
+     [
+      "crm_vol10_2023",
+      "-2.96777"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-1.66938"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-5.08689"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-3.34581",
+    "winner": [
+     "ncei19_n19x75_w155x25_2021v1",
+     "-3.34581"
+    ],
+    "items": [
+     [
+      "ncei19_n19x75_w155x25_2021v1",
+      "-3.34581"
+     ],
+     [
+      "crm_vol10_2023",
+      "-2.96777"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-1.66938"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-5.08689"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "San Francisco Bay",
+   "la": 37.81,
+   "lo": -122.42,
+   "all": {
+    "value": "-5.88866",
+    "winner": [
+     "ncei19_n38x00_w122x50_2022v1",
+     "-5.88866"
+    ],
+    "items": [
+     [
+      "ncei19_n38x00_w122x50_2022v1",
+      "-5.88866"
+     ],
+     [
+      "san_francisco_bay_ca_mhw",
+      "-6.88"
+     ],
+     [
+      "san_francisco_bay_ca_navd88v2",
+      "-5.2"
+     ],
+     [
+      "crm_vol7_2025",
+      "-5.74007"
+     ],
+     [
+      "central_ca_mhw",
+      "-6.93198"
+     ],
+     [
+      "central_ca_navd88",
+      "-5.25196"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-5.88866",
+    "winner": [
+     "ncei19_n38x00_w122x50_2022v1",
+     "-5.88866"
+    ],
+    "items": [
+     [
+      "ncei19_n38x00_w122x50_2022v1",
+      "-5.88866"
+     ],
+     [
+      "san_francisco_bay_ca_navd88v2",
+      "-5.2"
+     ],
+     [
+      "crm_vol7_2025",
+      "-5.74007"
+     ],
+     [
+      "central_ca_navd88",
+      "-5.25196"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-3.44898"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Seattle Elliott Bay",
+   "la": 47.6,
+   "lo": -122.35,
+   "all": {
+    "value": "-71.112",
+    "winner": [
+     "ncei19_n47x75_w122x50_2023v1",
+     "-71.112"
+    ],
+    "items": [
+     [
+      "ncei19_n47x75_w122x50_2023v1",
+      "-71.112"
+     ],
+     [
+      "pugetsound_mhw_",
+      "-73.6616"
+     ],
+     [
+      "pugetsound_navd88",
+      "-71.1799"
+     ],
+     [
+      "crm_vol8_2025",
+      "-72.6014"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-73.5936"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-71.112",
+    "winner": [
+     "ncei19_n47x75_w122x50_2023v1",
+     "-71.112"
+    ],
+    "items": [
+     [
+      "ncei19_n47x75_w122x50_2023v1",
+      "-71.112"
+     ],
+     [
+      "pugetsound_navd88",
+      "-71.1799"
+     ],
+     [
+      "crm_vol8_2025",
+      "-72.6014"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-73.5936"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Key West",
+   "la": 24.55,
+   "lo": -81.8,
+   "all": {
+    "value": "1.6912",
+    "winner": [
+     "ncei19_n24x75_w082x00_2022v1",
+     "1.6912"
+    ],
+    "items": [
+     [
+      "ncei19_n24x75_w082x00_2022v1",
+      "1.6912"
+     ],
+     [
+      "key_west_fl_navd88",
+      "1.70038"
+     ],
+     [
+      "key_west_fl_mhw",
+      "1.76383"
+     ],
+     [
+      "crm_vol3_2023",
+      "2.94022"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "3.87"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "1.6912",
+    "winner": [
+     "ncei19_n24x75_w082x00_2022v1",
+     "1.6912"
+    ],
+    "items": [
+     [
+      "ncei19_n24x75_w082x00_2022v1",
+      "1.6912"
+     ],
+     [
+      "key_west_fl_navd88",
+      "1.70038"
+     ],
+     [
+      "crm_vol3_2023",
+      "2.94022"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "3.87"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Miami Biscayne",
+   "la": 25.77,
+   "lo": -80.17,
+   "all": {
+    "value": "-12.2652",
+    "winner": [
+     "ncei19_n26X00_w080X25_2018v1",
+     "-12.2652"
+    ],
+    "items": [
+     [
+      "ncei19_n26X00_w080X25_2018v1",
+      "-12.2652"
+     ],
+     [
+      "miami_13_navd88_2015",
+      "-12.5808"
+     ],
+     [
+      "miami_fl_mhw",
+      "-12.6368"
+     ],
+     [
+      "crm_vol3_2023",
+      "-11.2948"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-9.86578"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-12.2652",
+    "winner": [
+     "ncei19_n26X00_w080X25_2018v1",
+     "-12.2652"
+    ],
+    "items": [
+     [
+      "ncei19_n26X00_w080X25_2018v1",
+      "-12.2652"
+     ],
+     [
+      "miami_13_navd88_2015",
+      "-12.5808"
+     ],
+     [
+      "crm_vol3_2023",
+      "-11.2948"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-9.86578"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "New Orleans Lake Pontchartrain",
+   "la": 30.1,
+   "lo": -90.1,
+   "all": {
+    "value": "-4.56051",
+    "winner": [
+     "ncei19_n30x25_w090x25_2020v1",
+     "-4.56051"
+    ],
+    "items": [
+     [
+      "ncei19_n30x25_w090x25_2020v1",
+      "-4.56051"
+     ],
+     [
+      "new_orleans_navd_88",
+      "-4.48"
+     ],
+     [
+      "new_orleans_mhw",
+      "-4.7698"
+     ],
+     [
+      "crm_vol4_2023",
+      "-4.43759"
+     ],
+     [
+      "northern_gulf_coast_mhw",
+      "-4.77006"
+     ],
+     [
+      "northern_gulf_coast_navd_88",
+      "-4.48017"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-4.56051",
+    "winner": [
+     "ncei19_n30x25_w090x25_2020v1",
+     "-4.56051"
+    ],
+    "items": [
+     [
+      "ncei19_n30x25_w090x25_2020v1",
+      "-4.56051"
+     ],
+     [
+      "new_orleans_navd_88",
+      "-4.48"
+     ],
+     [
+      "crm_vol4_2023",
+      "-4.43759"
+     ],
+     [
+      "northern_gulf_coast_navd_88",
+      "-4.48017"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-4.54796"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Sitka",
+   "la": 57.05,
+   "lo": -135.34,
+   "all": {
+    "value": "2.73863",
+    "winner": [
+     "sitka_ak_1-3sec_mhw",
+     "2.73863"
+    ],
+    "items": [
+     [
+      "sitka_ak_1-3sec_mhw",
+      "2.73863"
+     ],
+     [
+      "southeast_ak_8_3s",
+      "3.24105"
+     ],
+     [
+      "sitka_ak_3sec_mhw",
+      "2.60212"
+     ],
+     [
+      "ibcao_v5_2024_100m_ice",
+      "-14.27"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "18.5361"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "3.24105",
+    "winner": [
+     "southeast_ak_8_3s",
+     "3.24105"
+    ],
+    "items": [
+     [
+      "southeast_ak_8_3s",
+      "3.24105"
+     ],
+     [
+      "ibcao_v5_2024_100m_ice",
+      "-14.27"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "18.5361"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Honolulu Oahu",
+   "la": 21.3,
+   "lo": -157.87,
+   "all": {
+    "value": "1.83665",
+    "winner": [
+     "ncei19_n21x50_w158x00_2021v1",
+     "1.83665"
+    ],
+    "items": [
+     [
+      "ncei19_n21x50_w158x00_2021v1",
+      "1.83665"
+     ],
+     [
+      "oahu_hi_mhw",
+      "0.7725"
+     ],
+     [
+      "crm_vol10_2023",
+      "-5.40816"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-5.82656"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-9.26326"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "1.83665",
+    "winner": [
+     "ncei19_n21x50_w158x00_2021v1",
+     "1.83665"
+    ],
+    "items": [
+     [
+      "ncei19_n21x50_w158x00_2021v1",
+      "1.83665"
+     ],
+     [
+      "crm_vol10_2023",
+      "-5.40816"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-5.82656"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-9.26326"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Monterey",
+   "la": 36.6,
+   "lo": -121.89,
+   "all": {
+    "value": "3.65167",
+    "winner": [
+     "ncei19_n36x75_w122x00_2023v1",
+     "3.65167"
+    ],
+    "items": [
+     [
+      "ncei19_n36x75_w122x00_2023v1",
+      "3.65167"
+     ],
+     [
+      "monterey_navd88",
+      "3.34588"
+     ],
+     [
+      "monterey_ca_mhw",
+      "1.89002"
+     ],
+     [
+      "monterey_ca",
+      "2.5205"
+     ],
+     [
+      "socal_1as",
+      "1.53148"
+     ],
+     [
+      "socal_3as",
+      "1.40244"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "3.65167",
+    "winner": [
+     "ncei19_n36x75_w122x00_2023v1",
+     "3.65167"
+    ],
+    "items": [
+     [
+      "ncei19_n36x75_w122x00_2023v1",
+      "3.65167"
+     ],
+     [
+      "monterey_navd88",
+      "3.34588"
+     ],
+     [
+      "monterey_ca",
+      "2.5205"
+     ],
+     [
+      "socal_1as",
+      "1.53148"
+     ],
+     [
+      "socal_3as",
+      "1.40244"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-1.19597"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Kaneohe Bay",
+   "la": 21.45,
+   "lo": -157.8,
+   "all": {
+    "value": "-13.4446",
+    "winner": [
+     "ncei19_n21x50_w158x00_2021v1",
+     "-13.4446"
+    ],
+    "items": [
+     [
+      "ncei19_n21x50_w158x00_2021v1",
+      "-13.4446"
+     ],
+     [
+      "kaneohe_13_mhw_2016",
+      "-13.7712"
+     ],
+     [
+      "oahu_hi_mhw",
+      "-13.6128"
+     ],
+     [
+      "crm_vol10_2023",
+      "-13.1662"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-12.96"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-10.9872"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-13.4446",
+    "winner": [
+     "ncei19_n21x50_w158x00_2021v1",
+     "-13.4446"
+    ],
+    "items": [
+     [
+      "ncei19_n21x50_w158x00_2021v1",
+      "-13.4446"
+     ],
+     [
+      "crm_vol10_2023",
+      "-13.1662"
+     ],
+     [
+      "mbsyn50mv20_blend3",
+      "-12.96"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-10.9872"
+     ]
+    ]
+   }
+  },
+  {
+   "n": "Santa Monica",
+   "la": 34.01,
+   "lo": -118.5,
+   "all": {
+    "value": "-0.045781",
+    "winner": [
+     "santa_monica_ca_navd_88",
+     "-0.045781"
+    ],
+    "items": [
+     [
+      "santa_monica_ca_navd_88",
+      "-0.045781"
+     ],
+     [
+      "santa_monica_ca_mhw",
+      "-1.42353"
+     ],
+     [
+      "socal_1as",
+      "0.705197"
+     ],
+     [
+      "socal_3as",
+      "0.66241"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-3.78882"
+     ]
+    ]
+   },
+   "noMhw": {
+    "value": "-0.045781",
+    "winner": [
+     "santa_monica_ca_navd_88",
+     "-0.045781"
+    ],
+    "items": [
+     [
+      "santa_monica_ca_navd_88",
+      "-0.045781"
+     ],
+     [
+      "socal_1as",
+      "0.705197"
+     ],
+     [
+      "socal_3as",
+      "0.66241"
+     ],
+     [
+      "ETOPO_2022_v1_15s_surface_elev",
+      "-3.78882"
+     ]
+    ]
+   }
+  }
+ ]
+}

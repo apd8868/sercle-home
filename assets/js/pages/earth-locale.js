@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -293,7 +293,8 @@ const values={
     "ocean",
     "Lake-bed elevation",
     "depth {1} m below the chart datum {0} m (IGLD 1985)",
-    "lake surface taken as the chart datum {0} m; the actual level varies by about 1 m"
+    "lake surface taken as the chart datum {0} m; the actual level varies by about 1 m",
+    "heights relative to mean high water (MHW), not mean sea level"
   ],
   "zh-CN": [
     "探索地球",
@@ -585,7 +586,8 @@ const values={
     "大洋",
     "湖底海拔",
     "湖深 {1} 米（湖图基准面 {0} 米以下，IGLD 1985）",
-    "湖面按湖图基准面 {0} 米计，实际水位约有 1 米变化"
+    "湖面按湖图基准面 {0} 米计，实际水位约有 1 米变化",
+    "高程以平均高潮面（MHW）为基准，非平均海平面"
   ],
   "zh-TW": [
     "探索地球",
@@ -877,7 +879,8 @@ const values={
     "大洋",
     "湖底海拔",
     "湖深 {1} 公尺（湖圖基準面 {0} 公尺以下，IGLD 1985）",
-    "湖面按湖圖基準面 {0} 公尺計，實際水位約有 1 公尺變化"
+    "湖面按湖圖基準面 {0} 公尺計，實際水位約有 1 公尺變化",
+    "高程以平均高潮面（MHW）為基準，非平均海平面"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1169,7 +1172,8 @@ const values={
     "océano",
     "Elevación del lecho del lago",
     "profundidad {1} m bajo el datum de carta {0} m (IGLD 1985)",
-    "superficie del lago tomada como el datum de carta {0} m; el nivel real varía cerca de 1 m"
+    "superficie del lago tomada como el datum de carta {0} m; el nivel real varía cerca de 1 m",
+    "alturas referidas a la pleamar media (MHW), no al nivel medio del mar"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1461,7 +1465,8 @@ const values={
     "océan",
     "Altitude du fond du lac",
     "profondeur {1} m sous le zéro des cartes {0} m (IGLD 1985)",
-    "surface du lac prise au zéro des cartes {0} m ; le niveau réel varie d’environ 1 m"
+    "surface du lac prise au zéro des cartes {0} m ; le niveau réel varie d’environ 1 m",
+    "altitudes rapportées aux pleines mers moyennes (MHW), pas au niveau moyen de la mer"
   ],
   "ja": [
     "地球を探索",
@@ -1753,7 +1758,8 @@ const values={
     "大洋",
     "湖底の標高",
     "海図基準面 {0} m（IGLD 1985）から深さ {1} m",
-    "湖面は海図基準面 {0} m とみなす（実際の水位は約 1 m 変動）"
+    "湖面は海図基準面 {0} m とみなす（実際の水位は約 1 m 変動）",
+    "高さは平均高潮面（MHW）基準で、平均海面ではない"
   ],
   "ko": [
     "지구 탐험",
@@ -2045,7 +2051,8 @@ const values={
     "대양",
     "호수 바닥 해발고도",
     "해도 기준면 {0} m(IGLD 1985) 아래 수심 {1} m",
-    "호수면은 해도 기준면 {0} m로 간주(실제 수위는 약 1 m 변동)"
+    "호수면은 해도 기준면 {0} m로 간주(실제 수위는 약 1 m 변동)",
+    "높이는 평균고조면(MHW) 기준이며 평균해수면이 아님"
   ]
 };
 const select=document.getElementById('earth-language');

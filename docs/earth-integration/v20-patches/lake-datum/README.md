@@ -50,3 +50,13 @@ All 55 sample points fall in the right lake's box.
 - Erie west: 167 m, depth 6 m.
 - Niagara River: ETOPO 169 m, correctly attributed.
 - Challenger Deep and Everest: unchanged.
+
+## Mean-high-water grids (2026-12-28)
+
+I listed all 1,908 source items in the NCEI mosaic. Apart from `greatlakes_lakedatum`, the only other non-sea-level vertical datum is about 45 NOAA tsunami-model DEMs named `*_mhw*`, which use Mean High Water. Many have NAVD88 twins.
+
+A live probe at 12 coastal points (`probe-mhw.mjs`, `evidence-mhw.json`) shows they win only where no finer NAVD88 grid (CUDEM `ncei19`) exists, mostly in Alaska: Kodiak (`kodiak_mhw`) and Sitka (`sitka_ak_1-3sec_mhw`).
+
+Dropping them would fall back to ETOPO or a coarser grid of unknown datum. So the value is kept, and the source note says "heights relative to mean high water (MHW), not mean sea level" (key qMhwDatum, 7 languages). `apply_mhw.py` runs after `apply_ld.py`.
+
+Headless V20 + patch (simulated), zh and en, 0 page errors: Kodiak and Sitka show the note, and Santa Monica (NAVD88) does not.
