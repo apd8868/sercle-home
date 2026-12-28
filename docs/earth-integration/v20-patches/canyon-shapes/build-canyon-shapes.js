@@ -22,14 +22,14 @@ const withPieces=(c,hits)=>{const out=[...c];for(const g of hits)if(!out.include
 // Labels whose corrected English name differs from the Natural Earth polygon names.
 const ALIAS={'Stanovoy Highlands':'STANOVOY UPLAND'};
 const r3=v=>Math.round(v*1000)/1000;let verts=0,full=0;const feats=[],multi=[],types={};
-// Left out (outline would name the wrong ground): Putorana Plateau, whose Natural Earth polygon (100.5-107.3 E) lies
-// ~300 km east of the plateau (Wikidata Q277576 at 69 N 93 E; the plateau spans roughly 87-100 E).
-const EXCLUDE={'Putorana Plateau':'Natural Earth polygon 100.5-107.3 E, about 300 km east of the plateau (Wikidata Q277576, 69 N 93 E)'};
+// Left out after review earth-052: the Yarlung Tsangpo Grand Canyon polygon reaches 27.77 N, about 170 km south of the
+// Great Bend into Arunachal Pradesh (Along); the label keeps its 40 km label-point radius.
+const EXCLUDE={'Yarlung Tsangpo Grand Canyon':'polygon reaches 27.77 N, about 170 km south of the canyon'};
 for(const l of L){if(EXCLUDE[l[4][0]])continue;const n=norm(l[4][0]);const al=norm(ALIAS[l[4][0]]||'');let hits=NE.filter(f=>norm(f.properties.NAME_EN)===n||norm(f.properties.NAME)===n||(al&&norm(f.properties.NAME)===al));if(!hits.length)throw Error('no polygon '+l[4][0]);
  const c=hits.filter(f=>polys(f.geometry).some(p=>inRing(l[1],l[2],p[0])));if(!c.length)throw Error('label outside '+l[4][0]);const keep=withPieces(c,hits);if(hits.length>1)multi.push(l[4][0]+' x'+hits.length+' -> '+keep.length);hits=keep;
  const ty=[...new Set(hits.map(f=>TYPE[f.properties.FEATURECLA]))];if(ty.length!==1||!ty[0])throw Error('type '+l[4][0]+' '+hits.map(f=>f.properties.FEATURECLA));
  const raw=hits.flatMap(f=>polys(f.geometry).map(p=>p[0]));let rings=raw.map(r=>{let q=dp(r,TOL);if(q.length<4)q=r;return q.map(([x,y])=>[r3(x),r3(y)]);});
  if(!rings.some(r=>inRing(l[1],l[2],r))){full++;rings=raw.map(r=>r.map(([x,y])=>[r3(x),r3(y)]));}
  types[ty[0]]=(types[ty[0]]||0)+1;verts+=rings.reduce((s,r)=>s+r.length,0);feats.push([l[4][0],l[1],l[2],'a',rings.map(r=>r.flat()),[],ty[0]]);}
-const doc={source:'Natural Earth 1:10m geography regions (public domain), naturalearthdata.com: outlines (Douglas-Peucker 0.005 deg) of the Valley and Gorge polygons named as the 7 canyon and valley labels in natural-features.json, with the region class (seventh field). A click inside or within 5 km of an outline names the feature.',features:feats};
+const doc={source:'Natural Earth 1:10m geography regions (public domain), naturalearthdata.com: outlines (Douglas-Peucker 0.005 deg) of the Valley and Gorge polygons named as 6 of the 7 canyon and valley labels (Yarlung Tsangpo Grand Canyon left out: its polygon reaches 170 km south of the canyon) in natural-features.json, with the region class (seventh field). A click inside or within 5 km of an outline names the feature (tier 0.99, below near peaks, lakes and rivers).',features:feats};
 const s=JSON.stringify(doc);fs.writeFileSync('canyon-shapes.json',s);console.log('multi',JSON.stringify(multi));console.log('types',JSON.stringify(types));console.log('regions',feats.length,'vertices',verts,'bytes',s.length,'kept full',full);

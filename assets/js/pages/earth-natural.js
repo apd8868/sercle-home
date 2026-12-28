@@ -102,11 +102,11 @@ async function sync(C,viewer,on,code){
 // Rivers (river-shapes.json: Natural Earth 1:50m centrelines of the 38 labelled rivers, as drawn) count within 5 km of
 // their course only (score km/5), so a river near the click wins over the range or region around it.
 // Canyons and valleys (canyon-shapes.json, Natural Earth 1:10m Valley and Gorge polygons) count inside or within 5 km
-// of their outline: a gorge as km/5 (0 inside); a broad valley (class Valley) at tier 0.99, below near point features.
+// of their outline at tier 0.99 + km/5 (gorges and valleys alike: their outlines are coarse), below near point features.
 // Coasts (coast-shapes.json, Natural Earth 1:10m Coast regions) are query-only: no globe label, names in the file
 // (record field 8, in the order of data.langs). Their outlines are coarse (coastal towns lie a few km outside), so a
-// coast counts within 10 km: score 1 + km/1000 (1 to 1.01), above seas and land regions, below ranges and near point features.
-const NEAR={undersea:250,peak:10,canyon:40,lake:25,river:0,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,river:5,canyon:5,range:0,land:0,sea:0,ocean:0},TIER={valley:0.99,range:1,coast:1,land:1.01,sea:1.02,ocean:2};
+// coast counts within 7 km: score 1.004 + km/1400 (below 1.01), above seas and land regions, below ranges and near point features.
+const NEAR={undersea:250,peak:10,canyon:40,lake:25,river:0,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,river:5,canyon:5,range:0,land:0,sea:0,ocean:0},TIER={valley:0.99,range:1,coast:1.004,land:1.01,sea:1.02,ocean:2};
 const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',river:'assets/data/earth/river-shapes.json',canyon:'assets/data/earth/canyon-shapes.json',coast:'assets/data/earth/coast-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
 const shapes={};
 function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
@@ -147,9 +147,9 @@ async function nearest(lat,lon,code){
   if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
-  const sc=(TIER[f&&f[6]==='Valley'?'valley':l[0]]||0)+(rr?km/rr:0);
+  const sc=(TIER[f&&l[0]==='canyon'?'valley':l[0]]||0)+(rr?km/rr:0);
   if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0],kind:(l[0]==='land'&&f&&f[6])||undefined};}}
- if(S.coast)for(const f of S.coast.values()){if(lat<f.band[0]-0.1||lat>f.band[1]+0.1)continue;const m=shapeKm(lat,lon,f,false);if(m.km>10)continue;const sc=TIER.coast+m.km/1000;
+ if(S.coast)for(const f of S.coast.values()){if(lat<f.band[0]-0.1||lat>f.band[1]+0.1)continue;const m=shapeKm(lat,lon,f,false);if(m.km>7)continue;const sc=TIER.coast+m.km/1400;
   if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best={cls:'coast',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]};}}
  return best;
 }

@@ -35,3 +35,9 @@ Headless software rendering on V20 + patches (simulated, not a real device), en 
 | Lake Naivasha (Kenya) | Great Rift Valley (东非大裂谷) |
 | Addis Ababa (on the plateau, outside the rift outline) | Ethiopian Highlands |
 | Kilimanjaro summit; Yangtze at Wuhan | summit and river still win |
+
+## Review earth-052 (2026-12-28)
+
+Gorge outlines are coarse (Three Gorges reaches Wanzhou upstream; Yarlung Tsangpo reaches Along in India), so every
+canyon outline now ranks at tier 0.99 + km/5 like the valleys (`coast-shapes/apply_rv52.py`), and the Yarlung Tsangpo
+Grand Canyon outline is left out (its label keeps the 40 km label-point radius): canyon-shapes.json holds 6 outlines.
