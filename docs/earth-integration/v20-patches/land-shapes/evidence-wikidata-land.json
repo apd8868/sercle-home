@@ -1,0 +1,1765 @@
+{
+ "when": "2026-12-28T14:00:01.875Z",
+ "out": [
+  {
+   "name": "Canadian Shield",
+   "wd": "Q76034",
+   "en": "Canadian Shield",
+   "desc": "geographic and geologic area of Canada",
+   "coord": [
+    52,
+    -71
+   ],
+   "status": "FAR 760 km"
+  },
+  {
+   "name": "North China Plain",
+   "wd": "Q147304",
+   "en": "North China Plain",
+   "desc": "largest alluvial plain of China",
+   "coord": [
+    36.58,
+    117.16
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kazakh Steppe",
+   "wd": "Q602925",
+   "en": "Kazakh Steppe",
+   "desc": "Ecoregion of grasslands that encompass most of the eastern segment of the Eurasian steppe",
+   "coord": [
+    52.896,
+    71.65
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "North European Plain",
+   "wd": "Q560549",
+   "en": "North European Plain",
+   "desc": "geomorphological region in Europe",
+   "coord": [
+    54,
+    14
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Plains",
+   "wd": "Q12707",
+   "en": "Great Plains",
+   "desc": "broad expanse of flat land west of the Mississippi River and east of the Rocky Mountains",
+   "coord": [
+    40,
+    -100
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Congo basin",
+   "wd": "Q932289",
+   "en": "Congo Basin",
+   "desc": "basin of the Congo River in West Equatorial Africa",
+   "coord": [
+    0,
+    22
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Amazon basin",
+   "wd": "Q244451",
+   "en": "Amazon basin",
+   "desc": "drainage basin in South America drained via the Amazon River into the Atlantic Ocean",
+   "coord": [
+    -3,
+    -60
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Indian subcontinent",
+   "wd": "Q60140",
+   "en": "Indian subcontinent",
+   "desc": "physiographical region in South Asia",
+   "coord": [
+    22.20775,
+    76.97021
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Scandinavia",
+   "wd": "Q21195",
+   "en": "Scandinavia",
+   "desc": "region in Northern Europe",
+   "coord": [
+    64.779642,
+    14.760936
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mainland Southeast Asia",
+   "wd": "Q27617163",
+   "en": "Mainland Southeast Asia",
+   "desc": "region in Southeast Asia",
+   "coord": [
+    16,
+    102
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Arabian Peninsula",
+   "wd": "Q31945",
+   "en": "Arabian Peninsula",
+   "desc": "peninsula in Western Asia",
+   "coord": [
+    23,
+    46
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Gobi Desert",
+   "wd": "Q42070",
+   "en": "Gobi Desert",
+   "desc": "desert in China and Mongolia",
+   "coord": [
+    42.5,
+    103
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sahara",
+   "wd": "Q6583",
+   "en": "Sahara",
+   "desc": "desert on the African continent",
+   "coord": [
+    23.079722222222223,
+    12.612222222222222
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Western Plateau",
+   "wd": "Q604846",
+   "status": "no coord"
+  },
+  {
+   "name": "Iberian Peninsula",
+   "wd": "Q12837",
+   "en": "Iberian Peninsula",
+   "desc": "peninsula located in the extreme southwest of Europe",
+   "coord": [
+    40.24,
+    -4.2391666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Tibetan Plateau",
+   "wd": "Q179842",
+   "en": "Tibetan Plateau",
+   "desc": "plateau in Central Asia",
+   "coord": [
+    33,
+    88
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Central America",
+   "wd": "Q27611",
+   "en": "Central America",
+   "desc": "subregion of the Americas",
+   "coord": [
+    12,
+    -86
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Antarctic Peninsula",
+   "wd": "Q185605",
+   "en": "Antarctic Peninsula",
+   "desc": "peninsula",
+   "coord": [
+    -69,
+    -66
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Antarctic Plateau",
+   "wd": "Q1001294",
+   "en": "Antarctic Plateau",
+   "desc": "area of central Antarctica",
+   "coord": [
+    -90,
+    0
+   ],
+   "status": "near 0 km"
+  },
+  {
+   "name": "Taymyr Peninsula",
+   "wd": "Q37056",
+   "en": "Taymyr Peninsula",
+   "desc": "peninsula in Northern Russia",
+   "coord": [
+    74,
+    98
+   ],
+   "status": "near 85 km"
+  },
+  {
+   "name": "Yamal Peninsula",
+   "wd": "Q488266",
+   "en": "Yamal Peninsula",
+   "desc": "peninsula in northwest Siberia",
+   "coord": [
+    70.670880555556,
+    70.136719444444
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kamchatka Peninsula",
+   "wd": "Q993",
+   "en": "Kamchatka Peninsula",
+   "desc": "peninsula in Eastern Russia between the Pacific Ocean and the Sea of Okhotsk",
+   "coord": [
+    57,
+    160
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Malay Peninsula",
+   "wd": "Q18758",
+   "en": "Malay Peninsula",
+   "desc": "peninsula in Southeast Asia",
+   "coord": [
+    7,
+    100
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Basin",
+   "wd": "Q966943",
+   "en": "Great Basin",
+   "desc": "large depression in western United States",
+   "coord": [
+    36.5786,
+    -118.292
+   ],
+   "status": "near 31 km"
+  },
+  {
+   "name": "Great Artesian Basin",
+   "wd": "Q656985",
+   "en": "Great Artesian Basin",
+   "desc": "large Artesian aquifer in Australia",
+   "coord": [
+    -25,
+    143
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Manchurian Plain",
+   "wd": "Q28809720",
+   "en": "Northeast China Plain",
+   "desc": "plain in China",
+   "coord": [
+    45,
+    125
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Turan Depression",
+   "wd": "Q575516",
+   "en": "Turan Depression",
+   "desc": "depression in Central Asia",
+   "coord": [
+    43.5,
+    62
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sahel",
+   "wd": "Q23945221",
+   "en": "Sahel",
+   "coord": [
+    14.898611111111,
+    40.533333333333
+   ],
+   "status": "FAR 227 km"
+  },
+  {
+   "name": "Pontic-Caspian steppe",
+   "wd": "Q599529",
+   "en": "Pontic-Caspian steppe",
+   "desc": "ecoregion of grasslands that encompass most of the western segment of the Eurasian steppe",
+   "coord": [
+    48.356534,
+    44.530067
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Atlantic coastal plain",
+   "wd": "Q756832",
+   "en": "Atlantic Coastal Plain",
+   "desc": "physiographic region along the East Coast of the United States",
+   "coord": [
+    35.00044,
+    -79.00003
+   ],
+   "status": "near 63 km"
+  },
+  {
+   "name": "Central Lowlands",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Gran Chaco",
+   "wd": "Q208347",
+   "en": "Gran Chaco",
+   "desc": "region of South America",
+   "coord": [
+    -19.1622,
+    -61.4702
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Llanos",
+   "wd": "Q141501",
+   "en": "Llanos",
+   "desc": "grassland in Venezuela and Colombia",
+   "coord": [
+    6.823111111111111,
+    -67.64927777777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Pampas",
+   "wd": "Q184382",
+   "en": "Pampas",
+   "desc": "South American fertile, treeless lowland",
+   "coord": [
+    -35,
+    -62
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Indo-Gangetic Plain",
+   "wd": "Q192305",
+   "en": "Indo-Gangetic Plain",
+   "desc": "plain in South Asia",
+   "coord": [
+    27,
+    80
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Brazilian Highlands",
+   "wd": "Q118899",
+   "en": "Brazilian Highlands",
+   "desc": "extensive geographical region, covering most of the eastern, southern and central portions of Brazil",
+   "coord": [
+    -17.673239,
+    -49.200004
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Central Siberian Plateau",
+   "wd": "Q155197",
+   "en": "Central Siberian Plateau",
+   "desc": "region made up of sharply jagged demarcated surfaces of varying altitudes, between Yenisei and Lena rivers, comprising ⅓ of all Siberia",
+   "coord": [
+    68,
+    95
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mongolian Plateau",
+   "wd": "Q560198",
+   "en": "Mongolian Plateau",
+   "desc": "part of the Central Asian Plateau",
+   "coord": [
+    45,
+    107
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Deccan Plateau",
+   "wd": "Q169966",
+   "en": "Deccan Plateau",
+   "desc": "large plateau in India",
+   "coord": [
+    15,
+    77
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mato Grosso Plateau",
+   "wd": "Q1908889",
+   "en": "Mato Grosso Plateau",
+   "coord": [
+    -15.5,
+    -55.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "horn of Africa",
+   "wd": "Q40556",
+   "en": "Horn of Africa",
+   "desc": "land projection in East Africa in the Punt peninsula",
+   "coord": [
+    9.5,
+    48
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Balkans",
+   "wd": "Q23522",
+   "en": "Balkans",
+   "desc": "geopolitical and cultural region of Southeast Europe",
+   "coord": [
+    42,
+    22
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Betpak-Dala",
+   "wd": "Q1359850",
+   "en": "Betpak-Dala",
+   "desc": "semidesert in Kazakhstan",
+   "coord": [
+    46.033333333333,
+    70.2
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Punjab",
+   "wd": "Q169132",
+   "en": "Punjab",
+   "desc": "geographic region divided between Pakistan and India",
+   "coord": [
+    31,
+    74
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Rub' al Khali",
+   "wd": "Q229269",
+   "en": "Rub' al Khali",
+   "desc": "desert in the southern Arabian Peninsula",
+   "coord": [
+    20,
+    50
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Caatinga",
+   "wd": "Q375816",
+   "en": "Caatinga",
+   "desc": "type of desert vegetation and an ecoregion in northeastern Brazil",
+   "coord": [
+    -7.612796,
+    -39.433699
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kalahari Desert",
+   "wd": "Q47700",
+   "en": "Kalahari Desert",
+   "desc": "desert in southern Africa",
+   "coord": [
+    -23,
+    22
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Bolshezemelskaya Tundra",
+   "wd": "Q2016601",
+   "en": "Bol'shezemel'skaya Tundra",
+   "desc": "Hilly lowland in northwestern Russia",
+   "coord": [
+    67.734435,
+    57.081298
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Selva",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Talos Dome",
+   "wd": "Q7680307",
+   "en": "Talos Dome",
+   "desc": "Geographic feature in Oates Land, Antarctica",
+   "coord": [
+    -73,
+    158
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "American Highland",
+   "wd": "Q470049",
+   "en": "American Highland",
+   "desc": "landform",
+   "coord": [
+    -72.5,
+    78
+   ],
+   "status": "near 65 km"
+  },
+  {
+   "name": "Hollick-Kenyon Plateau",
+   "wd": "Q5881339",
+   "en": "Hollick-Kenyon Plateau",
+   "desc": "snow plateau, Antarctica",
+   "coord": [
+    -78,
+    -105
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Rockefeller Plateau",
+   "wd": "Q370807",
+   "en": "Rockefeller Plateau",
+   "desc": "plateau in Antarctica",
+   "coord": [
+    -80,
+    -135
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dome C",
+   "wd": "Q3045552",
+   "en": "Dome C",
+   "desc": "geologic ice structure in Antarctica",
+   "coord": [
+    -75.1,
+    123.35
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dome A",
+   "wd": "Q593197",
+   "en": "Dome A",
+   "desc": "an ice dome on the Antarctic Plateau",
+   "coord": [
+    -80.366666666667,
+    77.35
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dome F",
+   "wd": "Q2007598",
+   "en": "Dome F",
+   "desc": "ice dome",
+   "coord": [
+    -77.5,
+    37.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mississippi River Delta",
+   "wd": "Q1528035",
+   "en": "Mississippi River Delta",
+   "desc": "delta of the Mississippi River",
+   "coord": [
+    29.16694444,
+    -89.25027778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Niger Delta",
+   "wd": "Q29412",
+   "en": "Niger Delta",
+   "desc": "delta of the Niger River in Nigeria and the surrounding region",
+   "coord": [
+    5.32611,
+    6.47083
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Volga Delta",
+   "wd": "Q1431507",
+   "en": "Volga Delta",
+   "desc": "river delta",
+   "coord": [
+    46.733,
+    47.85
+   ],
+   "status": "near 3 km"
+  },
+  {
+   "name": "Danube Delta",
+   "wd": "Q184429",
+   "en": "Danube Delta",
+   "desc": "river delta in Eastern Europe located on the territory of Romania and Ukraine",
+   "coord": [
+    45.2,
+    29.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Amazon Delta",
+   "wd": "Q10264912",
+   "en": "Amazon Delta",
+   "desc": "delta of the Amazon River",
+   "coord": [
+    0.13443,
+    -50.42588
+   ],
+   "status": "near 1 km"
+  },
+  {
+   "name": "Mekong Delta",
+   "wd": "Q1052867",
+   "en": "Mekong Delta",
+   "desc": "region in southwestern Vietnam",
+   "coord": [
+    10.04,
+    105.8
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cape York Peninsula",
+   "wd": "Q233770",
+   "en": "Cape York Peninsula",
+   "desc": "peninsula in Far North Queensland, Australia",
+   "coord": [
+    -15,
+    143
+   ],
+   "status": "near 19 km"
+  },
+  {
+   "name": "Arnhem Land",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Crimean Peninsula",
+   "wd": "Q7835",
+   "en": "Crimea",
+   "desc": "Eastern European peninsula, in the Black Sea and Sea of Azov, disputed between Ukraine (de jure) and Russia (de facto)",
+   "coord": [
+    45,
+    34
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kola",
+   "wd": "Q165608",
+   "en": "Kola Peninsula",
+   "desc": "peninsula in the northwest of Russia",
+   "coord": [
+    68,
+    36
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cape Cà Mau",
+   "wd": "Q1394226",
+   "en": "Cape Cà Mau",
+   "desc": "cape in Vietnam",
+   "coord": [
+    8.6316666666667,
+    104.71388888889
+   ],
+   "status": "near 7 km"
+  },
+  {
+   "name": "Baja California Peninsula",
+   "wd": "Q178543",
+   "en": "Baja California peninsula",
+   "desc": "peninsula of North America on the Pacific Coast of Mexico",
+   "coord": [
+    28,
+    -113.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Yucatan Peninsula",
+   "wd": "Q130978",
+   "en": "Yucatán Peninsula",
+   "desc": "peninsula in Central America",
+   "coord": [
+    19.551111111111112,
+    -89.29638888888888
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Alaska Peninsula",
+   "wd": "Q60064",
+   "en": "Alaska Peninsula",
+   "desc": "peninsula extending about 800 km (497 mi) to the southwest from the mainland of Alaska and ending in the Aleutian Islands",
+   "coord": [
+    56.5,
+    -158.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Florida",
+   "wd": "Q812",
+   "en": "Florida",
+   "desc": "state of the United States of America",
+   "coord": [
+    28.133333333333,
+    -81.631666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Valdes Peninsula",
+   "wd": "Q213237",
+   "en": "Valdés Peninsula",
+   "desc": "Argentinian peninsula",
+   "coord": [
+    -42.5,
+    -63.933333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Shandong Peninsula",
+   "wd": "Q858306",
+   "en": "Shandong Peninsula",
+   "desc": "peninsula in Eastern China",
+   "coord": [
+    37,
+    121
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Katanga Plateau",
+   "wd": "Q1108926",
+   "en": "Katanga Plateau",
+   "desc": "region in africa",
+   "coord": [
+    -11.55,
+    26.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Central Russian Upland",
+   "wd": "Q1126906",
+   "en": "Central Russian Upland",
+   "desc": "mountain range",
+   "coord": [
+    52.6,
+    36.8
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Aldan Highlands",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Putorana Plateau",
+   "wd": "Q277576",
+   "en": "Putorana Plateau",
+   "desc": "mountain range in Krasnoyarsk Krai, Russia",
+   "coord": [
+    69,
+    93
+   ],
+   "status": "FAR 297 km"
+  },
+  {
+   "name": "Yunnan-Guizhou Plateau",
+   "wd": "Q604329",
+   "en": "Yunnan-Guizhou Plateau",
+   "desc": "highland region located in southwest China",
+   "coord": [
+    27,
+    105
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Khorat Plateau",
+   "wd": "Q874816",
+   "en": "Khorat Plateau",
+   "desc": "natural region in Thailand",
+   "coord": [
+    15.666666666667,
+    103.16666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Shan Plateau",
+   "wd": "Q27696359",
+   "en": "Shan Plateau",
+   "coord": [
+    22,
+    98
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Colorado Plateau",
+   "wd": "Q925906",
+   "desc": "plateau in the Four Corners region of the Southwest United States",
+   "coord": [
+    37,
+    -110
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Columbia Plateau",
+   "wd": "Q401815",
+   "en": "Columbia Plateau",
+   "desc": "plateau in Washington, Oregon, and Idaho in the United States",
+   "coord": [
+    45.999444444444,
+    -119.00138888889
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mexican Plateau",
+   "wd": "Q1753873",
+   "en": "Mexican Plateau",
+   "desc": "arid-to-semiarid plateau across northern and central Mexico",
+   "coord": [
+    24,
+    -103
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Allegheny Plateau",
+   "wd": "Q654947",
+   "en": "Allegheny Plateau",
+   "desc": "dissected plateau in the eastern United States",
+   "coord": [
+    41,
+    -80
+   ],
+   "status": "near 32 km"
+  },
+  {
+   "name": "Cumberland Plateau",
+   "wd": "Q1143656",
+   "en": "Cumberland Plateau",
+   "desc": "plateau in the United States",
+   "coord": [
+    36,
+    -85
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Yukon Plateau",
+   "wd": "Q3623001",
+   "en": "Yukon Plateau",
+   "desc": "plateau in Yukon, Canada",
+   "coord": [
+    62.25,
+    -137.25
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Altiplano",
+   "wd": "Q118574",
+   "en": "Altiplano",
+   "desc": "plateau in South America",
+   "coord": [
+    -19,
+    -68
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Guiana Highlands",
+   "wd": "Q208807",
+   "en": "Guiana Highlands",
+   "desc": "higher elevations on the Guiana Shield",
+   "coord": [
+    5.143333,
+    -60.7625
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Barren Grounds",
+   "wd": "Q4863367",
+   "en": "Barren Grounds",
+   "desc": "Canadian term for tundra",
+   "coord": [
+    65,
+    -106
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Nullabor Plain",
+   "wd": "Q381050",
+   "en": "Nullarbor Plain",
+   "desc": "geographical feature in Western Australia and South Australia",
+   "coord": [
+    -30.76777778,
+    128.97
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Alaska North Slope",
+   "wd": "Q1807196",
+   "en": "Alaska North Slope",
+   "desc": "northern region of Alaska",
+   "coord": [
+    69.0579,
+    -152.863
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chaco Boreal",
+   "wd": "Q3820265",
+   "status": "no coord"
+  },
+  {
+   "name": "Chaco Austral",
+   "wd": "Q3775198",
+   "status": "no coord"
+  },
+  {
+   "name": "Namib",
+   "wd": "Q131377",
+   "en": "Namib",
+   "desc": "desert in southern Africa",
+   "coord": [
+    -23,
+    15
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Western Desert",
+   "wd": "Q14314106",
+   "en": "Western Desert",
+   "desc": "Egyptian part of the Libyan Desert",
+   "coord": [
+    26.583333333333,
+    28.416666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Nubian Desert",
+   "wd": "Q464909",
+   "en": "Nubian Desert",
+   "desc": "desert",
+   "coord": [
+    20.5,
+    33
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Sandy Desert",
+   "wd": "Q326896",
+   "en": "Great Sandy Desert",
+   "desc": "ecoregion and desert in Northern Western Australia",
+   "coord": [
+    -20,
+    125
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Libyan Desert",
+   "wd": "Q181528",
+   "en": "Libyan Desert",
+   "desc": "northeastern part of the Sahara comprising desert areas in Egypt, Libya and Sudan",
+   "coord": [
+    24,
+    25
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Victoria Desert",
+   "wd": "Q145165",
+   "en": "Great Victoria Desert",
+   "desc": "desert in Western Australia and South Australia",
+   "coord": [
+    -29.15222222222222,
+    129.25972222222222
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Thar Desert",
+   "wd": "Q172691",
+   "en": "Thar Desert",
+   "desc": "large, arid region in India and Pakistan",
+   "coord": [
+    26.984444444444,
+    71.001666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Syrian Desert",
+   "wd": "Q339162",
+   "en": "Syrian Desert",
+   "desc": "region of desert, semi-desert and steppe of the Middle East; in parts of Syria, Jordan, Iraq, and Saudi Arabia",
+   "coord": [
+    33.4,
+    38.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Karakum Desert",
+   "wd": "Q172702",
+   "en": "Karakum Desert",
+   "desc": "desert in Turkmenistan",
+   "coord": [
+    39,
+    60
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kyzyl Kum",
+   "wd": "Q184364",
+   "en": "Kyzyl Kum",
+   "desc": "desert in Central Asia",
+   "coord": [
+    42.441111111111,
+    63.461388888889
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Atacama Desert",
+   "wd": "Q47141",
+   "en": "Atacama Desert",
+   "desc": "desert in South America",
+   "coord": [
+    -24.5,
+    -69.25
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Isthmus of Tehuantepec",
+   "wd": "Q392250",
+   "en": "Isthmus of Tehuantepec",
+   "desc": "shortest distance between the Gulf of Mexico and Pacific Ocean",
+   "coord": [
+    17.2,
+    -94.7
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Isthmus of Panama",
+   "wd": "Q182139",
+   "en": "Isthmus of Panama",
+   "desc": "narrow landstrip in Panama",
+   "coord": [
+    9,
+    -79
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Murray–Darling basin",
+   "wd": "Q534290",
+   "en": "Murray–Darling basin",
+   "desc": "largest drainage basin of Australia",
+   "coord": [
+    -33.5,
+    145
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sichuan Basin",
+   "wd": "Q271294",
+   "en": "Sichuan Basin",
+   "desc": "basin in Sichuan, China",
+   "coord": [
+    30.50166667,
+    105.50166667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Tarim Basin",
+   "wd": "Q216622",
+   "en": "Tarim Basin",
+   "desc": "geographical area in Central Asia",
+   "coord": [
+    39.46666667,
+    76.05
+   ],
+   "status": "near 12 km"
+  },
+  {
+   "name": "Kra Isthmus",
+   "wd": "Q322356",
+   "en": "Kra Isthmus",
+   "desc": "isthmus in Malay Peninsula",
+   "coord": [
+    10.183333333333,
+    98.883333333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Piedmont",
+   "wd": "Q426977",
+   "en": "Piedmont",
+   "desc": "plateau region located in the eastern United States",
+   "coord": [
+    36,
+    -80
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Yungas",
+   "wd": "Q743261",
+   "status": "no coord"
+  },
+  {
+   "name": "Pantanal",
+   "wd": "Q157603",
+   "en": "Pantanal",
+   "desc": "tropical wetland mostly within Brazil, and portions in Bolivia and Paraguay",
+   "coord": [
+    -17.4,
+    -57.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "North Siberian Lowland",
+   "wd": "Q1347148",
+   "en": "North Siberian Lowland",
+   "desc": "Siberian plain",
+   "coord": [
+    72,
+    101
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "West Siberian Plain",
+   "wd": "Q191566",
+   "en": "West Siberian Plain",
+   "desc": "large plain that occupies the western portion of Siberia",
+   "coord": [
+    62,
+    76
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Caspian Depression",
+   "wd": "Q737789",
+   "en": "Caspian Depression",
+   "desc": "lowland in Kazakhstan and Russia",
+   "coord": [
+    47.53333333333333,
+    49
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Zambezi Delta",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Nile Delta",
+   "wd": "Q179528",
+   "en": "Nile Delta",
+   "desc": "delta formed in Northern Egypt where the Nile River drains into the Mediterranean Sea",
+   "coord": [
+    30.9,
+    31.11666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Lena Delta",
+   "wd": "Q2298744",
+   "en": "Lena Delta",
+   "desc": "river delta in Siberia",
+   "coord": [
+    72.964753,
+    126.185302
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Indus River Delta",
+   "wd": "Q1277365",
+   "en": "Indus River Delta",
+   "desc": "river delta (mostly in Pakistan)",
+   "coord": [
+    24.5,
+    68
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Irrawaddy Delta",
+   "wd": "Q3705234",
+   "en": "Irrawaddy Delta",
+   "desc": "river delta in Burma",
+   "coord": [
+    16.5,
+    95
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ganges Delta",
+   "wd": "Q1163759",
+   "en": "Ganges Delta",
+   "desc": "river delta",
+   "coord": [
+    22.7,
+    89.666666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Murzuq Desert",
+   "wd": "Q3326866",
+   "en": "Murzuq Desert",
+   "desc": "erg in Libya",
+   "coord": [
+    25,
+    13
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Hamada du Draa",
+   "wd": "Q20155858",
+   "desc": "plateau in Morocco",
+   "coord": [
+    28.5,
+    -7.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ténéré",
+   "wd": "Q272521",
+   "en": "Ténéré desert",
+   "desc": "desert in Niger",
+   "coord": [
+    22.716677103849833,
+    16.499999922137658
+   ],
+   "status": "FAR 209 km"
+  },
+  {
+   "name": "Tassili oua-n-Ahaggar",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Tassili n'Ajjer",
+   "wd": "Q190048",
+   "en": "Tassili n'Ajjer",
+   "desc": "Sandstone massif in Algeria’s central Sahara Desert",
+   "coord": [
+    25.666666666667,
+    9
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Calanshio Sand Sea",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Grand Erg Oriental",
+   "wd": "Q307143",
+   "en": "Grand Erg Oriental",
+   "desc": "erg in Algeria and Tunisia",
+   "coord": [
+    30,
+    6
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Grand Erg Occidental",
+   "wd": "Q1537020",
+   "en": "Grand Erg Occidental",
+   "desc": "erg in Algeria",
+   "coord": [
+    30.666666666667,
+    0
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Erg Chech",
+   "wd": "Q3056157",
+   "en": "Erg Chech",
+   "desc": "erg in Algeria and Mali",
+   "coord": [
+    24.583333333333,
+    -2.5833333333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "El Djouf",
+   "wd": "Q2064799",
+   "en": "El Djouf",
+   "desc": "Desert in Mauritania and Mali",
+   "coord": [
+    21.416666666667,
+    -6.6666666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chihuahuan Desert",
+   "wd": "Q855658",
+   "en": "Chihuahuan Desert",
+   "desc": "desert in Mexico and the southwestern United States",
+   "coord": [
+    30.540555555556,
+    -103.83722222222
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sonoran Desert",
+   "wd": "Q189429",
+   "en": "Sonoran Desert",
+   "desc": "desert in northwestern Mexico and the southwestern United States",
+   "coord": [
+    32.26,
+    -112.92611111111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Salt Lake Desert",
+   "wd": "Q1548386",
+   "en": "Great Salt Lake Desert",
+   "desc": "large dry lake in northwestern Utah, United States",
+   "coord": [
+    40.7,
+    -113.6
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Gibson Desert",
+   "wd": "Q272577",
+   "en": "Gibson Desert",
+   "desc": "desert in Western Australia",
+   "coord": [
+    -23.73,
+    127.99666666667
+   ],
+   "status": "near 103 km"
+  },
+  {
+   "name": "Ordos Desert",
+   "wd": "Q1670841",
+   "en": "Ordos Desert",
+   "desc": "desert and steppe region in Inner Mongolia, China",
+   "coord": [
+    39,
+    108
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Taklamakan",
+   "wd": "Q132956",
+   "en": "Taklamakan",
+   "desc": "desert in Xinjiang Uyghur Autonomous Region, China",
+   "coord": [
+    38.9,
+    82.2
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dasht-e Lut",
+   "wd": "Q767128",
+   "en": "Dasht-e Lut",
+   "desc": "desert in Iran",
+   "coord": [
+    30.26388888888889,
+    59.24111111111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chukchi Peninsula",
+   "wd": "Q1002",
+   "en": "Chukchi Peninsula",
+   "desc": "peninsula in the extreme North-Eastern Asia",
+   "coord": [
+    66,
+    -174
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cumberland Peninsula",
+   "wd": "Q3815319",
+   "en": "Cumberland Peninsula",
+   "desc": "peninsula in Nunavut, Canada",
+   "coord": [
+    66.5,
+    -65
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Melville Peninsula",
+   "wd": "Q1352266",
+   "en": "Melville Peninsula",
+   "desc": "peninsula in Nunavut, Canada",
+   "coord": [
+    68,
+    -84
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ungava Peninsula",
+   "wd": "Q84127",
+   "en": "Ungava Peninsula",
+   "desc": "peninsula in Quebec, Canada",
+   "coord": [
+    59,
+    -74
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Gaspé Peninsula",
+   "wd": "Q151559",
+   "en": "Gaspé Peninsula",
+   "desc": "peninsula in Québec, Canada",
+   "coord": [
+    48.72375,
+    -65.45106
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Korean Peninsula",
+   "wd": "Q483134",
+   "en": "Korean Peninsula",
+   "desc": "peninsula in East Asia",
+   "coord": [
+    37.5,
+    127
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Gyda Peninsula",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Cape Chelyuskin",
+   "wd": "Q837325",
+   "en": "Cape Chelyuskin",
+   "desc": "cape in arctic Russia",
+   "coord": [
+    77.716666666667,
+    104.3
+   ],
+   "status": "near 0 km"
+  },
+  {
+   "name": "Liaodong Peninsula",
+   "wd": "Q326917",
+   "en": "Liaodong Peninsula",
+   "desc": "peninsula in Liaoning, China",
+   "coord": [
+    40,
+    122.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kathiawar",
+   "wd": "Q1408929",
+   "en": "Kathiawar",
+   "desc": "peninsula in Gujarat, India",
+   "coord": [
+    21.8,
+    70.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Leizhou Peninsula",
+   "wd": "Q875712",
+   "en": "Leizhou Peninsula",
+   "desc": "peninsula",
+   "coord": [
+    21,
+    110
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Iwembere Steppe",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Yukon Flats",
+   "wd": "Q8060822",
+   "en": "Yukon Flats",
+   "coord": [
+    66.6667,
+    -145.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Laurentides",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Adamawa Plateau",
+   "wd": "Q482274",
+   "en": "Adamawa Plateau",
+   "desc": "plateau in Africa",
+   "coord": [
+    9.8,
+    14.08333333
+   ],
+   "status": "near 109 km"
+  },
+  {
+   "name": "Huíla Plateau",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Bié Plateau",
+   "wd": "Q776345",
+   "en": "Bié Plateau",
+   "desc": "mountain range",
+   "coord": [
+    -13,
+    15.88333333
+   ],
+   "status": "near 109 km"
+  },
+  {
+   "name": "Grande Sertão Veredas National Park",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Ozarks",
+   "wd": "Q1321468",
+   "en": "Ozarks",
+   "desc": "highland region of the central-southern United States, consisting of portions of Arkansas, Missouri, Kansas, and Oklahoma",
+   "coord": [
+    37.1822,
+    -92.5159
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Edwards Plateau",
+   "wd": "Q1294308",
+   "en": "Edwards Plateau",
+   "desc": "region of west-central Texas",
+   "coord": [
+    30.3,
+    -99.6
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Fraser Plateau",
+   "wd": "Q4492616",
+   "en": "Fraser Plateau",
+   "desc": "Intermontane plateau in British Columbia, Canada",
+   "coord": [
+    52,
+    -123
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Laurentian Upland",
+   "wd": "Q15241934",
+   "en": "Laurentian Upland",
+   "desc": "mountainous region in North America",
+   "coord": [
+    46.43333333,
+    -74.98333333
+   ],
+   "status": "FAR 685 km"
+  },
+  {
+   "name": "Kimberley Plateau",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Kazakh Uplands",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Ustyurt Plateau",
+   "wd": "Q913329",
+   "en": "Ustyurt Plateau",
+   "desc": "plateau",
+   "coord": [
+    43.283333333333,
+    55.55
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Stanovoy Range",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Loess Plateau",
+   "wd": "Q293730",
+   "en": "Loess Plateau",
+   "desc": "640000 km² plateau around the Wei River valley and the southern half of the Ordos Loop of the Yellow River in central China, covering almost all of Shaanxi and Shanxi and parts of Gansu, Ningxia, and Inner Mongolia",
+   "coord": [
+    36.883333333333,
+    108.71666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Junggar Basin",
+   "wd": "Q1156656",
+   "en": "Junggar Basin",
+   "desc": "sedimentary basin in Northwest China",
+   "coord": [
+    46,
+    87
+   ],
+   "status": "near 59 km"
+  },
+  {
+   "name": "Qaidam Basin",
+   "wd": "Q34709",
+   "en": "Qaidam Basin",
+   "desc": "geographic region",
+   "coord": [
+    37.266666666667,
+    94.45
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kolyma Lowland",
+   "wd": "Q575240",
+   "en": "Kolyma Lowland",
+   "desc": "vast region of marshes and lakes in northeastern Siberia",
+   "coord": [
+    68.81861111,
+    154.51333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Vychegda Lowland",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Entre Ríos",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "King Edward VII Land",
+   "wd": "Q1253855",
+   "en": "King Edward VII Land",
+   "desc": "peninsula which forms part of Marie Byrd Land in Antarctica",
+   "coord": [
+    -77.6667,
+    -155
+   ],
+   "status": "inside"
+  }
+ ]
+}

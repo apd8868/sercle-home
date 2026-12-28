@@ -1,0 +1,193 @@
+--- a/earth-runtime/assets/js/pages/earth-natural.js
++++ b/earth-runtime/assets/js/pages/earth-natural.js
+@@ -71,8 +71,10 @@
+ // class (TIER): any trench, ridge, basin, lake or peak in range wins; a sea wins over an ocean.
+ // Mountain ranges (range-shapes.json, Natural Earth 1:10m generalized outlines) count only inside, below a peak,
+ // lake, canyon or undersea feature near the click (tier 0.95) and above seas and oceans.
+-const NEAR={undersea:250,peak:10,canyon:40,lake:25,range:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,range:0,sea:0,ocean:0},TIER={range:0.95,sea:1,ocean:2};
+-const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',range:'assets/data/earth/range-shapes.json',sea:MARINE,ocean:MARINE};
++// Land regions (land-shapes.json: deserts, plateaus, plains, peninsulas, deltas, ...) also count only inside, below
++// ranges (tier 0.97) and above seas; their Natural Earth region class is returned as kind.
++const NEAR={undersea:250,peak:10,canyon:40,lake:25,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,range:0,land:0,sea:0,ocean:0},TIER={range:0.95,land:0.97,sea:1,ocean:2};
++const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
+ const shapes={};
+ function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
+ // km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
+@@ -113,7 +115,7 @@
+   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
+   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
+   const sc=(TIER[l[0]]||0)+(rr?km/rr:0);
+-  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0]};}}
++  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0],kind:(f&&f[6])||undefined};}}
+  return best;
+ }
+ window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
+--- a/earth-runtime/assets/js/pages/earth-query.js
++++ b/earth-runtime/assets/js/pages/earth-query.js
+@@ -131,7 +131,7 @@
+   else if(inland(state.feature))row(dl,t('qInlandWater'),fmt(ref)+' m',t('qInlandNote',state.feature.name)+' · NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
+   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(/mhw/i.test(state.refSource||'')?' · '+t('qMhwDatum'):'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
+   if(state.local?.ocean===true)row(dl,inland(state.feature)?t('qInlandMultibeam'):t('qMultibeam'),state.gmrt===undefined?t('qLoading'):state.gmrt===null?t('qUnavailable'):fmt(inland(state.feature)?-state.gmrt:state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
+-  {const f=state.feature;if(f)row(dl,t('qFeature'),f.name,t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'));}
++  {const f=state.feature;if(f)row(dl,t('qFeature'),f.name,(f.kind?t('qLand'+f.kind):t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1)))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'));}
+   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
+   if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
+   if(state.local&&Number.isFinite(ref??state.local.elevation)){
+--- a/earth-runtime/assets/js/pages/earth-locale.js
++++ b/earth-runtime/assets/js/pages/earth-locale.js
+@@ -1,7 +1,7 @@
+ /* Explorer-only language preference; local UI and data provenance remain explicit. */
+ (function(){
+ 'use strict';
+-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange'.split(' ');
++const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange qLandTundra qLandPlain qLandBasin qLandCape qLandDesert qLandPlateau qLandIsthmus qLandPeninsula qLandFoothills qLandDelta qLandWetlands qLandLowland'.split(' ');
+ const values={
+   "en": [
+     "Explore Earth",
+@@ -300,7 +300,19 @@
+     "height of the grid value above, not of the lake surface",
+     "Lake-area elevation (multibeam synthesis)",
+     "surface taken as sea level (coastal lagoon open to the sea)",
+-    "mountain range"
++    "mountain range",
++    "tundra",
++    "plain",
++    "basin",
++    "peninsula or cape",
++    "desert",
++    "plateau",
++    "isthmus",
++    "peninsula",
++    "foothills",
++    "delta",
++    "wetland",
++    "lowland"
+   ],
+   "zh-CN": [
+     "探索地球",
+@@ -599,7 +611,19 @@
+     "为上方网格值的高度，非湖面高度",
+     "湖区高程（多波束合成）",
+     "水面按海平面计（与海相通的潟湖）",
+-    "山脉"
++    "山脉",
++    "苔原",
++    "平原",
++    "盆地",
++    "半岛或海角",
++    "沙漠",
++    "高原",
++    "地峡",
++    "半岛",
++    "山麓丘陵",
++    "三角洲",
++    "湿地",
++    "低地"
+   ],
+   "zh-TW": [
+     "探索地球",
+@@ -898,7 +922,19 @@
+     "為上方網格值的高度，非湖面高度",
+     "湖區高程（多波束合成）",
+     "水面按海平面計（與海相通的潟湖）",
+-    "山脈"
++    "山脈",
++    "苔原",
++    "平原",
++    "盆地",
++    "半島或海角",
++    "沙漠",
++    "高原",
++    "地峽",
++    "半島",
++    "山麓丘陵",
++    "三角洲",
++    "濕地",
++    "低地"
+   ],
+   "es": [
+     "Explorar la Tierra",
+@@ -1197,7 +1233,19 @@
+     "altura del valor de la malla, no de la superficie del lago",
+     "Elevación en el lago (síntesis multihaz)",
+     "superficie tomada al nivel del mar (laguna costera abierta al mar)",
+-    "cordillera"
++    "cordillera",
++    "tundra",
++    "llanura",
++    "cuenca",
++    "península o cabo",
++    "desierto",
++    "meseta",
++    "istmo",
++    "península",
++    "piedemonte",
++    "delta",
++    "humedal",
++    "tierras bajas"
+   ],
+   "fr": [
+     "Explorer la Terre",
+@@ -1496,7 +1544,19 @@
+     "hauteur de la valeur de la grille, pas de la surface du lac",
+     "Altitude dans le lac (synthèse multifaisceau)",
+     "surface prise au niveau de la mer (lagune côtière ouverte sur la mer)",
+-    "chaîne de montagnes"
++    "chaîne de montagnes",
++    "toundra",
++    "plaine",
++    "bassin",
++    "péninsule ou cap",
++    "désert",
++    "plateau",
++    "isthme",
++    "péninsule",
++    "piémont",
++    "delta",
++    "zone humide",
++    "basses terres"
+   ],
+   "ja": [
+     "地球を探索",
+@@ -1795,7 +1855,19 @@
+     "上のグリッド値の高さで、湖面の高さではない",
+     "湖域の標高（マルチビーム合成）",
+     "水面は海面とみなす（海とつながる潟湖）",
+-    "山脈"
++    "山脈",
++    "ツンドラ",
++    "平原",
++    "盆地",
++    "半島・岬",
++    "砂漠",
++    "高原",
++    "地峡",
++    "半島",
++    "山麓丘陵",
++    "三角州",
++    "湿地",
++    "低地"
+   ],
+   "ko": [
+     "지구 탐험",
+@@ -2094,7 +2166,19 @@
+     "위 격자값의 높이이며 호수면 높이가 아님",
+     "호수 지역 고도(멀티빔 합성)",
+     "수면을 해수면으로 봄(바다와 통하는 석호)",
+-    "산맥"
++    "산맥",
++    "툰드라",
++    "평원",
++    "분지",
++    "반도 또는 곶",
++    "사막",
++    "고원",
++    "지협",
++    "반도",
++    "구릉지",
++    "삼각주",
++    "습지",
++    "저지대"
+   ]
+ };
+ const select=document.getElementById('earth-language');

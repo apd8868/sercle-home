@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange qLandTundra qLandPlain qLandBasin qLandCape qLandDesert qLandPlateau qLandIsthmus qLandPeninsula qLandFoothills qLandDelta qLandWetlands qLandLowland'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -300,7 +300,19 @@ const values={
     "height of the grid value above, not of the lake surface",
     "Lake-area elevation (multibeam synthesis)",
     "surface taken as sea level (coastal lagoon open to the sea)",
-    "mountain range"
+    "mountain range",
+    "tundra",
+    "plain",
+    "basin",
+    "peninsula or cape",
+    "desert",
+    "plateau",
+    "isthmus",
+    "peninsula",
+    "foothills",
+    "delta",
+    "wetland",
+    "lowland"
   ],
   "zh-CN": [
     "探索地球",
@@ -599,7 +611,19 @@ const values={
     "为上方网格值的高度，非湖面高度",
     "湖区高程（多波束合成）",
     "水面按海平面计（与海相通的潟湖）",
-    "山脉"
+    "山脉",
+    "苔原",
+    "平原",
+    "盆地",
+    "半岛或海角",
+    "沙漠",
+    "高原",
+    "地峡",
+    "半岛",
+    "山麓丘陵",
+    "三角洲",
+    "湿地",
+    "低地"
   ],
   "zh-TW": [
     "探索地球",
@@ -898,7 +922,19 @@ const values={
     "為上方網格值的高度，非湖面高度",
     "湖區高程（多波束合成）",
     "水面按海平面計（與海相通的潟湖）",
-    "山脈"
+    "山脈",
+    "苔原",
+    "平原",
+    "盆地",
+    "半島或海角",
+    "沙漠",
+    "高原",
+    "地峽",
+    "半島",
+    "山麓丘陵",
+    "三角洲",
+    "濕地",
+    "低地"
   ],
   "es": [
     "Explorar la Tierra",
@@ -1197,7 +1233,19 @@ const values={
     "altura del valor de la malla, no de la superficie del lago",
     "Elevación en el lago (síntesis multihaz)",
     "superficie tomada al nivel del mar (laguna costera abierta al mar)",
-    "cordillera"
+    "cordillera",
+    "tundra",
+    "llanura",
+    "cuenca",
+    "península o cabo",
+    "desierto",
+    "meseta",
+    "istmo",
+    "península",
+    "piedemonte",
+    "delta",
+    "humedal",
+    "tierras bajas"
   ],
   "fr": [
     "Explorer la Terre",
@@ -1496,7 +1544,19 @@ const values={
     "hauteur de la valeur de la grille, pas de la surface du lac",
     "Altitude dans le lac (synthèse multifaisceau)",
     "surface prise au niveau de la mer (lagune côtière ouverte sur la mer)",
-    "chaîne de montagnes"
+    "chaîne de montagnes",
+    "toundra",
+    "plaine",
+    "bassin",
+    "péninsule ou cap",
+    "désert",
+    "plateau",
+    "isthme",
+    "péninsule",
+    "piémont",
+    "delta",
+    "zone humide",
+    "basses terres"
   ],
   "ja": [
     "地球を探索",
@@ -1795,7 +1855,19 @@ const values={
     "上のグリッド値の高さで、湖面の高さではない",
     "湖域の標高（マルチビーム合成）",
     "水面は海面とみなす（海とつながる潟湖）",
-    "山脈"
+    "山脈",
+    "ツンドラ",
+    "平原",
+    "盆地",
+    "半島・岬",
+    "砂漠",
+    "高原",
+    "地峡",
+    "半島",
+    "山麓丘陵",
+    "三角州",
+    "湿地",
+    "低地"
   ],
   "ko": [
     "지구 탐험",
@@ -2094,7 +2166,19 @@ const values={
     "위 격자값의 높이이며 호수면 높이가 아님",
     "호수 지역 고도(멀티빔 합성)",
     "수면을 해수면으로 봄(바다와 통하는 석호)",
-    "산맥"
+    "산맥",
+    "툰드라",
+    "평원",
+    "분지",
+    "반도 또는 곶",
+    "사막",
+    "고원",
+    "지협",
+    "반도",
+    "구릉지",
+    "삼각주",
+    "습지",
+    "저지대"
   ]
 };
 const select=document.getElementById('earth-language');
