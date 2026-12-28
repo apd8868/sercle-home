@@ -47,3 +47,25 @@ Kept on purpose:
 - Clicking a basin's label point that lies inside a smaller nested feature names the smaller feature.
 
 Headless V20 + patch (simulated, zh), 0 page errors: Challenger Deep → Mariana Trench 5.0 km; 63.9° S 179.9° E → Pitman Fracture Zone 3.2 km; open Pacific → no row.
+
+## Lake outlines (2026-12-27)
+
+`assets/data/earth/lake-shapes.json` (144 KB, loaded on the first query, not drawn) holds the outline of each of the 199 lake labels, from Natural Earth 1:50m lakes (public domain). Built with `build-lake-shapes.js`:
+- Every polygon that contains the label is kept. Five labels lie in two overlapping same-name polygons.
+- Island holes (53) are kept.
+- Simplified with Douglas-Peucker at 0.01°. Two lakes keep full detail because simplification would put their label outside.
+
+A click on a lake, or within 10 km of its shore, names it: "inside the mapped feature", or "{n} km from the mapped feature". A click on an island in a lake is not "inside"; it reports the distance to the island shore. Before this, lakes matched only within 25 km of the label point, so most of Lake Superior got no name. That radius stays as the fallback when the file can't be read.
+
+**Independent check** (`crosscheck-lake-shapes.js`) against Natural Earth 1:10m lakes, a separate and more detailed digitisation: a 5×5 grid over each lake.
+- 3,260 of 3,286 points agree (99.2%). 1,289 points within 2 km of the 1:10m shore were left out for map scale.
+- The 26 that differ are scale or survey differences: ephemeral salt lakes (Eyre, Frome, Gairdner, Mackay), reservoir shorelines (Manicouagan, Kainji, Kremenchuk) and one IJsselmeer polder.
+- 16 labels have no 1:10m polygon at the label point.
+
+**Headless V20 + patch** (simulated, zh), 0 page errors:
+- Lake Superior east → inside
+- Isle Royale → 3.8 km from the lake
+- Baikal north → inside
+- Beijing → no row
+
+V20 integration: add `lake-shapes.json` next to `undersea-shapes.json`, under the same CSP (same origin).
