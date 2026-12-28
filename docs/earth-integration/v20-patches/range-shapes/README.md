@@ -42,3 +42,14 @@ Headless V20 + patch (simulated), zh and en, 0 page errors:
 - Peru names 秘鲁东部山脉 / Cordillera Oriental.
 - Everest keeps the summit.
 - The Mediterranean stays a sea; Paris has no feature.
+
+## Outline accuracy (`crosscheck-shapes.js`, `crosscheck-shapes.json`)
+
+The simplified outlines were compared with the full-detail Natural Earth 1:10m polygons, at 40 random points per outline in its bounding box (+0.3°):
+
+| Outlines | Points | Inside/outside agreement | Inside full detail, also inside simplified |
+|---|---|---|---|
+| 122 ranges | 4,880 | 99.75% | 99.63% |
+| 171 land regions (land-shapes group) | 6,840 | 99.85% | 99.83% |
+
+The lowest single outlines score 95–97.5% (Kra Isthmus 95%; Stanovoy, Cascade, Pyrenees 97.5%).

@@ -1,0 +1,50 @@
+{
+ "range": {
+  "outlines": 122,
+  "points": 4880,
+  "agreement": 0.9975,
+  "insideFullAlsoInsideSimplified": 0.9963,
+  "lowest": [
+   [
+    "Stanovoy Range",
+    0.975
+   ],
+   [
+    "Cascade Range",
+    0.975
+   ],
+   [
+    "Pyrenees",
+    0.975
+   ],
+   [
+    "Pacific Coast Ranges",
+    0.975
+   ]
+  ]
+ },
+ "land": {
+  "outlines": 171,
+  "points": 6840,
+  "agreement": 0.9985,
+  "insideFullAlsoInsideSimplified": 0.9983,
+  "lowest": [
+   [
+    "Kra Isthmus",
+    0.95
+   ],
+   [
+    "Kazakh Steppe",
+    0.975
+   ],
+   [
+    "Arabian Peninsula",
+    0.975
+   ],
+   [
+    "Rub' al Khali",
+    0.975
+   ]
+  ]
+ }
+}
