@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -77,3 +77,16 @@ The prefilter had no finding (adversarial points near 180°, the poles and outli
 | Islands in lakes (Isle Royale, Ometepe) not named; Lake Nicaragua has no hole for Ometepe | not changed: no Natural Earth island outline and no lake hole; documented |
 
 Wikidata check after the changes: 262 inside (was 260), 24 within 10 km, 4 near, 3 without an item.
+
+## Review earth-058 (2026-12-28, AE-V1 model review, 8 findings, all reproduced)
+
+| Finding | Change |
+|---|---|
+| Mainland inside a hull: Cold Bay (Alaska Peninsula) named "Aleutian Islands" | group field 9 = Natural Earth 1:10m land polygons over 5 million km2 (Afro-Eurasia, the Americas, Australia, Antarctica) clipped to the outline's box (`mainland.py`); `apply_rv58.py`: a click inside it is not named by the group. 6 hulls touch a mainland (Aleutian, Alexander, Bijagós, Ionian, Greater Sunda, Canadian Arctic). Cold Bay, Juneau, Preveza, Bissau: no group; Unalaska, Sitka, Corfu, Bubaque keep theirs. Grid 16,800 points: 1 change (a Canadian mainland point) |
+| Lau Group dropped as "no Wikidata item" | Natural Earth splits it at 180°; the half without an item now shares its same-name half's item (Q1062438) and the coordinate test uses both halves: 2 Lau Islands records. Drop reasons keyed by name and first vertex |
+| Comoros dropped by a name rule while 26 single-island items are kept | general rule: an item typed island / volcanic island / autonomous island of the Comoros, without archipelago or island-group type and without a group word in its label, is not used for an outline holding 2+ land polygons over 10 km2: Comoros, New Georgia (12 islands), Whitsunday, Babuyan dropped; Oahu, Viti Levu, Tahiti ... kept (one island) |
+| Faroe Islands kept although P31 has Q112099 (island country) | not changed: the drop rule is about names that are a country (Japan, Fiji, Vanuatu label the state); "Faroe Islands" names the archipelago itself and Q4628 is not a sovereign state (Q3624078) or country (Q6256) |
+| Outer Hebrides zh = council area names (埃利安锡尔 / 錫爾島區) | zh-wiki article title 外赫布里底群岛 / 外赫布里底群島 |
+| Channel Islands of California zh/ja/ko = British Channel Islands names | article titles with the qualifier: 海峡群岛（加利福尼亚州）, チャンネル諸島（カリフォルニア州）, 채널 제도 (캘리포니아주); fr "Channel Islands de Californie" is the fr-wiki title, kept |
+| Ralik Chain es "Ralik Cadena" | es-wiki title "Cadena Ralik" |
+| Male, Nassau, Hamilton get no feature row on land | not changed: their groups have no full labels (Maldive Islands, Bahama Islands items: English only) and Bermuda has no outline; no row is shown rather than a sea |
