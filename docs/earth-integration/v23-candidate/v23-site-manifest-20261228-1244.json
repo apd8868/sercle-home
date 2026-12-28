@@ -1,0 +1,348 @@
+{
+ "fetched": "2026-12-28T20:44:55.959Z",
+ "base": "https://panorae.sercle.com/",
+ "files": {
+  "index.html": {
+   "bytes": 5833,
+   "sha256": "91f3b644cd875633",
+   "type": "text/html"
+  },
+  "earth-runtime/index.html": {
+   "bytes": 17915,
+   "sha256": "1541067979a8d079",
+   "type": "text/html"
+  },
+  "style.css": {
+   "bytes": 27771,
+   "sha256": "0a322bce812a7d6b",
+   "type": "text/css"
+  },
+  "locales.js": {
+   "bytes": 51532,
+   "sha256": "64d8b74c5ce51f22",
+   "type": "text/javascript"
+  },
+  "catalog.js": {
+   "bytes": 10960,
+   "sha256": "4ed6f254352b481a",
+   "type": "text/javascript"
+  },
+  "app.js": {
+   "bytes": 23705,
+   "sha256": "8c6669a61470f9b3",
+   "type": "text/javascript"
+  },
+  "advanced.js": {
+   "bytes": 25976,
+   "sha256": "29202f0ea041030e",
+   "type": "text/javascript"
+  },
+  "analysis-core.js": {
+   "bytes": 4989,
+   "sha256": "7edb022281cf49fc",
+   "type": "text/javascript"
+  },
+  "professional.js": {
+   "bytes": 25825,
+   "sha256": "ecbc1fca193a3492",
+   "type": "text/javascript"
+  },
+  "final-ux.js": {
+   "bytes": 15946,
+   "sha256": "c8780228f28cda6e",
+   "type": "text/javascript"
+  },
+  "earth-runtime/events-data.js": {
+   "bytes": 4048,
+   "sha256": "8a0e7c6ed57d7e89",
+   "type": "text/javascript"
+  },
+  "events-panel.js": {
+   "bytes": 4537,
+   "sha256": "e0e70f66990c38ae",
+   "type": "text/javascript"
+  },
+  "earth-runtime/wind-scale.js": {
+   "bytes": 337,
+   "sha256": "0b623b165cdb715b",
+   "type": "text/javascript"
+  },
+  "earth-bridge.js": {
+   "bytes": 20246,
+   "sha256": "0c01595988adf8f0",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/css/tokens.css": {
+   "bytes": 3414,
+   "sha256": "be45d7608eefa045",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/css/base.css": {
+   "bytes": 8591,
+   "sha256": "b8653dee5bad4fd2",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/css/public.css": {
+   "bytes": 28524,
+   "sha256": "4cec83bcd078ceb0",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/css/earth-home.css": {
+   "bytes": 1709,
+   "sha256": "88eeb9bfd8340192",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/css/earth-explorer.css": {
+   "bytes": 16977,
+   "sha256": "ba18af7ead0c45e7",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/vendor/cesium/Widgets/widgets.css": {
+   "bytes": 30710,
+   "sha256": "702c5adf3d16ec7f",
+   "type": "text/css"
+  },
+  "earth-runtime/assets/vendor/maplibre/maplibre-gl.css": {
+   "bytes": 71344,
+   "sha256": "667ab640451f2e18",
+   "type": "text/css"
+  },
+  "earth-runtime/embedded.css": {
+   "bytes": 2816,
+   "sha256": "829c9d4d312d62cc",
+   "type": "text/css"
+  },
+  "earth-runtime/credits.html": {
+   "bytes": 9416,
+   "sha256": "84b2e801615becc4",
+   "type": "text/html"
+  },
+  "earth-runtime/assets/js/pages/earth-geography.js": {
+   "bytes": 3731,
+   "sha256": "fb07948452cdc7e0",
+   "type": "text/javascript"
+  },
+  "earth-runtime/panorae-locale-bridge.js": {
+   "bytes": 505,
+   "sha256": "992be063580beba7",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-locale.js": {
+   "bytes": 109600,
+   "sha256": "3966e489586eeeba",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-layers.js": {
+   "bytes": 6535,
+   "sha256": "41c8f5f8b7d50393",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-weather.js": {
+   "bytes": 3577,
+   "sha256": "ab5671dfb010f5d9",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-wind-core.js": {
+   "bytes": 7437,
+   "sha256": "441c079ceaf82ecb",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-wind.js": {
+   "bytes": 9064,
+   "sha256": "95981c9fa8ed1e66",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/hero-motion.js": {
+   "bytes": 18395,
+   "sha256": "af611ba2df88aa87",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-map-links.js": {
+   "bytes": 611,
+   "sha256": "c9d465b23fc117f0",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-runtime-config.js": {
+   "bytes": 143,
+   "sha256": "bb04cef5e6062d54",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/vendor/earth-runtime/ion.js": {
+   "bytes": 28,
+   "sha256": "b6888443f0d52004",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/vendor/earth-runtime/earth-mvt.js": {
+   "bytes": 9740,
+   "sha256": "70e78f9b66060af1",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/vendor/cesium/Cesium.js": {
+   "bytes": 4622710,
+   "sha256": "727002afd5a102d0",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-elevation-core.js": {
+   "bytes": 3498,
+   "sha256": "e5ea6857c5aa5ca6",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-surface.js": {
+   "bytes": 13614,
+   "sha256": "f8a90d350f783c8c",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-vectortiles.js": {
+   "bytes": 1652,
+   "sha256": "f43672b293608078",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-buildings.js": {
+   "bytes": 5171,
+   "sha256": "07e3095502d10223",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-roads.js": {
+   "bytes": 6079,
+   "sha256": "abad333810df094b",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-horizon.js": {
+   "bytes": 2154,
+   "sha256": "1d167cab9e5d309b",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-query.js": {
+   "bytes": 26961,
+   "sha256": "fb35f3cf0aa19a24",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-flowlines.js": {
+   "bytes": 4679,
+   "sha256": "616d70e70c9fdc1b",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-wind-symbols.js": {
+   "bytes": 3760,
+   "sha256": "8860d7806571279f",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-windflow.js": {
+   "bytes": 4623,
+   "sha256": "78bf10b06f3bf2ba",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-wind-display.js": {
+   "bytes": 4134,
+   "sha256": "31302baa99811b66",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-clouds-core.js": {
+   "bytes": 11555,
+   "sha256": "67afcab50f8446b7",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-clouds.js": {
+   "bytes": 13479,
+   "sha256": "f49e48637daeac78",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-ocean.js": {
+   "bytes": 3752,
+   "sha256": "eceb6d811f9b48e1",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-sky.js": {
+   "bytes": 3526,
+   "sha256": "ac5110070f855bf6",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-currents.js": {
+   "bytes": 1652,
+   "sha256": "1ba02b4c68abe9b6",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-waves.js": {
+   "bytes": 3228,
+   "sha256": "1898647b6862111b",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-depthsource.js": {
+   "bytes": 3561,
+   "sha256": "362c8ab6ee9c299d",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-tides.js": {
+   "bytes": 7771,
+   "sha256": "3814836e7ed0c65b",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-metar.js": {
+   "bytes": 4504,
+   "sha256": "79003b2b59578780",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-lightning.js": {
+   "bytes": 9927,
+   "sha256": "903733744d3ff0bc",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-weathermap.js": {
+   "bytes": 4318,
+   "sha256": "16f66d38c2ee0c53",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-snow.js": {
+   "bytes": 5098,
+   "sha256": "cc60aa9586d43d87",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-natural.js": {
+   "bytes": 13995,
+   "sha256": "214238f88a5229c5",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-plateau.js": {
+   "bytes": 7034,
+   "sha256": "316c0a7ece985874",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-platform-cesium.js": {
+   "bytes": 33051,
+   "sha256": "06347bcb09cc96a3",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-vector-map.mjs": {
+   "bytes": 2716,
+   "sha256": "53f44cec8da677a0",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/js/pages/earth-explorer.js": {
+   "bytes": 6272,
+   "sha256": "6c477fa724eeb0c7",
+   "type": "text/javascript"
+  },
+  "assets/index.html": {
+   "status": 404
+  },
+  "earth-runtime/assets/js/pages/NASA%20JPL%20MUR%20GHRSST%20L4%20%C2%B7": {
+   "status": 404
+  },
+  "earth-runtime/assets/vendor/maplibre/maplibre-gl.mjs": {
+   "bytes": 1040676,
+   "sha256": "1ce86186e195e19e",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/vendor/maplibre/maplibre-gl-worker.mjs": {
+   "bytes": 506608,
+   "sha256": "a91089b307ec3905",
+   "type": "text/javascript"
+  },
+  "earth-runtime/assets/vendor/maplibre/-dev.mjs": {
+   "status": 404
+  },
+  "earth-runtime/assets/vendor/maplibre/maplibre-gl-worker-dev.mjs": {
+   "status": 404
+  }
+ }
+}
