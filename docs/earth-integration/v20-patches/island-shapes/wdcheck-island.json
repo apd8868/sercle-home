@@ -1,0 +1,2336 @@
+{
+ "read": "2026-12-28T19:55:03.805Z",
+ "out": [
+  {
+   "name": "Pentecost Island",
+   "wd": "Q960808",
+   "lat": -15.75,
+   "lon": 168.18333333333,
+   "status": "inside",
+   "desc": "island in Vanuatu"
+  },
+  {
+   "name": "Aneityum",
+   "wd": "Q528884",
+   "lat": -20.2,
+   "lon": 169.81666666667,
+   "status": "inside",
+   "desc": "island in Vanuatu"
+  },
+  {
+   "name": "Gaua",
+   "wd": "Q583383",
+   "lat": -14.265,
+   "lon": 167.52,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Vanikoro",
+   "wd": "Q1536424",
+   "lat": -11.616666666667,
+   "lon": 166.96666666667,
+   "status": "within 10 km 7 km",
+   "desc": "island"
+  },
+  {
+   "name": "Adak Island",
+   "wd": "Q176381",
+   "lat": 51.7844444,
+   "lon": -176.6402778,
+   "status": "inside",
+   "desc": "island in Aleutians West Census Area, Alaska, United States"
+  },
+  {
+   "name": "Unimak Island",
+   "wd": "Q375615",
+   "lat": 54.7683333,
+   "lon": -164.1866667,
+   "status": "inside",
+   "desc": "island in Aleutians East Borough, Alaska, United States"
+  },
+  {
+   "name": "Lanzarote",
+   "wd": "Q182432",
+   "lat": 29.035,
+   "lon": -13.635,
+   "status": "inside",
+   "desc": "one of the main islands of the Canary Islands, Spain"
+  },
+  {
+   "name": "Pemba Island",
+   "wd": "Q208664",
+   "lat": -5.2166666666667,
+   "lon": 39.733333333333,
+   "status": "inside",
+   "desc": "island in Zanzibar, Tanzania"
+  },
+  {
+   "name": "Mahé",
+   "wd": "Q219642",
+   "lat": -4.68,
+   "lon": 55.48,
+   "status": "inside",
+   "desc": "largest island of Seychelles"
+  },
+  {
+   "name": "Mohéli",
+   "wd": "Q27222296",
+   "lat": -12.32122,
+   "lon": 43.72662,
+   "status": "inside",
+   "desc": "island located in the Indian Ocean off the coast of Africa. the smallest of the four major Comoro Islands."
+  },
+  {
+   "name": "Mayotte",
+   "wd": "Q17063",
+   "lat": -12.843055555556,
+   "lon": 45.138333333333,
+   "status": "inside",
+   "desc": "French overseas region and department located in the Indian Ocean"
+  },
+  {
+   "name": "Anjouan",
+   "wd": "Q231324",
+   "lat": -12.215,
+   "lon": 44.425,
+   "status": "inside",
+   "desc": "island and administrative unit in the Comoros"
+  },
+  {
+   "name": "Mafia Island",
+   "wd": "Q713391",
+   "lat": -7.85,
+   "lon": 39.783333333333,
+   "status": "inside",
+   "desc": "island off Tanzania"
+  },
+  {
+   "name": "Flores",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Pico Island",
+   "wd": "Q210811",
+   "lat": 38.483333333333,
+   "lon": -28.366666666667,
+   "status": "inside",
+   "desc": "Portuguese island in Azores archipelago"
+  },
+  {
+   "name": "Terceira Island",
+   "wd": "Q215074",
+   "lat": 38.733333333333,
+   "lon": -27.316666666667,
+   "status": "inside",
+   "desc": "island in the Azores archipelago"
+  },
+  {
+   "name": "Santa Maria Island",
+   "wd": "Q217262",
+   "lat": 36.9732,
+   "lon": -25.0945,
+   "status": "inside",
+   "desc": "island in the Azores, Portugal"
+  },
+  {
+   "name": "Fogo",
+   "wd": "Q426555",
+   "lat": 14.95,
+   "lon": -24.35,
+   "status": "inside",
+   "desc": "only island of Cape Verde with an active volcano"
+  },
+  {
+   "name": "São Nicolau",
+   "wd": "Q492509",
+   "lat": 16.615277777778,
+   "lon": -24.271111111111,
+   "status": "inside",
+   "desc": "island of Cape Verde"
+  },
+  {
+   "name": "Santo Antão",
+   "wd": "Q112232",
+   "lat": 17.069722222222,
+   "lon": -25.171111111111,
+   "status": "inside",
+   "desc": "second largest island of Cape Verde"
+  },
+  {
+   "name": "Sal",
+   "wd": "Q111989",
+   "lat": 16.737222222222,
+   "lon": -22.936111111111,
+   "status": "inside",
+   "desc": "island of Cape Verde"
+  },
+  {
+   "name": "Boa Vista",
+   "wd": "Q110440",
+   "lat": 16.103333333333,
+   "lon": -22.803611111111,
+   "status": "inside",
+   "desc": "easternmost island of Cape Verde"
+  },
+  {
+   "name": "Fuerteventura",
+   "wd": "Q192534",
+   "lat": 28.4,
+   "lon": -14,
+   "status": "inside",
+   "desc": "One of the main islands of the Canary archipelago"
+  },
+  {
+   "name": "Réunion",
+   "wd": "Q17070",
+   "lat": -21.114444444444,
+   "lon": 55.5325,
+   "status": "inside",
+   "desc": "overseas department of France in the Indian Ocean"
+  },
+  {
+   "name": "El Hierro",
+   "wd": "Q1036287",
+   "lat": 27.75,
+   "lon": -18,
+   "status": "inside",
+   "desc": "One of the main islands of the Canary archipelago, Spain"
+  },
+  {
+   "name": "La Palma",
+   "wd": "Q201689",
+   "lat": 28.66,
+   "lon": -17.86,
+   "status": "inside",
+   "desc": "One of the main islands of the Canary archipelago, Spain"
+  },
+  {
+   "name": "St. Matthew Island",
+   "wd": "Q1655937",
+   "lat": 60.423611111111,
+   "lon": -172.72,
+   "status": "inside",
+   "desc": "island in the United States of America"
+  },
+  {
+   "name": "Atka Island",
+   "wd": "Q756016",
+   "lat": 52.1380556,
+   "lon": -174.4452778,
+   "status": "inside",
+   "desc": "island in Aleutians West Census Area, Alaska, United States"
+  },
+  {
+   "name": "Pribilof Islands",
+   "wd": "Q1144173",
+   "lat": 57.1801515,
+   "lon": -170.2337063,
+   "status": "inside",
+   "desc": "group of islands in Aleutians West Census Area, Alaska, United States"
+  },
+  {
+   "name": "Prince Patrick Island",
+   "wd": "Q213146",
+   "lat": 76.7506738,
+   "lon": -119.503421,
+   "status": "inside",
+   "desc": "island in the Northwest Territories, Canada"
+  },
+  {
+   "name": "Bathurst Island",
+   "wd": "Q217369",
+   "lat": 75.75,
+   "lon": -100,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Mansel Island",
+   "wd": "Q1322393",
+   "lat": 61.991667,
+   "lon": -79.833333,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Coats Island",
+   "wd": "Q338670",
+   "lat": 62.5,
+   "lon": -83,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "King William Island",
+   "wd": "Q143246",
+   "lat": 69.166667,
+   "lon": -97.416667,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Cornwallis Island",
+   "wd": "Q674504",
+   "lat": 75.133333,
+   "lon": -95,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Somerset Island",
+   "wd": "Q212219",
+   "lat": 73.25,
+   "lon": -93.5,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Bylot Island",
+   "wd": "Q645180",
+   "lat": 73.216667,
+   "lon": -78.566667,
+   "status": "inside",
+   "desc": "uninhabited island off Baffin Island in Nunavut Territory, Canada"
+  },
+  {
+   "name": "Akimiski Island",
+   "wd": "Q418485",
+   "lat": 53.008333,
+   "lon": -81.275,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Andros",
+   "wd": "Q514070",
+   "lat": 24.45,
+   "lon": -77.9,
+   "status": "inside",
+   "desc": "archipelago of the Bahamas"
+  },
+  {
+   "name": "Tarawa",
+   "wd": "Q2486",
+   "lat": 1.4333333333333,
+   "lon": 173,
+   "status": "within 10 km 10 km",
+   "desc": "atoll in the central Pacific Ocean and the capital of Kiribati"
+  },
+  {
+   "name": "Banaba Island",
+   "wd": "Q271901",
+   "lat": -0.85944444444444,
+   "lon": 169.53694444444,
+   "status": "inside",
+   "desc": "island in the Pacific Ocean"
+  },
+  {
+   "name": "Atafu",
+   "wd": "Q642787",
+   "lat": -8.558,
+   "lon": -172.497,
+   "status": "within 10 km 0 km",
+   "desc": "atoll of Tokelau"
+  },
+  {
+   "name": "Futuna",
+   "wd": "Q664321",
+   "lat": -14.2775,
+   "lon": -178.14,
+   "status": "inside",
+   "desc": "island in Wallis and Futuna"
+  },
+  {
+   "name": "Starbuck Island",
+   "wd": "Q911028",
+   "lat": -5.6416666666667,
+   "lon": -155.87777777778,
+   "status": "within 10 km 1 km",
+   "desc": "coral atoll in the Central Line Islands of Kiribati"
+  },
+  {
+   "name": "Anatahan",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Nukufetau",
+   "wd": "Q745924",
+   "lat": -8,
+   "lon": 178.5,
+   "status": "near 13 km",
+   "desc": "atoll of Tuvalu"
+  },
+  {
+   "name": "Butaritari",
+   "wd": "Q867325",
+   "lat": 3.1677777777778,
+   "lon": 172.82583333333,
+   "status": "near 11 km",
+   "desc": "island of Makin Atoll, Gilbert Islands, Kiribati"
+  },
+  {
+   "name": "Mussau Island",
+   "wd": "Q1589522",
+   "lat": -1.417,
+   "lon": 149.633,
+   "status": "inside",
+   "desc": "island in the Pacific Ocean"
+  },
+  {
+   "name": "Karkar",
+   "wd": "Q720720",
+   "lat": -4.633333,
+   "lon": 145.966667,
+   "status": "inside",
+   "desc": "mountain"
+  },
+  {
+   "name": "Nendo Island",
+   "wd": "Q1267157",
+   "lat": -10.7,
+   "lon": 165.81666666667,
+   "status": "within 10 km 5 km",
+   "desc": "the largest of the Santa Cruz Islands, in the Temotu province of the Solomon Islands"
+  },
+  {
+   "name": "Rennell Island",
+   "wd": "Q59580",
+   "lat": -11.666666666667,
+   "lon": 160.16666666667,
+   "status": "within 10 km 2 km",
+   "desc": "main island of two inhabited islands that make up the Rennell and Bellona Province of the Solomon Islands"
+  },
+  {
+   "name": "Isle of Pines",
+   "wd": "Q292500",
+   "lat": -22.616666666667,
+   "lon": 167.46666666667,
+   "status": "inside",
+   "desc": "island in Nouvelle-Calédonie, France"
+  },
+  {
+   "name": "Ambrym",
+   "wd": "Q459948",
+   "lat": -16.333333333333,
+   "lon": 168.33333333333,
+   "status": "within 10 km 4 km",
+   "desc": "volcanic island in the archipelago of Vanuatu"
+  },
+  {
+   "name": "Erromango",
+   "wd": "Q859646",
+   "lat": -18.8,
+   "lon": 169.06666666667,
+   "status": "inside",
+   "desc": "island in Vanuatu"
+  },
+  {
+   "name": "Vanua Lava",
+   "wd": "Q1509208",
+   "lat": -13.8,
+   "lon": 167.46666666667,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Guadalupe Island",
+   "wd": "Q853909",
+   "lat": 29.04521,
+   "lon": -118.27754,
+   "status": "inside",
+   "desc": "island in the Pacific Ocean, off Baja California, Mexico"
+  },
+  {
+   "name": "Fatu Hiva",
+   "wd": "Q632061",
+   "lat": -10.485555555556,
+   "lon": -138.65,
+   "status": "inside",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Simushir",
+   "wd": "Q1423489",
+   "lat": 46.966666666667,
+   "lon": 152,
+   "status": "inside",
+   "desc": "island in Kuril Islands, Russia"
+  },
+  {
+   "name": "Kunashir Island",
+   "wd": "Q847285",
+   "lat": 44.07,
+   "lon": 145.77,
+   "status": "inside",
+   "desc": "island in Russia"
+  },
+  {
+   "name": "Onekotan",
+   "wd": "Q1043134",
+   "lat": 49.45,
+   "lon": 154.76666666667,
+   "status": "inside",
+   "desc": "one of the Kuril Islands, Russia"
+  },
+  {
+   "name": "Bering Island",
+   "wd": "Q193962",
+   "lat": 55,
+   "lon": 166.25,
+   "status": "inside",
+   "desc": "Russian island in the Bering Sea, part of Commander Islands"
+  },
+  {
+   "name": "Phuket",
+   "wd": "Q1777775",
+   "lat": 7.993611111111111,
+   "lon": 98.34388888888888,
+   "status": "inside",
+   "desc": "island in Thailand"
+  },
+  {
+   "name": "Wellington Island",
+   "wd": "Q1048284",
+   "lat": -49.366666666667,
+   "lon": -74.916666666667,
+   "status": "inside",
+   "desc": "island off Southern Chile"
+  },
+  {
+   "name": "Darien Gap",
+   "wd": "Q917276",
+   "lat": 7.9,
+   "lon": -77.46,
+   "status": "inside",
+   "desc": "break in the Pan-American Highway consisting of a large swath of undeveloped swampland and forest"
+  },
+  {
+   "name": "Santiago",
+   "wd": "Q108448",
+   "lat": 15.077777777778,
+   "lon": -23.624722222222,
+   "status": "inside",
+   "desc": "largest and most populous island of Cape Verde"
+  },
+  {
+   "name": "São Miguel Island",
+   "wd": "Q209036",
+   "lat": 37.8,
+   "lon": -25.5,
+   "status": "inside",
+   "desc": "island in the Portuguese archipelago of the Azores"
+  },
+  {
+   "name": "Grande Comore",
+   "wd": "Q244978",
+   "lat": -11.583333333333,
+   "lon": 43.333333333333,
+   "status": "inside",
+   "desc": "largest island of the Comoros"
+  },
+  {
+   "name": "Mauritius Island",
+   "wd": "Q2656389",
+   "lat": -20.3,
+   "lon": 57.583333333333,
+   "status": "inside",
+   "desc": "main island in the country of Mauritius"
+  },
+  {
+   "name": "Nunivak Island",
+   "wd": "Q530454",
+   "lat": 60.095,
+   "lon": -166.2111111,
+   "status": "inside",
+   "desc": "island in Bethel Census Area, Alaska, United States"
+  },
+  {
+   "name": "St. Lawrence Island",
+   "wd": "Q638407",
+   "lat": 63.5027778,
+   "lon": -170.4469444,
+   "status": "inside",
+   "desc": "island in Nome Census Area, Alaska, United States"
+  },
+  {
+   "name": "Prince Charles Island",
+   "wd": "Q837267",
+   "lat": 67.783333,
+   "lon": -76.2,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Anticosti Island",
+   "wd": "Q575033",
+   "lat": 49.5,
+   "lon": -63,
+   "status": "inside",
+   "desc": "island in Quebec, Canada"
+  },
+  {
+   "name": "Manus Island",
+   "wd": "Q602106",
+   "lat": -2.1,
+   "lon": 146.9,
+   "status": "inside",
+   "desc": "island part of Manus Province in northern Papua New Guinea"
+  },
+  {
+   "name": "Malaita",
+   "wd": "Q641568",
+   "lat": -9,
+   "lon": 161,
+   "status": "inside",
+   "desc": "island in Solomon Islands"
+  },
+  {
+   "name": "Choiseul Island",
+   "wd": "Q867864",
+   "lat": -7,
+   "lon": 156.96666666667,
+   "status": "inside",
+   "desc": "island in Solomon Islands"
+  },
+  {
+   "name": "Efate",
+   "wd": "Q266594",
+   "lat": -17.666666666667,
+   "lon": 168.41666666667,
+   "status": "inside",
+   "desc": "Vanuatu island"
+  },
+  {
+   "name": "Tanna",
+   "wd": "Q378281",
+   "lat": -19.5,
+   "lon": 169.33333333333,
+   "status": "inside",
+   "desc": "island of Vanuatu"
+  },
+  {
+   "name": "Pohnpei",
+   "wd": "Q319836",
+   "lat": 6.9,
+   "lon": 158.225,
+   "status": "inside",
+   "desc": "island in Micronesia"
+  },
+  {
+   "name": "Kadavu Island",
+   "wd": "Q1048944",
+   "lat": -19.05,
+   "lon": 178.25,
+   "status": "within 10 km 2 km",
+   "desc": "island of Fiji"
+  },
+  {
+   "name": "Saipan",
+   "wd": "Q51679",
+   "lat": 15.183333333333,
+   "lon": 145.75,
+   "status": "inside",
+   "desc": "largest island of the Northern Mariana Islands, United States of America"
+  },
+  {
+   "name": "Rota",
+   "wd": "Q949090",
+   "lat": 14.15,
+   "lon": 145.2,
+   "status": "inside",
+   "desc": "island in the Northern Mariana Islands"
+  },
+  {
+   "name": "Molokaʻi",
+   "wd": "Q193253",
+   "lat": 21.135,
+   "lon": -157.01,
+   "status": "inside",
+   "desc": "island in Maui and Kalawao counties in Hawaii, United States"
+  },
+  {
+   "name": "Moorea",
+   "wd": "Q673400",
+   "lat": -17.535,
+   "lon": -149.835,
+   "status": "inside",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Ua Pu",
+   "wd": "Q614645",
+   "lat": -9.4,
+   "lon": -140.06666666667,
+   "status": "inside",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Lanai",
+   "wd": "Q187063",
+   "lat": 20.825,
+   "lon": -156.92,
+   "status": "inside",
+   "desc": "island in Hawaii, USA"
+  },
+  {
+   "name": "Niʻihau",
+   "wd": "Q239743",
+   "lat": 21.9,
+   "lon": -160.16666666667,
+   "status": "inside",
+   "desc": "island in Hawaii, United States of America"
+  },
+  {
+   "name": "Upolu",
+   "wd": "Q274569",
+   "lat": -13.916666666667,
+   "lon": -171.75,
+   "status": "inside",
+   "desc": "island in Samoa"
+  },
+  {
+   "name": "Tutuila",
+   "wd": "Q269205",
+   "lat": -14.2997222,
+   "lon": -170.7225,
+   "status": "inside",
+   "desc": "largest island in American Samoa"
+  },
+  {
+   "name": "Taveuni",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Tongatapu",
+   "wd": "Q620452",
+   "lat": -21.211388888889,
+   "lon": -175.15305555556,
+   "status": "inside",
+   "desc": "main island of Tonga"
+  },
+  {
+   "name": "Niue",
+   "wd": "Q34020",
+   "lat": -19.05,
+   "lon": -169.91666666667,
+   "status": "inside",
+   "desc": "island country in the South Pacific Ocean in free association with New Zealand"
+  },
+  {
+   "name": "Marajó",
+   "wd": "Q193264",
+   "lat": -0.978611,
+   "lon": -49.581667,
+   "status": "inside",
+   "desc": "island in Pará, Brazil"
+  },
+  {
+   "name": "Vize Island",
+   "wd": "Q387757",
+   "lat": 79.5,
+   "lon": 76.9,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Ushakov Island",
+   "wd": "Q1320517",
+   "lat": 80.8,
+   "lon": 79.483333333333,
+   "status": "within 10 km 3 km",
+   "desc": "island in Russia"
+  },
+  {
+   "name": "Bely Island",
+   "wd": "Q548594",
+   "lat": 73.25,
+   "lon": 70.833333333333,
+   "status": "inside",
+   "desc": "island in Kara Sea, Russia"
+  },
+  {
+   "name": "Chuk-to",
+   "wd": "Q27296123",
+   "lat": 33.30778,
+   "lon": 126.15167,
+   "status": "within 10 km 1 km"
+  },
+  {
+   "name": "West Falkland",
+   "wd": "Q733338",
+   "lat": -51.7975,
+   "lon": -60.131944444444,
+   "status": "inside",
+   "desc": "island of the Falkland islands"
+  },
+  {
+   "name": "East Falkland",
+   "wd": "Q642226",
+   "lat": -51.806111111111,
+   "lon": -58.787222222222,
+   "status": "inside",
+   "desc": "one of the two major islands of the Falkland Islands"
+  },
+  {
+   "name": "Groote Eylandt",
+   "wd": "Q21891506",
+   "lat": -13.9333,
+   "lon": 136.6,
+   "status": "inside",
+   "desc": "island off the Northern Australian coast"
+  },
+  {
+   "name": "Mornington Island",
+   "wd": "Q1586110",
+   "lat": -16.5,
+   "lon": 139.5,
+   "status": "inside",
+   "desc": "island in state of Queensland, Australia"
+  },
+  {
+   "name": "Karaginsky Island",
+   "wd": "Q1146381",
+   "lat": 58.883333333333,
+   "lon": 164.06666666667,
+   "status": "inside",
+   "desc": "Russian island in the Bering Sea"
+  },
+  {
+   "name": "Wrangel Island",
+   "wd": "Q106594",
+   "lat": 71.233333333333,
+   "lon": -179.4,
+   "status": "inside",
+   "desc": "island in East Siberian and Chukotka Seas, Russia"
+  },
+  {
+   "name": "Ayon Island",
+   "wd": "Q1166036",
+   "lat": 69.79,
+   "lon": 168.65083333333,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "New Siberia",
+   "wd": "Q860726",
+   "lat": 75.087222222222,
+   "lon": 148.45833333333,
+   "status": "inside",
+   "desc": "island in Anzhu Islands, Russia"
+  },
+  {
+   "name": "Kotelny",
+   "wd": "Q648391",
+   "lat": 75.438888888889,
+   "lon": 138.82666666667,
+   "status": "inside",
+   "desc": "island in Anzhu Islands, Russia"
+  },
+  {
+   "name": "King Island",
+   "wd": "Q794502",
+   "lat": -39.8725,
+   "lon": 143.98555555556,
+   "status": "inside",
+   "desc": "island between mainland Australia and Tasmania"
+  },
+  {
+   "name": "Flinders Island",
+   "wd": "Q21943427",
+   "lat": -39.86,
+   "lon": 147.91,
+   "status": "inside",
+   "desc": "island in Tasmania, Australia"
+  },
+  {
+   "name": "Kangaroo Island",
+   "wd": "Q210371",
+   "lat": -35.8,
+   "lon": 137.3,
+   "status": "inside",
+   "desc": "island in South Australia"
+  },
+  {
+   "name": "Fraser Island",
+   "wd": "Q134905",
+   "lat": -25.24,
+   "lon": 153.15,
+   "status": "inside",
+   "desc": "island located along the southern coast of Queensland, Australia"
+  },
+  {
+   "name": "Melville Island",
+   "wd": "Q504763",
+   "lat": -11.5,
+   "lon": 130.93333333333,
+   "status": "inside",
+   "desc": "one of the Tiwi Islands, off the northern Australian coast"
+  },
+  {
+   "name": "Biak",
+   "wd": "Q855314",
+   "lat": -0.945033,
+   "lon": 135.936142,
+   "status": "inside",
+   "desc": "island in Biak Numfor Regency, Papua Province, Indonesia"
+  },
+  {
+   "name": "Kolepom",
+   "wd": "Q329452",
+   "lat": -7.895831,
+   "lon": 138.364167,
+   "status": "inside",
+   "desc": "island in Merauke Regency, South Papua Province, Indonesia"
+  },
+  {
+   "name": "Buru",
+   "wd": "Q271030",
+   "lat": -3.44583055555556,
+   "lon": 126.632219444444,
+   "status": "inside",
+   "desc": "island in Maluku Province, Indonesia"
+  },
+  {
+   "name": "Taliabu",
+   "wd": "Q27868248",
+   "lat": -1.8333333333333335,
+   "lon": 124.83333333333333,
+   "status": "inside",
+   "desc": "island in Taliabu Island Regency, North Maluku Province, Indonesia"
+  },
+  {
+   "name": "Morotai",
+   "wd": "Q19146",
+   "lat": 2.319166666666667,
+   "lon": 128.46666666666667,
+   "status": "inside",
+   "desc": "island in Morotai Island Regency, North Maluku Province, Indonesia"
+  },
+  {
+   "name": "Alor",
+   "wd": "Q1130641",
+   "lat": -8.276667,
+   "lon": 124.739442,
+   "status": "inside",
+   "desc": "island in Alor Regency, East Nusa Tenggara Province, Indonesia"
+  },
+  {
+   "name": "Wetar",
+   "wd": "Q615657",
+   "lat": -7.805278,
+   "lon": 126.266111,
+   "status": "inside",
+   "desc": "island in Southwest Maluku Regency, Maluku Province, Indonesia"
+  },
+  {
+   "name": "Flores",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Sumba",
+   "wd": "Q206368",
+   "lat": -9.728333333333333,
+   "lon": 120.00111111111111,
+   "status": "inside",
+   "desc": "island in East Nusa Tenggara Province, Indonesia"
+  },
+  {
+   "name": "Sumbawa",
+   "wd": "Q186367",
+   "lat": -8.816944444444445,
+   "lon": 117.95138888888889,
+   "status": "inside",
+   "desc": "island in West Nusa Tenggara Province, Indonesia"
+  },
+  {
+   "name": "Lombok",
+   "wd": "Q7564",
+   "lat": -8.63111111111111,
+   "lon": 116.3175,
+   "status": "inside",
+   "desc": "island in West Nusa Tenggara Province, Indonesia"
+  },
+  {
+   "name": "Bali",
+   "wd": "Q4648",
+   "lat": -8.356388888888889,
+   "lon": 115.07194444444444,
+   "status": "inside",
+   "desc": "island in Bali Province, Indonesia"
+  },
+  {
+   "name": "Madura Island",
+   "wd": "Q208134",
+   "lat": -7.04265555555556,
+   "lon": 113.2979,
+   "status": "inside",
+   "desc": "island in East Java Province, Indonesia"
+  },
+  {
+   "name": "Billiton",
+   "wd": "Q334771",
+   "lat": -2.85611111111111,
+   "lon": 107.916388888889,
+   "status": "inside",
+   "desc": "island in Bangka Belitung Islands Province, Indonesia"
+  },
+  {
+   "name": "Bangka Island",
+   "wd": "Q188428",
+   "lat": -2.25,
+   "lon": 106,
+   "status": "inside",
+   "desc": "island in Bangka Belitung Islands Province, Indonesia"
+  },
+  {
+   "name": "Natuna Besar",
+   "wd": "Q267725",
+   "lat": 3.911389,
+   "lon": 108.2425,
+   "status": "inside",
+   "desc": "island in Natuna Regency Regency, Riau Islands Province, Indonesia"
+  },
+  {
+   "name": "Enggano Island",
+   "wd": "Q1342338",
+   "lat": -5.4,
+   "lon": 102.25,
+   "status": "inside",
+   "desc": "island in North Bengkulu Regency, Bengkulu Province, Indonesia"
+  },
+  {
+   "name": "South Pagai",
+   "wd": "Q1578047",
+   "lat": -3.001389,
+   "lon": 100.331111,
+   "status": "inside",
+   "desc": "island in Mentawai Islands Regency, West Sumatra Province, Indonesia"
+  },
+  {
+   "name": "Siberut",
+   "wd": "Q826041",
+   "lat": -1.340556,
+   "lon": 98.916389,
+   "status": "inside",
+   "desc": "island in Mentawai Islands Regency, West Sumatra Province, Indonesia"
+  },
+  {
+   "name": "Nias",
+   "wd": "Q505707",
+   "lat": 1.06793055555556,
+   "lon": 97.6009305555555,
+   "status": "inside",
+   "desc": "island in North Sumatra Province, Indonesia"
+  },
+  {
+   "name": "Simeulue",
+   "wd": "Q3809449",
+   "lat": 2.611667,
+   "lon": 96.095831,
+   "status": "inside",
+   "desc": "island in Simeulue Regency, Aceh Province, Indonesia"
+  },
+  {
+   "name": "Saaremaa",
+   "wd": "Q951302",
+   "lat": 58.416666666667,
+   "lon": 22.5,
+   "status": "inside",
+   "desc": "largest island in Estonia"
+  },
+  {
+   "name": "Fasta Åland",
+   "wd": "Q23038",
+   "lat": 60.148055555556,
+   "lon": 19.788333333333,
+   "status": "inside",
+   "desc": "largest and most populous island of Åland in Finland"
+  },
+  {
+   "name": "Gotland",
+   "wd": "Q1027830",
+   "lat": 57.5,
+   "lon": 18.55,
+   "status": "inside",
+   "desc": "island and historical province in Sweden"
+  },
+  {
+   "name": "Zealand",
+   "wd": "Q25535",
+   "lat": 55.57,
+   "lon": 11.89,
+   "status": "inside",
+   "desc": "island in Denmark"
+  },
+  {
+   "name": "Lofoten",
+   "wd": "Q186822",
+   "lat": 68.33305555555556,
+   "lon": 14.66638888888889,
+   "status": "inside",
+   "desc": "archipelago and traditional district in Nordland county, Norway"
+  },
+  {
+   "name": "Vesterålen",
+   "wd": "Q935795",
+   "lat": 68.695833333333,
+   "lon": 15.413055555556,
+   "status": "within 10 km 1 km",
+   "desc": "archipelago and district in Norway"
+  },
+  {
+   "name": "Peloponnese",
+   "wd": "Q78967",
+   "lat": 37.4,
+   "lon": 22.3,
+   "status": "inside",
+   "desc": "large peninsula and geographic region in southern Greece"
+  },
+  {
+   "name": "Rhodes",
+   "wd": "Q43048",
+   "lat": 36.17,
+   "lon": 27.92,
+   "status": "inside",
+   "desc": "island in Aegean sea, Greece"
+  },
+  {
+   "name": "Crete",
+   "wd": "Q34374",
+   "lat": 35.309722222222,
+   "lon": 24.893333333333,
+   "status": "inside",
+   "desc": "island of Greece"
+  },
+  {
+   "name": "Graham Bell Island",
+   "wd": "Q1465918",
+   "lat": 80.866388888889,
+   "lon": 64.289166666667,
+   "status": "inside",
+   "desc": "island in Franz Josef archipelago"
+  },
+  {
+   "name": "Zemlya Georga",
+   "wd": "Q540373",
+   "lat": 80.486944444444,
+   "lon": 49.328611111111,
+   "status": "inside",
+   "desc": "island in the Russian Artic"
+  },
+  {
+   "name": "Kvitøya",
+   "wd": "Q851568",
+   "lat": 80.151388888889,
+   "lon": 32.593611111111,
+   "status": "inside",
+   "desc": "island in the Svalbard archipelago in the Arctic Ocean"
+  },
+  {
+   "name": "Malta",
+   "wd": "Q193896",
+   "lat": 35.9,
+   "lon": 14.45,
+   "status": "inside",
+   "desc": "island of Malta"
+  },
+  {
+   "name": "Menorca",
+   "wd": "Q52636",
+   "lat": 39.966666666667,
+   "lon": 4.0833333333333,
+   "status": "inside",
+   "desc": "island in Spain"
+  },
+  {
+   "name": "Mallorca",
+   "wd": "Q8828",
+   "lat": 39.616666666667,
+   "lon": 2.9833333333333,
+   "status": "inside",
+   "desc": "island in the Mediterranean Sea"
+  },
+  {
+   "name": "Ibiza",
+   "wd": "Q52631",
+   "lat": 38.98,
+   "lon": 1.43,
+   "status": "inside",
+   "desc": "island in the Balearic Islands, Spain"
+  },
+  {
+   "name": "Bear Island",
+   "wd": "Q194364",
+   "lat": 74.44,
+   "lon": 19.0475,
+   "status": "inside",
+   "desc": "southernmost island of the Norwegian Svalbard archipelago"
+  },
+  {
+   "name": "Lesbos",
+   "wd": "Q128087",
+   "lat": 39.21,
+   "lon": 26.28,
+   "status": "inside",
+   "desc": "Greek island located in the northeastern Aegean Sea"
+  },
+  {
+   "name": "Edgeøya",
+   "wd": "Q695120",
+   "lat": 77.666666666667,
+   "lon": 22.5,
+   "status": "inside",
+   "desc": "third-largest island of the Svalbard archipelago"
+  },
+  {
+   "name": "Spitsbergen",
+   "wd": "Q21162",
+   "lat": 78.75,
+   "lon": 16,
+   "status": "inside",
+   "desc": "largest island of the Svalbard archipelago in northern Norway"
+  },
+  {
+   "name": "Nordaustlandet",
+   "wd": "Q207374",
+   "lat": 79.8,
+   "lon": 22.4,
+   "status": "inside",
+   "desc": "island in the Svalbard archipelago"
+  },
+  {
+   "name": "Vaygach Island",
+   "wd": "Q207677",
+   "lat": 70.016666666667,
+   "lon": 59.55,
+   "status": "inside",
+   "desc": "island between the Pechora Sea and Kara Sea"
+  },
+  {
+   "name": "Kolguyev Island",
+   "wd": "Q216161",
+   "lat": 69,
+   "lon": 49,
+   "status": "inside",
+   "desc": "island in Barents Sea, Russia"
+  },
+  {
+   "name": "Jan Mayen",
+   "wd": "Q14056",
+   "lat": 70.983,
+   "lon": -8.5336,
+   "status": "inside",
+   "desc": "island in the Arctic Ocean, part of Norway"
+  },
+  {
+   "name": "São Tomé Island",
+   "wd": "Q233124",
+   "lat": 0.22,
+   "lon": 6.61,
+   "status": "inside",
+   "desc": "largest island of São Tomé and Príncipe"
+  },
+  {
+   "name": "Príncipe",
+   "wd": "Q210636",
+   "lat": 1.6166666666667,
+   "lon": 7.4,
+   "status": "inside",
+   "desc": "island off of the coast of Africa"
+  },
+  {
+   "name": "Zanzibar Archipelago",
+   "wd": "Q706541",
+   "lat": -5.64332,
+   "lon": 39.54529,
+   "status": "near 27 km",
+   "desc": "archipelago in Tanzania"
+  },
+  {
+   "name": "Socotra",
+   "wd": "Q82859",
+   "lat": 12.51,
+   "lon": 53.92,
+   "status": "inside",
+   "desc": "main island of Socotra Archipelago in the Guardafui Channel"
+  },
+  {
+   "name": "Bioko",
+   "wd": "Q205022",
+   "lat": 3.5,
+   "lon": 8.7,
+   "status": "inside",
+   "desc": "northern island of Equatorial Guinea, Central Africa"
+  },
+  {
+   "name": "Tenerife",
+   "wd": "Q40846",
+   "lat": 28.268611111111,
+   "lon": -16.605555555556,
+   "status": "inside",
+   "desc": "one of the main islands of the Canary archipelago"
+  },
+  {
+   "name": "Gran Canaria",
+   "wd": "Q178925",
+   "lat": 27.958611111111,
+   "lon": -15.5925,
+   "status": "inside",
+   "desc": "one of the main islands of the Canary Islands, Spain"
+  },
+  {
+   "name": "Madeira Island",
+   "wd": "Q30188",
+   "lat": 32.75,
+   "lon": -16.98,
+   "status": "inside",
+   "desc": "island of Portugal"
+  },
+  {
+   "name": "Long Island",
+   "wd": "Q18438",
+   "lat": 40.78886,
+   "lon": -73.23349,
+   "status": "inside",
+   "desc": "island in New York, United States of America"
+  },
+  {
+   "name": "Grand Bahama",
+   "wd": "Q866345",
+   "lat": 26.65,
+   "lon": -78.316666666667,
+   "status": "inside",
+   "desc": "island of the Bahamas"
+  },
+  {
+   "name": "Disko Island",
+   "wd": "Q1228827",
+   "lat": 69.75,
+   "lon": -53.5,
+   "status": "inside",
+   "desc": "island in Baffin Bay, Greenland"
+  },
+  {
+   "name": "Melville Island",
+   "wd": "Q134116",
+   "lat": 75.50135,
+   "lon": -113.50515,
+   "status": "inside",
+   "desc": "island in the Northwest Territories, Canada"
+  },
+  {
+   "name": "Southampton Island",
+   "wd": "Q207751",
+   "lat": 64.333333,
+   "lon": -84.666667,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Prince of Wales Island",
+   "wd": "Q207925",
+   "lat": 72.666667,
+   "lon": -99,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Axel Heiberg Island",
+   "wd": "Q207666",
+   "lat": 79.75,
+   "lon": -91,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Devon Island",
+   "wd": "Q186841",
+   "lat": 75,
+   "lon": -87,
+   "status": "inside",
+   "desc": "island in Nunavut, Canada"
+  },
+  {
+   "name": "Kodiak Island",
+   "wd": "Q204387",
+   "lat": 57.466666666667,
+   "lon": -153.43333333333,
+   "status": "inside",
+   "desc": "island in the United States of America"
+  },
+  {
+   "name": "Hainan Island",
+   "wd": "Q1081204",
+   "lat": 19.25,
+   "lon": 109.6666667,
+   "status": "inside",
+   "desc": "island in China which makes up the majority of the province of the same name"
+  },
+  {
+   "name": "Komsomolets Island",
+   "wd": "Q248654",
+   "lat": 80.484166666667,
+   "lon": 94.996388888889,
+   "status": "inside",
+   "desc": "island in Severnaya Zemlya, Russia"
+  },
+  {
+   "name": "Bolshevik Island",
+   "wd": "Q650720",
+   "lat": 78.609166666667,
+   "lon": 102.92805555556,
+   "status": "inside",
+   "desc": "island in Russia"
+  },
+  {
+   "name": "October Revolution Island",
+   "wd": "Q217372",
+   "lat": 79.483333333333,
+   "lon": 96.833333333333,
+   "status": "inside",
+   "desc": "island in Severnaya Zemlya, Russia"
+  },
+  {
+   "name": "Arkticheskiy Institut Islands",
+   "wd": "Q779867",
+   "lat": 75.533333333333,
+   "lon": 82.083333333333,
+   "status": "within 10 km 2 km",
+   "desc": "Russian islands in the Arctic Sea"
+  },
+  {
+   "name": "Schmidt Island",
+   "wd": "Q944346",
+   "lat": 81.125555555556,
+   "lon": 90.928055555556,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Chiloé Island",
+   "wd": "Q504449",
+   "lat": -42.676666666667,
+   "lon": -73.993333333333,
+   "status": "inside",
+   "desc": "island of Chile"
+  },
+  {
+   "name": "Seram Island",
+   "wd": "Q185532",
+   "lat": -3,
+   "lon": 129,
+   "status": "inside",
+   "desc": "island in Maluku Province, Indonesia"
+  },
+  {
+   "name": "Halmahera Island",
+   "wd": "Q201398",
+   "lat": 0.698055555555556,
+   "lon": 127.841111111111,
+   "status": "inside",
+   "desc": "island in North Maluku Province, Indonesia"
+  },
+  {
+   "name": "Timor",
+   "wd": "Q83067",
+   "lat": -9.083333333333334,
+   "lon": 125.08333333333333,
+   "status": "inside",
+   "desc": "island bordering the south of maritime Southeast Asia and the north of the Australian continental plate"
+  },
+  {
+   "name": "Palawan Island",
+   "wd": "Q1061269",
+   "lat": 9.5,
+   "lon": 118.5,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Bohol",
+   "wd": "Q6497558",
+   "lat": 9.83333333,
+   "lon": 124.16666667,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Negros",
+   "wd": "Q212777",
+   "lat": 10,
+   "lon": 123,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Leyte",
+   "wd": "Q211377",
+   "lat": 10.8,
+   "lon": 124.9,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Samar",
+   "wd": "Q219737",
+   "lat": 12.05,
+   "lon": 125.11666666667,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Panay",
+   "wd": "Q332359",
+   "lat": 11.15,
+   "lon": 122.48333333333,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Mindoro",
+   "wd": "Q211800",
+   "lat": 12.93,
+   "lon": 121.09,
+   "status": "inside",
+   "desc": "island in the Philippines"
+  },
+  {
+   "name": "Cyprus",
+   "wd": "Q644636",
+   "lat": 35,
+   "lon": 33,
+   "status": "inside",
+   "desc": "island in the Eastern Basin of the Mediterranean Sea"
+  },
+  {
+   "name": "Banks Island",
+   "wd": "Q200226",
+   "lat": 72.7504802,
+   "lon": -121.502844,
+   "status": "inside",
+   "desc": "island in the Northwest Territories, Canada"
+  },
+  {
+   "name": "Jamaica",
+   "wd": "Q27508031",
+   "lat": 18.25,
+   "lon": -77.5,
+   "status": "inside",
+   "desc": "largest island of Jamaica, comprising most of its territory"
+  },
+  {
+   "name": "Puerto Rico",
+   "wd": "Q2076337",
+   "lat": 18.2,
+   "lon": -66.4,
+   "status": "inside",
+   "desc": "main island in the US unincorporated territory of the same name"
+  },
+  {
+   "name": "Trinidad",
+   "wd": "Q128323",
+   "lat": 10.460555555556,
+   "lon": -61.248611111111,
+   "status": "inside",
+   "desc": "larger of the two major islands which make up Trinidad and Tobago"
+  },
+  {
+   "name": "Prince Edward Island",
+   "wd": "Q15120268",
+   "lat": 46.33333333,
+   "lon": -63.36666667,
+   "status": "inside",
+   "desc": "main island of province of Prince Edward Island"
+  },
+  {
+   "name": "Cape Breton Island",
+   "wd": "Q188489",
+   "lat": 46.186732,
+   "lon": -60.770781,
+   "status": "inside",
+   "desc": "island in Nova Scotia, Canada"
+  },
+  {
+   "name": "Hispaniola",
+   "wd": "Q25277",
+   "lat": 19,
+   "lon": -71,
+   "status": "inside",
+   "desc": "island in the Caribbean"
+  },
+  {
+   "name": "Cuba",
+   "wd": "Q586657",
+   "lat": 22,
+   "lon": -79,
+   "status": "inside",
+   "desc": "island in the Caribbean"
+  },
+  {
+   "name": "Bolshoy Begichev Island",
+   "wd": "Q891593",
+   "lat": 74.333333333333,
+   "lon": 112.7,
+   "status": "inside",
+   "desc": "island in Laptev Sea, Russia"
+  },
+  {
+   "name": "Great Nicobar Island",
+   "wd": "Q219774",
+   "lat": 7,
+   "lon": 93.833333333333,
+   "status": "inside",
+   "desc": "island in India"
+  },
+  {
+   "name": "South Andaman Island",
+   "wd": "Q1473243",
+   "lat": 11.783333333333,
+   "lon": 92.65,
+   "status": "inside",
+   "desc": "island in the Indian Ocean"
+  },
+  {
+   "name": "Middle Andaman",
+   "wd": "Q222853",
+   "lat": 12.5,
+   "lon": 92.833333333333,
+   "status": "inside",
+   "desc": "Island in India"
+  },
+  {
+   "name": "North Andaman Island",
+   "wd": "Q2000510",
+   "lat": 13.233333333333,
+   "lon": 92.933333333333,
+   "status": "inside",
+   "desc": "island in India"
+  },
+  {
+   "name": "Tierra del Fuego",
+   "wd": "Q82601",
+   "lat": -54,
+   "lon": -70,
+   "status": "inside",
+   "desc": "archipelago off the south of South America"
+  },
+  {
+   "name": "Vancouver Island",
+   "wd": "Q170479",
+   "lat": 49.633333,
+   "lon": -125.7,
+   "status": "inside",
+   "desc": "island of British Columbia, Canada"
+  },
+  {
+   "name": "Victoria Island",
+   "wd": "Q158129",
+   "lat": 71.451,
+   "lon": -113.7541,
+   "status": "inside",
+   "desc": "island in the Northwest Territories and Nunavut in Canada"
+  },
+  {
+   "name": "Ellesmere Island",
+   "wd": "Q146841",
+   "lat": 79.5,
+   "lon": -76.5,
+   "status": "inside",
+   "desc": "part of the Qikiqtaaluk Region of the Canadian territory of Nunavut"
+  },
+  {
+   "name": "Baffin Island",
+   "wd": "Q81178",
+   "lat": 69,
+   "lon": -73,
+   "status": "inside",
+   "desc": "largest Arctic island in Nunavut, Canada"
+  },
+  {
+   "name": "Newfoundland",
+   "wd": "Q48335",
+   "lat": 48.5416666,
+   "lon": -56.1249997,
+   "status": "inside",
+   "desc": "island portion of Newfoundland and Labrador, Canada"
+  },
+  {
+   "name": "Sulawesi",
+   "wd": "Q3812",
+   "lat": -2,
+   "lon": 121,
+   "status": "inside",
+   "desc": "one of the four Greater Sunda Islands, governed by Indonesia"
+  },
+  {
+   "name": "Java",
+   "wd": "Q3757",
+   "lat": -7.3116666666666665,
+   "lon": 109.41833333333334,
+   "status": "inside",
+   "desc": "island of Indonesia"
+  },
+  {
+   "name": "Mindanao",
+   "wd": "Q124873",
+   "lat": 7.5,
+   "lon": 125,
+   "status": "inside",
+   "desc": "second largest island of the Philippines"
+  },
+  {
+   "name": "Luzon",
+   "wd": "Q125384",
+   "lat": 16,
+   "lon": 121,
+   "status": "inside",
+   "desc": "largest island of the Philippines"
+  },
+  {
+   "name": "Taiwan",
+   "wd": "Q22502",
+   "lat": 23.766666666667,
+   "lon": 121,
+   "status": "inside",
+   "desc": "island in East Asia; main land of the Republic of China (Taiwan)"
+  },
+  {
+   "name": "Kyushu",
+   "wd": "Q13987",
+   "lat": 33,
+   "lon": 131,
+   "status": "inside",
+   "desc": "third largest island of Japan"
+  },
+  {
+   "name": "Shikoku",
+   "wd": "Q13991",
+   "lat": 33.75,
+   "lon": 133.5,
+   "status": "inside",
+   "desc": "fourth largest island of Japan"
+  },
+  {
+   "name": "Hokkaidō",
+   "wd": "Q35581",
+   "lat": 43,
+   "lon": 142,
+   "status": "inside",
+   "desc": "island of Japan"
+  },
+  {
+   "name": "Sakhalin",
+   "wd": "Q7792",
+   "lat": 50.5,
+   "lon": 143,
+   "status": "inside",
+   "desc": "large Russian island in the North Pacific Ocean"
+  },
+  {
+   "name": "Sardinia",
+   "wd": "Q1462",
+   "lat": 40,
+   "lon": 9,
+   "status": "inside",
+   "desc": "island and autonomous region of Italy"
+  },
+  {
+   "name": "Corsica",
+   "wd": "Q14112",
+   "lat": 42.15,
+   "lon": 9.0833333333333,
+   "status": "inside",
+   "desc": "French single territorial collectivity and island in the Mediterranean Sea"
+  },
+  {
+   "name": "Sicily",
+   "wd": "Q4951156",
+   "lat": 37.566666666667,
+   "lon": 14.266666666667,
+   "status": "inside",
+   "desc": "Italian island in the Mediterranean Sea"
+  },
+  {
+   "name": "Sri Lanka",
+   "wd": "Q4526612",
+   "lat": 7.5,
+   "lon": 80.75,
+   "status": "inside",
+   "desc": "main island in the nation of Sri Lanka"
+  },
+  {
+   "name": "Mainland Tasmania",
+   "wd": "Q3593416",
+   "lat": -42,
+   "lon": 147,
+   "status": "inside",
+   "desc": "island of Australia (for the state of Australia consisting of this island and nearby isles)"
+  },
+  {
+   "name": "New Guinea",
+   "wd": "Q40285",
+   "lat": -5,
+   "lon": 140,
+   "status": "inside",
+   "desc": "island in the Pacific Ocean"
+  },
+  {
+   "name": "Borneo",
+   "wd": "Q36117",
+   "lat": -1,
+   "lon": 114,
+   "status": "inside",
+   "desc": "third largest island in the world by area, located in south-east Asia"
+  },
+  {
+   "name": "Sumatra",
+   "wd": "Q3492",
+   "lat": -0.298888888888889,
+   "lon": 101.270830555556,
+   "status": "inside",
+   "desc": "island in western Indonesia, westernmost of the Sunda Islands"
+  },
+  {
+   "name": "Honshu",
+   "wd": "Q13989",
+   "lat": 36,
+   "lon": 138,
+   "status": "inside",
+   "desc": "largest island of Japan"
+  },
+  {
+   "name": "Ireland",
+   "wd": "Q22890",
+   "lat": 53.351,
+   "lon": -7.921,
+   "status": "inside",
+   "desc": "island in the North Atlantic Ocean"
+  },
+  {
+   "name": "Great Britain",
+   "wd": "Q23666",
+   "lat": 53.833333333333,
+   "lon": -2.4166666666667,
+   "status": "inside",
+   "desc": "island in the North Atlantic Ocean off the northwest coast of continental Europe"
+  },
+  {
+   "name": "Iceland",
+   "wd": "Q3740828",
+   "lat": 65,
+   "lon": -18,
+   "status": "inside",
+   "desc": "main island of the Republic of Iceland"
+  },
+  {
+   "name": "Greenland",
+   "wd": "Q223",
+   "lat": 72,
+   "lon": -40,
+   "status": "inside",
+   "desc": "autonomous territory of the Kingdom of Denmark and world's largest island"
+  },
+  {
+   "name": "Madagascar",
+   "wd": "Q7463928",
+   "lat": -19.333333333333,
+   "lon": 47.066666666667,
+   "status": "inside",
+   "desc": "island in the Indian Ocean, part of the country Madagascar"
+  },
+  {
+   "name": "Ross Island",
+   "wd": "Q209899",
+   "lat": -77.5,
+   "lon": 168,
+   "status": "inside",
+   "desc": "Antarctic volcanic island dependency of New Zealand"
+  },
+  {
+   "name": "Mill Island",
+   "wd": "Q2705728",
+   "lat": -65.5,
+   "lon": 100.66666666667,
+   "status": "inside",
+   "desc": "Island in Queen Mary Land, Antarctica"
+  },
+  {
+   "name": "Berkner Island",
+   "wd": "Q741243",
+   "lat": -79.666666666667,
+   "lon": -46.333333333333,
+   "status": "inside",
+   "desc": "ice rise in the British Antarctic Territory, Antarctica"
+  },
+  {
+   "name": "Hearst Island",
+   "wd": "Q3105373",
+   "lat": -69.416666666667,
+   "lon": -62.166666666667,
+   "status": "inside",
+   "desc": "island in Antarctica"
+  },
+  {
+   "name": "James Ross Island",
+   "wd": "Q1022143",
+   "lat": -64.166666666667,
+   "lon": -57.75,
+   "status": "inside",
+   "desc": "island off the Antarctic Peninsula"
+  },
+  {
+   "name": "Joinville Island",
+   "wd": "Q887590",
+   "lat": -63.25,
+   "lon": -55.75,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Elephant Island",
+   "wd": "Q988689",
+   "lat": -61.14,
+   "lon": -55.12,
+   "status": "inside",
+   "desc": "island off the coast of Antarctica"
+  },
+  {
+   "name": "King George Island",
+   "wd": "Q859440",
+   "lat": -62.033333333333,
+   "lon": -58.35,
+   "status": "inside",
+   "desc": "island of the South Shetland Islands"
+  },
+  {
+   "name": "Livingston Island",
+   "wd": "Q856906",
+   "lat": -62.6,
+   "lon": -60.5,
+   "status": "inside",
+   "desc": "island of the South Shetland Islands"
+  },
+  {
+   "name": "Brabant Island",
+   "wd": "Q896462",
+   "lat": -64.25,
+   "lon": -62.333333333333,
+   "status": "inside",
+   "desc": "island of the Palmer Archipelago of Antarctica"
+  },
+  {
+   "name": "Anvers Island",
+   "wd": "Q612965",
+   "lat": -64.6,
+   "lon": -63.5,
+   "status": "inside",
+   "desc": "high, mountainous island 61 km (38 miles) long, outside Antarctica"
+  },
+  {
+   "name": "Adelaide Island",
+   "wd": "Q353920",
+   "lat": -67.25,
+   "lon": -68.5,
+   "status": "inside",
+   "desc": "island on the north side of Marguerite Bay off the west coast of the Antarctic Peninsula"
+  },
+  {
+   "name": "Charcot Island",
+   "wd": "Q1063104",
+   "lat": -69.75,
+   "lon": -75.25,
+   "status": "inside",
+   "desc": "island in the Antarctic"
+  },
+  {
+   "name": "Alexander Island",
+   "wd": "Q200223",
+   "lat": -71,
+   "lon": -70,
+   "status": "within 10 km 6 km",
+   "desc": "island in the Bellingshausen Sea off Antarctica"
+  },
+  {
+   "name": "Latady Island",
+   "wd": "Q1292073",
+   "lat": -70.75,
+   "lon": -74.583333333333,
+   "status": "within 10 km 2 km",
+   "desc": "island"
+  },
+  {
+   "name": "Spaatz Island",
+   "wd": "Q1470057",
+   "lat": -73.2,
+   "lon": -75,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Thurston Island",
+   "wd": "Q583990",
+   "lat": -72.23,
+   "lon": -98.615277777778,
+   "status": "inside",
+   "desc": "Antarctic island"
+  },
+  {
+   "name": "Siple Island",
+   "wd": "Q1130726",
+   "lat": -73.65,
+   "lon": -125.2,
+   "status": "within 10 km 2 km",
+   "desc": "island in Antarctica"
+  },
+  {
+   "name": "Carney Island",
+   "wd": "Q1044030",
+   "lat": -73.95,
+   "lon": -121,
+   "status": "inside",
+   "desc": "island in Marie Byrd Land, Antarctica"
+  },
+  {
+   "name": "Roosevelt Island",
+   "wd": "Q501337",
+   "lat": -79.333333333333,
+   "lon": -162,
+   "status": "inside",
+   "desc": "island in Antarctica"
+  },
+  {
+   "name": "Heard Island",
+   "wd": "Q1592377",
+   "lat": -53.1,
+   "lon": 73.5,
+   "status": "inside",
+   "desc": "island of Heard Island and McDonald Islands"
+  },
+  {
+   "name": "South Georgia",
+   "wd": "Q1137202",
+   "lat": -54.316666666667,
+   "lon": -36.65,
+   "status": "inside",
+   "desc": "island in the South Atlantic"
+  },
+  {
+   "name": "Burke Island",
+   "wd": "Q4998950",
+   "lat": -73.13,
+   "lon": -105.1,
+   "status": "within 10 km 2 km",
+   "desc": "island in the Amundsen Sea"
+  },
+  {
+   "name": "Farwell Island",
+   "wd": "Q5436548",
+   "lat": -72.85,
+   "lon": -91.0833,
+   "status": "inside",
+   "desc": "island in Antarctica"
+  },
+  {
+   "name": "Stewart Island / Rakiura",
+   "wd": "Q41684",
+   "lat": -47,
+   "lon": 167.9,
+   "status": "inside",
+   "desc": "New Zealand's third largest island, 30 km south of the South Island"
+  },
+  {
+   "name": "South Island",
+   "wd": "Q120755",
+   "lat": -43.6,
+   "lon": 170.4,
+   "status": "inside",
+   "desc": "one of the two main New Zealand islands"
+  },
+  {
+   "name": "North Island",
+   "wd": "Q118863",
+   "lat": -39,
+   "lon": 176,
+   "status": "inside",
+   "desc": "more northern, and smaller, of the two main islands of New Zealand"
+  },
+  {
+   "name": "Ryan Bullard",
+   "wd": "Q2081472",
+   "lat": -11.25,
+   "lon": 166.48333333333,
+   "status": "within 10 km 3 km",
+   "desc": "island in Solomon Islands"
+  },
+  {
+   "name": "Gardner Pinnacles",
+   "wd": "Q1494164",
+   "lat": 25.0002778,
+   "lon": -167.9166667,
+   "status": "within 10 km 3 km",
+   "desc": "island in Honolulu County, Hawaii, United States"
+  },
+  {
+   "name": "Manihiki",
+   "wd": "Q967796",
+   "lat": -10.427222,
+   "lon": -160.990278,
+   "status": "inside",
+   "desc": "atoll in the northern Cook Islands"
+  },
+  {
+   "name": "Tubuai",
+   "wd": "Q514626",
+   "lat": -23.37,
+   "lon": -149.48,
+   "status": "inside",
+   "desc": "main island of the Tubuai Island group"
+  },
+  {
+   "name": "Niau",
+   "wd": "Q1984650",
+   "lat": -16.183333333333,
+   "lon": -146.36666666667,
+   "status": "inside",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Pitcairn Island",
+   "wd": "Q1779748",
+   "lat": -25.070556,
+   "lon": -130.104444,
+   "status": "inside",
+   "desc": "only inhabited island in the Pitcairn Islands"
+  },
+  {
+   "name": "Clarion Island",
+   "wd": "Q1095657",
+   "lat": 18.358889,
+   "lon": -114.721944,
+   "status": "within 10 km 0 km",
+   "desc": "island in Mexico"
+  },
+  {
+   "name": "Nihoa",
+   "wd": "Q843411",
+   "lat": 23.060555555556,
+   "lon": -161.92194444444,
+   "status": "inside",
+   "desc": "island in Hawaii"
+  },
+  {
+   "name": "Lisianski Island",
+   "wd": "Q661708",
+   "lat": 26.064166666667,
+   "lon": -173.96555555556,
+   "status": "inside",
+   "desc": "island in Hawaii"
+  },
+  {
+   "name": "Johnston Atoll",
+   "wd": "Q131008",
+   "lat": 16.75,
+   "lon": -169.51666666667,
+   "status": "inside",
+   "desc": "unincorporated territory of the United States"
+  },
+  {
+   "name": "Niuafoʻou",
+   "wd": "Q966941",
+   "lat": -15.604194444444444,
+   "lon": -175.63930555555555,
+   "status": "inside",
+   "desc": "volcanic island in Tonga"
+  },
+  {
+   "name": "Baker Island",
+   "wd": "Q46879",
+   "lat": 0.194722,
+   "lon": -176.479444,
+   "status": "inside",
+   "desc": "uninhabited Pacific atoll administered by the United States of America"
+  },
+  {
+   "name": "Suwarrow",
+   "wd": "Q180547",
+   "lat": -13.25,
+   "lon": -163.08333333333,
+   "status": "near 13 km",
+   "desc": "atoll in the Cook Islands"
+  },
+  {
+   "name": "Pukapuka",
+   "wd": "Q1130629",
+   "lat": -10.883333333333,
+   "lon": -165.85,
+   "status": "inside",
+   "desc": "atoll in the northern Cook Islands"
+  },
+  {
+   "name": "Penrhyn",
+   "wd": "Q950725",
+   "lat": -9.0055555555556,
+   "lon": -157.96944444444,
+   "status": "inside",
+   "desc": "atoll in the Northern Cook Islands"
+  },
+  {
+   "name": "Mangaia",
+   "wd": "Q1359323",
+   "lat": -21.921388888889,
+   "lon": -157.92305555556,
+   "status": "inside",
+   "desc": "island of the Southern Cook Islands"
+  },
+  {
+   "name": "Aitutaki",
+   "wd": "Q223379",
+   "lat": -18.85,
+   "lon": -159.79,
+   "status": "inside",
+   "desc": "island of the Cook Islands"
+  },
+  {
+   "name": "Palmerston Island",
+   "wd": "Q2048265",
+   "lat": -18.066666666667,
+   "lon": -163.16666666667,
+   "status": "inside",
+   "desc": "island in the Cook Islands"
+  },
+  {
+   "name": "Tematangi",
+   "wd": "Q1531438",
+   "lat": -21.666666666667,
+   "lon": -140.61666666667,
+   "status": "inside",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Isla Salas y Gómez",
+   "wd": "Q118821",
+   "lat": -26.4721,
+   "lon": -105.36257,
+   "status": "within 10 km 5 km",
+   "desc": "uninhabited Pacific island of Chile"
+  },
+  {
+   "name": "San Félix Island",
+   "wd": "Q1891390",
+   "lat": -26.2986,
+   "lon": -80.0833,
+   "status": "inside",
+   "desc": "island of Chile"
+  },
+  {
+   "name": "Anaa",
+   "wd": "Q483126",
+   "lat": -17.3833,
+   "lon": -145.5,
+   "status": "within 10 km 7 km",
+   "desc": "atoll in French Polynesia"
+  },
+  {
+   "name": "Tatakoto",
+   "wd": "Q953358",
+   "lat": -17.333333333333,
+   "lon": -138.4,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Vostok Island",
+   "wd": "Q976570",
+   "lat": -10.1,
+   "lon": -152.38333333333,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Iwo Jima",
+   "wd": "Q201633",
+   "lat": 24.78,
+   "lon": 141.32,
+   "status": "inside",
+   "desc": "island of the Japanese Volcano Islands chain south of the Ogasawara Islands, site of the 1945 Battle of Iwo Jima"
+  },
+  {
+   "name": "Nukuoro",
+   "wd": "Q187864",
+   "lat": 3.8483333333333,
+   "lon": 154.94083333333,
+   "status": "inside",
+   "desc": "island group"
+  },
+  {
+   "name": "Oroluk Island",
+   "wd": "Q1521653",
+   "lat": 7.6333333333333,
+   "lon": 155.16666666667,
+   "status": "inside",
+   "desc": "island"
+  },
+  {
+   "name": "Utirik",
+   "wd": "Q700015",
+   "lat": 11.267305555556,
+   "lon": 169.78426111111,
+   "status": "within 10 km 3 km",
+   "desc": "atoll in the Marshall Islands"
+  },
+  {
+   "name": "Enewetak",
+   "wd": "Q649190",
+   "lat": 11.5,
+   "lon": 162.33333333333,
+   "status": "inside",
+   "desc": "atoll of the Marshall Islands"
+  },
+  {
+   "name": "Huahine",
+   "wd": "Q521020",
+   "lat": -16.733333333333,
+   "lon": -151.03333333333,
+   "status": "within 10 km 4 km",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Eiao",
+   "wd": "Q1301066",
+   "lat": -8.0011111111111,
+   "lon": -140.67944444444,
+   "status": "within 10 km 1 km",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Aldabra",
+   "wd": "Q272768",
+   "lat": -9.4163888888889,
+   "lon": 46.416388888889,
+   "status": "inside",
+   "desc": "atoll"
+  },
+  {
+   "name": "Bora Bora",
+   "wd": "Q183113",
+   "lat": -16.498,
+   "lon": -151.736,
+   "status": "within 10 km 1 km",
+   "desc": "island in French Polynesia"
+  },
+  {
+   "name": "Rowley Shoals",
+   "wd": "Q1240906",
+   "lat": -17.350638888889,
+   "lon": 119.36645555556,
+   "status": "inside",
+   "desc": "group of three atoll-like coral reefs in Indian Ocean off northwestern coast of Western Australia"
+  }
+ ]
+}
