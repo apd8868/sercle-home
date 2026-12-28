@@ -46,6 +46,10 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(r.kind==='below-sea-land')return [t('qElevation'),fmt(r.elevation)+' m',t('qBelowSea')];
   return [t('qElevation'),fmt(r.elevation)+' m'];
  }
+ // Chart datums (IGLD 1985 Low Water Datum, NOAA) of the Great Lakes, with boxes around each lake; St. Clair before
+ // Erie, Erie before Huron (the boxes touch at 42.95 N). Michigan and Huron share one level (176.0 m).
+ const LAKE_DATUM=[['St. Clair',174.4,42.25,42.75,-82.95,-82.38],['Superior',183.2,46.35,49.05,-92.3,-84.3],['Erie',173.5,41.3,42.95,-83.7,-78.8],['Michigan',176.0,41.55,46.1,-88.1,-84.7],['Huron',176.0,42.95,46.4,-84.8,-79.6],['Ontario',74.2,43.15,44.3,-79.9,-76.0]];
+ const lakeDatum=(lat,lon)=>LAKE_DATUM.find(d=>lat>=d[2]&&lat<=d[3]&&lon>=d[4]&&lon<=d[5])||null;
  async function noaa(lat,lon){
   // Source items only (no overviews), finest first, so the catalog item named is the one that gave the value.
   // IBCAO (Arctic, 100 m) covers north of 64 N; south of that its edge cells can win on resolution with
@@ -58,6 +62,13 @@ window.EarthQuery=function(C,viewer,host,surface){
   const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;const v=Number(raw),a=j.catalogItems?.features?.[0]?.attributes||{};
   if(!(Number.isFinite(v)&&Math.abs(v)<12000))return null;
   const ps=Number(a.LowPS);
+  // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item (ETOPO).
+  // Its own value is read from the item list: where it has no data the mosaic value is the next item's (ETOPO).
+  if(/^greatlakes_lakedatum/i.test(a.Name||'')){const L=lakeDatum(lat,lon);
+   const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const own=vals[0]===''||vals[0]==null?NaN:Number(vals[0]);
+   if(L&&Number.isFinite(own))return {v:L[1]+own,source:String(a.Name),cell:Number.isFinite(ps)?ps*111320:null,lakeDatum:L[1]};const k=items.findIndex(f=>!/^greatlakes_lakedatum/i.test(f.attributes?.Name||''));
+   const w=k>=0?Number(vals[k]):NaN,b=k>=0?items[k].attributes:{};if(!(Number.isFinite(w)&&Math.abs(w)<12000))return null;const p2=Number(b.LowPS);
+   return {v:w,source:String(b.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(p2)?p2*111320:null};}
   return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size
  }
  // Sea-floor depth from the GMRT synthesis: the highest-resolution data at the point (ship multibeam where
@@ -102,14 +113,17 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ref=state.reference;
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
+  else if(state.refLake!=null)row(dl,t('qLakeBed'),fmt(ref)+' m',t('qLakeDatum',fmt(state.refLake,1),fmt(state.refLake-ref))+' · NOAA NCEI DEM Global Mosaic · '+state.refSource+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.gmrt)row(dl,t('qMultibeam'),fmt(state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
   {const f=state.feature;if(f)row(dl,t('qFeature'),f.name,t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'));}
   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
-   const H=state.local.kind==='ocean'&&!surface.seafloor()?0:(ref??state.local.elevation);
-   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m','EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
+   // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
+   const lake=state.refLake!=null&&!surface.seafloor();
+   const H=state.local.kind==='ocean'&&!surface.seafloor()?0:lake?state.refLake:(ref??state.local.elevation);
+   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m',(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':'')+'EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
   }
   row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
   row(dl,t('qSolar'),solarTime(state.lon));
@@ -212,7 +226,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(!!window.EarthNatural?.nearest,()=>window.EarthNatural.nearest(state.lat,state.lon,window.EarthLocale?.language?.()||'en')),v=>{state.feature=ok(v);}),
    fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);}),
    fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);}),
-   fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;}),
+   fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;state.refLake=r?.lakeDatum??null;}),
    fill(get(window.EarthWind,()=>window.EarthWind.point(p.lat,p.lon)),v=>{state.model=ok(v);}),
    fill(get(true,()=>observed(p.lat,p.lon)),v=>{state.observed=ok(v);}),
    fill(get(window.EarthOcean,()=>window.EarthOcean.point(p.lat,p.lon,pixel)),v=>{state.ocean=v;}),

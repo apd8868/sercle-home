@@ -1,0 +1,563 @@
+{
+ "when": "2026-12-28T09:24:02.630Z",
+ "LWD": {
+  "Lake Superior": 183.2,
+  "Lake Michigan": 176,
+  "Lake Huron": 176,
+  "Lake St. Clair": 174.4,
+  "Lake Erie": 173.5,
+  "Lake Ontario": 74.2
+ },
+ "out": [
+  {
+   "lake": "Lake Superior",
+   "lat": 47.2055,
+   "lon": -91.3307,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -98.4,
+   "etopo": 94,
+   "converted": 84.8,
+   "diff": -9.2
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.2055,
+   "lon": -89.7781,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -199.9,
+   "etopo": -17,
+   "converted": -16.7,
+   "diff": 0.3
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.7185,
+   "lon": -89.7781,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -187,
+   "etopo": -4,
+   "converted": -3.8,
+   "diff": 0.2
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.7185,
+   "lon": -88.2255,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -199.2,
+   "etopo": -16,
+   "converted": -16,
+   "diff": 0
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 48.2315,
+   "lon": -88.2255,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -132.2,
+   "etopo": 39,
+   "converted": 51,
+   "diff": 12
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 46.6925,
+   "lon": -86.6729,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -213.6,
+   "etopo": -38,
+   "converted": -30.4,
+   "diff": 7.6
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.2055,
+   "lon": -86.6729,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -230.4,
+   "etopo": -51,
+   "converted": -47.2,
+   "diff": 3.8
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.7185,
+   "lon": -86.6729,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -261.3,
+   "etopo": -78,
+   "converted": -78.1,
+   "diff": -0.1
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 48.2315,
+   "lon": -86.6729,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -113.4,
+   "etopo": 60,
+   "converted": 69.8,
+   "diff": 9.8
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 48.7445,
+   "lon": -86.6729,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -82.9,
+   "etopo": 100,
+   "converted": 100.3,
+   "diff": 0.3
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.2055,
+   "lon": -85.1203,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -214.3,
+   "etopo": -27,
+   "converted": -31.1,
+   "diff": -4.1
+  },
+  {
+   "lake": "Lake Superior",
+   "lat": 47.7185,
+   "lon": -85.1203,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -186.3,
+   "etopo": -4,
+   "converted": -3.1,
+   "diff": 0.9
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 42.0896,
+   "lon": -87.7009,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -0.7,
+   "etopo": 173,
+   "converted": 175.3,
+   "diff": 2.3
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 42.9828,
+   "lon": -87.7009,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -49.9,
+   "etopo": 127,
+   "converted": 126.1,
+   "diff": -0.9
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 43.876,
+   "lon": -87.7009,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -13,
+   "etopo": 164,
+   "converted": 163,
+   "diff": -1
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 44.7692,
+   "lon": -87.7009,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -10.1,
+   "etopo": 166,
+   "converted": 165.9,
+   "diff": -0.1
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 42.0896,
+   "lon": -87.0467,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -80.1,
+   "etopo": 96,
+   "converted": 95.9,
+   "diff": -0.1
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 42.9828,
+   "lon": -87.0467,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -83.4,
+   "etopo": 92,
+   "converted": 92.6,
+   "diff": 0.6
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 43.876,
+   "lon": -87.0467,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -128.9,
+   "etopo": 48,
+   "converted": 47.1,
+   "diff": -0.9
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 44.7692,
+   "lon": -87.0467,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -129.8,
+   "etopo": 46,
+   "converted": 46.2,
+   "diff": 0.2
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 45.6624,
+   "lon": -87.0467,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -31.3,
+   "etopo": 144,
+   "converted": 144.7,
+   "diff": 0.7
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 42.9828,
+   "lon": -86.3925,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -70.5,
+   "etopo": 106,
+   "converted": 105.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 44.7692,
+   "lon": -86.3925,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -147.1,
+   "etopo": 25,
+   "converted": 28.9,
+   "diff": 3.9
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 45.6624,
+   "lon": -86.3925,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -58.6,
+   "etopo": 116,
+   "converted": 117.4,
+   "diff": 1.4
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 45.6624,
+   "lon": -85.7383,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -24.5,
+   "etopo": 148,
+   "converted": 151.5,
+   "diff": 3.5
+  },
+  {
+   "lake": "Lake Michigan",
+   "lat": 45.6624,
+   "lon": -85.0841,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -40.6,
+   "etopo": 134,
+   "converted": 135.4,
+   "diff": 1.4
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 44.0808,
+   "lon": -83.2375,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -17.1,
+   "etopo": 158,
+   "converted": 158.9,
+   "diff": 0.9
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 44.79,
+   "lon": -83.2375,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -14.7,
+   "etopo": 163,
+   "converted": 161.3,
+   "diff": -1.7
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 45.4992,
+   "lon": -83.2375,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -85,
+   "etopo": 93,
+   "converted": 91,
+   "diff": -2
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 46.2084,
+   "lon": -83.2375,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": null,
+   "etopo": 177.63,
+   "converted": null,
+   "diff": null
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 43.3716,
+   "lon": -82.2205,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -40.6,
+   "etopo": 136,
+   "converted": 135.4,
+   "diff": -0.6
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 44.0808,
+   "lon": -82.2205,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -95.5,
+   "etopo": 80,
+   "converted": 80.5,
+   "diff": 0.5
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 44.79,
+   "lon": -82.2205,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -149.5,
+   "etopo": 26,
+   "converted": 26.5,
+   "diff": 0.5
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 45.4992,
+   "lon": -82.2205,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -75,
+   "etopo": 100,
+   "converted": 101,
+   "diff": 1
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 45.4992,
+   "lon": -81.2035,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -67.4,
+   "etopo": 107,
+   "converted": 108.6,
+   "diff": 1.6
+  },
+  {
+   "lake": "Lake Huron",
+   "lat": 44.79,
+   "lon": -80.1865,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": null,
+   "etopo": 185.84,
+   "converted": null,
+   "diff": null
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 41.5688,
+   "lon": -82.9976,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -5,
+   "etopo": 169,
+   "converted": 168.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 41.9104,
+   "lon": -82.9976,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -9,
+   "etopo": 165,
+   "converted": 164.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 41.5688,
+   "lon": -82.0808,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -15.5,
+   "etopo": 159,
+   "converted": 158,
+   "diff": -1
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 41.9104,
+   "lon": -82.0808,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -21.4,
+   "etopo": 153,
+   "converted": 152.1,
+   "diff": -0.9
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 41.9104,
+   "lon": -81.164,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -20.9,
+   "etopo": 153,
+   "converted": 152.6,
+   "diff": -0.4
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 42.252,
+   "lon": -81.164,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -22,
+   "etopo": 152,
+   "converted": 151.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 42.5936,
+   "lon": -81.164,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -14,
+   "etopo": 160,
+   "converted": 159.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 42.252,
+   "lon": -80.2472,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -21.2,
+   "etopo": 153,
+   "converted": 152.3,
+   "diff": -0.7
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 42.5936,
+   "lon": -80.2472,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -5.6,
+   "etopo": 169,
+   "converted": 167.9,
+   "diff": -1.1
+  },
+  {
+   "lake": "Lake Erie",
+   "lat": 42.5936,
+   "lon": -79.3304,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -28.2,
+   "etopo": 146,
+   "converted": 145.3,
+   "diff": -0.7
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.3272,
+   "lon": -79.3742,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -91.2,
+   "etopo": -18,
+   "converted": -17,
+   "diff": 1
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.5856,
+   "lon": -79.3742,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -67.2,
+   "etopo": 5,
+   "converted": 7,
+   "diff": 2
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.5856,
+   "lon": -78.5746,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -157.8,
+   "etopo": -83,
+   "converted": -83.6,
+   "diff": -0.6
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.844,
+   "lon": -78.5746,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -48.7,
+   "etopo": 26,
+   "converted": 25.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.5856,
+   "lon": -77.775,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -163.6,
+   "etopo": -98,
+   "converted": -89.4,
+   "diff": 8.6
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.844,
+   "lon": -77.775,
+   "top": "greatlakes_lakedatum",
+   "lakedatum": -64.7,
+   "etopo": 10,
+   "converted": 9.5,
+   "diff": -0.5
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.3272,
+   "lon": -76.9754,
+   "top": "crm_vol1_2023",
+   "lakedatum": -46.7,
+   "etopo": 25,
+   "converted": 27.5,
+   "diff": 2.5
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.5856,
+   "lon": -76.9754,
+   "top": "crm_vol1_2023",
+   "lakedatum": -188.7,
+   "etopo": -110,
+   "converted": -114.5,
+   "diff": -4.5
+  },
+  {
+   "lake": "Lake Ontario",
+   "lat": 43.844,
+   "lon": -76.9754,
+   "top": "crm_vol1_2023",
+   "lakedatum": -39.6,
+   "etopo": 35,
+   "converted": 34.6,
+   "diff": -0.4
+  }
+ ]
+}

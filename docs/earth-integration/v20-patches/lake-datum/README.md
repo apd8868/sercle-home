@@ -1,0 +1,49 @@
+# Great Lakes depths in the location query (V20 patch)
+
+**Page:** Panorae /earth-runtime/, location query panel: the elevation/depth row and the WGS84 ellipsoid row. The left toolbar is unchanged.
+**Applies after:** query-i18n and nearby-feature. `lake-datum-v20.patch` is the diff from `a/` (V20 + those patches) to `b/`. `apply_ld.py` makes the same change to any tree.
+
+## Problem (live on V20)
+
+Over the Great Lakes, the NOAA NCEI DEM Global Mosaic returns its item `greatlakes_lakedatum`. That item stores lake-bed heights relative to each lake's chart datum (IGLD 1985 Low Water Datum), not relative to sea level. The panel showed them as sea-level elevations.
+
+Example, Lake Superior at 47.48° N 86.5° W:
+- V20 showed "water depth 202 m, sea-floor elevation −202 m" and a WGS84 ellipsoid height of −238.5 m.
+- ETOPO 2022 gives −23 m for the same point, in the same response.
+
+Where the lake-datum item has no value (Niagara River, below the St. Marys rapids), the mosaic value actually comes from ETOPO, but V20 still named `greatlakes_lakedatum` as the source.
+
+## Fix
+
+- **Conversion:** the item's own value plus the chart datum of the lake the point lies in. Datums are from NOAA, IGLD 1985: Superior 183.2 m, Michigan-Huron 176.0, St. Clair 174.4, Erie 173.5, Ontario 74.2. The lake is chosen by a bounding box.
+- **Fallback:** with no known lake, or no value from that item, the next item's value (ETOPO 2022) is used and named.
+- **Row:** a dedicated row, "lake-bed elevation", with "depth X m below the chart datum Y m (IGLD 1985)". The generic labels (ground elevation, or depth below sea level) were both wrong over the lakes. There is no "sources differ" note, because the terrain tile reads the lake surface.
+- **Ellipsoid row:** over these lakes it uses the chart datum as the water surface unless the sea-floor view is on, the same way the ocean uses 0. The note says the actual level varies by about 1 m.
+- **Locale:** new keys qLakeBed, qLakeDatum and qLakeLevel in 7 languages.
+
+## Evidence
+
+**`evidence-samples.json`:** 55 points on grids inside the five lakes, from a live NCEI identify (2026-12-28). The converted value is compared with ETOPO 2022 15″ at the same point. Raw lake-datum values sit −75 to −183 m off ETOPO; the converted values agree closely:
+
+| Lake | Points | Converted − ETOPO, median | Range |
+|---|---|---|---|
+| Superior | 12 | +0.3 m | −9.2 to +12 m |
+| Michigan | 14 | +0.6 m | −1 to +3.9 m |
+| Huron | 8 | +0.5 m | −2 to +1.6 m |
+| Erie | 10 | −0.5 m | −1.1 to −0.4 m |
+| Ontario | 9 | −0.4 m | −4.5 to +8.6 m |
+
+All 55 sample points fall in the right lake's box.
+
+**`evidence-edges.json`:**
+- Georgian Bay, the North Channel and Green Bay agree within 1.4 m.
+- Lake St. Clair comes out 3–4 m below ETOPO. The lake is only about 3–6 m deep, and ETOPO's coarse cells nearly reach the surface there.
+- The Detroit River uses Erie's datum, about 1 m low for the river.
+- The Niagara River, the St. Marys below the rapids and the St. Lawrence fall back to ETOPO.
+
+**Headless V20 + patch** (simulated), zh and en, 0 page errors:
+- Superior: lake-bed elevation −72 m, depth 255 m below 183.2 m; ellipsoid 146.7 m (was −291.9 m).
+- Georgian Bay: 117 m, depth 59 m.
+- Erie west: 167 m, depth 6 m.
+- Niagara River: ETOPO 169 m, correctly attributed.
+- Challenger Deep and Everest: unchanged.

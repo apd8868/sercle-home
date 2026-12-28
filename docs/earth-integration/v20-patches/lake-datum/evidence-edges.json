@@ -1,0 +1,112 @@
+[
+ [
+  "Lake St. Clair centre",
+  42.45,
+  -82.7,
+  "greatlakes_lakedatum",
+  -5.3,
+  173,
+  "St. Clair 174.4",
+  -3.9
+ ],
+ [
+  "Lake St. Clair south",
+  42.35,
+  -82.75,
+  "greatlakes_lakedatum",
+  -4.6,
+  173,
+  "St. Clair 174.4",
+  -3.2
+ ],
+ [
+  "Detroit River",
+  42.28,
+  -83.1,
+  "greatlakes_lakedatum",
+  -8.1,
+  170,
+  "Erie 173.5",
+  -4.6
+ ],
+ [
+  "St. Marys River below rapids",
+  46.48,
+  -84.25,
+  "greatlakes_lakedatum",
+  null,
+  199.96,
+  "(none: ETOPO used)",
+  null
+ ],
+ [
+  "St. Marys River above",
+  46.5,
+  -84.45,
+  "greatlakes_lakedatum",
+  -1,
+  183.7,
+  "Superior 183.2",
+  -1.5
+ ],
+ [
+  "Niagara River",
+  43.1,
+  -79.05,
+  "greatlakes_lakedatum",
+  null,
+  183.99,
+  "(none: ETOPO used)",
+  null
+ ],
+ [
+  "Georgian Bay",
+  45,
+  -80.6,
+  "greatlakes_lakedatum",
+  -69,
+  107,
+  "Huron 176",
+  0
+ ],
+ [
+  "North Channel",
+  46.05,
+  -82.5,
+  "greatlakes_lakedatum",
+  -19.6,
+  155,
+  "Huron 176",
+  1.4
+ ],
+ [
+  "Green Bay",
+  45,
+  -87.6,
+  "greatlakes_lakedatum",
+  -4.8,
+  171,
+  "Michigan 176",
+  0.2
+ ],
+ [
+  "Lake Erie west",
+  41.7,
+  -83.1,
+  "greatlakes_lakedatum",
+  -7.4,
+  166,
+  "Erie 173.5",
+  0.1
+ ],
+ [
+  "St. Lawrence",
+  44.3,
+  -75.9,
+  "crm_vol1_2023",
+  null,
+  98.16,
+  "(none: ETOPO used)",
+  null
+ ]
+]
