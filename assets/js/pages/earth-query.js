@@ -40,6 +40,8 @@ window.EarthQuery=function(C,viewer,host,surface){
   const now=new Date(),m=(now.getUTCHours()*60+now.getUTCMinutes()+lon*4+1440)%1440;
   return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
  }
+ // Inside a lake outline, or the Caspian Sea (an inland sea whose surface is not sea level).
+ const inland=f=>!!f&&f.ref==='shape'&&f.km<0.05&&(f.cls==='lake'||(f.cls==='sea'&&/^Caspian/.test(f.en||'')));
  function describe(r,label){
   if(!r||r.kind==='none')return [label,t('qUnavailable')];
   if(r.kind==='ocean')return [t('qDepth'),fmt(r.depth)+' m',t('qSeabed')+' '+fmt(r.seabed)+' m'];
@@ -119,6 +121,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
   else if(state.refLake!=null)row(dl,t('qLakeBed'),fmt(ref)+' m',t('qLakeDatum',fmt(state.refLake,1),fmt(state.refLake-ref))+' · NOAA NCEI DEM Global Mosaic · '+state.refSource+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
+  else if(inland(state.feature))row(dl,t('qInlandWater'),fmt(ref)+' m',t('qInlandNote',state.feature.name)+' · NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(/mhw/i.test(state.refSource||'')?' · '+t('qMhwDatum'):'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.gmrt)row(dl,t('qMultibeam'),fmt(state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
   {const f=state.feature;if(f)row(dl,t('qFeature'),f.name,t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'));}
@@ -126,9 +129,10 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(state.local){const [l,v,n]=describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
-   const lake=state.refLake!=null&&!surface.seafloor();
-   const H=state.local.kind==='ocean'&&!surface.seafloor()?0:lake?state.refLake:(ref??state.local.elevation);
-   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m',(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':'')+'EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
+   const lake=state.refLake!=null&&!surface.seafloor(),iw=!lake&&ref!=null&&inland(state.feature);
+   // Inland water without a known surface level: the height of the grid value, said so (not 0 m for the Caspian).
+   const H=iw?ref:state.local.kind==='ocean'&&!surface.seafloor()?0:lake?state.refLake:(ref??state.local.elevation);
+   row(dl,t('qEllipsoid'),fmt(H+state.local.geoid,1)+' m',(lake?t('qLakeLevel',fmt(state.refLake,1))+' · ':iw?t('qInlandH')+' · ':'')+'EGM96 N = '+fmt(state.local.geoid,1)+' m (1° '+t('qGridNote')+', ±2 m '+t('qTypical')+')');
   }
   row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
   row(dl,t('qSolar'),solarTime(state.lon));

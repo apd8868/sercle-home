@@ -137,7 +137,7 @@ async function nearest(lat,lon,code){
   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
   const sc=(TIER[l[0]]||0)+(rr?km/rr:0);
-  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
+  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0]};}}
  return best;
 }
 window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};

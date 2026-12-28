@@ -1,0 +1,91 @@
+{
+ "when": "2026-12-28T11:38:07.298Z",
+ "source": "HydroLAKES v1.0 points (Messager et al. 2016, CC BY 4.0, hydrosheds.org); Elevation = DEM-derived surface (approximate, integer m)",
+ "panel": "headless V20 + inland-water patch audit-iw-zh.json",
+ "out": [
+  {
+   "point": "Baikal deep",
+   "lat": 53.2,
+   "lon": 108.1,
+   "etopo_panel": -1148,
+   "hydrolakes": {
+    "id": "11",
+    "name": "Baikal",
+    "elevation_m": 449,
+    "depth_avg_m": 738.7
+   },
+   "etopo_minus_surface": -1597,
+   "reading": "lake bed"
+  },
+  {
+   "point": "Tanganyika",
+   "lat": -6.5,
+   "lon": 29.75,
+   "etopo_panel": 770,
+   "hydrolakes": {
+    "id": "17",
+    "name": "Tanganyika",
+    "elevation_m": 767,
+    "depth_avg_m": 577
+   },
+   "etopo_minus_surface": 3,
+   "reading": "about the water surface"
+  },
+  {
+   "point": "Caspian middle",
+   "lat": 42,
+   "lon": 50.5,
+   "etopo_panel": -673,
+   "hydrolakes": {
+    "id": "1",
+    "name": "Caspian Sea",
+    "elevation_m": -29,
+    "depth_avg_m": 200.5
+   },
+   "etopo_minus_surface": -644,
+   "reading": "lake bed"
+  },
+  {
+   "point": "Dead Sea",
+   "lat": 31.5,
+   "lon": 35.5,
+   "etopo_panel": -427,
+   "hydrolakes": {
+    "id": "1432",
+    "name": "Dead Sea",
+    "elevation_m": -415,
+    "depth_avg_m": 177.2
+   },
+   "etopo_minus_surface": -12,
+   "reading": "about the water surface"
+  },
+  {
+   "point": "Titicaca",
+   "lat": -15.9,
+   "lon": -69.4,
+   "etopo_panel": 3809,
+   "hydrolakes": {
+    "id": "78",
+    "name": "Titicaca",
+    "elevation_m": 3815,
+    "depth_avg_m": 111.6
+   },
+   "etopo_minus_surface": -6,
+   "reading": "about the water surface"
+  },
+  {
+   "point": "Victoria",
+   "lat": -1,
+   "lon": 33,
+   "etopo_panel": 1133,
+   "hydrolakes": {
+    "id": "16",
+    "name": "Victoria",
+    "elevation_m": 1134,
+    "depth_avg_m": 41.1
+   },
+   "etopo_minus_surface": -1,
+   "reading": "about the water surface"
+  }
+ ]
+}
