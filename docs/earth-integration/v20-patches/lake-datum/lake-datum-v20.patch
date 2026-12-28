@@ -11,21 +11,29 @@
   async function noaa(lat,lon){
    // Source items only (no overviews), finest first, so the catalog item named is the one that gave the value.
    // IBCAO (Arctic, 100 m) covers north of 64 N; south of that its edge cells can win on resolution with
-@@ -58,6 +62,13 @@
-   const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;const v=Number(raw),a=j.catalogItems?.features?.[0]?.attributes||{};
+@@ -55,10 +59,19 @@
+   const u=NOAA+'?geometry='+lon.toFixed(6)+','+lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=true&f=json&mosaicRule='+rule;
+   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+   if(!r.ok)throw Error('noaa '+r.status);
+-  const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;const v=Number(raw),a=j.catalogItems?.features?.[0]?.attributes||{};
++  const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;
++  // The item that gave the value is the first one (finest first) with data at the point; an item listed first can have
++  // no data there (CRM over eastern Lake Ontario, the lake-datum grid over the Niagara River).
++  const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const has=i=>vals[i]!=null&&vals[i]!==''&&Number.isFinite(Number(vals[i]));
++  let k=items.findIndex((f,i)=>has(i));let v=k>=0?Number(vals[k]):Number(raw),a=(k>=0?items[k]:items[0])?.attributes||{};
++  // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item with data.
++  let lake=null;
++  if(/^greatlakes_lakedatum/i.test(a.Name||'')){const L=lakeDatum(lat,lon);
++   if(L){v=L[1]+v;lake=L[1];}
++   else{k=items.findIndex((f,i)=>i>k&&has(i)&&!/^greatlakes_lakedatum/i.test(f.attributes?.Name||''));if(k<0)return null;v=Number(vals[k]);a=items[k].attributes||{};}}
    if(!(Number.isFinite(v)&&Math.abs(v)<12000))return null;
    const ps=Number(a.LowPS);
-+  // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item (ETOPO).
-+  // Its own value is read from the item list: where it has no data the mosaic value is the next item's (ETOPO).
-+  if(/^greatlakes_lakedatum/i.test(a.Name||'')){const L=lakeDatum(lat,lon);
-+   const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const own=vals[0]===''||vals[0]==null?NaN:Number(vals[0]);
-+   if(L&&Number.isFinite(own))return {v:L[1]+own,source:String(a.Name),cell:Number.isFinite(ps)?ps*111320:null,lakeDatum:L[1]};const k=items.findIndex(f=>!/^greatlakes_lakedatum/i.test(f.attributes?.Name||''));
-+   const w=k>=0?Number(vals[k]):NaN,b=k>=0?items[k].attributes:{};if(!(Number.isFinite(w)&&Math.abs(w)<12000))return null;const p2=Number(b.LowPS);
-+   return {v:w,source:String(b.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(p2)?p2*111320:null};}
-   return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size
+-  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size
++  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null,lakeDatum:lake};  // north-south cell size
   }
   // Sea-floor depth from the GMRT synthesis: the highest-resolution data at the point (ship multibeam where
-@@ -107,14 +118,17 @@
+  // surveyed, otherwise GEBCO), so narrow trench floors are not smoothed away by a 15-arc-second cell.
+@@ -107,14 +120,17 @@
    const ref=state.reference;
    if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
    else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
@@ -45,7 +53,7 @@
    }
    row(dl,t('qUtc'),new Date().toISOString().slice(11,16));
    row(dl,t('qSolar'),solarTime(state.lon));
-@@ -218,7 +232,7 @@
+@@ -218,7 +234,7 @@
     fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);}).then(()=>{
      if(id===seq&&state.local?.ocean===true)return fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);});
     }),

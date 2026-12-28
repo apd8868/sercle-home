@@ -19,16 +19,20 @@ r(" async function noaa(lat,lon){\n",
  const lakeDatum=(lat,lon)=>LAKE_DATUM.find(d=>lat>=d[2]&&lat<=d[3]&&lon>=d[4]&&lon<=d[5])||null;
  async function noaa(lat,lon){
 """)
-r("  const ps=Number(a.LowPS);\n  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size",
-"""  const ps=Number(a.LowPS);
-  // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item (ETOPO).
-  // Its own value is read from the item list: where it has no data the mosaic value is the next item's (ETOPO).
+r("  const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;const v=Number(raw),a=j.catalogItems?.features?.[0]?.attributes||{};\n  if(!(Number.isFinite(v)&&Math.abs(v)<12000))return null;\n  const ps=Number(a.LowPS);\n  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size",
+"""  const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;
+  // The item that gave the value is the first one (finest first) with data at the point; an item listed first can have
+  // no data there (CRM over eastern Lake Ontario, the lake-datum grid over the Niagara River).
+  const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const has=i=>vals[i]!=null&&vals[i]!==''&&Number.isFinite(Number(vals[i]));
+  let k=items.findIndex((f,i)=>has(i));let v=k>=0?Number(vals[k]):Number(raw),a=(k>=0?items[k]:items[0])?.attributes||{};
+  // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item with data.
+  let lake=null;
   if(/^greatlakes_lakedatum/i.test(a.Name||'')){const L=lakeDatum(lat,lon);
-   const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const own=vals[0]===''||vals[0]==null?NaN:Number(vals[0]);
-   if(L&&Number.isFinite(own))return {v:L[1]+own,source:String(a.Name),cell:Number.isFinite(ps)?ps*111320:null,lakeDatum:L[1]};const k=items.findIndex(f=>!/^greatlakes_lakedatum/i.test(f.attributes?.Name||''));
-   const w=k>=0?Number(vals[k]):NaN,b=k>=0?items[k].attributes:{};if(!(Number.isFinite(w)&&Math.abs(w)<12000))return null;const p2=Number(b.LowPS);
-   return {v:w,source:String(b.Name||'DEM Global Mosaic').replace(/\\.tiff?$/i,''),cell:Number.isFinite(p2)?p2*111320:null};}
-  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null};  // north-south cell size""")
+   if(L){v=L[1]+v;lake=L[1];}
+   else{k=items.findIndex((f,i)=>i>k&&has(i)&&!/^greatlakes_lakedatum/i.test(f.attributes?.Name||''));if(k<0)return null;v=Number(vals[k]);a=items[k].attributes||{};}}
+  if(!(Number.isFinite(v)&&Math.abs(v)<12000))return null;
+  const ps=Number(a.LowPS);
+  return {v,source:String(a.Name||'DEM Global Mosaic').replace(/\\.tiff?$/i,''),cell:Number.isFinite(ps)?ps*111320:null,lakeDatum:lake};  // north-south cell size""")
 r("state.refSource=r?.source||'';state.refCell=r?.cell??null;","state.refSource=r?.source||'';state.refCell=r?.cell??null;state.refLake=r?.lakeDatum??null;")
 # Over a Great Lake the reference row is the lake-bed elevation, with the depth below the chart datum; the generic
 # land/ocean labels (ground elevation, or depth below sea level) would be wrong there, and the terrain tile reads the

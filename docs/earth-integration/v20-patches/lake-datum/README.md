@@ -13,9 +13,12 @@ Example, Lake Superior at 47.48° N 86.5° W:
 
 Where the lake-datum item has no value (Niagara River, below the St. Marys rapids), the mosaic value actually comes from ETOPO, but V20 still named `greatlakes_lakedatum` as the source.
 
+The reverse also happens. In eastern Lake Ontario, `crm_vol1_2023` (the Coastal Relief Model) is listed first but has no data there, so the value comes from `greatlakes_lakedatum`. V20 named CRM as the source and showed the raw lake-datum value. At 43.33° N 76.98° W it showed −46.7 m, while ETOPO gives +25 m.
+
 ## Fix
 
-- **Conversion:** the item's own value plus the chart datum of the lake the point lies in. Datums are from NOAA, IGLD 1985: Superior 183.2 m, Michigan-Huron 176.0, St. Clair 174.4, Erie 173.5, Ontario 74.2. The lake is chosen by a bounding box.
+- **Source item:** the value and its source name now come from the item that actually supplied the value: the first item, finest first, with data at the point. This applies everywhere. See `check-crm.mjs` for live responses.
+- **Conversion:** that item's value plus the chart datum of the lake the point lies in. Datums are from NOAA, IGLD 1985: Superior 183.2 m, Michigan-Huron 176.0, St. Clair 174.4, Erie 173.5, Ontario 74.2. The lake is chosen by a bounding box.
 - **Fallback:** with no known lake, or no value from that item, the next item's value (ETOPO 2022) is used and named.
 - **Row:** a dedicated row, "lake-bed elevation", with "depth X m below the chart datum Y m (IGLD 1985)". The generic labels (ground elevation, or depth below sea level) were both wrong over the lakes. There is no "sources differ" note, because the terrain tile reads the lake surface.
 - **Ellipsoid row:** over these lakes it uses the chart datum as the water surface unless the sea-floor view is on, the same way the ocean uses 0. The note says the actual level varies by about 1 m.
