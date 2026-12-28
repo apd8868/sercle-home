@@ -95,11 +95,11 @@ async function sync(C,viewer,on,code){
 // 250 km, lake 25 km). Distance is scaled by the class radius, so a near summit wins over a far trench. Names only.
 // Seas and oceans (marine-shapes.json) count only when the click is inside their polygon, and rank below every other
 // class (TIER): any trench, ridge, basin, lake or peak in range wins; a sea wins over an ocean.
-// Mountain ranges (range-shapes.json, Natural Earth 1:10m generalized outlines) count only inside, below a peak,
-// lake, canyon or undersea feature near the click (tier 0.95) and above seas and oceans.
-// Land regions (land-shapes.json: deserts, plateaus, plains, peninsulas, deltas, ...) also count only inside, below
-// ranges (tier 0.97) and above seas; their Natural Earth region class is returned as kind.
-const NEAR={undersea:250,peak:10,canyon:40,lake:25,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,range:0,land:0,sea:0,ocean:0},TIER={range:0.95,land:0.97,sea:1,ocean:2};
+// Mountain ranges (range-shapes.json, Natural Earth 1:10m generalized outlines) and land regions (land-shapes.json:
+// deserts, plateaus, plains, peninsulas, deltas, ...) count only inside. Their tiers start at 1, so any peak, lake,
+// canyon or undersea feature within its radius (score km/radius < 1) wins; then range (1) over land region (1.01)
+// over sea (1.02) over ocean (2). Land regions return their Natural Earth region class as kind.
+const NEAR={undersea:250,peak:10,canyon:40,lake:25,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,range:0,land:0,sea:0,ocean:0},TIER={range:1,land:1.01,sea:1.02,ocean:2};
 const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
 const shapes={};
 function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}

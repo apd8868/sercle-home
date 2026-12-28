@@ -38,3 +38,20 @@ Headless V20 + patch (simulated), zh and en, 0 page errors:
 
 - The Tibetan Plateau shows "plateau" and the Nile Delta "delta".
 - The Himalaya stays a mountain range, and Everest stays a summit.
+
+## Review earth-045 fixes (2026-12-28)
+
+An independent model review (AE-V1 task earth-045, 8 findings, each reproduced locally) led to:
+
+| Finding | Fix |
+|---|---|
+| Canadian Shield outline was a small extra piece near Ottawa (63 km²) | Pieces of one Wikidata item that touch or overlap the labelled piece are kept: the shield outline now spans 119.7–55.7 W, 42.8–69.9 N (18 rings) |
+| Land label at 56.70 N 112.41 E named "Stanovoy Range" in en/es; its polygon is the Stanovoy Highlands (Natural Earth STANOVOY UPLAND) | en "Stanovoy Highlands", es "Tierras altas de Stanovoi"; the Stanovoy Range proper keeps its own range outline (123–138 E) |
+| Salt Range outline (72.6–75.3 E, 32.9–34.2 N) does not cover the range (Khewra 32.65 N 73.01 E, Sakesar 32.53 N 71.94 E outside) | Salt Range left out of range-shapes.json; Cordillera Blanca left out too (Natural Earth attaches it to its CORD. CENTRAL polygons) |
+| en "Grande Sertão Veredas National Park" for a 165,000 km² plateau | en "Campos Sertão" (as Natural Earth NAME and the other languages) |
+| fr "Col d'Alataw" (the pass) for the Dzungarian Alatau range | fr "Alataou de Dzoungarie" |
+| ja "ウイラ低地" (lowland) for the Huíla Plateau | ja "ウイラ高原", fr "plateau de Huíla" |
+| Transantarctic Mountains outline stopped at 180° | The piece east of 180° is kept: Horlick (85.5 S 120 W) and Thiel (85.2 S 90 W) Mountains now match |
+| A summit 9.5–10 km away lost to the range around it | Tiers moved to range 1, land 1.01, sea 1.02, ocean 2 (`apply_tier.py`, after `apply_ld2.py`): any feature within its radius scores below 1 |
+
+range-shapes.json now holds 120 ranges; land-shapes.json 171 regions (235 KB).
