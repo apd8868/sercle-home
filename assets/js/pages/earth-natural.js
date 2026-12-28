@@ -109,7 +109,7 @@ async function sync(C,viewer,on,code){
 const NEAR={undersea:250,peak:10,canyon:40,lake:25,river:0,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,river:5,canyon:5,range:0,land:0,sea:0,ocean:0},TIER={valley:0.99,range:1,coast:1.004,island:1.015,land:1.01,sea:1.02,ocean:2};
 const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',river:'assets/data/earth/river-shapes.json',canyon:'assets/data/earth/canyon-shapes.json',coast:'assets/data/earth/coast-shapes.json',island:'assets/data/earth/island-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
 const shapes={};
-function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
+function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90,x0=Infinity,x1=-Infinity,wrap=false;for(const fl of f[4].concat(f[5]||[]))for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];const x=fl[i-1];if(x<x0)x0=x;if(x>x1)x1=x;if(i>1&&Math.abs(x-fl[i-3])>180)wrap=true;}f.band=[a,b];f.lonb=wrap||x1-x0>180?null:[x0,x1];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
 // km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
 // Edges are straight in longitude/latitude as in GeoJSON (the short way across 180 degrees), sampled about every 1 km;
 // distances are great-circle, so they hold at the poles and across the antimeridian. A segment whose end points are
@@ -117,6 +117,10 @@ function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(
 // unwrapped around the click; a ring that still jumps more than 180 degrees wraps all longitudes (a polar cap stored
 // closed along +-180 degrees, as Natural Earth does) and is tested in plain longitude/latitude. Holes (f[5], lake islands) count
 // for distance, and a click inside one is not inside. Single-point parts count as points; an unclosed area ring gets its closing edge.
+// True when (lat,lon) is provably farther than km from outline f (its latitude band, then its longitude extent).
+function far(f,lat,lon,km){const g=km/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)return true;const b=f.lonb;if(!b)return false;
+ const m=Math.max(Math.abs(lat),Math.abs(f.band[0]),Math.abs(f.band[1]));if(m>80)return false;
+ const d=lon>=b[0]&&lon<=b[1]?0:Math.min(((b[0]-lon)%360+360)%360,((lon-b[1])%360+360)%360);return d*111.19*Math.cos(m*Math.PI/180)>km;}
 function gc(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)));}
 function shapeKm(lat,lon,f,insideOnly){
  // Ray casting at exactly +-90 would run along a cap's polar edge: hold the test latitude just inside.
@@ -144,7 +148,7 @@ async function nearest(lat,lon,code){
   // An outline whose latitude band is farther than its radius cannot match (great-circle >= latitude difference).
   // Sea and ocean (radius 0) count only by outline: without one they never match.
   if(!f&&!r)continue;
-  if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
+  if(f){ref='shape';rr=SHAPE_R[l[0]];if(far(f,lat,lon,rr+1))km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
   const sc=(TIER[f&&l[0]==='canyon'?'valley':l[0]]||0)+(rr?km/rr:0);
@@ -152,12 +156,12 @@ async function nearest(lat,lon,code){
    if(sc<score||(sc===score&&area<size)){score=sc;size=area;best=c();}
    // best feature that is not undersea, for a click known to be on land (result.land)
    if(l[0]!=='undersea'&&(sc<scoreL||(sc===scoreL&&area<sizeL))){scoreL=sc;sizeL=area;bestL=c();}}}
- if(S.coast)for(const f of S.coast.values()){if(lat<f.band[0]-0.1||lat>f.band[1]+0.1)continue;const m=shapeKm(lat,lon,f,false);if(m.km>7)continue;const sc=TIER.coast+m.km/1400;
+ if(S.coast)for(const f of S.coast.values()){if(far(f,lat,lon,8))continue;const m=shapeKm(lat,lon,f,false);if(m.km>7)continue;const sc=TIER.coast+m.km/1400;
   const c=()=>({cls:'coast',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]});
   if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
  // Islands (island-shapes.json, Natural Earth 1:10m Island regions) are query-only like coasts: inside or within 2 km.
- if(S.island)for(const f of S.island.values()){if(lat<f.band[0]-0.1||lat>f.band[1]+0.1)continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;const sc=TIER.island+m.km/1000;
+ if(S.island)for(const f of S.island.values()){if(far(f,lat,lon,3))continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;const sc=TIER.island+m.km/1000;
   const c=()=>({cls:'island',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]});
   if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}

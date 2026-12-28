@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder with earth-natural.js, earth-locale.js>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -32,3 +32,13 @@ oceans rank below. With an undersea result it is also offered as `result.land` (
 - Headless software rendering on V20 + patches, all shape files served (simulated, not a real device), en and zh,
   0 page errors: Taipei → Taiwan / 台湾, Palermo → Sicily / 西西里岛, Sapporo → Hokkaidō / 北海道, Hobart → Tasmania
   (1.4 km) / 塔斯马尼亚岛, North Sea and Everest unchanged.
+
+## Longitude prefilter (`apply_bbox.py`)
+
+Regression earth-054 failed only its timing check on the VM (51 ms per query against 40 ms; on this host the same
+code ran 8 ms, like earth-053), and islands added about 35% per query. Each outline now also keeps its longitude
+extent; an outline is skipped when the click is provably farther than the match radius from it (latitude band as
+before, plus a longitude gap scaled by the cosine of the highest latitude involved; no longitude test above 80° or
+for rings crossing 180°). Exact by construction and by test: the 4,240-point grid and 4,000 random points (including
+2,500 uniform on the sphere, 500 near 180°, 500 above 80°, 500 around islands) give identical results. Host timing,
+grid of 1,080 points: 8.0 ms (before islands) → 11.3 ms (islands) → 5.4 ms (islands + prefilter).
