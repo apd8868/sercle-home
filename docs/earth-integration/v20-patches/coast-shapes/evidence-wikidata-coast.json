@@ -1,0 +1,282 @@
+{
+ "read": "2026-12-28T17:54:53.802Z",
+ "out": [
+  {
+   "name": "Sea Islands",
+   "wd": "Q1535683",
+   "lat": 32.1788,
+   "lon": -80.7429,
+   "status": "inside",
+   "desc": "chain of barrier islands along the coast of South Carolina, Georgia, and Florida"
+  },
+  {
+   "name": "Wild Coast",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Skeleton Coast",
+   "wd": "Q1135237",
+   "lat": -21.612222222222,
+   "lon": 14.54,
+   "status": "near 38 km",
+   "desc": "coast in southwest Africa"
+  },
+  {
+   "name": "Levant",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Grain Coast",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Slave Coast",
+   "wd": "Q1360692",
+   "lat": 6.43,
+   "lon": 2.93,
+   "status": "inside",
+   "desc": "historical name of region in West Africa"
+  },
+  {
+   "name": "Ivory Coast",
+   "wd": "Q6099648",
+   "status": "no coord"
+  },
+  {
+   "name": "Gold Coast",
+   "wd": "Q24696629",
+   "lat": 5.3333333333333,
+   "lon": -0.75,
+   "status": "inside"
+  },
+  {
+   "name": "Eighty Mile Beach",
+   "wd": "Q4167946",
+   "lat": -19.2697,
+   "lon": 121.397,
+   "status": "inside",
+   "desc": "beach on the north-west coast of Western Australia"
+  },
+  {
+   "name": "French Riviera",
+   "wd": "Q182822",
+   "lat": 43.32,
+   "lon": 6.665,
+   "status": "inside",
+   "desc": "Mediterranean coastline of the southeast corner of France"
+  },
+  {
+   "name": "King Frederick VI Coast",
+   "wd": "Q3695354",
+   "lat": 63.25,
+   "lon": -42.25,
+   "status": "inside",
+   "desc": "region in Greenland"
+  },
+  {
+   "name": "Malabar Coast",
+   "wd": "Q473181",
+   "lat": 12.0167,
+   "lon": 75.2833,
+   "status": "inside",
+   "desc": "coastline on the southwestern shore line of the mainland Indian subcontinent"
+  },
+  {
+   "name": "Coromandel Coast",
+   "wd": "Q182561",
+   "lat": 13.37,
+   "lon": 80.33,
+   "status": "inside",
+   "desc": "coast to the South East of India"
+  },
+  {
+   "name": "Mosquito Coast",
+   "wd": null,
+   "status": "no item"
+  },
+  {
+   "name": "Dalmatia",
+   "wd": "Q528042",
+   "lat": 43.812761,
+   "lon": 16.218756,
+   "status": "inside",
+   "desc": "historical and cultural Croatian region"
+  },
+  {
+   "name": "Mawson Coast",
+   "wd": "Q2607094",
+   "lat": -67.6667,
+   "lon": 63.5,
+   "status": "inside",
+   "desc": "shoreline in Antarctica"
+  },
+  {
+   "name": "Princess Ragnhild Coast",
+   "wd": "Q608383",
+   "lat": -70.5,
+   "lon": 27,
+   "status": "near 12 km",
+   "desc": "geographical object"
+  },
+  {
+   "name": "Princess Astrid Coast",
+   "wd": "Q1576051",
+   "lat": -70.75,
+   "lon": 12.5,
+   "status": "inside",
+   "desc": "coast"
+  },
+  {
+   "name": "Ingrid Christensen Coast",
+   "wd": "Q1663286",
+   "lat": -69.5,
+   "lon": 77,
+   "status": "inside",
+   "desc": "coast in Princess Elizabeth Land, Antarctica"
+  },
+  {
+   "name": "Queen Mary Coast",
+   "wd": "Q21471424",
+   "lat": -68,
+   "lon": 96,
+   "status": "inside"
+  },
+  {
+   "name": "Knox Coast",
+   "wd": "Q2944697",
+   "lat": -66.5,
+   "lon": 105,
+   "status": "inside",
+   "desc": "the coast of Antarctica lying between Cape Hordern and the Hatch Islands"
+  },
+  {
+   "name": "Sabrina Coast",
+   "wd": "Q124971",
+   "lat": -67.3333,
+   "lon": 119,
+   "status": "within 10 km 1 km",
+   "desc": "coast"
+  },
+  {
+   "name": "Adélie Coast",
+   "wd": "Q21489984",
+   "lat": -67,
+   "lon": 139,
+   "status": "inside"
+  },
+  {
+   "name": "George V Coast",
+   "wd": "Q1389914",
+   "lat": -68.5,
+   "lon": 148,
+   "status": "inside",
+   "desc": "coast"
+  },
+  {
+   "name": "Oates Land",
+   "wd": "Q1389591",
+   "lat": -69.5,
+   "lon": 159,
+   "status": "inside",
+   "desc": "segment of East Antarctica"
+  },
+  {
+   "name": "Shackleton Coast",
+   "wd": "Q4084201",
+   "lat": -82,
+   "lon": 162,
+   "status": "inside",
+   "desc": "portion of the coast along the west side of the Ross Ice Shelf, Antarctica"
+  },
+  {
+   "name": "Banzare Coast",
+   "wd": "Q2983463",
+   "lat": -67,
+   "lon": 126,
+   "status": "inside",
+   "desc": "portion of Antarctica coast"
+  },
+  {
+   "name": "Clarie Coast",
+   "wd": "Q2983473",
+   "lat": -66.5,
+   "lon": 133,
+   "status": "inside",
+   "desc": "called Wilkes Coast in Australia"
+  },
+  {
+   "name": "Budd Coast",
+   "wd": "Q2576481",
+   "lat": -66.5,
+   "lon": 112,
+   "status": "inside",
+   "desc": "shoreline area in Antarctica"
+  },
+  {
+   "name": "Wilhelm II Coast",
+   "wd": "Q21489993",
+   "lat": -67,
+   "lon": 90,
+   "status": "inside"
+  },
+  {
+   "name": "Prince Harald Coast",
+   "wd": "Q1634150",
+   "lat": -69.5,
+   "lon": 36,
+   "status": "near 18 km",
+   "desc": "coast of Queen Maud Land, Antarctica"
+  },
+  {
+   "name": "Prince Olav Coast",
+   "wd": "Q1578672",
+   "lat": -68.5,
+   "lon": 42.5,
+   "status": "near 88 km",
+   "desc": "coast"
+  },
+  {
+   "name": "Princess Martha Coast",
+   "wd": "Q928344",
+   "lat": -72,
+   "lon": -7.5,
+   "status": "inside",
+   "desc": "portion of the coast of Queen Maud Land lying between 05° E and 20° W"
+  },
+  {
+   "name": "Walgreen Coast",
+   "wd": "Q6111648",
+   "lat": -75.5,
+   "lon": -107,
+   "status": "inside",
+   "desc": "coast in Marie Byrd Land, Antarctica"
+  },
+  {
+   "name": "Gould Coast",
+   "wd": "Q5255259",
+   "lat": -84.5,
+   "lon": -150,
+   "status": "near 84 km",
+   "desc": "coast of Antarctica along Ross Ice Shelf"
+  },
+  {
+   "name": "Fiordland",
+   "wd": "Q2266713",
+   "lat": -45.4,
+   "lon": 167.2,
+   "status": "inside",
+   "desc": "geographic area of New Zealand"
+  },
+  {
+   "name": "Marlborough Sounds",
+   "wd": "Q25455",
+   "lat": -41.141666666667,
+   "lon": 174.08944444444,
+   "status": "inside",
+   "desc": "network of sea-drowned valleys"
+  }
+ ]
+}
