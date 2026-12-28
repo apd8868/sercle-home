@@ -36,7 +36,7 @@ Panorae page and controls: Earth runtime (/earth-runtime/) location query panel,
   Colombo, Crete 克里特, Tenerife 特內里費島; North Sea and Taiwan Strait stay seas).
 - Earth branch regressions: earth-053 56/56 (VM), earth-054 58/60 (VM, only the 40 ms timing checks: 51 ms on a busy
   VM; host 8 ms), earth-055 67/67 local (islands + prefilter + earth-054 checks), queued on the VM.
-- Headless V23 browser checks: started 12:46 PT, stopped by me at about 13:05 because the host CPU was at 99 % (other
+- Headless V23 browser checks: started 12:46 PT, stopped by me at about 12:58 because the host CPU was at 99 % (other
   work; standing rule: no high-load tests on a saturated host). To run when the host is free: `ui-crawl.mjs` (every
   tab, sub tab and control, dialogs and return paths) on V23 and on the candidate, and the query audit.
 
