@@ -99,3 +99,15 @@ A related fix: rings that wrap all longitudes, the Arctic and Southern Ocean pol
 - Beijing → no row
 
 V20 integration: add `marine-shapes.json` next to the other outline files, same origin.
+
+## Second independent review (earth-034, 2026-12-27) and fixes
+
+A model review on the VM covered the lake and marine outlines, island holes, ranking tiers, the latitude-band skip, the polar-cap rings, the fallbacks, the data files and the locale keys. It reported 4 findings with 6 DEFECT checks (79 checks in total). All were reproduced. Fixed:
+
+- A sea or ocean label without an outline matched an exact click on its label point at 0 km, for example the Strait of Gibraltar. Sea and ocean now match only by outline. Clicking that label point now reads Atlantic Ocean, the Natural Earth polygon that contains it.
+- The click longitude is normalised to [−180°, 180°), because +180° and −180° gave different results in the polar caps.
+- Ray casting holds the latitude just inside ±90°, because a click exactly at the North Pole missed the Arctic Ocean cap.
+
+Kept: three undersea label points lie 0.08–0.11 km outside their simplified outlines: West Norfolk Ridge, Vavilov Deep and Macclesfield Canyon Province. They still match by edge distance at about 0.1 km. The reviewer found no problem with the latitude-band skip.
+
+After the fixes, the reviewer test fails only on that nit (78 of 79 pass). Headless V20 + patch (zh): 0 page errors.

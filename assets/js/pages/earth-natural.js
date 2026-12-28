@@ -108,6 +108,8 @@ function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(
 // for distance, and a click inside one is not inside. Single-point parts count as points; an unclosed area ring gets its closing edge.
 function gc(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)));}
 function shapeKm(lat,lon,f,insideOnly){
+ // Ray casting at exactly +-90 would run along a cap's polar edge: hold the test latitude just inside.
+ const ry=Math.max(-89.9999999,Math.min(89.9999999,lat));
  let best=Infinity,area=Infinity,hole=false;const W=x=>lon+((x-lon)%360+540)%360-180;
  // f[5] (optional): holes of an area feature (lake islands).
  const parts=f[4].map(p=>[p,false]).concat((f[5]||[]).map(p=>[p,true]));
@@ -118,16 +120,19 @@ function shapeKm(lat,lon,f,insideOnly){
    const da=gc(lat,lon,ay,ax),db=gc(lat,lon,by,bx),L=gc(ay,ax,by,bx);best=Math.min(best,da,db);
    if(Math.min(da,db)>L+SHAPE_KM)continue;const n=Math.min(2000,Math.ceil(L));for(let k=1;k<n;k++){const t=k/n;best=Math.min(best,gc(lat,lon,ay+(by-ay)*t,ax+(bx-ax)*t));}}
   if(ring&&pts.length>3){let q=pts.map(([x,y])=>[W(x),y]);if(q.some((v,i)=>i&&Math.abs(v[0]-q[i-1][0])>180))q=pts;
-   let c=false,s=0;for(let i=0,j=q.length-1;i<q.length;j=i++){const [xi,yi]=q[i],[xj,yj]=q[j];s+=(xj*yi-xi*yj)*Math.cos((yi+yj)*Math.PI/360);if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)c=!c;}if(c){if(isHole)hole=true;else area=Math.min(area,Math.abs(s)/2);}}}
+   let c=false,s=0;for(let i=0,j=q.length-1;i<q.length;j=i++){const [xi,yi]=q[i],[xj,yj]=q[j];s+=(xj*yi-xi*yj)*Math.cos((yi+yj)*Math.PI/360);if((yi>ry)!==(yj>ry)&&lon<(xj-xi)*(ry-yi)/(yj-yi)+xi)c=!c;}if(c){if(isHole)hole=true;else area=Math.min(area,Math.abs(s)/2);}}}
  return area<Infinity&&!hole?{km:0,area}:{km:best,area:Infinity};
 }
 async function nearest(lat,lon,code){
+ lon=((lon+180)%360+360)%360-180;// [-180,180): +180 and -180 are the same meridian
  await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity;
  for(const l of data.labels){const r=NEAR[l[0]];if(r===undefined)continue;let km,ref='label',rr=r,area=Infinity;
   // Undersea and lake labels use their outline; the label-point radius is used only when the outline file cannot be
   // read or has no entry for that label (all 727 undersea and 199 lake labels shipped have one).
   const f=S[l[0]]?S[l[0]].get(l[4][0]+'|'+l[1]+'|'+l[2]):null;
   // An outline whose latitude band is farther than its radius cannot match (great-circle >= latitude difference).
+  // Sea and ocean (radius 0) count only by outline: without one they never match.
+  if(!f&&!r)continue;
   if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
