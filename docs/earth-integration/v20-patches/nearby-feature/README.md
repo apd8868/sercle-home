@@ -73,3 +73,29 @@ V20 integration: add `lake-shapes.json` next to `undersea-shapes.json`, under th
 ## Speed (2026-12-27)
 
 `nearest()` measured every outline (727 undersea + 199 lakes) on every click, at about 20–90 ms in Node. The VM regression earth-031 timed out on that. Each outline's latitude band is now computed on load, and an outline whose band is farther from the click than its match radius is skipped. Great-circle distance is never less than the latitude difference, so the results are unchanged. Mean time is now about 3.5 ms per query. Headless V20 + patch (zh), 0 page errors, same rows as before.
+
+## Seas and oceans (2026-12-27)
+
+`assets/data/earth/marine-shapes.json` (236 KB, loaded on the first query, not drawn) holds outlines for 103 sea labels and the 5 oceans, from Natural Earth 1:50m marine polygons (public domain). Built with `build-marine-shapes.js`:
+- A sea label takes the polygon that contains its point (Natural Earth label points are polygon centroids). Excluded are an ocean polygon, and a polygon named for another label.
+- An ocean label takes every ocean polygon whose name contains it, so "Pacific Ocean" gets both the North and South Pacific polygons.
+- Island holes are kept. Simplified with Douglas-Peucker at 0.05°.
+- Four labels get no outline because they have no polygon of their own: Luzon Strait, Scotia Sea, Drake Passage and Strait of Gibraltar.
+
+A click on open water names the sea, gulf, bay or strait, or else the ocean. This applies only inside the polygon, and seas rank below every other class: a trench, ridge, basin, lake or peak in range always wins, and a sea wins over an ocean. New locale keys qFeatSea and qFeatOcean in all 7 languages.
+
+A related fix: rings that wrap all longitudes, the Arctic and Southern Ocean polar caps stored closed along ±180° the way Natural Earth stores them, were left out of the inside test. They are now tested in plain longitude/latitude. Narrow rings that cross 180° keep the unwrapped test.
+
+**Independent check** (`crosscheck-marine-shapes.js`) against Natural Earth 1:10m marine polygons, a separate digitisation, on a 2° global grid:
+- 7,925 of 7,943 water points agree (99.77%). The 18 that differ are single points on coastlines or boundaries.
+- 2,841 points were left out because another feature ranks first there.
+- Before the polar fix, the result was 90.4%.
+
+**Headless V20 + patch** (simulated), zh and fr, 0 page errors:
+- Bohai → 渤海 (sea)
+- South China Sea → 南海
+- South Pacific → 太平洋 (ocean)
+- Challenger Deep → Mariana Trench (unchanged)
+- Beijing → no row
+
+V20 integration: add `marine-shapes.json` next to the other outline files, same origin.

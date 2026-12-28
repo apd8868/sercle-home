@@ -1,6 +1,6 @@
 --- a/earth-runtime/assets/js/pages/earth-natural.js
 +++ b/earth-runtime/assets/js/pages/earth-natural.js
-@@ -61,5 +61,50 @@
+@@ -61,5 +61,53 @@
   for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
   viewer.scene.requestRender();
  }
@@ -11,43 +11,46 @@
 +// line, area edge or point group. Lakes use their Natural Earth outline (lake-shapes.json): inside, or within 10 km of
 +// the shore. A feature with no outline (file unreadable or no entry) falls back to its label-point radius (undersea
 +// 250 km, lake 25 km). Distance is scaled by the class radius, so a near summit wins over a far trench. Names only.
-+const NEAR={undersea:250,peak:10,canyon:40,lake:25},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10};
-+const SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json'};
++// Seas and oceans (marine-shapes.json) count only when the click is inside their polygon, and rank below every other
++// class (TIER): any trench, ridge, basin, lake or peak in range wins; a sea wins over an ocean.
++const NEAR={undersea:250,peak:10,canyon:40,lake:25,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,sea:0,ocean:0},TIER={sea:1,ocean:2};
++const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',sea:MARINE,ocean:MARINE};
 +const shapes={};
-+function loadShapes(cls){return shapes[cls]||(shapes[cls]=fetch(SHAPES[cls],{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[cls]=null;throw e;}));}
++function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
 +// km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
 +// Edges are straight in longitude/latitude as in GeoJSON (the short way across 180 degrees), sampled about every 1 km;
 +// distances are great-circle, so they hold at the poles and across the antimeridian. A segment whose end points are
 +// both farther than its length + SHAPE_KM cannot be near and is skipped. Inside test: ray casting with longitudes
-+// unwrapped around the click; a ring that still jumps more than 180 degrees is split by the click's antimeridian and
-+// left out (only a ring wider than 180 degrees could be affected; none in the data). Holes (f[5], lake islands) count
++// unwrapped around the click; a ring that still jumps more than 180 degrees wraps all longitudes (a polar cap stored
++// closed along +-180 degrees, as Natural Earth does) and is tested in plain longitude/latitude. Holes (f[5], lake islands) count
 +// for distance, and a click inside one is not inside. Single-point parts count as points; an unclosed area ring gets its closing edge.
 +function gc(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)));}
-+function shapeKm(lat,lon,f){
++function shapeKm(lat,lon,f,insideOnly){
 + let best=Infinity,area=Infinity,hole=false;const W=x=>lon+((x-lon)%360+540)%360-180;
 + // f[5] (optional): holes of an area feature (lake islands).
 + const parts=f[4].map(p=>[p,false]).concat((f[5]||[]).map(p=>[p,true]));
 + for(const [flat,isHole] of parts){const pts=[];for(let i=0;i+1<flat.length;i+=2)pts.push([flat[i],flat[i+1]]);
 +  if(f[3]==='m'||pts.length===1){for(const [x,y] of pts)best=Math.min(best,gc(lat,lon,y,x));continue;}
 +  const ring=f[3]==='a';if(ring&&pts.length>2){const a=pts[0],b=pts[pts.length-1];if(a[0]!==b[0]||a[1]!==b[1])pts.push(a);}
-+  for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1];let [bx,by]=pts[i];bx=ax+((bx-ax)%360+540)%360-180;
++  if(!insideOnly)for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1];let [bx,by]=pts[i];bx=ax+((bx-ax)%360+540)%360-180;
 +   const da=gc(lat,lon,ay,ax),db=gc(lat,lon,by,bx),L=gc(ay,ax,by,bx);best=Math.min(best,da,db);
 +   if(Math.min(da,db)>L+SHAPE_KM)continue;const n=Math.min(2000,Math.ceil(L));for(let k=1;k<n;k++){const t=k/n;best=Math.min(best,gc(lat,lon,ay+(by-ay)*t,ax+(bx-ax)*t));}}
-+  if(ring&&pts.length>3){const q=pts.map(([x,y])=>[W(x),y]);if(q.some((v,i)=>i&&Math.abs(v[0]-q[i-1][0])>180))continue;
++  if(ring&&pts.length>3){let q=pts.map(([x,y])=>[W(x),y]);if(q.some((v,i)=>i&&Math.abs(v[0]-q[i-1][0])>180))q=pts;
 +   let c=false,s=0;for(let i=0,j=q.length-1;i<q.length;j=i++){const [xi,yi]=q[i],[xj,yj]=q[j];s+=(xj*yi-xi*yj)*Math.cos((yi+yj)*Math.PI/360);if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)c=!c;}if(c){if(isHole)hole=true;else area=Math.min(area,Math.abs(s)/2);}}}
 + return area<Infinity&&!hole?{km:0,area}:{km:best,area:Infinity};
 +}
 +async function nearest(lat,lon,code){
 + await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity;
-+ for(const l of data.labels){const r=NEAR[l[0]];if(!r)continue;let km,ref='label',rr=r,area=Infinity;
++ for(const l of data.labels){const r=NEAR[l[0]];if(r===undefined)continue;let km,ref='label',rr=r,area=Infinity;
 +  // Undersea and lake labels use their outline; the label-point radius is used only when the outline file cannot be
 +  // read or has no entry for that label (all 727 undersea and 199 lake labels shipped have one).
 +  const f=S[l[0]]?S[l[0]].get(l[4][0]+'|'+l[1]+'|'+l[2]):null;
 +  // An outline whose latitude band is farther than its radius cannot match (great-circle >= latitude difference).
-+  if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f);km=m.km;area=m.area;}}
++  if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
 +  else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
 +  // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
-+  if(km<=rr&&(km/rr<score||(km/rr===score&&area<size))){score=km/rr;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
++  const sc=(TIER[l[0]]||0)+(rr?km/rr:0);
++  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
 + return best;
 +}
 +window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
@@ -77,11 +80,11 @@
  (function(){
  'use strict';
 -const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic'.split(' ');
-+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape'.split(' ');
++const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean'.split(' ');
  const values={
    "en": [
      "Explore Earth",
-@@ -280,7 +280,15 @@
+@@ -280,7 +280,17 @@
      "gridded soundings, gravity-guided interpolation",
      "type not identified",
      "predicted or interpolated",
@@ -94,11 +97,13 @@
 +    "lake",
 +    "{0} km from its label point",
 +    "inside the mapped feature",
-+    "{0} km from the mapped feature"
++    "{0} km from the mapped feature",
++    "sea, gulf or strait",
++    "ocean"
    ],
    "zh-CN": [
      "探索地球",
-@@ -559,7 +567,15 @@
+@@ -559,7 +569,17 @@
      "网格化测深，重力引导插值",
      "类型未识别",
      "推算或插值",
@@ -111,11 +116,13 @@
 +    "湖泊",
 +    "距标注点 {0} 公里",
 +    "位于该地形范围内",
-+    "距该地形 {0} 公里"
++    "距该地形 {0} 公里",
++    "海域",
++    "大洋"
    ],
    "zh-TW": [
      "探索地球",
-@@ -838,7 +854,15 @@
+@@ -838,7 +858,17 @@
      "網格化測深，重力引導內插",
      "類型未識別",
      "推算或內插",
@@ -128,11 +135,13 @@
 +    "湖泊",
 +    "距標註點 {0} 公里",
 +    "位於該地形範圍內",
-+    "距該地形 {0} 公里"
++    "距該地形 {0} 公里",
++    "海域",
++    "大洋"
    ],
    "es": [
      "Explorar la Tierra",
-@@ -1117,7 +1141,15 @@
+@@ -1117,7 +1147,17 @@
      "sondeos en malla, interpolación guiada por gravimetría",
      "tipo no identificado",
      "predicho o interpolado",
@@ -145,11 +154,13 @@
 +    "lago",
 +    "a {0} km de su punto de etiqueta",
 +    "dentro del accidente cartografiado",
-+    "a {0} km del accidente cartografiado"
++    "a {0} km del accidente cartografiado",
++    "mar, golfo o estrecho",
++    "océano"
    ],
    "fr": [
      "Explorer la Terre",
-@@ -1396,7 +1428,15 @@
+@@ -1396,7 +1436,17 @@
      "sondages maillés, interpolation guidée par la gravimétrie",
      "type non identifié",
      "prédit ou interpolé",
@@ -162,11 +173,13 @@
 +    "lac",
 +    "à {0} km de son point d’étiquette",
 +    "dans la forme cartographiée",
-+    "à {0} km de la forme cartographiée"
++    "à {0} km de la forme cartographiée",
++    "mer, golfe ou détroit",
++    "océan"
    ],
    "ja": [
      "地球を探索",
-@@ -1675,7 +1715,15 @@
+@@ -1675,7 +1725,17 @@
      "格子化測深、重力に基づく補間",
      "種類不明",
      "推定または補間",
@@ -179,11 +192,13 @@
 +    "湖",
 +    "ラベル地点から {0} km",
 +    "地形の範囲内",
-+    "地形から {0} km"
++    "地形から {0} km",
++    "海域",
++    "大洋"
    ],
    "ko": [
      "지구 탐험",
-@@ -1954,13 +2002,21 @@
+@@ -1954,13 +2014,23 @@
      "격자화 측심, 중력 기반 보간",
      "유형 미확인",
      "추정 또는 보간",
@@ -196,7 +211,9 @@
 +    "호수",
 +    "표기 지점에서 {0} km",
 +    "지형 범위 안",
-+    "지형에서 {0} km"
++    "지형에서 {0} km",
++    "해역",
++    "대양"
    ]
  };
  const select=document.getElementById('earth-language');
