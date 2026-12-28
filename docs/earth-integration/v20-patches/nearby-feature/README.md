@@ -2,11 +2,14 @@
 
 Apply after query-i18n (the base is V20 with the query-i18n patch, as integrated in V21 b3fe1eb). Files: earth-natural.js, earth-query.js, earth-locale.js.
 
-- earth-natural.js: `EarthNatural.nearest(lat, lon, lang)` reads natural-features.json (the same file the Geographic labels layer uses, loaded once). It returns the nearest undersea feature within 250 km, summit within 10 km, canyon or valley within 40 km, or lake within 25 km of the label point.
-- earth-query.js: one row after the elevation rows. It shows the name in the page language, the type, "N km from its label point" and the source (IHO-IOC GEBCO for undersea, otherwise Natural Earth). No row when nothing is in range.
-- earth-locale.js: 6 keys in 7 languages (qFeature, qFeatUndersea, qFeatPeak, qFeatCanyon, qFeatLake, qFeatAway).
+- earth-natural.js: `EarthNatural.nearest(lat, lon, lang)` reads natural-features.json (the same file the Geographic labels layer uses, loaded once). It returns the nearest summit within 10 km, canyon or valley within 40 km, or lake within 25 km of the label point.
+  - Undersea features are matched by their mapped outline. The click must be inside an area, or within 50 km of a line, an area edge or a point group.
+  - The outlines come from the new data file assets/data/earth/undersea-shapes.json (95 KB, read on the first query, not drawn): the same 727 GEBCO features and geometry as the labels, simplified to 0.05° and rounded to 0.01°. Build script: build-undersea-shapes.js.
+  - If the outlines cannot be read, undersea features fall back to 250 km of the label point.
+- earth-query.js: one row after the elevation rows. It shows the name in the page language, the type, the distance and the source (IHO-IOC GEBCO for undersea, otherwise Natural Earth). The distance reads "inside the mapped feature" or "N km from the mapped feature" for undersea features, and "N km from its label point" for the others. No row when nothing is in range.
+- earth-locale.js: 8 keys in 7 languages (qFeature, qFeatUndersea, qFeatPeak, qFeatCanyon, qFeatLake, qFeatAway, qFeatInside, qFeatFromShape).
 - Undersea names come from the GEBCO gazetteer and are shown as officially named (English). They appear only with the V21 natural-features.json; V20's file has no undersea class.
-- Limit: the distance is to the label point, so a click far along a long feature gets no row (Challenger Deep is about 850 km from the Mariana Trench label point).
+- Limit: summits, canyons and lakes are still matched by label point only.
 
 Headless check (simulated: V20 production with these files and the branch natural-features.json, zh, RTX 5090), 0 page errors:
 
@@ -19,3 +22,11 @@ Headless check (simulated: V20 production with these files and the branch natura
 | Challenger Deep, Beijing | no row |
 
 Panorae: /earth-runtime/ location query panel (click on the globe). Does not change the left toolbar.
+
+Second check with the outlines (same setup, plus undersea-shapes.json), 0 page errors:
+
+| Point | Row |
+|---|---|
+| Challenger Deep | Mariana Trench · 海底地名 · 距该地形 5.0 公里 · IHO-IOC GEBCO |
+| Mid-Atlantic Ridge 0.5° N 25° W | Mid-Atlantic Ridge · 海底地名 · 距该地形 16 公里 |
+| open Pacific 20° N 150° W | no row |

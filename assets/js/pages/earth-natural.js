@@ -87,15 +87,30 @@ async function sync(C,viewer,on,code){
  for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
  viewer.scene.requestRender();
 }
-// Nearest named feature for the location query, from the same file: undersea features (IHO-IOC GEBCO gazetteer,
-// all at least 150 km long) within 250 km, summits within 10 km, canyons and valleys within 40 km, lakes within 25 km
-// of the label point. Distance is scaled by the class radius, so a near summit wins over a far trench. Names only.
-const NEAR={undersea:250,peak:10,canyon:40,lake:25};
+// Nearest named feature for the location query, from the same file: summits within 10 km, canyons and valleys within
+// 40 km, lakes within 25 km of the label point; undersea features (IHO-IOC GEBCO gazetteer, all at least 150 km long)
+// by their mapped outline in undersea-shapes.json (loaded on the first query): inside an area, or within 50 km of a
+// line, area edge or point group. If that file cannot be read, undersea features fall back to 250 km of the label
+// point. Distance is scaled by the class radius, so a near summit wins over a far trench. Names only.
+const NEAR={undersea:250,peak:10,canyon:40,lake:25},SHAPE_KM=50,SHAPES='assets/data/earth/undersea-shapes.json';
+let shapes=null;
+function loadShapes(){return shapes||(shapes=fetch(SHAPES,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error('undersea shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features)m.set(f[0]+'|'+f[1]+'|'+f[2],f);return m;}).catch(e=>{shapes=null;throw e;}));}
+// km from (lat,lon) to a shape, on a local flat projection around the click (fine at 50 km); 0 inside an area.
+function shapeKm(lat,lon,f){
+ const k=Math.cos(lat*Math.PI/180)*111.2,P=([x,y])=>[(((x-lon)%360+540)%360-180)*k,(y-lat)*111.2];let best=Infinity,inside=false;
+ for(const flat of f[4]){const pts=[];for(let i=0;i<flat.length;i+=2)pts.push(P([flat[i],flat[i+1]]));
+  if(f[3]==='m'){for(const [x,y] of pts)best=Math.min(best,Math.hypot(x,y));continue;}
+  for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;const t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy));}
+  if(f[3]==='a'){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>0)!==(yj>0)&&0<(xj-xi)*(0-yi)/(yj-yi)+xi)c=!c;}if(c)inside=true;}}
+ return inside?0:best;
+}
 async function nearest(lat,lon,code){
- await load();const R=Math.PI/180;let best=null,score=Infinity;
- for(const l of data.labels){const r=NEAR[l[0]];if(!r)continue;
-  const km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
-  if(km<=r&&km/r<score){score=km/r;best={cls:l[0],km,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
+ await load();const S=await loadShapes().catch(()=>null);const R=Math.PI/180;let best=null,score=Infinity;
+ for(const l of data.labels){const r=NEAR[l[0]];if(!r)continue;let km,ref='label',rr=r;
+  const f=l[0]==='undersea'&&S?S.get(l[4][0]+'|'+l[1]+'|'+l[2]):null;
+  if(f){km=shapeKm(lat,lon,f);ref='shape';rr=SHAPE_KM;}
+  else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
+  if(km<=rr&&km/rr<score){score=km/rr;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}
  return best;
 }
 window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
