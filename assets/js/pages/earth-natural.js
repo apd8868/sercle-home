@@ -136,7 +136,7 @@ function shapeKm(lat,lon,f,insideOnly){
 }
 async function nearest(lat,lon,code){
  lon=((lon+180)%360+360)%360-180;// [-180,180): +180 and -180 are the same meridian
- await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity;
+ await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity,bestL=null,scoreL=Infinity,sizeL=Infinity;
  for(const l of data.labels){const r=NEAR[l[0]];if(r===undefined)continue;let km,ref='label',rr=r,area=Infinity;
   // Undersea and lake labels use their outline; the label-point radius is used only when the outline file cannot be
   // read or has no entry for that label (all 727 undersea and 199 lake labels shipped have one).
@@ -148,9 +148,15 @@ async function nearest(lat,lon,code){
   else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
   // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
   const sc=(TIER[f&&l[0]==='canyon'?'valley':l[0]]||0)+(rr?km/rr:0);
-  if(km<=rr&&(sc<score||(sc===score&&area<size))){score=sc;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0],kind:(l[0]==='land'&&f&&f[6])||undefined};}}
+  if(km<=rr){const c=()=>({cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0],en:l[4][0],kind:(l[0]==='land'&&f&&f[6])||undefined});
+   if(sc<score||(sc===score&&area<size)){score=sc;size=area;best=c();}
+   // best feature that is not undersea, for a click known to be on land (result.land)
+   if(l[0]!=='undersea'&&(sc<scoreL||(sc===scoreL&&area<sizeL))){scoreL=sc;sizeL=area;bestL=c();}}}
  if(S.coast)for(const f of S.coast.values()){if(lat<f.band[0]-0.1||lat>f.band[1]+0.1)continue;const m=shapeKm(lat,lon,f,false);if(m.km>7)continue;const sc=TIER.coast+m.km/1400;
-  if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best={cls:'coast',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]};}}
+  const c=()=>({cls:'coast',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]});
+  if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
+  if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
+ if(best&&best.cls==='undersea')best.land=bestL;
  return best;
 }
 window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
