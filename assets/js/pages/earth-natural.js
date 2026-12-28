@@ -99,8 +99,10 @@ async function sync(C,viewer,on,code){
 // deserts, plateaus, plains, peninsulas, deltas, ...) count only inside. Their tiers start at 1, so any peak, lake,
 // canyon or undersea feature within its radius (score km/radius < 1) wins; then range (1) over land region (1.01)
 // over sea (1.02) over ocean (2). Land regions return their Natural Earth region class as kind.
-const NEAR={undersea:250,peak:10,canyon:40,lake:25,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,range:0,land:0,sea:0,ocean:0},TIER={range:1,land:1.01,sea:1.02,ocean:2};
-const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
+// Rivers (river-shapes.json: Natural Earth 1:50m centrelines of the 38 labelled rivers, as drawn) count within 5 km of
+// their course only (score km/5), so a river near the click wins over the range or region around it.
+const NEAR={undersea:250,peak:10,canyon:40,lake:25,river:0,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,river:5,range:0,land:0,sea:0,ocean:0},TIER={range:1,land:1.01,sea:1.02,ocean:2};
+const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',river:'assets/data/earth/river-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
 const shapes={};
 function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
 // km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
