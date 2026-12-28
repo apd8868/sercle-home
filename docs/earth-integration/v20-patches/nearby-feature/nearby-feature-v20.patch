@@ -1,6 +1,6 @@
 --- a/earth-runtime/assets/js/pages/earth-natural.js
 +++ b/earth-runtime/assets/js/pages/earth-natural.js
-@@ -61,5 +61,49 @@
+@@ -61,5 +61,50 @@
   for(const {entity} of labels)entity.show=true;for(const e of lines)e.show=true;
   viewer.scene.requestRender();
  }
@@ -14,7 +14,7 @@
 +const NEAR={undersea:250,peak:10,canyon:40,lake:25},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10};
 +const SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json'};
 +const shapes={};
-+function loadShapes(cls){return shapes[cls]||(shapes[cls]=fetch(SHAPES[cls],{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features)m.set(f[0]+'|'+f[1]+'|'+f[2],f);return m;}).catch(e=>{shapes[cls]=null;throw e;}));}
++function loadShapes(cls){return shapes[cls]||(shapes[cls]=fetch(SHAPES[cls],{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90;for(const fl of f[4])for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];}f.band=[a,b];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[cls]=null;throw e;}));}
 +// km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
 +// Edges are straight in longitude/latitude as in GeoJSON (the short way across 180 degrees), sampled about every 1 km;
 +// distances are great-circle, so they hold at the poles and across the antimeridian. A segment whose end points are
@@ -43,7 +43,8 @@
 +  // Undersea and lake labels use their outline; the label-point radius is used only when the outline file cannot be
 +  // read or has no entry for that label (all 727 undersea and 199 lake labels shipped have one).
 +  const f=S[l[0]]?S[l[0]].get(l[4][0]+'|'+l[1]+'|'+l[2]):null;
-+  if(f){const m=shapeKm(lat,lon,f);km=m.km;area=m.area;ref='shape';rr=SHAPE_R[l[0]];}
++  // An outline whose latitude band is farther than its radius cannot match (great-circle >= latitude difference).
++  if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f);km=m.km;area=m.area;}}
 +  else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
 +  // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
 +  if(km<=rr&&(km/rr<score||(km/rr===score&&area<size))){score=km/rr;size=area;best={cls:l[0],km,ref,name:l[4][Math.max(0,langIndex(code))]||l[4][0]};}}

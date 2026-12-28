@@ -69,3 +69,7 @@ A click on a lake, or within 10 km of its shore, names it: "inside the mapped fe
 - Beijing → no row
 
 V20 integration: add `lake-shapes.json` next to `undersea-shapes.json`, under the same CSP (same origin).
+
+## Speed (2026-12-27)
+
+`nearest()` measured every outline (727 undersea + 199 lakes) on every click, at about 20–90 ms in Node. The VM regression earth-031 timed out on that. Each outline's latitude band is now computed on load, and an outline whose band is farther from the click than its match radius is skipped. Great-circle distance is never less than the latitude difference, so the results are unchanged. Mean time is now about 3.5 ms per query. Headless V20 + patch (zh), 0 page errors, same rows as before.
