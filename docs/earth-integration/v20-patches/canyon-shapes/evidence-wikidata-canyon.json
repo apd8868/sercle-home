@@ -1,0 +1,82 @@
+{
+ "when": "2026-12-28T17:23:09.867Z",
+ "out": [
+  {
+   "name": "Fergana Valley",
+   "wd": "Q486324",
+   "en": "Ferghana Valley",
+   "desc": "valley in Central Asia",
+   "coord": [
+    40.900833333333,
+    71.757777777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Great Rift Valley",
+   "wd": "Q81591",
+   "en": "Great Rift Valley",
+   "desc": "continuous geographic trench",
+   "coord": [
+    -0.1,
+    36.1
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Grand Canyon",
+   "wd": "Q118841",
+   "en": "Grand Canyon",
+   "desc": "steep-sided canyon carved by the Colorado River in Arizona, United States",
+   "coord": [
+    36.0975,
+    -112.09527777777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Three Gorges",
+   "wd": "Q673287",
+   "en": "Three Gorges",
+   "desc": "gorges in the Yangtze River, in China",
+   "coord": [
+    31.042777777778,
+    109.56138888889
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Yarlung Tsangpo Grand Canyon",
+   "wd": "Q19742",
+   "en": "Yarlung Tsangpo Grand Canyon",
+   "desc": "canyon in Tibet, China",
+   "coord": [
+    29.76974,
+    94.98985
+   ],
+   "status": "near 10 km"
+  },
+  {
+   "name": "Chilean Central Valley",
+   "wd": "Q1031793",
+   "en": "Chilean Central Valley",
+   "desc": "depression between the Chilean Costal Range and the Andes Mountains",
+   "coord": [
+    -35.5,
+    -71.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Central Valley",
+   "wd": "Q27026",
+   "en": "Central Valley",
+   "desc": "valley in central California, USA",
+   "coord": [
+    37.706111111111,
+    -120.99138888889
+   ],
+   "status": "inside"
+  }
+ ]
+}
