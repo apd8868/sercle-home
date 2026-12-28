@@ -1,0 +1,1291 @@
+{
+ "when": "2026-12-28T13:34:29.629Z",
+ "out": [
+  {
+   "name": "Great Dividing Range",
+   "wd": "Q192583",
+   "en": "Great Dividing Range",
+   "desc": "mountain range in the Australian states of Queensland, New South Wales and Victoria",
+   "coord": [
+    -25,
+    147
+   ],
+   "status": "near 11 km"
+  },
+  {
+   "name": "Alps",
+   "wd": "Q1286",
+   "en": "Alps",
+   "desc": "major mountain range system in central Europe",
+   "coord": [
+    46.57805555555556,
+    8.615
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Tian Shan",
+   "wd": "Q5474",
+   "en": "Tianshan Mountains",
+   "desc": "Asian mountain range separating northwest China from Central Asia and Russia",
+   "coord": [
+    42.0375,
+    80.125277777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ural Mountains",
+   "wd": "Q35600",
+   "en": "Ural Mountains",
+   "desc": "mountain range in Eurasia",
+   "coord": [
+    60,
+    59
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Caucasus Mountains",
+   "wd": "Q5477",
+   "en": "Caucasus Mountains",
+   "desc": "mountain system spanning Eastern Europe and Western Asia",
+   "coord": [
+    42.5,
+    45
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Himalayas",
+   "wd": "Q5451",
+   "en": "Himalayas",
+   "desc": "mountain range in Asia",
+   "coord": [
+    29,
+    84
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Andes",
+   "wd": "Q5456",
+   "en": "Andes",
+   "desc": "mountain range running along the western side of South America",
+   "coord": [
+    -21.826,
+    -66.698
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Rocky Mountains",
+   "wd": "Q5463",
+   "en": "Rocky Mountains",
+   "desc": "major mountain range in western North America",
+   "coord": [
+    44.15,
+    -113.8
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Transantarctic Mountains",
+   "wd": "Q319671",
+   "en": "Transantarctic Mountains",
+   "desc": "mountain range in Antarctica",
+   "coord": [
+    -85,
+    -175
+   ],
+   "status": "near 86 km"
+  },
+  {
+   "name": "Ethiopian Highlands",
+   "wd": "Q319288",
+   "en": "Ethiopian Highlands",
+   "desc": "mountain range in East Africa",
+   "coord": [
+    10,
+    38.166666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Zagros Mountains",
+   "wd": "Q167021",
+   "en": "Zagros Mountains",
+   "desc": "mountain range in Western Asia",
+   "coord": [
+    33.666667,
+    47
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Altai Mountains",
+   "wd": "Q5955",
+   "en": "Altai Mountains",
+   "desc": "mountains in Russia, Kazakhstan, China, and Mongolia",
+   "coord": [
+    49,
+    89
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Greater Khingan",
+   "wd": "Q293713",
+   "en": "Greater Khingan",
+   "desc": "mountain range in China",
+   "coord": [
+    49.3825,
+    123.15666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Stanovoy Range",
+   "wd": "Q214284",
+   "en": "Stanovoy Range",
+   "desc": "mountain range in eastern Siberia, Russia",
+   "coord": [
+    55.5,
+    127.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Annamite Range",
+   "wd": "Q842139",
+   "en": "Annamite Range",
+   "desc": "mountains in Vietnam",
+   "coord": [
+    18.59,
+    103.8
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Siwalik Hills",
+   "wd": "Q26813923",
+   "desc": "mountains in India",
+   "coord": [
+    32.074166666667,
+    75.908055555556
+   ],
+   "status": "FAR 391 km"
+  },
+  {
+   "name": "Pamir mountains",
+   "wd": "Q161750",
+   "en": "Pamir Mountains",
+   "desc": "mountain range in Central Asia",
+   "coord": [
+    39.00194444444445,
+    71.99975
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Hindu Kush",
+   "wd": "Q5472",
+   "en": "Hindu Kush",
+   "desc": "mountain range in Afghanistan and Pakistan",
+   "coord": [
+    35,
+    71
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Karakoram",
+   "wd": "Q5469",
+   "en": "Karakoram",
+   "desc": "major mountain range spanning the borders between India, Pakistan, and China",
+   "coord": [
+    35.883055555556,
+    76.508888888889
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kunlun Mountains",
+   "wd": "Q187871",
+   "en": "Kunlun Mountains",
+   "desc": "mountain range in China",
+   "coord": [
+    36,
+    84
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Atlas Mountains",
+   "wd": "Q130135",
+   "en": "Atlas Mountains",
+   "desc": "North African mountain range",
+   "coord": [
+    31.061944444444446,
+    -7.916111111111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Appalachian Mountains",
+   "wd": "Q93332",
+   "en": "Appalachian Mountains",
+   "desc": "mountain range in the eastern United States and Canada",
+   "coord": [
+    35.764722222222,
+    -82.265277777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Brooks Range",
+   "wd": "Q929910",
+   "en": "Brooks Range",
+   "desc": "mountain range in Alaska, United States",
+   "coord": [
+    68.2,
+    -152.25
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Coast Mountains",
+   "wd": "Q920070",
+   "en": "Coast Mountains",
+   "desc": "mountain range in Canada and the United States (Alaska)",
+   "coord": [
+    51.375,
+    -125.25833333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cascade Range",
+   "wd": "Q4558",
+   "en": "Cascade Range",
+   "desc": "mountain range in western North America",
+   "coord": [
+    46.8505,
+    -121.76
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Alaska Range",
+   "wd": "Q156684",
+   "en": "Alaska Range",
+   "desc": "mountain range in Alaska, United States",
+   "coord": [
+    63.0694,
+    -151.007
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Pensacola Mountains",
+   "wd": "Q2913098",
+   "en": "Pensacola Mountains",
+   "desc": "group of mountain ranges in the Queen Elizabeth Land region of Antarctica",
+   "coord": [
+    -83.75,
+    -55
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ellsworth Mountains",
+   "wd": "Q1139110",
+   "en": "Ellsworth Mountains",
+   "desc": "highest mountain ranges in Antarctica",
+   "coord": [
+    -78.75,
+    -85
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Queen Maud Mountains",
+   "wd": "Q1796029",
+   "en": "Queen Maud Mountains",
+   "desc": "major feature group in the Transantarctic Mountains",
+   "coord": [
+    -86,
+    -160
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Saharan Atlas",
+   "wd": "Q1898305",
+   "en": "Saharan Atlas",
+   "desc": "mountains in Algeria",
+   "coord": [
+    34,
+    2
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "High Atlas",
+   "wd": "Q584279",
+   "en": "High Atlas",
+   "desc": "mountain range in central Morocco",
+   "coord": [
+    31.061944444444,
+    -7.9161111111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Drakensberg",
+   "wd": "Q183295",
+   "en": "Drakensberg",
+   "desc": "mountain range in South Africa",
+   "coord": [
+    -29.366666666667,
+    29.533333333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Crystal Mountain",
+   "wd": "Q5191296",
+   "en": "Crystal Mountain",
+   "desc": "Egyptian calcite mountain between al-Bahriya and al-Farafra",
+   "coord": [
+    27.6617066,
+    28.4300922
+   ],
+   "status": "FAR 3522 km"
+  },
+  {
+   "name": "Tibesti Mountains",
+   "wd": "Q309104",
+   "en": "Tibesti Mountains",
+   "desc": "mountain range in the Sahara desert of Africa",
+   "coord": [
+    20.780841937897584,
+    18.049828259697378
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ahag",
+   "wd": "Q23836082",
+   "en": "Ahag",
+   "desc": "mountain in Algeria",
+   "coord": [
+    23.175555555556,
+    5.9247222222222
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Aïr Mountains",
+   "wd": "Q170383",
+   "en": "Aïr Mountains",
+   "desc": "mountain range in Niger",
+   "coord": [
+    18.280011521820324,
+    7.999995225973314
+   ],
+   "status": "near 31 km"
+  },
+  {
+   "name": "Mitumba Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Lesser Khingan",
+   "wd": "Q404600",
+   "en": "Lesser Khingan",
+   "desc": "mountain range in Russia and China",
+   "coord": [
+    48.791666666667,
+    127.20833333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sikhote-Alin",
+   "wd": "Q155322",
+   "en": "Sikhote-Alin",
+   "desc": "mountain range in Khabarovsk and Primorsky Krais, Russia",
+   "coord": [
+    45.333,
+    136.167
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Verkhoyansk Range",
+   "wd": "Q215917",
+   "en": "Verkhoyansk Range",
+   "desc": "mountain range in Yakutia, Russia",
+   "coord": [
+    67,
+    129
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Central Highlands",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Qilian Mountains",
+   "wd": "Q1072879",
+   "en": "Qilian Mountains",
+   "desc": "mountain range",
+   "coord": [
+    38.75,
+    98.75
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Eastern Sayan Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Yablonoi Mountains",
+   "wd": "Q201678",
+   "en": "Yablonoi Mountains",
+   "desc": "mountain range in Zabaykalsky Krai, Russia",
+   "coord": [
+    52.05,
+    113.58333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dabie Mountains",
+   "wd": "Q1156557",
+   "en": "Dabie Mountains",
+   "desc": "mountain range",
+   "coord": [
+    31.25,
+    115
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Nanling Mountains",
+   "wd": "Q1195285",
+   "en": "Nanling Mountains",
+   "desc": "mountain range in Southern China",
+   "coord": [
+    25.16666667,
+    112.33333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Western Ghats",
+   "wd": "Q4527",
+   "en": "Western Ghats",
+   "desc": "mountain range along the western coast of India",
+   "coord": [
+    10.169722222222223,
+    77.06111111111112
+   ],
+   "status": "near 52 km"
+  },
+  {
+   "name": "Eastern Ghats",
+   "wd": "Q465055",
+   "en": "Eastern Ghats",
+   "desc": "mountain range along the eastern coast of India",
+   "coord": [
+    18.391072222222,
+    82.892147222222
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Vindhya Range",
+   "wd": "Q271435",
+   "en": "Vindhya Range",
+   "desc": "mountain range in central India",
+   "coord": [
+    24.617504804487666,
+    82.00480213996217
+   ],
+   "status": "FAR 244 km"
+  },
+  {
+   "name": "Wuyi Mountains",
+   "wd": "Q207692",
+   "en": "Wuyi Mountains",
+   "desc": "mountain range in China",
+   "coord": [
+    27.716667,
+    117.683333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Tarbagatai Mountains",
+   "wd": "Q128500",
+   "en": "Tarbagatai Mountains",
+   "desc": "mountain range",
+   "coord": [
+    47.129951,
+    82.529297
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Altyn-Tagh",
+   "wd": "Q682334",
+   "en": "Altyn-Tagh",
+   "desc": "mountain range in China",
+   "coord": [
+    37.913414,
+    87.389102
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Hejaz Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Asir Mountains",
+   "wd": "Q730673",
+   "en": "Asir Mountains",
+   "desc": "mountain range",
+   "coord": [
+    18.266666666666666,
+    42.416666666666664
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Elburz Mountains",
+   "wd": "Q484725",
+   "en": "Alborz",
+   "desc": "mountain range in Iran",
+   "coord": [
+    36.075833,
+    51.796111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Scandinavian Mountains",
+   "wd": "Q186547",
+   "en": "Scandinavian Mountains",
+   "desc": "mountain range in Finland, Norway and Sweden",
+   "coord": [
+    65,
+    14
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Carpathian Mountains",
+   "wd": "Q1288",
+   "en": "Carpathians",
+   "desc": "mountain range in Central and Eastern Europe",
+   "coord": [
+    47,
+    25.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Appennino Ligure",
+   "wd": "Q377264",
+   "en": "Ligurian Apennines",
+   "desc": "mountain range in Italy",
+   "coord": [
+    44.5,
+    9
+   ],
+   "status": "near 11 km"
+  },
+  {
+   "name": "Pyrenees",
+   "wd": "Q12431",
+   "en": "Pyrenees",
+   "desc": "range of mountains in southwest Europe",
+   "coord": [
+    42.7,
+    0.6
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sierra Madre del Sur",
+   "wd": "Q1029702",
+   "en": "Sierra Madre del Sur",
+   "desc": "mountain range in southern Mexico",
+   "coord": [
+    17.55,
+    -100.3
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Pacific Coast Ranges",
+   "wd": "Q660304",
+   "en": "Pacific Coast Ranges",
+   "desc": "series of mountain ranges along the Pacific coast of North America",
+   "coord": [
+    51.38333334,
+    -125.25000001
+   ],
+   "status": "FAR 343 km"
+  },
+  {
+   "name": "Sierra Madre Oriental",
+   "wd": "Q144040",
+   "en": "Sierra Madre Oriental",
+   "desc": "mountain range in Mexico",
+   "coord": [
+    25.36666667,
+    -100.55
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sierra Nevada",
+   "wd": "Q26777",
+   "en": "Sierra Nevada",
+   "desc": "mountain range in California and Nevada in the United States",
+   "coord": [
+    37.73,
+    -119.57
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sierra Madre Occidental",
+   "wd": "Q1124584",
+   "en": "Sierra Madre Occidental",
+   "desc": "mountain range along the Pacific coast of Mexico",
+   "coord": [
+    26.745722222222,
+    -108.05786111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chugach Mountains",
+   "wd": "Q1089367",
+   "en": "Chugach Mountains",
+   "desc": "mountains in southern Alaska",
+   "coord": [
+    61.17,
+    -145.33
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Mackenzie Mountains",
+   "wd": "Q1817102",
+   "en": "Mackenzie Mountains",
+   "desc": "mountain range in Yukon and the Northwest Territories, Canada",
+   "coord": [
+    64.666666666667,
+    -132
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cordillera Occidental",
+   "wd": "Q8463325",
+   "en": "Cordillera Occidental",
+   "desc": "western branch of the Andes in Peru",
+   "coord": [
+    -12.75,
+    -76
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cordillera Real",
+   "wd": "Q1132302",
+   "en": "Cordillera Real",
+   "desc": "mountain range",
+   "coord": [
+    -17,
+    -67.16666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cordillera Oriental",
+   "wd": "Q143014",
+   "en": "Cordillera Oriental",
+   "desc": "mountain range in Colombia",
+   "coord": [
+    6,
+    -73
+   ],
+   "status": "FAR 959 km"
+  },
+  {
+   "name": "Cordillera Blanca",
+   "wd": "Q804330",
+   "en": "Cordillera Blanca",
+   "desc": "mountain range",
+   "coord": [
+    -9.1166666666667,
+    -77.6
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Southern Alps/Kā Tiritiri o te Moana",
+   "wd": "Q206650",
+   "en": "Southern Alps / Kā Tiritiri o te Moana",
+   "desc": "mountain range on the South Island in New Zealand",
+   "coord": [
+    -43.365,
+    170.624
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Anti-Atlas",
+   "wd": "Q574853",
+   "en": "Anti-Atlas",
+   "desc": "mountain range",
+   "coord": [
+    30,
+    -8.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Muchinga Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Serra do Mar",
+   "wd": "Q559784",
+   "en": "Serra do Mar",
+   "desc": "mountain range along the southeastern coast of Brazil",
+   "coord": [
+    -21.515670063049818,
+    -41.412814724131394
+   ],
+   "status": "FAR 736 km"
+  },
+  {
+   "name": "Serra Geral",
+   "wd": "Q22041906",
+   "en": "Serra Geral",
+   "coord": [
+    -26.925277777778,
+    -50.23
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Serra da Mantiquiera",
+   "wd": "Q22071997",
+   "en": "Serra da Mantiquiera",
+   "desc": "mountain in Brazil",
+   "coord": [
+    -20.7436,
+    -42.4967
+   ],
+   "status": "near 90 km"
+  },
+  {
+   "name": "Guiana Highlands",
+   "wd": "Q208807",
+   "en": "Guiana Highlands",
+   "desc": "higher elevations on the Guiana Shield",
+   "coord": [
+    5.143333,
+    -60.7625
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sierra Madre de Chiapas",
+   "wd": "Q27036",
+   "en": "Sierra Madre de Chiapas",
+   "desc": "mountain range in Central America",
+   "coord": [
+    15.033888888889,
+    -91.902777777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Selwyn Mountains",
+   "wd": "Q7448930",
+   "en": "Selwyn Mountains",
+   "desc": "mountain range in Yukon and the Northwest Territories, Canada",
+   "coord": [
+    62.8519,
+    -130.149
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Columbia Kootenay Mountain",
+   "wd": "Q22529966",
+   "en": "Columbia Kootenay Mountain",
+   "desc": "mountain in British Columbia, Canada",
+   "coord": [
+    49.08313,
+    -117.78553
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Torngat Mountains",
+   "wd": "Q1839756",
+   "en": "Torngat Mountains",
+   "desc": "mountain range of the Arctic Cordillera in Quebec and Labrador, Canada",
+   "coord": [
+    58.8833,
+    -63.7167
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "New Guinea Highlands",
+   "wd": "Q2961771",
+   "en": "New Guinea Highlands",
+   "desc": "chain of mountain ranges in New Guinea",
+   "coord": [
+    -5,
+    140
+   ],
+   "status": "near 17 km"
+  },
+  {
+   "name": "Khangai Mountains",
+   "wd": "Q747843",
+   "en": "Khangai Mountains",
+   "desc": "mountain range",
+   "coord": [
+    47.5,
+    100
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Hamgyong Mountains",
+   "wd": "Q5644542",
+   "en": "Hamgyong Mountains",
+   "desc": "mountains in North Korea",
+   "coord": [
+    41.914509,
+    128.543043
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sredinny Range",
+   "wd": "Q1429556",
+   "en": "Sredinny Range",
+   "desc": "mountain range in Russia",
+   "coord": [
+    56,
+    158
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Koryak Mountains",
+   "wd": "Q644145",
+   "en": "Koryak Mountains",
+   "desc": "mountain range",
+   "coord": [
+    62.5,
+    172
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kolyma mountains",
+   "wd": "Q1245603",
+   "en": "Kolyma Mountains",
+   "desc": "mountain range in Siberia",
+   "coord": [
+    63,
+    160
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chersky Range",
+   "wd": "Q683923",
+   "en": "Chersky Range",
+   "desc": "mountain range",
+   "coord": [
+    65.175,
+    146.00833333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Chin Hills",
+   "wd": "Q2597340",
+   "en": "Chin Hills",
+   "desc": "mountain range in Myanmar and India",
+   "coord": [
+    22.5,
+    93.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Yin Mountains",
+   "wd": "Q1152132",
+   "en": "Yin Mountains",
+   "desc": "mountain range",
+   "coord": [
+    41,
+    112
+   ],
+   "status": "near 35 km"
+  },
+  {
+   "name": "Western Sayan",
+   "wd": "Q1974954",
+   "en": "Western Sayan",
+   "desc": "mountains in Russia",
+   "coord": [
+    52.4,
+    92.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Abakan Range",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Tannu-Ola mountains",
+   "wd": "Q620493",
+   "en": "Tannu-Ola mountains",
+   "desc": "mountain range",
+   "coord": [
+    51.07,
+    92.390277777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Taihang Mountains",
+   "wd": "Q284226",
+   "en": "Taihang Mountains",
+   "desc": "mountain range",
+   "coord": [
+    36.994166666667,
+    113.92777777778
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Lüliang Mountains",
+   "wd": "Q1538623",
+   "en": "Lüliang Mountains",
+   "desc": "mountain range",
+   "coord": [
+    37.898548,
+    111.491891
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Qinling",
+   "wd": "Q863798",
+   "en": "Qinling",
+   "desc": "mountain range",
+   "coord": [
+    33.96333334,
+    107.61805557
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dalou Mountains",
+   "wd": "Q1158071",
+   "en": "Dalou Mountains",
+   "desc": "mountain range in China",
+   "coord": [
+    29.066667,
+    107.3
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dângrêk Mountains",
+   "wd": "Q939398",
+   "en": "Dângrêk Mountains",
+   "desc": "mountain range",
+   "coord": [
+    14.3375,
+    103.91666944444444
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Naga hills",
+   "wd": "Q3109835",
+   "en": "Naga Hills",
+   "desc": "mountain range in Myanmar and India",
+   "coord": [
+    26,
+    95
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Arakan Mountains",
+   "wd": "Q625425",
+   "en": "Arakan Mountains",
+   "desc": "mountain range in western Myanmar",
+   "coord": [
+    21.2667,
+    93.95
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Satpura Range",
+   "wd": "Q1145416",
+   "en": "Satpura Range",
+   "desc": "Range of Hills in Central India which runs through Maharashtra and Madhya Pradesh",
+   "coord": [
+    22,
+    78
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Salt Range",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Borohoro Mountains",
+   "wd": "Q9177711",
+   "en": "Borohoro Mountains",
+   "desc": "mountain range of the Tian Shan",
+   "coord": [
+    44.434266,
+    81.522069
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Alataw Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Khasi Hills",
+   "wd": "Q3182012",
+   "en": "Khasi Hills",
+   "desc": "mountain range in India",
+   "coord": [
+    25.583333333333,
+    91.633333333333
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Lesser Caucasus",
+   "wd": "Q216593",
+   "en": "Lesser Caucasus",
+   "desc": "mountain range in the Caucasus region",
+   "coord": [
+    41.35,
+    43.716666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Pontic Mountains",
+   "wd": "Q519263",
+   "en": "Pontic Mountains",
+   "desc": "mountain range in Turkey",
+   "coord": [
+    40.83694444444444,
+    41.15936111111111
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Kuhrud Mountains",
+   "wd": null,
+   "status": "no coord"
+  },
+  {
+   "name": "Balkan Mountains",
+   "wd": "Q170427",
+   "en": "Balkan Mountains",
+   "desc": "mountain range in the eastern part of the Balkan Peninsula",
+   "coord": [
+    42.78421,
+    24.97626
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Dinaric Alps",
+   "wd": "Q189915",
+   "en": "Dinaric Alps",
+   "desc": "mountain range in Southeastern Europe",
+   "coord": [
+    44.02866750649194,
+    16.723858769132725
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Cantabrian Mountains",
+   "wd": "Q208076",
+   "en": "Cantabrian Mountains",
+   "desc": "mountain range in Spain",
+   "coord": [
+    43.1975,
+    -4.8516666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Sierra Morena",
+   "wd": "Q686362",
+   "en": "Sierra Morena",
+   "desc": "mountain range in Spain",
+   "coord": [
+    38.37009726496612,
+    -3.8296314781157315
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Hadhramaut",
+   "wd": "Q1517159",
+   "en": "Hadhramaut",
+   "desc": "Geographic region in the Arabian Peninsula",
+   "coord": [
+    15.982261111111,
+    49.019555555556
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Admiralty Mountains",
+   "wd": "Q359194",
+   "en": "Admiralty Mountains",
+   "desc": "mountain range in Victoria Land, Antarctica",
+   "coord": [
+    -71.75,
+    168.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Prince Albert Mountains",
+   "wd": "Q3861086",
+   "en": "Prince Albert Mountains",
+   "desc": "mountain group in Antarctica",
+   "coord": [
+    -76,
+    161.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Queen Alexandra Range",
+   "wd": "Q1478409",
+   "en": "Queen Alexandra Range",
+   "desc": "mountain range in Antarctica",
+   "coord": [
+    -84.333333333333,
+    166.41666666667
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Flood Range",
+   "wd": "Q5460053",
+   "en": "Flood Range",
+   "desc": "mountain range in Antarctica",
+   "coord": [
+    -76.05,
+    -134.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Ford Ranges",
+   "wd": "Q4529916",
+   "en": "Ford Ranges",
+   "desc": "group of mountain ranges in Antartica",
+   "coord": [
+    -77,
+    -144
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Prince Charles Mountains",
+   "wd": "Q1641485",
+   "en": "Prince Charles Mountains",
+   "desc": "mountain range",
+   "coord": [
+    -72,
+    67
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Scott Mountains",
+   "wd": "Q6111566",
+   "en": "Scott Mountains",
+   "desc": "mountain range in Antarctica",
+   "coord": [
+    -67.5,
+    50.5
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Napier Mountains",
+   "wd": "Q5306381",
+   "en": "Napier Mountains",
+   "desc": "mountain range",
+   "coord": [
+    -66.5,
+    53.67
+   ],
+   "status": "inside"
+  },
+  {
+   "name": "Shackleton Range",
+   "wd": "Q1550766",
+   "en": "Shackleton Range",
+   "desc": "mountain range",
+   "coord": [
+    -80.5,
+    -25
+   ],
+   "status": "inside"
+  }
+ ]
+}
