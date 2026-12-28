@@ -12,8 +12,8 @@
   "sha256": "fb35f3cf0aa19a24"
  },
  "site-b/earth-query.js": {
-  "bytes": 27314,
-  "sha256": "8986aba8024a15a6"
+  "bytes": 27437,
+  "sha256": "95948f92b318c9f5"
  },
  "site-a/earth-locale.js": {
   "bytes": 109600,
@@ -24,8 +24,8 @@
   "sha256": "0e2a2515cd0887e6"
  },
  "site-b/island-shapes.json": {
-  "bytes": 484461,
-  "sha256": "aa9eb509465e0f13"
+  "bytes": 484586,
+  "sha256": "c361ea62183a628e"
  },
  "site-b/group-shapes.json": {
   "bytes": 96020,
