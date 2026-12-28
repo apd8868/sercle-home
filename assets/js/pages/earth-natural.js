@@ -107,7 +107,7 @@ async function sync(C,viewer,on,code){
 // (record field 8, in the order of data.langs). Their outlines are coarse (coastal towns lie a few km outside), so a
 // coast counts within 7 km: score 1.004 + km/1400 (below 1.01), above seas and land regions, below ranges and near point features.
 const NEAR={undersea:250,peak:10,canyon:40,lake:25,river:0,range:0,land:0,sea:0,ocean:0},SHAPE_KM=50,SHAPE_R={undersea:50,lake:10,river:5,canyon:5,range:0,land:0,sea:0,ocean:0},TIER={valley:0.99,range:1,coast:1.004,island:1.015,land:1.01,sea:1.02,ocean:2};
-const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',river:'assets/data/earth/river-shapes.json',canyon:'assets/data/earth/canyon-shapes.json',coast:'assets/data/earth/coast-shapes.json',island:'assets/data/earth/island-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
+const MARINE='assets/data/earth/marine-shapes.json',SHAPES={undersea:'assets/data/earth/undersea-shapes.json',lake:'assets/data/earth/lake-shapes.json',river:'assets/data/earth/river-shapes.json',canyon:'assets/data/earth/canyon-shapes.json',coast:'assets/data/earth/coast-shapes.json',island:'assets/data/earth/island-shapes.json',group:'assets/data/earth/group-shapes.json',range:'assets/data/earth/range-shapes.json',land:'assets/data/earth/land-shapes.json',sea:MARINE,ocean:MARINE};
 const shapes={};
 function loadShapes(cls){const u=SHAPES[cls];return shapes[u]||(shapes[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(Error(cls+' shapes '+r.status))).then(d=>{const m=new Map();for(const f of d.features){let a=90,b=-90,x0=Infinity,x1=-Infinity,wrap=false;for(const fl of f[4].concat(f[5]||[]))for(let i=1;i<fl.length;i+=2){if(fl[i]<a)a=fl[i];if(fl[i]>b)b=fl[i];const x=fl[i-1];if(x<x0)x0=x;if(x>x1)x1=x;if(i>1&&Math.abs(x-fl[i-3])>180)wrap=true;}f.band=[a,b];f.lonb=wrap||x1-x0>180?null:[x0,x1];m.set(f[0]+'|'+f[1]+'|'+f[2],f);}return m;}).catch(e=>{shapes[u]=null;throw e;}));}
 // km from (lat,lon) to a shape, and the area of the smallest enclosing area part when inside (km 0).
@@ -166,6 +166,10 @@ async function nearest(lat,lon,code){
   if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
  if(best&&best.cls==='undersea')best.land=bestL;
+ // Island groups (group-shapes.json): hulls over sea, so only offered for the panel to use on land (result.group).
+ let grp=null,ga=Infinity,gk=Infinity;if(S.group)for(const f of S.group.values()){if(far(f,lat,lon,3))continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;
+  if(m.km<gk||(m.km===gk&&m.area<ga)){gk=m.km;ga=m.area;grp={cls:'group',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]};}}
+ if(grp){if(!best)return grp;if(best.cls==='sea'||best.cls==='ocean'||best.cls==='undersea')best.group=grp;}
  return best;
 }
 window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};

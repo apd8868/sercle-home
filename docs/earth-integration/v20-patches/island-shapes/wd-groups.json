@@ -1,0 +1,2718 @@
+{
+ "read": "2026-12-28T21:23:55.554Z",
+ "items": {
+  "Q639648": {
+   "labels": {
+    "en": "Dahlak Archipelago",
+    "zhCN": "达赫拉克群岛",
+    "zhTW": "達赫拉克群島",
+    "zh": "達赫拉克群島",
+    "es": "islas Dahlak",
+    "fr": "archipel des Dahlak",
+    "ja": "ダフラク諸島",
+    "ko": "달락 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    15.833333333333,
+    40.2
+   ]
+  },
+  "Q664687": {
+   "labels": {
+    "en": "Bijagós Islands",
+    "zh": "比熱戈斯群島",
+    "es": "Islas Bijagós",
+    "fr": "archipel des Bijagos",
+    "ja": "ビジャゴ諸島",
+    "ko": "비자고스 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    11.25,
+    -16.083333333333
+   ]
+  },
+  "Q1160526": {
+   "labels": {
+    "en": "Desventuradas Islands",
+    "zhCN": "德斯文图拉多斯群岛",
+    "zhTW": "德斯文圖拉多斯群島",
+    "zh": "德斯文图拉多斯群岛",
+    "es": "Islas Desventuradas",
+    "fr": "îles Desventuradas",
+    "ja": "デスベントゥラダス諸島"
+   },
+   "p31": [
+    "Q33837",
+    "Q6617741"
+   ],
+   "coord": [
+    -26.32,
+    -80
+   ]
+  },
+  "Q156325": {
+   "labels": {
+    "en": "Juan Fernández Islands",
+    "zhCN": "胡安·费尔南德斯群岛",
+    "zhTW": "胡安·費爾南德斯群島",
+    "zh": "胡安·費爾南德斯群島",
+    "es": "Archipiélago Juan Fernández",
+    "fr": "archipel Juan Fernández",
+    "ja": "ファン・フェルナンデス諸島",
+    "ko": "후안페르난데스 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q26934845",
+    "Q6617741"
+   ],
+   "coord": [
+    -33.641388888889,
+    -78.841111111111
+   ]
+  },
+  "Q115459": {
+   "labels": {
+    "en": "Chatham Islands",
+    "zhCN": "查塔姆群岛",
+    "zhTW": "查塔姆群島",
+    "zh": "查塔姆群岛",
+    "es": "Islas Chatham",
+    "fr": "îles Chatham",
+    "ja": "チャタム諸島",
+    "ko": "채텀 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -44,
+    -176.5
+   ]
+  },
+  "Q489003": {
+   "labels": {
+    "en": "Wallis",
+    "zhCN": "瓦利斯岛",
+    "zhTW": "瓦利斯島",
+    "zh": "瓦利斯岛",
+    "es": "Isla Wallis",
+    "fr": "Wallis",
+    "ja": "ウベア島"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -13.3,
+    -176.2
+   ]
+  },
+  "Q114935": {
+   "labels": {
+    "en": "Kermadec Islands",
+    "zhCN": "克马德克群岛",
+    "zhTW": "克馬德克群島",
+    "zh": "克马德克群岛",
+    "es": "Islas Kermadec",
+    "fr": "îles Kermadec",
+    "ja": "ケルマディック諸島",
+    "ko": "커르머덱 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -29.276944444444,
+    -177.92333333333
+   ]
+  },
+  "Q36823": {
+   "labels": {
+    "en": "Tokelau",
+    "zhCN": "托克劳",
+    "zhTW": "托克勞",
+    "zh": "托克劳",
+    "es": "Tokelau",
+    "fr": "Tokelau",
+    "ja": "トケラウ",
+    "ko": "토켈라우"
+   },
+   "p31": [
+    "Q1402592",
+    "Q161243",
+    "Q1048835"
+   ],
+   "coord": [
+    -9.1666666666667,
+    -171.83333333333
+   ]
+  },
+  "Q3593555": {
+   "labels": {
+    "en": "Chuuk Lagoon",
+    "zhCN": "楚克环礁",
+    "zhTW": "楚克環礁",
+    "zh": "楚克群島",
+    "es": "Islas Chuuk",
+    "fr": "îles Truk",
+    "ja": "チューク諸島",
+    "ko": "추크 라군"
+   },
+   "p31": [
+    "Q33837",
+    "Q42523"
+   ],
+   "coord": [
+    7.415,
+    151.735
+   ]
+  },
+  "Q1062438": {
+   "labels": {
+    "en": "Lau Islands",
+    "zhCN": "劳群岛",
+    "zhTW": "勞群島",
+    "zh": "劳群岛",
+    "es": "Lau",
+    "fr": "archipel de Lau",
+    "ja": "ラウ諸島",
+    "ko": "라우 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -18.29138888888889,
+    -178.81041666666667
+   ]
+  },
+  "Q2599598": {
+   "labels": {
+    "en": "Yap",
+    "zhCN": "雅蒲岛",
+    "zhTW": "雅蒲島",
+    "zh": "雅蒲島",
+    "es": "Yap",
+    "fr": "Yap",
+    "ja": "ヤップ島",
+    "ko": "야프섬"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    9.5333333333333,
+    138.11666666667
+   ]
+  },
+  "Q1044754": {
+   "labels": {
+    "en": "New Georgia",
+    "zhCN": "新乔治亚岛",
+    "zhTW": "新喬治亞島",
+    "zh": "新喬治亞島",
+    "es": "Nueva Georgia",
+    "fr": "Nouvelle-Géorgie",
+    "ja": "ニュージョージア島",
+    "ko": "뉴조지아섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -8.25,
+    157.5
+   ]
+  },
+  "Q1127200": {
+   "labels": {
+    "en": "Louisiade Archipelago",
+    "zhCN": "路易西亚德群岛",
+    "zhTW": "路易西亞德群島",
+    "zh": "路易西亞德群島",
+    "es": "Archipiélago de las Luisiadas",
+    "fr": "Louisiades",
+    "ja": "ルイジアード諸島"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -11.2,
+    153
+   ]
+  },
+  "Q855297": {
+   "labels": {
+    "en": "D'Entrecasteaux Islands",
+    "zhCN": "当特尔卡斯托群岛",
+    "zhTW": "當特爾卡斯托群島",
+    "zh": "當特爾卡斯托群島",
+    "es": "Islas d’Entrecasteaux",
+    "fr": "îles d'Entrecasteaux",
+    "ja": "ダントルカストー諸島",
+    "ko": "당트르카스토 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -9.65,
+    150.7
+   ]
+  },
+  "Q913470": {
+   "labels": {
+    "en": "Loyalty Islands",
+    "zhCN": "洛亚蒂群岛",
+    "zhTW": "羅雅提群島",
+    "zh": "洛亚蒂群岛",
+    "es": "Islas de la Lealtad",
+    "fr": "Îles Loyauté",
+    "ja": "ロイヤルティ諸島"
+   },
+   "p31": [
+    "Q33837",
+    "Q1402592"
+   ],
+   "coord": [
+    -20.996111111111,
+    167.27222222222
+   ]
+  },
+  "Q697792": {
+   "labels": {
+    "en": "Daitō Islands",
+    "zhCN": "大东群岛",
+    "zhTW": "大東群島",
+    "zh": "大東諸島",
+    "es": "Islas Daitō",
+    "fr": "archipel Daitō",
+    "ja": "大東諸島",
+    "ko": "다이토 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    25.215,
+    131.21527778
+   ]
+  },
+  "Q274388": {
+   "labels": {
+    "en": "Paracel Islands",
+    "zhCN": "西沙群岛",
+    "zhTW": "西沙群島",
+    "zh": "西沙群岛",
+    "es": "Islas Paracel",
+    "fr": "îles Paracels",
+    "ja": "西沙諸島",
+    "ko": "파라셀 제도"
+   },
+   "p31": [
+    "Q15239622"
+   ],
+   "coord": [
+    16.654612,
+    112.747192
+   ]
+  },
+  "Q148839": {
+   "labels": {
+    "en": "Santa Cruz Islands",
+    "zhCN": "圣克鲁斯群岛",
+    "zhTW": "聖克魯斯群島",
+    "zh": "圣克鲁斯群岛",
+    "es": "Islas Santa Cruz",
+    "fr": "îles Santa Cruz",
+    "ja": "サンタクルーズ諸島",
+    "ko": "산타크루스 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -11,
+    166.25
+   ]
+  },
+  "Q271674": {
+   "labels": {
+    "en": "Phoenix Islands",
+    "zhCN": "菲尼克斯群岛",
+    "zhTW": "鳳凰群島",
+    "zh": "菲尼克斯群岛",
+    "es": "Islas Fénix",
+    "fr": "îles Phœnix",
+    "ja": "フェニックス諸島",
+    "ko": "피닉스 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q17305516"
+   ],
+   "coord": [
+    -3.66666667,
+    -172.33333333
+   ]
+  },
+  "Q686": {
+   "labels": {
+    "en": "Vanuatu",
+    "zhCN": "瓦努阿图",
+    "zhTW": "萬那杜",
+    "zh": "萬那杜",
+    "es": "Vanuatu",
+    "fr": "Vanuatu",
+    "ja": "バヌアツ",
+    "ko": "바누아투"
+   },
+   "p31": [
+    "Q3624078",
+    "Q112099",
+    "Q6256",
+    "Q11815167"
+   ],
+   "coord": [
+    -16.633330555556,
+    168.01666944444
+   ]
+  },
+  "Q33788": {
+   "labels": {
+    "en": "New Caledonia",
+    "zhCN": "新喀里多尼亚",
+    "zhTW": "新喀里多尼亞",
+    "zh": "新喀里多尼亞",
+    "es": "Nueva Caledonia",
+    "fr": "Nouvelle-Calédonie",
+    "ja": "ニューカレドニア",
+    "ko": "누벨칼레도니"
+   },
+   "p31": [
+    "Q161243",
+    "Q719487"
+   ],
+   "coord": [
+    -21.25,
+    165.3
+   ]
+  },
+  "Q672": {
+   "labels": {
+    "en": "Tuvalu",
+    "zhCN": "图瓦卢",
+    "zhTW": "吐瓦魯",
+    "zh": "吐瓦魯",
+    "es": "Tuvalu",
+    "fr": "Tuvalu",
+    "ja": "ツバル",
+    "ko": "투발루"
+   },
+   "p31": [
+    "Q112099",
+    "Q3624078",
+    "Q202686",
+    "Q6256",
+    "Q11815167"
+   ],
+   "coord": [
+    -7.475,
+    178.005556
+   ]
+  },
+  "Q153732": {
+   "labels": {
+    "en": "Mariana Islands",
+    "zhCN": "马里亚纳群岛",
+    "zhTW": "馬里亞納群島",
+    "zh": "马里亚纳群岛",
+    "es": "islas Marianas",
+    "fr": "îles Mariannes",
+    "ja": "マリアナ諸島",
+    "ko": "마리아나 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    16.7,
+    145.78
+   ]
+  },
+  "Q504043": {
+   "labels": {
+    "en": "Gambier Islands",
+    "zhCN": "甘比尔群岛",
+    "zhTW": "甘比爾群島",
+    "zh": "甘比爾群島",
+    "es": "Islas Gambier",
+    "fr": "îles Gambier",
+    "ja": "ガンビエ諸島",
+    "ko": "강비에 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -23.14,
+    -134.94
+   ]
+  },
+  "Q118920": {
+   "labels": {
+    "en": "Society Islands",
+    "zhCN": "社会群岛",
+    "zhTW": "社會群島",
+    "zh": "社會群島",
+    "es": "islas de la Sociedad",
+    "fr": "archipel de la Société",
+    "ja": "ソシエテ諸島",
+    "ko": "소시에테 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -16.85,
+    -151.4
+   ]
+  },
+  "Q172697": {
+   "labels": {
+    "en": "Marquesas Islands",
+    "zhCN": "马克萨斯群岛",
+    "zhTW": "馬克薩斯群島",
+    "zh": "馬克薩斯群島",
+    "es": "islas Marquesas",
+    "fr": "îles Marquises",
+    "ja": "マルケサス諸島",
+    "ko": "마르키즈 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -8.9,
+    -139.6
+   ]
+  },
+  "Q38095": {
+   "labels": {
+    "en": "Galapagos Islands",
+    "zhCN": "加拉帕戈斯群岛",
+    "zhTW": "加拉巴哥群島",
+    "zh": "加拉帕戈斯群岛",
+    "es": "Islas Galápagos",
+    "fr": "îles Galápagos",
+    "ja": "ガラパゴス諸島",
+    "ko": "갈라파고스 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q6617741"
+   ],
+   "coord": [
+    -0.66666666666667,
+    -90.55
+   ]
+  },
+  "Q847281": {
+   "labels": {
+    "en": "Urup",
+    "zhCN": "得抚岛",
+    "zhTW": "得撫島",
+    "zh": "得撫島",
+    "es": "Urup",
+    "fr": "Ouroup",
+    "ja": "得撫島",
+    "ko": "우룹"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    45.9,
+    149.98333333333
+   ]
+  },
+  "Q215727": {
+   "labels": {
+    "en": "Iturup",
+    "zhCN": "择捉岛",
+    "zhTW": "擇捉島",
+    "zh": "擇捉島",
+    "es": "Iturup",
+    "fr": "Itouroup",
+    "ja": "択捉島",
+    "ko": "이투루프섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q15239622"
+   ],
+   "coord": [
+    45.225,
+    147.875
+   ]
+  },
+  "Q162126": {
+   "labels": {
+    "en": "Samoan Islands",
+    "zhTW": "薩摩亞群島",
+    "zh": "萨摩亚群岛",
+    "es": "Archipiélago de Samoa",
+    "fr": "îles Samoa",
+    "ja": "サモア諸島",
+    "ko": "사모아 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -14,
+    -171
+   ]
+  },
+  "Q2860198": {
+   "labels": {
+    "en": "Bonaparte Archipelago",
+    "fr": "archipel Bonaparte"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -14.283333333333,
+    125.3
+   ]
+  },
+  "Q1076507": {
+   "labels": {
+    "en": "Whitsunday Island",
+    "zhCN": "惠森迪岛",
+    "zh": "聖靈島",
+    "fr": "Whitsunday Island",
+    "ja": "ウィットサンデー島",
+    "ko": "위트선데이섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -20.25,
+    148.967
+   ]
+  },
+  "Q913624": {
+   "labels": {
+    "en": "Tanimbar Islands",
+    "zhCN": "塔宁巴尔群岛",
+    "zhTW": "塔寧巴爾群島",
+    "zh": "塔寧巴爾群島",
+    "es": "Islas Tanimbar",
+    "fr": "îles Tanimbar",
+    "ja": "タニンバル諸島",
+    "ko": "타님바르 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -7.5,
+    131.5
+   ]
+  },
+  "Q14630786": {
+   "labels": {
+    "en": "Sangihe Islands",
+    "zh": "桑義赫群島",
+    "es": "Islas Sangihe",
+    "fr": "îles Sangihe",
+    "ja": "サンギヘ諸島"
+   },
+   "p31": [
+    "Q33837",
+    "Q13426043"
+   ],
+   "coord": [
+    3,
+    125.5
+   ]
+  },
+  "Q1026221": {
+   "labels": {
+    "en": "Calamian Islands",
+    "zh": "卡拉棉群島",
+    "es": "Islas Calamianes",
+    "fr": "îles Calamian",
+    "ja": "カラミアン諸島",
+    "ko": "칼라미안 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    12.05,
+    120.06666667
+   ]
+  },
+  "Q1980628": {
+   "labels": {
+    "en": "Babuyan Island",
+    "zh": "巴布煙島",
+    "es": "isla de Babuyan",
+    "fr": "Babuyan",
+    "ja": "バブヤン島"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    19.52233333,
+    121.95372222
+   ]
+  },
+  "Q483146": {
+   "labels": {
+    "en": "Oki Islands",
+    "zhCN": "隐岐群岛",
+    "zhTW": "隱岐群島",
+    "zh": "隱岐諸島",
+    "es": "Islas Oki",
+    "fr": "îles Oki",
+    "ja": "隠岐諸島",
+    "ko": "오키 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    36.154722222222,
+    133.1525
+   ]
+  },
+  "Q338279": {
+   "labels": {
+    "en": "Shantar Islands",
+    "zh": "尚塔尔群岛",
+    "es": "Islas Shantar",
+    "fr": "îles Chantar",
+    "ja": "シャンタル諸島",
+    "ko": "샨타르스키예 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    55,
+    137.75
+   ]
+  },
+  "Q208268": {
+   "labels": {
+    "en": "Commander Islands",
+    "zhCN": "科曼多尔群岛",
+    "zhTW": "科曼多爾群島",
+    "zh": "科曼多尔群岛",
+    "es": "Islas del Comandante",
+    "fr": "îles Komandorski",
+    "ja": "コマンドルスキー諸島",
+    "ko": "코만도르스키예 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    55,
+    166.4
+   ]
+  },
+  "Q326951": {
+   "labels": {
+    "en": "Auckland Islands",
+    "zhCN": "奥克兰群岛",
+    "zhTW": "奧克蘭群島",
+    "zh": "奥克兰群岛",
+    "es": "Islas Auckland",
+    "fr": "îles Auckland",
+    "ja": "オークランド諸島",
+    "ko": "오클랜드 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -50.7,
+    166.1
+   ]
+  },
+  "Q170295": {
+   "labels": {
+    "en": "Ionian Islands",
+    "zhCN": "伊奥尼亚群岛",
+    "zhTW": "伊奧尼亞群島",
+    "zh": "伊奧尼亞群島",
+    "es": "Islas Jónicas",
+    "fr": "îles Ioniennes",
+    "ja": "イオニア諸島",
+    "ko": "이오니아 제도"
+   },
+   "p31": [
+    "Q1402592",
+    "Q1048163"
+   ],
+   "coord": [
+    37.8,
+    20.7
+   ]
+  },
+  "Q80967": {
+   "labels": {
+    "en": "Outer Hebrides",
+    "zhTW": "錫爾島區",
+    "zh": "埃利安锡尔",
+    "es": "Islas Hébridas Exteriores",
+    "fr": "Hébrides extérieures",
+    "ja": "アウター・ヘブリディーズ",
+    "ko": "아우터헤브리디스"
+   },
+   "p31": [
+    "Q33837",
+    "Q15060255",
+    "Q202435",
+    "Q6083725"
+   ],
+   "coord": [
+    57.76,
+    -7.02
+   ]
+  },
+  "Q100166": {
+   "labels": {
+    "en": "Orkney Islands",
+    "zhCN": "奥克尼群岛",
+    "zhTW": "奧克尼群島",
+    "zh": "奥克尼群岛",
+    "es": "Orcadas",
+    "fr": "Orcades",
+    "ja": "オークニー諸島",
+    "ko": "오크니 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q7309443",
+    "Q202435",
+    "Q6083725",
+    "Q1350181",
+    "Q67376938",
+    "Q15060255"
+   ],
+   "coord": [
+    59,
+    -3
+   ]
+  },
+  "Q4628": {
+   "labels": {
+    "en": "Faroe Islands",
+    "zhCN": "法罗群岛",
+    "zhTW": "法羅群島",
+    "zh": "法罗群岛",
+    "es": "Islas Feroe",
+    "fr": "îles Féroé",
+    "ja": "フェロー諸島",
+    "ko": "페로 제도"
+   },
+   "p31": [
+    "Q66724388",
+    "Q192611",
+    "Q112099",
+    "Q3091091"
+   ],
+   "coord": [
+    61.969944444444,
+    -6.8444805555556
+   ]
+  },
+  "Q47134": {
+   "labels": {
+    "en": "Shetland Islands",
+    "zhCN": "设得兰",
+    "zhTW": "昔德蘭",
+    "zh": "设德兰群岛",
+    "es": "Islas Shetland",
+    "fr": "Shetland",
+    "ja": "シェトランド諸島",
+    "ko": "셰틀랜드 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q7309443",
+    "Q202435",
+    "Q6083725",
+    "Q67376938",
+    "Q1350181",
+    "Q15060255"
+   ],
+   "coord": [
+    60.35666666666667,
+    -1.2605555555555554
+   ]
+  },
+  "Q171132": {
+   "labels": {
+    "en": "Cyclades",
+    "zhCN": "基克拉泽斯群岛",
+    "zhTW": "基克拉澤斯群島",
+    "zh": "基克拉泽斯群岛",
+    "es": "Cícladas",
+    "fr": "Cyclades",
+    "ja": "キクラデス諸島",
+    "ko": "키클라데스 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    37,
+    25.166666666667
+   ]
+  },
+  "Q545780": {
+   "labels": {
+    "en": "Belcher Islands",
+    "zh": "贝尔彻群岛",
+    "es": "Islas Belcher",
+    "fr": "îles Belcher",
+    "ja": "ベルチャー諸島",
+    "ko": "벨처 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    56.333333333333,
+    -79.5
+   ]
+  },
+  "Q80389": {
+   "labels": {
+    "en": "Kuril Islands",
+    "zh": "千島群島",
+    "es": "Islas Kuriles",
+    "fr": "îles Kouriles",
+    "ja": "千島列島",
+    "ko": "쿠릴 열도"
+   },
+   "p31": [
+    "Q33837",
+    "Q15239622"
+   ],
+   "coord": [
+    47,
+    152.1
+   ]
+  },
+  "Q712": {
+   "labels": {
+    "en": "Fiji",
+    "zhCN": "斐济",
+    "zhTW": "斐濟",
+    "zh": "斐濟",
+    "es": "Fiyi",
+    "fr": "Fidji",
+    "ja": "フィジー",
+    "ko": "피지"
+   },
+   "p31": [
+    "Q112099",
+    "Q3624078",
+    "Q179164",
+    "Q11815167",
+    "Q6256",
+    "Q202686"
+   ],
+   "coord": [
+    -18,
+    178
+   ]
+  },
+  "Q700048": {
+   "labels": {
+    "en": "Ratak Chain",
+    "zhCN": "拉塔克礁链",
+    "zhTW": "拉塔克礁鏈",
+    "zh": "拉塔克礁鏈",
+    "es": "Cadena Ratak",
+    "fr": "Îles Ratak",
+    "ja": "ラタック列島",
+    "ko": "라타크 열도"
+   },
+   "p31": [
+    "Q1664473",
+    "Q10864048"
+   ],
+   "coord": [
+    9,
+    171
+   ]
+  },
+  "Q697840": {
+   "labels": {
+    "en": "Ralik Chain",
+    "zhCN": "拉利克礁链",
+    "zhTW": "拉利克礁鏈",
+    "zh": "拉利克礁鏈",
+    "es": "Ralik Cadena",
+    "fr": "îles Ralik",
+    "ja": "ラリック列島",
+    "ko": "랄리크 열도"
+   },
+   "p31": [
+    "Q1664473",
+    "Q10864048"
+   ],
+   "coord": [
+    8,
+    167
+   ]
+  },
+  "Q1964385": {
+   "labels": {
+    "en": "Nanpō Islands",
+    "es": "Islas Nanpō",
+    "fr": "archipel Nanpō",
+    "ja": "南方諸島",
+    "ko": "난포 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    30,
+    140
+   ]
+  },
+  "Q11826289": {
+   "labels": {
+    "en": "Southern Cook Islands",
+    "zh": "南库克群岛",
+    "fr": "îles Cook du Sud"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -20,
+    -159
+   ]
+  },
+  "Q11832316": {
+   "labels": {
+    "en": "Northern Cook Islands",
+    "fr": "îles Cook du Nord"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -10,
+    -161
+   ]
+  },
+  "Q215089": {
+   "labels": {
+    "en": "New Ireland",
+    "zhCN": "新爱尔兰岛",
+    "zhTW": "新愛爾蘭島",
+    "zh": "新爱尔兰岛",
+    "es": "Nueva Irlanda",
+    "fr": "Nouvelle-Irlande",
+    "ja": "ニューアイルランド島",
+    "ko": "뉴아일랜드섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -3.33,
+    152
+   ]
+  },
+  "Q714573": {
+   "labels": {
+    "en": "Makira",
+    "zhCN": "马基拉岛",
+    "zhTW": "馬基拉島",
+    "zh": "馬基拉島",
+    "es": "Makira",
+    "fr": "Makira",
+    "ja": "マキラ島",
+    "ko": "마키라섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -10.551111111111,
+    161.82805555556
+   ]
+  },
+  "Q713182": {
+   "labels": {
+    "en": "Santa Isabel Island",
+    "zhCN": "圣伊莎贝尔岛",
+    "zhTW": "聖伊莎貝爾島",
+    "zh": "聖伊莎貝爾島",
+    "es": "Isla de Santa Isabel",
+    "fr": "Santa Isabel",
+    "ja": "サンタイサベル島",
+    "ko": "산타이사벨섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -8,
+    159.01666666667
+   ]
+  },
+  "Q618594": {
+   "labels": {
+    "en": "Malakula Island",
+    "zh": "馬拉庫拉島",
+    "es": "Isla de Malakula",
+    "fr": "Malekula",
+    "ja": "マレクラ島",
+    "ko": "말레쿨라섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -16.5,
+    167.83333333333
+   ]
+  },
+  "Q713127": {
+   "labels": {
+    "en": "Santa Cruz Island",
+    "zhCN": "圣克鲁斯岛",
+    "zhTW": "聖克魯斯島",
+    "zh": "圣克鲁斯岛",
+    "es": "Isla Santa Cruz",
+    "fr": "île Santa Cruz",
+    "ja": "サンタ・クルス島",
+    "ko": "산타크루스섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -0.64361111,
+    -90.35805556
+   ]
+  },
+  "Q337519": {
+   "labels": {
+    "en": "Savaiʻi",
+    "zhCN": "萨瓦伊岛",
+    "zhTW": "薩瓦伊島",
+    "zh": "萨瓦伊岛",
+    "es": "Savai'i",
+    "fr": "Savai'i",
+    "ja": "サバイイ島",
+    "ko": "사바이이 섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -13.583333333333,
+    -172.41666666667
+   ]
+  },
+  "Q847008": {
+   "labels": {
+    "en": "Raiatea",
+    "zhCN": "赖阿特阿岛",
+    "zhTW": "賴阿特阿島",
+    "zh": "賴阿特阿島",
+    "es": "Raiatea",
+    "fr": "Raiatea",
+    "ja": "ライアテア島",
+    "ko": "라이아테아섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -16.82,
+    -151.44
+   ]
+  },
+  "Q937908": {
+   "labels": {
+    "en": "Hiva-Oa",
+    "zh": "希瓦瓦島",
+    "es": "Hiva’Oa",
+    "fr": "Hiva-Oa",
+    "ja": "ヒバオア島"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -9.75,
+    -139
+   ]
+  },
+  "Q21064": {
+   "labels": {
+    "en": "Nuku Hiva",
+    "zhCN": "努库希瓦岛",
+    "zhTW": "努庫希瓦島",
+    "zh": "努库希瓦岛",
+    "es": "Nuku Hiva",
+    "fr": "Nuku Hiva",
+    "ja": "ヌクヒバ島"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -8.8666666666667,
+    -140.1
+   ]
+  },
+  "Q193331": {
+   "labels": {
+    "en": "Kiritimati",
+    "zhCN": "圣诞岛",
+    "zhTW": "聖誕島",
+    "zh": "圣诞岛",
+    "es": "Kiritimati",
+    "fr": "île Christmas",
+    "ja": "キリスィマスィ島",
+    "ko": "키리티마티"
+   },
+   "p31": [
+    "Q23442",
+    "Q42523",
+    "Q139595919"
+   ],
+   "coord": [
+    1.85,
+    -157.4
+   ]
+  },
+  "Q131347": {
+   "labels": {
+    "en": "Oahu",
+    "zhCN": "瓦胡岛",
+    "zhTW": "歐胡島",
+    "zh": "歐胡島",
+    "es": "Oahu",
+    "fr": "Oahu",
+    "ja": "オアフ島",
+    "ko": "오아후섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    21.485,
+    -157.965
+   ]
+  },
+  "Q201026": {
+   "labels": {
+    "en": "Kauaʻi",
+    "zhCN": "考爱岛",
+    "zhTW": "考艾島",
+    "zh": "考愛島",
+    "es": "Kauai",
+    "fr": "Kauai",
+    "ja": "カウアイ島",
+    "ko": "카우아이섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    22.07,
+    -159.4975
+   ]
+  },
+  "Q327733": {
+   "labels": {
+    "en": "Vanua Levu",
+    "zhCN": "瓦努阿岛",
+    "zhTW": "瓦努阿島",
+    "zh": "瓦努阿岛",
+    "es": "Vanua Levu",
+    "fr": "Vanua Levu",
+    "ja": "バヌアレブ島",
+    "ko": "바누아레부섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -16.583333333333,
+    179.18333333333
+   ]
+  },
+  "Q16635": {
+   "labels": {
+    "en": "Guam",
+    "zhCN": "关岛",
+    "zhTW": "關島",
+    "zh": "關島",
+    "es": "Guam",
+    "fr": "Guam",
+    "ja": "グアム",
+    "ko": "괌"
+   },
+   "p31": [
+    "Q462778",
+    "Q23442",
+    "Q783733",
+    "Q1352230",
+    "Q3337001"
+   ],
+   "coord": [
+    13.5,
+    144.8
+   ]
+  },
+  "Q818749": {
+   "labels": {
+    "en": "Paramushir",
+    "zhCN": "幌筵岛",
+    "zhTW": "幌筵島",
+    "zh": "幌筵岛",
+    "es": "Paramushir",
+    "fr": "Paramouchir",
+    "ja": "幌筵島",
+    "ko": "파라무시르섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    50.383333333333,
+    155.68333333333
+   ]
+  },
+  "Q600614": {
+   "labels": {
+    "en": "Okinawa",
+    "zh": "沖繩島",
+    "es": "Isla de Okinawa",
+    "fr": "Okinawa",
+    "ja": "沖縄本島",
+    "ko": "오키나와섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    26.483333333333,
+    127.95
+   ]
+  },
+  "Q697278": {
+   "labels": {
+    "en": "Amami Ōshima",
+    "zhCN": "奄美大岛",
+    "zhTW": "奄美大島",
+    "zh": "奄美大島",
+    "es": "Amami Oshima",
+    "fr": "Amami-ōshima",
+    "ja": "奄美大島",
+    "ko": "아마미오섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    28.283333333333,
+    129.36666666667
+   ]
+  },
+  "Q1061195": {
+   "labels": {
+    "en": "Sulu Archipelago",
+    "zhCN": "苏禄群岛",
+    "zhTW": "蘇祿群島",
+    "zh": "苏禄群岛",
+    "es": "archipiélago de Joló",
+    "fr": "archipel de Sulu",
+    "ja": "スールー諸島",
+    "ko": "술루 군도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    6,
+    121
+   ]
+  },
+  "Q1011": {
+   "labels": {
+    "en": "Cape Verde",
+    "zhCN": "佛得角",
+    "zhTW": "維德角",
+    "zh": "佛得角",
+    "es": "Cabo Verde",
+    "fr": "Cap-Vert",
+    "ja": "カーボベルデ",
+    "ko": "카보베르데"
+   },
+   "p31": [
+    "Q3624078",
+    "Q112099",
+    "Q6256",
+    "Q11815167"
+   ],
+   "coord": [
+    15.3,
+    -23.7
+   ]
+  },
+  "Q5813": {
+   "labels": {
+    "en": "Canary Islands",
+    "zhCN": "加那利群岛",
+    "zhTW": "加納利群島",
+    "zh": "加那利群岛",
+    "es": "Canarias",
+    "fr": "îles Canaries",
+    "ja": "カナリア諸島",
+    "ko": "카나리아 제도"
+   },
+   "p31": [
+    "Q10742",
+    "Q26934845",
+    "Q2736168",
+    "Q104117291",
+    "Q406957",
+    "Q3502482"
+   ],
+   "coord": [
+    28,
+    -15.75
+   ]
+  },
+  "Q210907": {
+   "labels": {
+    "en": "Haida Gwaii",
+    "zhCN": "夏洛特皇后群岛",
+    "zhTW": "夏洛特皇后群島",
+    "zh": "夏洛特皇后群岛",
+    "es": "Haida Gwaii",
+    "fr": "Haïda Gwaïi",
+    "ja": "ハイダ・グワイ",
+    "ko": "하이다과이"
+   },
+   "p31": [
+    "Q6617741",
+    "Q33837"
+   ],
+   "coord": [
+    53,
+    -132
+   ]
+  },
+  "Q140510": {
+   "labels": {
+    "en": "Alexander Archipelago",
+    "zhCN": "亚历山大群岛",
+    "zhTW": "亞歷山大群島",
+    "zh": "亚历山大群岛",
+    "es": "Archipiélago Alexander",
+    "fr": "archipel Alexandre",
+    "ja": "アレグザンダー諸島",
+    "ko": "알렉산더 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    56.6666667,
+    -134.0833333
+   ]
+  },
+  "Q306147": {
+   "labels": {
+    "en": "Channel Islands of California",
+    "zhCN": "海峽群島(加利福尼亞州)",
+    "zhTW": "海峽群島(加利福尼亞州)",
+    "zh": "海峡群岛",
+    "es": "Archipiélago del Norte",
+    "fr": "Channel Islands de Californie",
+    "ja": "チャンネル諸島",
+    "ko": "채널 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    33.998311944444445,
+    -119.78668194444444
+   ]
+  },
+  "Q337524": {
+   "labels": {
+    "en": "Espiritu Santo",
+    "zhCN": "埃斯皮里图桑托岛",
+    "zhTW": "聖靈島",
+    "zh": "圣灵岛",
+    "es": "Isla Espíritu Santo",
+    "fr": "Espiritu Santo",
+    "ja": "エスピリトゥサント島",
+    "ko": "에스피리투산토섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -15.416666666666666,
+    166.9
+   ]
+  },
+  "Q148966": {
+   "labels": {
+    "en": "Solomon Islands",
+    "zhCN": "所罗门群岛",
+    "zhTW": "所羅門群島",
+    "zh": "所羅門群島",
+    "es": "Archipiélago de las islas Salomón",
+    "fr": "îles Salomon",
+    "ja": "ソロモン諸島"
+   },
+   "p31": [
+    "Q33837",
+    "Q1402592"
+   ],
+   "coord": [
+    -8,
+    159
+   ]
+  },
+  "Q709": {
+   "labels": {
+    "en": "Marshall Islands",
+    "zhCN": "马绍尔群岛",
+    "zhTW": "馬紹爾群島",
+    "zh": "馬紹爾群島",
+    "es": "Islas Marshall",
+    "fr": "Îles Marshall",
+    "ja": "マーシャル諸島",
+    "ko": "마셜 제도"
+   },
+   "p31": [
+    "Q3624078",
+    "Q112099",
+    "Q985073",
+    "Q11815167",
+    "Q6256"
+   ],
+   "coord": [
+    9.82,
+    169.29
+   ]
+  },
+  "Q10905515": {
+   "labels": {
+    "en": "Ryukyu Islands",
+    "zhCN": "琉球群岛",
+    "zhTW": "琉球群島",
+    "zh": "琉球群島",
+    "es": "islas Ryūkyū",
+    "fr": "îles Ryūkyū",
+    "ja": "琉球諸島",
+    "ko": "류큐 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    26.5,
+    127.9
+   ]
+  },
+  "Q183963": {
+   "labels": {
+    "en": "Tuamotus",
+    "zhCN": "土阿莫土群岛",
+    "zhTW": "土阿莫土群島",
+    "zh": "土阿莫土群岛",
+    "es": "Archipiélago Tuamotu",
+    "fr": "îles Tuamotu",
+    "ja": "トゥアモトゥ諸島",
+    "ko": "투아모투 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -18.75,
+    -141.76
+   ]
+  },
+  "Q154628": {
+   "labels": {
+    "en": "Bismarck Archipelago",
+    "zhCN": "俾斯麦群岛",
+    "zhTW": "俾斯麥群島",
+    "zh": "俾斯麦群岛",
+    "es": "Archipiélago Bismarck",
+    "fr": "archipel Bismarck",
+    "ja": "ビスマルク諸島",
+    "ko": "비스마르크 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -5,
+    150.1
+   ]
+  },
+  "Q201766": {
+   "labels": {
+    "en": "Bougainville Island",
+    "zhCN": "布干维尔岛",
+    "zhTW": "布干維爾島",
+    "zh": "布干维尔岛",
+    "es": "Bougainville",
+    "fr": "île Bougainville",
+    "ja": "ブーゲンビル島",
+    "ko": "부건빌섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -6.2444444444444,
+    155.38388888889
+   ]
+  },
+  "Q192767": {
+   "labels": {
+    "en": "Guadalcanal",
+    "zhCN": "瓜达尔卡纳尔岛",
+    "zhTW": "瓜達爾卡納爾島",
+    "zh": "瓜达尔卡纳尔岛",
+    "es": "Guadalcanal",
+    "fr": "Guadalcanal",
+    "ja": "ガダルカナル島",
+    "ko": "과달카날섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -9.59,
+    160.235
+   ]
+  },
+  "Q83639": {
+   "labels": {
+    "en": "Isabela Island",
+    "zhCN": "伊莎贝拉岛",
+    "zhTW": "伊莎貝拉島",
+    "zh": "伊莎貝拉島",
+    "es": "Isla Isabela",
+    "fr": "île Isabela",
+    "ja": "イサベラ島",
+    "ko": "이사벨라섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -0.76083333333333,
+    -91.022777777778
+   ]
+  },
+  "Q42000": {
+   "labels": {
+    "en": "Tahiti",
+    "zhCN": "塔希提岛",
+    "zhTW": "大溪地島",
+    "zh": "塔希提岛",
+    "es": "Tahití",
+    "fr": "Tahiti",
+    "ja": "タヒチ島",
+    "ko": "타히티섬"
+   },
+   "p31": [
+    "Q23442",
+    "Q1161185"
+   ],
+   "coord": [
+    -17.666666666667,
+    -149.46666666667
+   ]
+  },
+  "Q188705": {
+   "labels": {
+    "en": "Maui",
+    "zhCN": "毛伊岛",
+    "zhTW": "茂宜島",
+    "zh": "茂宜島",
+    "es": "Maui",
+    "fr": "Maui",
+    "ja": "マウイ",
+    "ko": "마우이섬"
+   },
+   "p31": [
+    "Q1161185",
+    "Q23442"
+   ],
+   "coord": [
+    20.770239,
+    -156.268158
+   ]
+  },
+  "Q208198": {
+   "labels": {
+    "en": "Viti Levu",
+    "zhCN": "维提岛",
+    "zhTW": "維提島",
+    "zh": "维提岛",
+    "es": "Viti Levu",
+    "fr": "Viti Levu",
+    "ja": "ビティレブ島",
+    "ko": "비치레부섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -17.8,
+    178
+   ]
+  },
+  "Q205695": {
+   "labels": {
+    "en": "Mascarene Islands",
+    "zhCN": "马斯克林群岛",
+    "zhTW": "馬斯克林群島",
+    "zh": "马斯克林群岛",
+    "es": "Islas Mascareñas",
+    "fr": "Mascareignes",
+    "ja": "マスカリン諸島",
+    "ko": "마스카렌 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -20.2,
+    57.75
+   ]
+  },
+  "Q244978": {
+   "labels": {
+    "en": "Grande Comore",
+    "zhCN": "大科摩罗岛",
+    "zhTW": "大科摩羅島",
+    "zh": "大科摩罗岛",
+    "es": "Gran Comora",
+    "fr": "Grande Comore",
+    "ja": "グランドコモロ島",
+    "ko": "그랑드코모르섬"
+   },
+   "p31": [
+    "Q20732232",
+    "Q1161185"
+   ],
+   "coord": [
+    -11.583333333333,
+    43.333333333333
+   ]
+  },
+  "Q1042": {
+   "labels": {
+    "en": "Seychelles",
+    "zhCN": "塞舌尔",
+    "zhTW": "塞席爾",
+    "zh": "塞舌尔",
+    "es": "Seychelles",
+    "fr": "Seychelles",
+    "ja": "セーシェル",
+    "ko": "세이셸"
+   },
+   "p31": [
+    "Q7270",
+    "Q3624078",
+    "Q112099",
+    "Q6256",
+    "Q11815167"
+   ],
+   "coord": [
+    -7.1,
+    52.766667
+   ]
+  },
+  "Q192281": {
+   "labels": {
+    "en": "Severnaya Zemlya",
+    "zhCN": "北地群岛",
+    "zhTW": "北地群島",
+    "zh": "北地群岛",
+    "es": "Tierra del Norte",
+    "fr": "Terre du Nord",
+    "ja": "セヴェルナヤ・ゼムリャ諸島",
+    "ko": "세베르나야제믈랴 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    79.75,
+    98.25
+   ]
+  },
+  "Q1249802": {
+   "labels": {
+    "en": "Falkland Islands",
+    "zh": "福克兰群岛",
+    "es": "Islas Malvinas",
+    "fr": "îles Malouines"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -51.8,
+    -59.516666666667
+   ]
+  },
+  "Q25231": {
+   "labels": {
+    "en": "Svalbard",
+    "zhCN": "斯瓦尔巴",
+    "zhTW": "斯瓦巴",
+    "zh": "斯瓦尔巴",
+    "es": "Svalbard",
+    "fr": "Svalbard",
+    "ja": "スヴァールバル諸島",
+    "ko": "스발바르 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q26934845",
+    "Q10864048",
+    "Q312461"
+   ],
+   "coord": [
+    78.15706,
+    15.86426
+   ]
+  },
+  "Q185018": {
+   "labels": {
+    "en": "Franz Josef Land",
+    "zhCN": "法兰士约瑟夫地群岛",
+    "zhTW": "法蘭士約瑟夫地群島",
+    "zh": "法兰士约瑟夫地群岛",
+    "es": "Tierra de Francisco José",
+    "fr": "Terre François-Joseph",
+    "ja": "ゼムリャフランツァヨシファ",
+    "ko": "제믈랴프란차이오시파 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    80.566666666667,
+    54.783333333333
+   ]
+  },
+  "Q80413": {
+   "labels": {
+    "en": "Novaya Zemlya",
+    "zh": "新地岛",
+    "es": "Nueva Zembla",
+    "fr": "Nouvelle-Zemble",
+    "ja": "ノヴァヤゼムリャ",
+    "ko": "노바야제믈랴 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    73.9525,
+    56.348611
+   ]
+  },
+  "Q5765": {
+   "labels": {
+    "en": "Balearic Islands",
+    "zhCN": "巴利阿里群岛",
+    "zhTW": "巴利亞利群島",
+    "zh": "巴利阿里群島",
+    "es": "Islas Baleares",
+    "fr": "îles Baléares",
+    "ja": "バレアレス諸島",
+    "ko": "발레아레스 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    39.5,
+    3
+   ]
+  },
+  "Q3803": {
+   "labels": {
+    "en": "Lesser Sunda Islands",
+    "zh": "小巽他群岛",
+    "es": "Islas menores de la Sonda",
+    "fr": "Petites îles de la Sonde",
+    "ja": "小スンダ列島",
+    "ko": "소순다 열도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -10.163611111111111,
+    123.59027777777777
+   ]
+  },
+  "Q215664": {
+   "labels": {
+    "en": "Spratly Islands",
+    "zhCN": "南沙群岛",
+    "zhTW": "南沙群島",
+    "zh": "南沙群岛",
+    "es": "Islas Spratly",
+    "fr": "îles Spratleys",
+    "ja": "南沙諸島",
+    "ko": "스프래틀리 군도"
+   },
+   "p31": [
+    "Q1402592",
+    "Q15239622"
+   ],
+   "coord": [
+    10,
+    114
+   ]
+  },
+  "Q201012": {
+   "labels": {
+    "en": "New Siberian Islands",
+    "zhCN": "新西伯利亚群岛",
+    "zhTW": "新西伯利亞群島",
+    "zh": "新西伯利亞群島",
+    "es": "Islas de Nueva Siberia",
+    "fr": "îles de Nouvelle-Sibérie",
+    "ja": "ノヴォシビルスク諸島",
+    "ko": "노보시비르스크 제도"
+   },
+   "p31": [
+    "Q1402592",
+    "Q6617741"
+   ],
+   "coord": [
+    75,
+    142
+   ]
+  },
+  "Q128011": {
+   "labels": {
+    "en": "Greater Antilles",
+    "zhCN": "大安的列斯群岛",
+    "zhTW": "大安地列斯群島",
+    "zh": "大安的列斯群岛",
+    "es": "Antillas Mayores",
+    "fr": "Grandes Antilles",
+    "ja": "大アンティル諸島",
+    "ko": "대앤틸리스 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    21.983333333333,
+    -79.033333333333
+   ]
+  },
+  "Q21713615": {
+   "labels": {
+    "en": "Bahama Islands"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    24.25,
+    -76
+   ]
+  },
+  "Q93259": {
+   "labels": {
+    "en": "Lesser Antilles",
+    "zhCN": "小安的列斯群岛",
+    "zhTW": "小安地列斯群島",
+    "zh": "小安的列斯群岛",
+    "es": "Antillas Menores",
+    "fr": "Petites Antilles",
+    "ja": "小アンティル諸島",
+    "ko": "소앤틸리스 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    14,
+    -61
+   ]
+  },
+  "Q186233": {
+   "labels": {
+    "en": "Andaman Islands",
+    "zhCN": "安达曼群岛",
+    "zhTW": "安達曼群島",
+    "zh": "安达曼群岛",
+    "es": "islas Andamán",
+    "fr": "îles Andaman",
+    "ja": "アンダマン諸島",
+    "ko": "안다만 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    12.5,
+    92.75
+   ]
+  },
+  "Q157286": {
+   "labels": {
+    "en": "Nicobar Islands",
+    "zhCN": "尼科巴群岛",
+    "zhTW": "尼科巴群島",
+    "zh": "尼科巴群岛",
+    "es": "Islas Nicobar",
+    "fr": "îles Nicobar",
+    "ja": "ニコバル諸島",
+    "ko": "니코바르 제도"
+   },
+   "p31": [
+    "Q1402592",
+    "Q6617741"
+   ],
+   "coord": [
+    7.8666666666667,
+    93.5
+   ]
+  },
+  "Q3827": {
+   "labels": {
+    "en": "Maluku Islands",
+    "zhCN": "马鲁古群岛",
+    "zh": "马鲁古群岛",
+    "es": "Islas Molucas",
+    "fr": "Moluques",
+    "ja": "モルッカ諸島",
+    "ko": "말루쿠 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -2,
+    128
+   ]
+  },
+  "Q119285": {
+   "labels": {
+    "en": "Aleutian Islands",
+    "zhCN": "阿留申群岛",
+    "zhTW": "阿留申群島",
+    "zh": "阿留申群島",
+    "es": "Islas Aleutianas",
+    "fr": "îles Aléoutiennes",
+    "ja": "アリューシャン列島",
+    "ko": "알류샨 열도"
+   },
+   "p31": [
+    "Q1664473",
+    "Q13426043"
+   ],
+   "coord": [
+    52,
+    -174
+   ]
+  },
+  "Q669037": {
+   "labels": {
+    "en": "West Indies",
+    "zhTW": "西印度群島",
+    "zh": "西印度群岛",
+    "es": "Indias Occidentales",
+    "fr": "grande région Caraïbe",
+    "ja": "西インド諸島",
+    "ko": "서인도 제도"
+   },
+   "p31": [
+    "Q82794"
+   ],
+   "coord": [
+    21.98333333,
+    -79.03333333
+   ]
+  },
+  "Q216533": {
+   "labels": {
+    "en": "Queen Elizabeth Islands",
+    "zhCN": "伊丽莎白女王群岛",
+    "zhTW": "伊麗莎白女王群島",
+    "zh": "伊丽莎白女王群岛",
+    "es": "Islas de la Reina Isabel",
+    "fr": "îles de la Reine-Élisabeth",
+    "ja": "クイーンエリザベス諸島",
+    "ko": "퀸엘리자베스 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    80,
+    -93
+   ]
+  },
+  "Q710": {
+   "labels": {
+    "en": "Kiribati",
+    "zhCN": "基里巴斯",
+    "zhTW": "吉里巴斯",
+    "zh": "吉里巴斯",
+    "es": "Kiribati",
+    "fr": "Kiribati",
+    "ja": "キリバス",
+    "ko": "키리바시"
+   },
+   "p31": [
+    "Q3624078",
+    "Q112099",
+    "Q11815167",
+    "Q6256"
+   ],
+   "coord": [
+    1.4666666666667,
+    173.03333333333
+   ]
+  },
+  "Q192626": {
+   "labels": {
+    "en": "Hawaiian Islands",
+    "zhCN": "夏威夷群岛",
+    "zhTW": "夏威夷群島",
+    "zh": "夏威夷群島",
+    "es": "Archipiélago de Hawái",
+    "fr": "archipel d'Hawaï",
+    "ja": "ハワイ諸島",
+    "ko": "하와이 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q3502482"
+   ],
+   "coord": [
+    20.75,
+    -156.15
+   ]
+  },
+  "Q234796": {
+   "labels": {
+    "en": "Line Islands",
+    "zhCN": "莱恩群岛",
+    "zhTW": "萊恩群島",
+    "zh": "莱恩群岛",
+    "es": "Islas de la Línea",
+    "fr": "îles de la Ligne",
+    "ja": "ライン諸島",
+    "ko": "라인 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q1402592"
+   ],
+   "coord": [
+    1.7,
+    -157.2
+   ]
+  },
+  "Q118350": {
+   "labels": {
+    "en": "Caroline Islands",
+    "zhCN": "加罗林群岛",
+    "zhTW": "加羅林群島",
+    "zh": "加罗林群岛",
+    "es": "Islas Carolinas",
+    "fr": "îles Carolines",
+    "ja": "カロリン諸島",
+    "ko": "캐롤라인 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    7.3825,
+    147.0375
+   ]
+  },
+  "Q59771": {
+   "labels": {
+    "en": "New Britain",
+    "zh": "新不列顛",
+    "es": "Nueva Bretaña",
+    "fr": "Nouvelle-Bretagne",
+    "ja": "ニューブリテン",
+    "ko": "뉴브리튼섬"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -5.75,
+    150.6
+   ]
+  },
+  "Q68740": {
+   "labels": {
+    "en": "Hawaii",
+    "zh": "夏威夷島",
+    "es": "Isla de Hawái",
+    "fr": "Hawaï",
+    "ja": "ハワイ島",
+    "ko": "하와이섬"
+   },
+   "p31": [
+    "Q1161185"
+   ],
+   "coord": [
+    19.59,
+    -155.435
+   ]
+  },
+  "Q165481": {
+   "labels": {
+    "en": "Greater Sunda Islands",
+    "zhCN": "大巽他群岛",
+    "zhTW": "大巽他群島",
+    "zh": "大巽他群岛",
+    "es": "Islas mayores de la Sonda",
+    "fr": "Grandes îles de la Sonde",
+    "ja": "大スンダ列島",
+    "ko": "대순다 열도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    0,
+    110
+   ]
+  },
+  "Q928": {
+   "labels": {
+    "en": "Philippines",
+    "zhCN": "菲律宾",
+    "zhTW": "菲律賓",
+    "zh": "菲律賓",
+    "es": "Filipinas",
+    "fr": "Philippines",
+    "ja": "フィリピン",
+    "ko": "필리핀"
+   },
+   "p31": [
+    "Q3624078",
+    "Q11815167",
+    "Q6256",
+    "Q112099"
+   ],
+   "coord": [
+    12,
+    123
+   ]
+  },
+  "Q17": {
+   "labels": {
+    "en": "Japan",
+    "zhCN": "日本",
+    "zhTW": "日本",
+    "zh": "日本",
+    "es": "Japón",
+    "fr": "Japon",
+    "ja": "日本",
+    "ko": "일본"
+   },
+   "p31": [
+    "Q3624078",
+    "Q112099",
+    "Q6256"
+   ],
+   "coord": [
+    35,
+    136
+   ]
+  },
+  "Q85377": {
+   "labels": {
+    "en": "Canadian Arctic Archipelago",
+    "zhCN": "北极群岛",
+    "zhTW": "北極群島",
+    "zh": "北极群岛",
+    "es": "Archipiélago Ártico Canadiense",
+    "fr": "archipel Arctique",
+    "ja": "北極諸島",
+    "ko": "북극 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    75,
+    -90
+   ]
+  },
+  "Q37394": {
+   "labels": {
+    "en": "Melanesia",
+    "zhTW": "美拉尼西亞",
+    "zh": "美拉尼西亞",
+    "es": "Melanesia",
+    "fr": "Mélanésie",
+    "ja": "メラネシア",
+    "ko": "멜라네시아"
+   },
+   "p31": [
+    "Q82794",
+    "Q16887380",
+    "Q3502482"
+   ],
+   "coord": [
+    -9,
+    161
+   ]
+  },
+  "Q3359409": {
+   "labels": {
+    "en": "Micronesia",
+    "zhTW": "密克羅尼西亞群島",
+    "zh": "密克羅尼西亞群島",
+    "es": "Micronesia",
+    "fr": "Micronésie",
+    "ja": "ミクロネシア",
+    "ko": "미크로네시아"
+   },
+   "p31": [
+    "Q16887380",
+    "Q3502482",
+    "Q82794"
+   ],
+   "coord": [
+    12,
+    152
+   ]
+  },
+  "Q35942": {
+   "labels": {
+    "en": "Polynesia",
+    "zhTW": "玻里尼西亞",
+    "zh": "玻里尼西亞",
+    "es": "Polinesia",
+    "fr": "Polynésie",
+    "ja": "ポリネシア",
+    "ko": "폴리네시아"
+   },
+   "p31": [
+    "Q82794",
+    "Q33837",
+    "Q16887380",
+    "Q3502482"
+   ],
+   "coord": [
+    -16.852961,
+    148.40522
+   ]
+  },
+  "Q805218": {
+   "labels": {
+    "en": "Balleny Islands",
+    "zh": "巴雷尼群島",
+    "es": "Islas Balleny",
+    "fr": "îles Balleny",
+    "ja": "バレニー諸島",
+    "ko": "발레니 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -66.916666666667,
+    163.75
+   ]
+  },
+  "Q140948": {
+   "labels": {
+    "en": "South Shetland Islands",
+    "zhCN": "南设得兰群岛",
+    "zhTW": "南設得蘭群島",
+    "zh": "南设得兰群岛",
+    "es": "Islas Shetland del Sur",
+    "fr": "îles Shetland du Sud",
+    "ja": "サウス・シェトランド諸島",
+    "ko": "사우스셰틀랜드 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -62,
+    -58
+   ]
+  },
+  "Q46772": {
+   "labels": {
+    "en": "Kerguelen Islands",
+    "zh": "凯尔盖朗群岛",
+    "es": "Kerguelen",
+    "fr": "îles Kerguelen",
+    "ja": "ケルゲレン諸島",
+    "ko": "케르겔렌 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q26807495",
+    "Q1402592"
+   ],
+   "coord": [
+    -49.25,
+    69.15
+   ]
+  },
+  "Q192188": {
+   "labels": {
+    "en": "Chagos Archipelago",
+    "zhCN": "查戈斯群岛",
+    "zhTW": "查戈斯群島",
+    "zh": "查戈斯群岛",
+    "es": "Archipiélago de Chagos",
+    "fr": "archipel des Chagos",
+    "ja": "チャゴス諸島",
+    "ko": "차고스 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q15239622"
+   ],
+   "coord": [
+    -6.2833333333333,
+    72.083333333333
+   ]
+  },
+  "Q17044696": {
+   "labels": {
+    "en": "Maldive Islands"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    3.25,
+    73
+   ]
+  },
+  "Q201698": {
+   "labels": {
+    "en": "Crozet Islands",
+    "zhCN": "克罗泽群岛",
+    "zhTW": "克羅澤群島",
+    "zh": "克罗泽群岛",
+    "es": "Islas Crozet",
+    "fr": "archipel Crozet",
+    "ja": "クローゼー諸島",
+    "ko": "크로제 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q26807495"
+   ],
+   "coord": [
+    -46.38,
+    51.67
+   ]
+  },
+  "Q46623": {
+   "labels": {
+    "en": "Prince Edward Islands",
+    "zh": "爱德华王子群岛",
+    "es": "Islas del Príncipe Eduardo",
+    "fr": "îles du Prince-Édouard",
+    "ja": "プリンス・エドワード諸島",
+    "ko": "프린스에드워드 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -46.88,
+    37.75
+   ]
+  },
+  "Q207383": {
+   "labels": {
+    "en": "South Orkney Islands",
+    "zhCN": "南奥克尼群岛",
+    "zhTW": "南奧克尼群島",
+    "zh": "南奥克尼群岛",
+    "es": "Islas Orcadas del Sur",
+    "fr": "îles Orcades du Sud",
+    "ja": "サウス・オークニー諸島",
+    "ko": "사우스오크니 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    -60.6,
+    -45.5
+   ]
+  },
+  "Q118223": {
+   "labels": {
+    "en": "South Sandwich Islands",
+    "zhCN": "南桑威奇群岛",
+    "zhTW": "南桑威奇群島",
+    "zh": "南桑威奇群島",
+    "es": "Islas Sandwich del Sur",
+    "fr": "îles Sandwich du Sud",
+    "ko": "사우스샌드위치 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -57.75,
+    -26.5
+   ]
+  },
+  "Q6773480": {
+   "labels": {
+    "en": "Marshall Archipelago",
+    "zhTW": "馬歇爾群島",
+    "zh": "馬歇爾群島",
+    "ja": "マーシャル群島"
+   },
+   "p31": [
+    "Q23442"
+   ],
+   "coord": [
+    -77,
+    -148.5
+   ]
+  },
+  "Q866276": {
+   "labels": {
+    "en": "Biscoe Islands",
+    "zh": "比斯科群島",
+    "es": "Islas Biscoe",
+    "fr": "îles Biscoe",
+    "ja": "ビスコー諸島"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    -65.433333333333,
+    -65.5
+   ]
+  },
+  "Q1266371": {
+   "labels": {
+    "en": "Laccadive Islands",
+    "zh": "拉克代夫群島",
+    "fr": "îles Laquedives",
+    "ja": "ラッカディヴ諸島"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    10.925833333333,
+    72.288333333333
+   ]
+  },
+  "Q208643": {
+   "labels": {
+    "en": "Malay Archipelago",
+    "zhCN": "马来群岛",
+    "zhTW": "馬來群島",
+    "zh": "马来群岛",
+    "es": "Archipiélago malayo",
+    "fr": "Insulinde",
+    "ja": "マレー諸島",
+    "ko": "말레이 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q16887380",
+    "Q82794"
+   ],
+   "coord": [
+    -2.080581841855006,
+    126.54688694172819
+   ]
+  },
+  "Q38272": {
+   "labels": {
+    "en": "British Isles",
+    "zhTW": "不列顛群島",
+    "zh": "不列顛群島",
+    "es": "Islas británicas",
+    "fr": "îles Britanniques",
+    "ja": "ブリテン諸島",
+    "ko": "브리튼 제도"
+   },
+   "p31": [
+    "Q33837",
+    "Q1402592"
+   ],
+   "coord": [
+    55,
+    -4
+   ]
+  },
+  "Q664": {
+   "labels": {
+    "en": "New Zealand",
+    "zhCN": "新西兰",
+    "zhTW": "紐西蘭",
+    "zh": "新西兰",
+    "es": "Nueva Zelanda",
+    "fr": "Nouvelle-Zélande",
+    "ja": "ニュージーランド",
+    "ko": "뉴질랜드"
+   },
+   "p31": [
+    "Q202686",
+    "Q223832",
+    "Q3624078",
+    "Q6256",
+    "Q112099",
+    "Q1351282",
+    "Q140892892"
+   ],
+   "coord": [
+    -41.2,
+    174
+   ]
+  },
+  "Q849318": {
+   "labels": {
+    "en": "Revillagigedo Islands",
+    "zhCN": "雷维利亚希赫多群岛",
+    "zhTW": "雷維利亞希赫多群島",
+    "zh": "雷维利亚希赫多群岛",
+    "es": "Archipiélago de Revillagigedo",
+    "fr": "îles Revillagigedo",
+    "ja": "レビジャヒヘド諸島",
+    "ko": "레비야히헤도 제도"
+   },
+   "p31": [
+    "Q1402592",
+    "Q6617741"
+   ],
+   "coord": [
+    18.82138888888889,
+    -112.76388888888889
+   ]
+  },
+  "Q386104": {
+   "labels": {
+    "en": "Ōsumi Islands",
+    "zh": "大隅诸岛",
+    "es": "Islas Ōsumi",
+    "fr": "archipel Ōsumi",
+    "ja": "大隅諸島",
+    "ko": "오스미 제도"
+   },
+   "p31": [
+    "Q1402592"
+   ],
+   "coord": [
+    30.609166666667,
+    130.18333333333
+   ]
+  },
+  "Q15844": {
+   "labels": {
+    "en": "Talaud Islands",
+    "zh": "塔勞群島",
+    "es": "Islas Talaud",
+    "fr": "îles Talaud",
+    "ja": "タラウド諸島",
+    "ko": "탈라우드 제도"
+   },
+   "p31": [
+    "Q33837"
+   ],
+   "coord": [
+    4.0925,
+    126.76861111111111
+   ]
+  },
+  "Q25263": {
+   "labels": {
+    "en": "Azores",
+    "zhCN": "亚速尔群岛",
+    "zhTW": "亞速爾群島",
+    "zh": "亚速尔群岛",
+    "es": "Azores",
+    "fr": "Açores",
+    "ja": "アゾレス諸島",
+    "ko": "아소르스 제도"
+   },
+   "p31": [
+    "Q2914565",
+    "Q26934845",
+    "Q3775649",
+    "Q3320166"
+   ],
+   "coord": [
+    38.624,
+    -28.031
+   ]
+  }
+ }
+}

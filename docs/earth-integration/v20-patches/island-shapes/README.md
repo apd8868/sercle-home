@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -42,3 +42,22 @@ before, plus a longitude gap scaled by the cosine of the highest latitude involv
 for rings crossing 180°). Exact by construction and by test: the 4,240-point grid and 4,000 random points (including
 2,500 uniform on the sphere, 500 near 180°, 500 above 80°, 500 around islands) give identical results. Host timing,
 grid of 1,080 points: 8.0 ms (before islands) → 11.3 ms (islands) → 5.4 ms (islands + prefilter).
+
+## Island groups on land (`apply_grp.py`, `group-shapes.json`)
+
+Cities whose island Natural Earth has only as an Island group (hull over sea) had no island name: Tórshavn, Kirkwall,
+Stornoway, Honolulu, Puerto Ayora returned nothing; Papeete, Mykonos, Naha, Majuro returned the surrounding sea.
+
+- Data: 104 of the 160 Natural Earth 1:10m Island group outlines (96 KB). Names are the Wikidata item labels read
+  2026-12-28 (`wd-groups.json`), not the Natural Earth NAME_* fields, which transliterate "Islands" in Korean
+  (아일랜즈), use 拱门 ("arch") for archipelago (廖内拱门), and mislabel records (a "Batu Islands" at 70.8 N is
+  Bear Island). Left out (`group-dropped.json`): 16 without an item, 15 whose item is a country, sovereign state or
+  geographic region (Japan, Philippines, Fiji, Polynesia, West Indies ...), 21 without all 7 labels (Maldives, Bahamas
+  ...), Comoros (item is Grande Comore only). Brackets removed (海峽群島(加利福尼亞州) → 海峽群島).
+- Matcher: the smallest group containing the click (or the nearest within 2 km) is attached as `result.group` to a
+  sea, ocean or undersea result, or returned alone (cls `group`) when nothing else matched.
+- Panel: shown only when the elevation sample says land (kind land / below-sea-land) and the feature it would show is
+  none, a sea or an ocean; a `group` result at sea is not shown. Key qFeatGroup: island group / 群岛 / 群島 /
+  archipiélago / archipel / 諸島 / 제도.
+- Grid (4,240 points) vs before: 17 none → group, 99 sea/ocean/undersea results gain a group field; no other result
+  changed. Headless panel check pending (host CPU 55-90 %).
