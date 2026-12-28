@@ -60,3 +60,13 @@ A live probe at 12 coastal points (`probe-mhw.mjs`, `evidence-mhw.json`) shows t
 Dropping them would fall back to ETOPO or a coarser grid of unknown datum. So the value is kept, and the source note says "heights relative to mean high water (MHW), not mean sea level" (key qMhwDatum, 7 languages). `apply_mhw.py` runs after `apply_ld.py`.
 
 Headless V20 + patch (simulated), zh and en, 0 page errors: Kodiak and Sitka show the note, and Santa Monica (NAVD88) does not.
+
+## Independent review earth-038 (2026-12-28)
+
+A model review on the VM returned 3 findings. I checked each against live NCEI responses (`probe-review038.mjs`, `evidence-review038.json`):
+
+- **Bug, fixed:** the Huron box (to 79.6 W) overlapped western Lake Ontario, and Huron was listed first. Off Burlington (43.30 N 79.75 W), the lake bed came out 176.0 − 18 = 158 m. With Ontario's datum it is 74.2 − 18 = 56.2 m, against ETOPO 57 m. Ontario is now listed before Huron. Huron has no water in that strip south of Georgian Bay (44.45 N); Nottawasaga Bay stays Huron (128.3 m vs ETOPO 127).
+- **Risk, fixed:** if a response had no `properties.Values` and the lake-datum item was listed first, the mosaic value (possibly ETOPO) was shifted by the datum. That case now returns no value ("unavailable").
+- **Nit, not changed:** the upper St. Clair River falls in the Erie box. Live, the lake-datum grid has no data on the river (St. Clair MI, Marine City, Port Huron), so ETOPO is used and named.
+
+`apply_ld.py` includes the fixes; `apply_ld.py` followed by `apply_mhw.py` reproduces `b/`.

@@ -1,0 +1,149 @@
+{
+ "when": "2026-12-28T10:52:51.435Z",
+ "out": [
+  {
+   "n": "W Ontario off Burlington",
+   "la": 43.3,
+   "lo": -79.75,
+   "value": "-18",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "-18"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "57"
+    ]
+   ]
+  },
+  {
+   "n": "W Ontario Burlington canal",
+   "la": 43.27,
+   "lo": -79.8,
+   "value": "77",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "NoData"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "77.01"
+    ]
+   ]
+  },
+  {
+   "n": "W Ontario Oakville",
+   "la": 43.35,
+   "lo": -79.65,
+   "value": "-65.5",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "-65.5"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "12"
+    ]
+   ]
+  },
+  {
+   "n": "Hamilton Harbour",
+   "la": 43.29,
+   "lo": -79.85,
+   "value": "-19.9",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "-19.9"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "73"
+    ]
+   ]
+  },
+  {
+   "n": "St Clair River at St Clair MI",
+   "la": 42.82,
+   "lo": -82.49,
+   "value": "177.43",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "NoData"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "177.43"
+    ]
+   ]
+  },
+  {
+   "n": "St Clair River Marine City",
+   "la": 42.72,
+   "lo": -82.49,
+   "value": "175.32",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "NoData"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "175.32"
+    ]
+   ]
+  },
+  {
+   "n": "St Clair River Port Huron",
+   "la": 42.97,
+   "lo": -82.42,
+   "value": "173.44",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "NoData"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "173.44"
+    ]
+   ]
+  },
+  {
+   "n": "Nottawasaga Bay",
+   "la": 44.55,
+   "lo": -80.15,
+   "value": "-47.7",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "-47.7"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "127"
+    ]
+   ]
+  },
+  {
+   "n": "Severn Sound",
+   "la": 44.78,
+   "lo": -79.95,
+   "value": "228.45",
+   "items": [
+    [
+     "greatlakes_lakedatum",
+     "NoData"
+    ],
+    [
+     "ETOPO_2022_v1_15s_surface_elev",
+     "228.45"
+    ]
+   ]
+  }
+ ]
+}

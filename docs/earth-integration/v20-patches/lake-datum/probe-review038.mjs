@@ -1,0 +1,6 @@
+const NOAA='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
+const P=[['W Ontario off Burlington',43.30,-79.75],['W Ontario Burlington canal',43.27,-79.80],['W Ontario Oakville',43.35,-79.65],['Hamilton Harbour',43.29,-79.85],['St Clair River at St Clair MI',42.82,-82.49],['St Clair River Marine City',42.72,-82.49],['St Clair River Port Huron',42.97,-82.42],['Nottawasaga Bay',44.55,-80.15],['Severn Sound',44.78,-79.95]];
+const out=[];for(const [n,la,lo] of P){const rule=encodeURIComponent(JSON.stringify({mosaicMethod:'esriMosaicAttribute',sortField:'LowPS',sortValue:'0',ascending:true,where:'Category=1'}));
+ const j=await (await fetch(NOAA+'?geometry='+lo+','+la+'&geometryType=esriGeometryPoint&sr=4326&returnGeometry=false&returnCatalogItems=true&f=json&mosaicRule='+rule,{signal:AbortSignal.timeout(60000)})).json();
+ const it=(j.catalogItems?.features||[]).map((f,i)=>[f.attributes.Name,(j.properties?.Values||[])[i]]);out.push({n,la,lo,value:j.value,items:it});console.log(n.padEnd(30),j.value,'|',it.map(x=>x.join('=')).join(', '));await new Promise(r=>setTimeout(r,300));}
+require_fs:{const fs=await import('fs');fs.writeFileSync('review038.json',JSON.stringify({when:new Date().toISOString(),out},null,1));}

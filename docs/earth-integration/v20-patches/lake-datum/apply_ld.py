@@ -14,8 +14,9 @@ def r(a,b):
     assert q.count(a)==1,a[:70];q=q.replace(a,b)
 r(" async function noaa(lat,lon){\n",
 """ // Chart datums (IGLD 1985 Low Water Datum, NOAA) of the Great Lakes, with boxes around each lake; St. Clair before
- // Erie, Erie before Huron (the boxes touch at 42.95 N). Michigan and Huron share one level (176.0 m).
- const LAKE_DATUM=[['St. Clair',174.4,42.25,42.75,-82.95,-82.38],['Superior',183.2,46.35,49.05,-92.3,-84.3],['Erie',173.5,41.3,42.95,-83.7,-78.8],['Michigan',176.0,41.55,46.1,-88.1,-84.7],['Huron',176.0,42.95,46.4,-84.8,-79.6],['Ontario',74.2,43.15,44.3,-79.9,-76.0]];
+ // Erie, Erie and Ontario before Huron (Huron's box reaches 79.6 W, over western Lake Ontario; Huron has no water
+ // there south of Georgian Bay, 44.45 N). Michigan and Huron share one level (176.0 m).
+ const LAKE_DATUM=[['St. Clair',174.4,42.25,42.75,-82.95,-82.38],['Superior',183.2,46.35,49.05,-92.3,-84.3],['Erie',173.5,41.3,42.95,-83.7,-78.8],['Michigan',176.0,41.55,46.1,-88.1,-84.7],['Ontario',74.2,43.15,44.3,-79.9,-76.0],['Huron',176.0,42.95,46.4,-84.8,-79.6]];
  const lakeDatum=(lat,lon)=>LAKE_DATUM.find(d=>lat>=d[2]&&lat<=d[3]&&lon>=d[4]&&lon<=d[5])||null;
  async function noaa(lat,lon){
 """)
@@ -25,6 +26,8 @@ r("  const j=await r.json(),raw=j.value;if(raw===''||raw==null)return null;const
   // no data there (CRM over eastern Lake Ontario, the lake-datum grid over the Niagara River).
   const items=j.catalogItems?.features||[],vals=j.properties?.Values||[];const has=i=>vals[i]!=null&&vals[i]!==''&&Number.isFinite(Number(vals[i]));
   let k=items.findIndex((f,i)=>has(i));let v=k>=0?Number(vals[k]):Number(raw),a=(k>=0?items[k]:items[0])?.attributes||{};
+  // no per-item values: a lake-datum first item may not be the one that gave the mosaic value, so it cannot be converted
+  if(k<0&&/^greatlakes_lakedatum/i.test(a.Name||''))return null;
   // greatlakes_lakedatum is relative to the lake's chart datum: add it; with no known lake use the next item with data.
   let lake=null;
   if(/^greatlakes_lakedatum/i.test(a.Name||'')){const L=lakeDatum(lat,lon);
