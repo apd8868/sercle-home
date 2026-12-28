@@ -100,8 +100,10 @@ function shapeKm(lat,lon,f){
  const k=Math.cos(lat*Math.PI/180)*111.2,P=([x,y])=>[(((x-lon)%360+540)%360-180)*k,(y-lat)*111.2];let best=Infinity,inside=false;
  for(const flat of f[4]){const pts=[];for(let i=0;i<flat.length;i+=2)pts.push(P([flat[i],flat[i+1]]));
   if(f[3]==='m'){for(const [x,y] of pts)best=Math.min(best,Math.hypot(x,y));continue;}
-  for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;const t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy));}
-  if(f[3]==='a'){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>0)!==(yj>0)&&0<(xj-xi)*(0-yi)/(yj-yi)+xi)c=!c;}if(c)inside=true;}}
+  // A segment longer than half the globe in this frame crosses the click's antimeridian: it is far away; skip it.
+  const H=180*k;let seam=false;
+  for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;if(Math.abs(dx)>H){seam=true;continue;}const t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy));}
+  if(f[3]==='a'&&!seam){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>0)!==(yj>0)&&0<(xj-xi)*(0-yi)/(yj-yi)+xi)c=!c;}if(c)inside=true;}}
  return inside?0:best;
 }
 async function nearest(lat,lon,code){
