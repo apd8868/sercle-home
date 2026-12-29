@@ -114,4 +114,4 @@ A click on an island in a lake named the lake (Olkhon → Lake Baikal at the dis
 - Limits: 1:50m holes are coarse (Little Current on Manitoulin's north shore lies in the lake polygon, so it still
   names Lake Huron); Ometepe has no hole in Lake Nicaragua at this scale.
 - Grid 16,800 points: no change (the holes are small); targeted points: Khuzhir, central Manitoulin, Nansio, Likoma,
-  Chizumulu → island (en, zh-CN); Baikal and Huron water → lake.
+  Chizumulu → island (en, zh-CN; central Manitoulin was the land region Central Lowlands, the others the lake at 1.3-1.8 km); Baikal and Huron water → lake.
