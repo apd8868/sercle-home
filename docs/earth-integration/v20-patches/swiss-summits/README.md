@@ -10,7 +10,7 @@ swissnames3d_2026_2056.csv.zip, published 2026-04-29, read 2026-12-29), swisstop
 - Position: LV95 (EPSG:2056) converted with swisstopo's approximate formulas (about 1 m).
 - Name: every official name (border peaks such as "Piz Cotschen / Rötlspitz" have two), then other-language names of the same name group ("Matterhorn / Mont Cervin / Monte
   Cervino"). Groups are keyed by name group and position (one group can hold peaks at several positions).
-- 2,974 added, 3 within 100 m of another entry skipped; summits.json now 4,037 entries (484 KB).
+- 2,977 added (none within 100 m of an entry from another source); summits.json now 4,040 entries.
 Independent checks (`swiss-check.mjs`, `swiss-check.json`, 30 random summits):
 - height vs swisstopo height service (swissALTI3D-based): DEM minus listed height median -0.2 m, -6.7 to +1.3 m;
 - conversion vs swisstopo REFRAME: median 0.59 m, max 1.53 m.
@@ -19,3 +19,6 @@ Source values are kept as published: Dufourspitze is 4,633 m in swissNAMES3D (of
 Gaps: summits outside Switzerland except Japan and the 5 curated ones; Swiss "Gipfel" and hills not included.
 Fix (same day, found by regression earth-074): the first build kept only the first official name of a group, so the
 second official name of border peaks (Rötlspitz beside Piz Cotschen) was missing; names, not positions or heights.
+Fix 2 (same day, also found by earth-074): the 100 m duplicate rule was applied among the Swiss entries too and dropped
+3 distinct peaks (Dunantspitze 4,631 m, 55 m from Grenzgipfel; Schwarz Horn; Gulderturm). It now applies only against
+entries from other sources.
