@@ -1,0 +1,117 @@
+{
+ "read": "2026-12-29T14:52:22.528Z",
+ "fixes": [
+  {
+   "en": "St. Matthew Island",
+   "q": "Q1655937",
+   "lang": "ko",
+   "before": "세인트 매튜 아일랜드",
+   "after": "세인트매튜섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Mansel Island",
+   "q": "Q1322393",
+   "lang": "ko",
+   "before": "맨슬 아일랜드",
+   "after": "맨슬섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Coats Island",
+   "q": "Q338670",
+   "lang": "ko",
+   "before": "코츠 아일랜드",
+   "after": "코츠섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Nunivak Island",
+   "q": "Q530454",
+   "lang": "ko",
+   "before": "누니박 아일랜드",
+   "after": "누니바크섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "lang": "ko",
+   "before": "카라긴스키 아일랜드",
+   "after": "카라긴스키섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Kolepom",
+   "q": "Q329452",
+   "lang": "ko",
+   "before": "요 수다르소 아일랜드",
+   "after": "요스수다르소섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Brabant Island",
+   "q": "Q896462",
+   "lang": "ko",
+   "before": "브라반트 아일랜드",
+   "after": "브라반트섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Anvers Island",
+   "q": "Q612965",
+   "lang": "ko",
+   "before": "안베르 아일랜드",
+   "after": "앤버스섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "lang": "ko",
+   "before": "애들레이드 아일랜드",
+   "after": "애들레이드섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "lang": "fr",
+   "before": "Terre Adélie",
+   "after": "île Adélaïde",
+   "source": "Wikidata label / enwiki title"
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "lang": "ko",
+   "before": "알렉산더 아일랜드",
+   "after": "알렉산더섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "lang": "ko",
+   "before": "카니 아일랜드",
+   "after": "카니섬",
+   "source": "Wikidata ko label"
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "lang": "en",
+   "before": "Ryan Bullard",
+   "after": "Utupua Island",
+   "source": "Wikidata label / enwiki title"
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "lang": "ko",
+   "before": "알다브라 아일랜드",
+   "after": "알다브라섬",
+   "source": "Wikidata ko label"
+  }
+ ]
+}

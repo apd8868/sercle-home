@@ -181,3 +181,16 @@ evidence with units and the action taken: `area-evidence.json`. It replaces the 
 6. Nit, documented above: circles name the island to radius + 2 km; atoll lagoons beyond that are not named; at 5 of
    them an undersea outline remains the primary result (island in result.land), unchanged.
 Totals: 30 approximate sea islands, 5 lake islands (3 holes, 2 circles), 298 records. Grid 4,240 points: no change.
+
+## Island name check (2026-12-29 06:52)
+
+`name-check.mjs`: the 7 names of every Natural Earth island record vs the Wikidata labels, aliases and Wikipedia titles
+of its item (read 2026-12-29): 2,030 names, 1,779 match, 113 without a Wikidata label; after Simplified/Traditional
+conversion 62 differ, mostly transliteration variants (kept). `fix_names.py` corrects only clear errors
+(`name-fixes.json`, before/after):
+- Utupua Island: en "Ryan Bullard" (a person's name in Natural Earth) -> "Utupua Island" (Wikidata en).
+- Adelaide Island: fr "Terre Adélie" (Adélie Land, another place) -> "île Adélaïde".
+- 12 Korean transliterations "… 아일랜드" -> the Wikidata ko label (세인트매튜섬, 코츠섬, 알렉산더섬, …).
+- Not changed: 30 other Korean "아일랜드" names have no Korean label in Wikidata or Korean Wikipedia (unverified Natural
+  Earth names, not replaced by invented forms); Long Island 롱아일랜드 and Ireland 아일랜드섬 are correct.
+Geometry unchanged (0 records); 14 name fields in 13 records.

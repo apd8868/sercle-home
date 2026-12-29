@@ -1,0 +1,2336 @@
+{
+ "read": "2026-12-29T14:52:22.528Z",
+ "source": "Wikidata labels, aliases and Wikipedia titles via wbgetentities",
+ "total": 2030,
+ "same": 1779,
+ "diff": [
+  {
+   "en": "Pentecost Island",
+   "q": "Q960808",
+   "lang": 2,
+   "name": "彭特科斯特島",
+   "wd": [
+    "彭特科斯特岛",
+    "彭特科斯特岛"
+   ]
+  },
+  {
+   "en": "Pentecost Island",
+   "q": "Q960808",
+   "lang": 6,
+   "name": "펜테코스트",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Aneityum",
+   "q": "Q528884",
+   "lang": 2,
+   "name": "阿內蒂烏姆島",
+   "wd": [
+    "阿内蒂乌姆岛",
+    "阿納托姆島",
+    "阿内蒂乌姆岛"
+   ]
+  },
+  {
+   "en": "Vanikoro",
+   "q": "Q1536424",
+   "lang": 6,
+   "name": "바니콜로",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Adak Island",
+   "q": "Q176381",
+   "lang": 1,
+   "name": "埃达克岛",
+   "wd": [
+    "埃達克島",
+    "埃達克島"
+   ]
+  },
+  {
+   "en": "Unimak Island",
+   "q": "Q375615",
+   "lang": 1,
+   "name": "乌尼马克岛",
+   "wd": [
+    "烏尼馬克島",
+    "烏尼馬克島"
+   ]
+  },
+  {
+   "en": "Unimak Island",
+   "q": "Q375615",
+   "lang": 6,
+   "name": "유니맥 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 1,
+   "name": "莫爱利岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 2,
+   "name": "莫埃利島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 3,
+   "name": "Mohéli",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 4,
+   "name": "Mohéli",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 5,
+   "name": "モヘリ島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "lang": 6,
+   "name": "모헬리",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Santa Maria Island",
+   "q": "Q217262",
+   "lang": 1,
+   "name": "圣玛丽亚岛",
+   "wd": [
+    "聖瑪麗亞島",
+    "聖瑪麗亞島"
+   ]
+  },
+  {
+   "en": "La Palma",
+   "q": "Q201689",
+   "lang": 1,
+   "name": "拉帕尔玛岛",
+   "wd": [
+    "拉帕尔马岛",
+    "拉帕尔马岛",
+    "拉帕爾馬島"
+   ]
+  },
+  {
+   "en": "St. Matthew Island",
+   "q": "Q1655937",
+   "lang": 1,
+   "name": "圣马修岛",
+   "wd": [
+    "聖馬修島",
+    "聖馬修島（en）",
+    "聖馬修島"
+   ]
+  },
+  {
+   "en": "St. Matthew Island",
+   "q": "Q1655937",
+   "lang": 6,
+   "name": "세인트 매튜 아일랜드",
+   "wd": [
+    "세인트매튜섬",
+    "세인트매튜섬"
+   ]
+  },
+  {
+   "en": "Atka Island",
+   "q": "Q756016",
+   "lang": 1,
+   "name": "阿特卡岛",
+   "wd": [
+    "阿特卡島",
+    "阿特卡島"
+   ]
+  },
+  {
+   "en": "Mansel Island",
+   "q": "Q1322393",
+   "lang": 6,
+   "name": "맨슬 아일랜드",
+   "wd": [
+    "맨슬섬",
+    "맨슬섬"
+   ]
+  },
+  {
+   "en": "Coats Island",
+   "q": "Q338670",
+   "lang": 2,
+   "name": "科茨島",
+   "wd": [
+    "科茨岛",
+    "科茨岛"
+   ]
+  },
+  {
+   "en": "Coats Island",
+   "q": "Q338670",
+   "lang": 6,
+   "name": "코츠 아일랜드",
+   "wd": [
+    "코츠섬",
+    "코츠섬"
+   ]
+  },
+  {
+   "en": "Cornwallis Island",
+   "q": "Q674504",
+   "lang": 2,
+   "name": "康沃利斯島",
+   "wd": [
+    "康沃利斯岛",
+    "康沃利斯岛"
+   ]
+  },
+  {
+   "en": "Somerset Island",
+   "q": "Q212219",
+   "lang": 1,
+   "name": "索默塞特岛",
+   "wd": [
+    "萨默塞特岛",
+    "萨默塞特岛",
+    "萨默塞特岛"
+   ]
+  },
+  {
+   "en": "Bylot Island",
+   "q": "Q645180",
+   "lang": 6,
+   "name": "바이롯 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Akimiski Island",
+   "q": "Q418485",
+   "lang": 1,
+   "name": "阿基米斯基岛",
+   "wd": [
+    "阿基米斯基島",
+    "阿基米斯基島"
+   ]
+  },
+  {
+   "en": "Akimiski Island",
+   "q": "Q418485",
+   "lang": 6,
+   "name": "아키미스키섬",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Atafu",
+   "q": "Q642787",
+   "lang": 1,
+   "name": "阿塔富岛",
+   "wd": [
+    "阿塔富環礁",
+    "阿塔富環礁"
+   ]
+  },
+  {
+   "en": "Atafu",
+   "q": "Q642787",
+   "lang": 2,
+   "name": "亞塔夫島",
+   "wd": [
+    "阿塔富環礁",
+    "阿塔富環礁"
+   ]
+  },
+  {
+   "en": "Futuna",
+   "q": "Q664321",
+   "lang": 1,
+   "name": "富图纳岛",
+   "wd": [
+    "富圖納島",
+    "富圖納島"
+   ]
+  },
+  {
+   "en": "Futuna",
+   "q": "Q664321",
+   "lang": 6,
+   "name": "일 푸투나",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mussau Island",
+   "q": "Q1589522",
+   "lang": 1,
+   "name": "穆绍岛",
+   "wd": [
+    "穆紹島",
+    "穆紹島"
+   ]
+  },
+  {
+   "en": "Mussau Island",
+   "q": "Q1589522",
+   "lang": 6,
+   "name": "무소",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Karkar",
+   "q": "Q720720",
+   "lang": 3,
+   "name": "Karkar",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Karkar",
+   "q": "Q720720",
+   "lang": 6,
+   "name": "카르카르",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Nendo Island",
+   "q": "Q1267157",
+   "lang": 6,
+   "name": "넨도",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Rennell Island",
+   "q": "Q59580",
+   "lang": 1,
+   "name": "拉纳尔岛",
+   "wd": [
+    "拉納爾島",
+    "倫內爾島",
+    "拉納爾島"
+   ]
+  },
+  {
+   "en": "Isle of Pines",
+   "q": "Q292500",
+   "lang": 1,
+   "name": "松岛",
+   "wd": [
+    "松树岛",
+    "松树岛",
+    "松树岛"
+   ]
+  },
+  {
+   "en": "Isle of Pines",
+   "q": "Q292500",
+   "lang": 2,
+   "name": "賓島",
+   "wd": [
+    "松树岛",
+    "松树岛"
+   ]
+  },
+  {
+   "en": "Isle of Pines",
+   "q": "Q292500",
+   "lang": 6,
+   "name": "일 드 핀스",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ambrym",
+   "q": "Q459948",
+   "lang": 1,
+   "name": "安布里姆岛",
+   "wd": [
+    "安布里姆島",
+    "安布里姆島"
+   ]
+  },
+  {
+   "en": "Erromango",
+   "q": "Q859646",
+   "lang": 1,
+   "name": "埃罗芒阿岛",
+   "wd": [
+    "埃罗芒奥岛",
+    "埃罗芒奥岛",
+    "埃罗芒奥岛"
+   ]
+  },
+  {
+   "en": "Erromango",
+   "q": "Q859646",
+   "lang": 2,
+   "name": "埃羅芒阿島",
+   "wd": [
+    "埃羅芒奧島",
+    "埃罗芒奥岛",
+    "埃罗芒奥岛"
+   ]
+  },
+  {
+   "en": "Vanua Lava",
+   "q": "Q1509208",
+   "lang": 6,
+   "name": "바누아 라바",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Fatu Hiva",
+   "q": "Q632061",
+   "lang": 1,
+   "name": "法图伊瓦岛",
+   "wd": [
+    "法圖伊瓦島",
+    "法圖伊瓦島"
+   ]
+  },
+  {
+   "en": "Fatu Hiva",
+   "q": "Q632061",
+   "lang": 6,
+   "name": "파투 히바",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Phuket",
+   "q": "Q1777775",
+   "lang": 2,
+   "name": "普吉島",
+   "wd": [
+    "布吉島",
+    "普吉岛",
+    "布吉島"
+   ]
+  },
+  {
+   "en": "Phuket",
+   "q": "Q1777775",
+   "lang": 5,
+   "name": "プーケット島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Darien Gap",
+   "q": "Q917276",
+   "lang": 6,
+   "name": "다리엔 갭",
+   "wd": [
+    "다리엔 지협",
+    "다리엔 지협"
+   ]
+  },
+  {
+   "en": "Mauritius Island",
+   "q": "Q2656389",
+   "lang": 2,
+   "name": "模里西斯主島",
+   "wd": [
+    "毛里求斯主岛",
+    "毛里求斯島"
+   ]
+  },
+  {
+   "en": "Mauritius Island",
+   "q": "Q2656389",
+   "lang": 6,
+   "name": "모리셔스",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Nunivak Island",
+   "q": "Q530454",
+   "lang": 2,
+   "name": "努尼瓦克島",
+   "wd": [
+    "努尼瓦克岛",
+    "努尼瓦克岛"
+   ]
+  },
+  {
+   "en": "Nunivak Island",
+   "q": "Q530454",
+   "lang": 6,
+   "name": "누니박 아일랜드",
+   "wd": [
+    "누니바크섬",
+    "누니바크섬"
+   ]
+  },
+  {
+   "en": "Anticosti Island",
+   "q": "Q575033",
+   "lang": 1,
+   "name": "安蒂科斯蒂岛",
+   "wd": [
+    "安蒂科斯蒂島",
+    "安蒂科斯蒂島"
+   ]
+  },
+  {
+   "en": "Manus Island",
+   "q": "Q602106",
+   "lang": 1,
+   "name": "马努斯岛",
+   "wd": [
+    "馬努斯島",
+    "馬努斯島"
+   ]
+  },
+  {
+   "en": "Efate",
+   "q": "Q266594",
+   "lang": 2,
+   "name": "埃法特島",
+   "wd": [
+    "埃法特岛",
+    "埃法特岛"
+   ]
+  },
+  {
+   "en": "Tanna",
+   "q": "Q378281",
+   "lang": 1,
+   "name": "塔纳岛",
+   "wd": [
+    "塔納島",
+    "塔納島"
+   ]
+  },
+  {
+   "en": "Moorea",
+   "q": "Q673400",
+   "lang": 1,
+   "name": "茉莉亚岛",
+   "wd": [
+    "摩丽雅岛",
+    "莫雷阿岛",
+    "摩丽雅岛"
+   ]
+  },
+  {
+   "en": "Moorea",
+   "q": "Q673400",
+   "lang": 6,
+   "name": "무레아",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ua Pu",
+   "q": "Q614645",
+   "lang": 6,
+   "name": "우아 포우",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Niʻihau",
+   "q": "Q239743",
+   "lang": 1,
+   "name": "尼豪岛",
+   "wd": [
+    "你好岛",
+    "你好岛",
+    "尼豪島"
+   ]
+  },
+  {
+   "en": "Tutuila",
+   "q": "Q269205",
+   "lang": 2,
+   "name": "圖圖伊拉島",
+   "wd": [
+    "图图伊拉岛",
+    "图图伊拉岛"
+   ]
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "lang": 0,
+   "name": "Vize Island",
+   "wd": [
+    "Wiese Island",
+    "Wiese Island"
+   ]
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "lang": 1,
+   "name": "维泽岛",
+   "wd": [
+    "維澤島",
+    "維澤島"
+   ]
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "lang": 3,
+   "name": "Isla Vize",
+   "wd": [
+    "Isla Wiese",
+    "Isla Wiese"
+   ]
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "lang": 6,
+   "name": "위즈 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ushakov Island",
+   "q": "Q1320517",
+   "lang": 1,
+   "name": "乌沙科夫岛",
+   "wd": [
+    "烏沙科夫島",
+    "烏沙科夫島"
+   ]
+  },
+  {
+   "en": "Ushakov Island",
+   "q": "Q1320517",
+   "lang": 3,
+   "name": "Isla Ushakova",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ushakov Island",
+   "q": "Q1320517",
+   "lang": 6,
+   "name": "우샤코바 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Bely Island",
+   "q": "Q548594",
+   "lang": 1,
+   "name": "别雷岛",
+   "wd": [
+    "別雷島",
+    "別雷島"
+   ]
+  },
+  {
+   "en": "Bely Island",
+   "q": "Q548594",
+   "lang": 6,
+   "name": "벨리 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Jeju Island",
+   "q": "Q29151",
+   "lang": 2,
+   "name": "濟州島",
+   "wd": [
+    "济州岛",
+    "济州岛"
+   ]
+  },
+  {
+   "en": "East Falkland",
+   "q": "Q642226",
+   "lang": 2,
+   "name": "索萊達島",
+   "wd": [
+    "東福克蘭島",
+    "索莱达岛",
+    "东福克兰岛"
+   ]
+  },
+  {
+   "en": "Groote Eylandt",
+   "q": "Q21891506",
+   "lang": 2,
+   "name": "格羅特島",
+   "wd": [
+    "格魯特島",
+    "格鲁特岛",
+    "格鲁特岛"
+   ]
+  },
+  {
+   "en": "Groote Eylandt",
+   "q": "Q21891506",
+   "lang": 6,
+   "name": "그루트 아일란트",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mornington Island",
+   "q": "Q1586110",
+   "lang": 6,
+   "name": "모닝턴 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "lang": 1,
+   "name": "卡拉金斯克岛",
+   "wd": [
+    "卡拉金斯克島",
+    "卡拉金島"
+   ]
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "lang": 3,
+   "name": "Isla Karaginsky",
+   "wd": [
+    "Isla Karáguinski",
+    "Isla Karáguinski"
+   ]
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "lang": 6,
+   "name": "카라긴스키 아일랜드",
+   "wd": [
+    "카라긴스키섬",
+    "카라긴스키섬"
+   ]
+  },
+  {
+   "en": "Wrangel Island",
+   "q": "Q106594",
+   "lang": 6,
+   "name": "브란겔랴 섬",
+   "wd": [
+    "브란겔섬",
+    "브란겔 섬",
+    "브란겔섬"
+   ]
+  },
+  {
+   "en": "Ayon Island",
+   "q": "Q1166036",
+   "lang": 6,
+   "name": "아이온 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "King Island",
+   "q": "Q794502",
+   "lang": 6,
+   "name": "킹 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 1,
+   "name": "弗林德斯岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 2,
+   "name": "弗林德斯島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 3,
+   "name": "Isla Flinders",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 4,
+   "name": "Flinders I.",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 5,
+   "name": "フリンダース島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "lang": 6,
+   "name": "플린더스 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Fraser Island",
+   "q": "Q134905",
+   "lang": 6,
+   "name": "프래이저 섬",
+   "wd": [
+    "가리섬",
+    "프레이저섬",
+    "가리섬"
+   ]
+  },
+  {
+   "en": "Biak",
+   "q": "Q855314",
+   "lang": 1,
+   "name": "比亚克岛",
+   "wd": [
+    "比亞克島",
+    "Biak",
+    "比阿克島"
+   ]
+  },
+  {
+   "en": "Kolepom",
+   "q": "Q329452",
+   "lang": 6,
+   "name": "요 수다르소 아일랜드",
+   "wd": [
+    "요스수다르소섬",
+    "요스수다르소섬"
+   ]
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "lang": 1,
+   "name": "塔利亚布岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "lang": 2,
+   "name": "塔利亞布島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "lang": 5,
+   "name": "タリアブ島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "lang": 6,
+   "name": "탈리아부",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Morotai",
+   "q": "Q19146",
+   "lang": 1,
+   "name": "莫罗泰岛",
+   "wd": [
+    "莫羅泰島",
+    "摩羅泰島"
+   ]
+  },
+  {
+   "en": "Wetar",
+   "q": "Q615657",
+   "lang": 1,
+   "name": "韦塔岛",
+   "wd": [
+    "韋塔島",
+    "韋塔島"
+   ]
+  },
+  {
+   "en": "Wetar",
+   "q": "Q615657",
+   "lang": 6,
+   "name": "웨타",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Lombok",
+   "q": "Q7564",
+   "lang": 2,
+   "name": "龍目島",
+   "wd": [
+    "龙目岛",
+    "龙目岛"
+   ]
+  },
+  {
+   "en": "Natuna Besar",
+   "q": "Q267725",
+   "lang": 1,
+   "name": "大纳土纳岛",
+   "wd": [
+    "大納土納島",
+    "朋古蘭群島",
+    "大納土納島"
+   ]
+  },
+  {
+   "en": "Natuna Besar",
+   "q": "Q267725",
+   "lang": 6,
+   "name": "나투나 바사르",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Enggano Island",
+   "q": "Q1342338",
+   "lang": 6,
+   "name": "엥가노",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "South Pagai",
+   "q": "Q1578047",
+   "lang": 4,
+   "name": "South Pagai",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "South Pagai",
+   "q": "Q1578047",
+   "lang": 6,
+   "name": "사우스 파가이",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Siberut",
+   "q": "Q826041",
+   "lang": 6,
+   "name": "시베루트",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Simeulue",
+   "q": "Q3809449",
+   "lang": 6,
+   "name": "시뮬루에",
+   "wd": [
+    "시멀루에이섬",
+    "시메울루에섬"
+   ]
+  },
+  {
+   "en": "Saaremaa",
+   "q": "Q951302",
+   "lang": 2,
+   "name": "薩雷馬島",
+   "wd": [
+    "萨雷马岛",
+    "萨列马岛",
+    "萨雷马岛"
+   ]
+  },
+  {
+   "en": "Fasta Åland",
+   "q": "Q23038",
+   "lang": 6,
+   "name": "올란드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Gotland",
+   "q": "Q1027830",
+   "lang": 1,
+   "name": "哥得兰岛",
+   "wd": [
+    "哥得蘭島",
+    "哥特兰岛",
+    "哥得蘭"
+   ]
+  },
+  {
+   "en": "Vesterålen",
+   "q": "Q935795",
+   "lang": 1,
+   "name": "西奥伦群岛",
+   "wd": [
+    "西奧倫群島",
+    "西奧倫群島"
+   ]
+  },
+  {
+   "en": "Vesterålen",
+   "q": "Q935795",
+   "lang": 6,
+   "name": "베스테롤렌",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Graham Bell Island",
+   "q": "Q1465918",
+   "lang": 6,
+   "name": "그림 벨 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Zemlya Georga",
+   "q": "Q540373",
+   "lang": 1,
+   "name": "乔治地岛",
+   "wd": [
+    "喬治地島",
+    "喬治地島"
+   ]
+  },
+  {
+   "en": "Zemlya Georga",
+   "q": "Q540373",
+   "lang": 6,
+   "name": "젬랴 게오르가 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Menorca",
+   "q": "Q52636",
+   "lang": 2,
+   "name": "梅諾卡島",
+   "wd": [
+    "梅诺卡岛",
+    "梅诺卡岛",
+    "梅诺卡岛"
+   ]
+  },
+  {
+   "en": "Ibiza",
+   "q": "Q52631",
+   "lang": 2,
+   "name": "伊維薩島",
+   "wd": [
+    "伊比薩島",
+    "伊维萨岛",
+    "伊维萨岛"
+   ]
+  },
+  {
+   "en": "Lesbos",
+   "q": "Q128087",
+   "lang": 2,
+   "name": "萊斯博斯島",
+   "wd": [
+    "萊斯沃斯島",
+    "列斯伏斯島",
+    "列斯伏斯島"
+   ]
+  },
+  {
+   "en": "Spitsbergen",
+   "q": "Q21162",
+   "lang": 2,
+   "name": "斯匹次卑爾根島",
+   "wd": [
+    "斯匹次卑尔根岛",
+    "斯匹次卑尔根岛",
+    "斯皮茨卑尔根岛"
+   ]
+  },
+  {
+   "en": "Long Island",
+   "q": "Q18438",
+   "lang": 1,
+   "name": "长岛",
+   "wd": [
+    "長島",
+    "長島"
+   ]
+  },
+  {
+   "en": "Disko Island",
+   "q": "Q1228827",
+   "lang": 2,
+   "name": "迪斯科島",
+   "wd": [
+    "迪斯科岛",
+    "凯凯塔苏瓦克岛",
+    "迪斯科岛"
+   ]
+  },
+  {
+   "en": "Disko Island",
+   "q": "Q1228827",
+   "lang": 6,
+   "name": "케케르타르수악",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Arkticheskiy Institut Islands",
+   "q": "Q779867",
+   "lang": 1,
+   "name": "北极研究所群岛",
+   "wd": [
+    "北極研究所群島",
+    "北極研究所群島"
+   ]
+  },
+  {
+   "en": "Arkticheskiy Institut Islands",
+   "q": "Q779867",
+   "lang": 6,
+   "name": "악틱 인스티튜트 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Schmidt Island",
+   "q": "Q944346",
+   "lang": 4,
+   "name": "Île Schmidt",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Schmidt Island",
+   "q": "Q944346",
+   "lang": 6,
+   "name": "슈미타 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Jamaica",
+   "q": "Q27508031",
+   "lang": 3,
+   "name": "Jamaica",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Jamaica",
+   "q": "Q27508031",
+   "lang": 6,
+   "name": "자메이카",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Puerto Rico",
+   "q": "Q2076337",
+   "lang": 1,
+   "name": "波多黎各岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Puerto Rico",
+   "q": "Q2076337",
+   "lang": 2,
+   "name": "波多黎各島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Puerto Rico",
+   "q": "Q2076337",
+   "lang": 5,
+   "name": "プエルトリコ島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Prince Edward Island",
+   "q": "Q15120268",
+   "lang": 1,
+   "name": "爱德华王子岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Prince Edward Island",
+   "q": "Q15120268",
+   "lang": 2,
+   "name": "愛德華王子島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Prince Edward Island",
+   "q": "Q15120268",
+   "lang": 3,
+   "name": "Isla del Príncipe Eduardo",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Cuba",
+   "q": "Q586657",
+   "lang": 2,
+   "name": "古巴島",
+   "wd": [
+    "古巴岛"
+   ]
+  },
+  {
+   "en": "Cuba",
+   "q": "Q586657",
+   "lang": 5,
+   "name": "キューバ島",
+   "wd": [
+    "クーバ島"
+   ]
+  },
+  {
+   "en": "Bolshoy Begichev Island",
+   "q": "Q891593",
+   "lang": 1,
+   "name": "大别吉切夫岛",
+   "wd": [
+    "大別吉切夫島",
+    "大別吉切夫島"
+   ]
+  },
+  {
+   "en": "Bolshoy Begichev Island",
+   "q": "Q891593",
+   "lang": 4,
+   "name": "Bolshoy Begichev Island",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Bolshoy Begichev Island",
+   "q": "Q891593",
+   "lang": 6,
+   "name": "볼쇼이 베기체프 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Great Nicobar Island",
+   "q": "Q219774",
+   "lang": 6,
+   "name": "그레이트 니코바르",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Middle Andaman",
+   "q": "Q222853",
+   "lang": 1,
+   "name": "中安达曼岛",
+   "wd": [
+    "中安達曼島",
+    "中安達曼島"
+   ]
+  },
+  {
+   "en": "North Andaman Island",
+   "q": "Q2000510",
+   "lang": 1,
+   "name": "北安达曼岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "North Andaman Island",
+   "q": "Q2000510",
+   "lang": 2,
+   "name": "安達曼島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mindanao",
+   "q": "Q124873",
+   "lang": 2,
+   "name": "棉蘭老",
+   "wd": [
+    "民答那峨",
+    "民答那峨",
+    "棉兰老"
+   ]
+  },
+  {
+   "en": "Sicily",
+   "q": "Q4951156",
+   "lang": 2,
+   "name": "西西里島",
+   "wd": [
+    "西西里岛"
+   ]
+  },
+  {
+   "en": "Sri Lanka",
+   "q": "Q4526612",
+   "lang": 2,
+   "name": "斯里蘭卡島",
+   "wd": [
+    "斯里兰卡岛",
+    "錫蘭島",
+    "斯里兰卡岛"
+   ]
+  },
+  {
+   "en": "Sri Lanka",
+   "q": "Q4526612",
+   "lang": 3,
+   "name": "Sri Lanka",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Tasmania",
+   "q": "Q3593416",
+   "lang": 1,
+   "name": "塔斯马尼亚岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Tasmania",
+   "q": "Q3593416",
+   "lang": 2,
+   "name": "塔斯馬尼亞島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "New Guinea",
+   "q": "Q40285",
+   "lang": 2,
+   "name": "紐幾內亞",
+   "wd": [
+    "新幾內亞島",
+    "新幾內亞島",
+    "新幾內亞島"
+   ]
+  },
+  {
+   "en": "Iceland",
+   "q": "Q3740828",
+   "lang": 1,
+   "name": "冰岛",
+   "wd": [
+    "冰島"
+   ]
+  },
+  {
+   "en": "Madagascar",
+   "q": "Q7463928",
+   "lang": 1,
+   "name": "马达加斯加岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Madagascar",
+   "q": "Q7463928",
+   "lang": 2,
+   "name": "馬達加斯加島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Mill Island",
+   "q": "Q2705728",
+   "lang": 6,
+   "name": "밀 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Hearst Island",
+   "q": "Q3105373",
+   "lang": 6,
+   "name": "허스트 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "James Ross Island",
+   "q": "Q1022143",
+   "lang": 6,
+   "name": "제임스 로스 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Joinville Island",
+   "q": "Q887590",
+   "lang": 6,
+   "name": "조인빌 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Elephant Island",
+   "q": "Q988689",
+   "lang": 2,
+   "name": "象島",
+   "wd": [
+    "象海豹岛",
+    "海象岛",
+    "象海豹岛"
+   ]
+  },
+  {
+   "en": "Brabant Island",
+   "q": "Q896462",
+   "lang": 1,
+   "name": "布拉班特岛",
+   "wd": [
+    "布拉班特島",
+    "布拉班特島"
+   ]
+  },
+  {
+   "en": "Brabant Island",
+   "q": "Q896462",
+   "lang": 6,
+   "name": "브라반트 아일랜드",
+   "wd": [
+    "브라반트섬",
+    "브라반트섬"
+   ]
+  },
+  {
+   "en": "Anvers Island",
+   "q": "Q612965",
+   "lang": 1,
+   "name": "昂韦尔岛",
+   "wd": [
+    "昂韋爾島",
+    "昂韋爾島"
+   ]
+  },
+  {
+   "en": "Anvers Island",
+   "q": "Q612965",
+   "lang": 6,
+   "name": "안베르 아일랜드",
+   "wd": [
+    "앤버스섬",
+    "앤버스섬"
+   ]
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "lang": 2,
+   "name": "阿德萊德島",
+   "wd": [
+    "阿德莱德岛",
+    "阿德莱德岛"
+   ]
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "lang": 4,
+   "name": "Terre Adélie",
+   "wd": [
+    "île Adélaïde",
+    "Ile Adelaide",
+    "Île Adélaïde"
+   ]
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "lang": 6,
+   "name": "애들레이드 아일랜드",
+   "wd": [
+    "애들레이드섬",
+    "애들레이드섬"
+   ]
+  },
+  {
+   "en": "Charcot Island",
+   "q": "Q1063104",
+   "lang": 1,
+   "name": "沙尔科岛",
+   "wd": [
+    "沙爾科島",
+    "沙爾科島"
+   ]
+  },
+  {
+   "en": "Charcot Island",
+   "q": "Q1063104",
+   "lang": 6,
+   "name": "샤르콧 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "lang": 1,
+   "name": "亚历山大岛",
+   "wd": [
+    "亚历山大一世岛",
+    "亚历山大一世岛",
+    "亚历山大一世岛"
+   ]
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "lang": 2,
+   "name": "亞力山大島",
+   "wd": [
+    "亞歷山大一世島",
+    "亞歷山大一世島",
+    "亚历山大一世岛"
+   ]
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "lang": 3,
+   "name": "Isla Alexander",
+   "wd": [
+    "Isla Alejandro I",
+    "Alejandro I",
+    "Isla Alejandro I"
+   ]
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "lang": 6,
+   "name": "알렉산더 아일랜드",
+   "wd": [
+    "알렉산더섬",
+    "알렉산더섬"
+   ]
+  },
+  {
+   "en": "Latady Island",
+   "q": "Q1292073",
+   "lang": 1,
+   "name": "拉塔地岛",
+   "wd": [
+    "拉塔地島",
+    "拉塔地島"
+   ]
+  },
+  {
+   "en": "Latady Island",
+   "q": "Q1292073",
+   "lang": 4,
+   "name": "Île Latady",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Latady Island",
+   "q": "Q1292073",
+   "lang": 6,
+   "name": "라타디 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Spaatz Island",
+   "q": "Q1470057",
+   "lang": 6,
+   "name": "스파츠 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Thurston Island",
+   "q": "Q583990",
+   "lang": 2,
+   "name": "瑟斯頓島",
+   "wd": [
+    "瑟斯顿岛",
+    "瑟斯顿岛"
+   ]
+  },
+  {
+   "en": "Thurston Island",
+   "q": "Q583990",
+   "lang": 6,
+   "name": "서스턴 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Siple Island",
+   "q": "Q1130726",
+   "lang": 6,
+   "name": "시플 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "lang": 1,
+   "name": "卡尼岛",
+   "wd": [
+    "卡尼島",
+    "卡尼島"
+   ]
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "lang": 5,
+   "name": "カーニー・アイランド",
+   "wd": [
+    "Carney島",
+    "カーニー島"
+   ]
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "lang": 6,
+   "name": "카니 아일랜드",
+   "wd": [
+    "카니섬",
+    "카니섬"
+   ]
+  },
+  {
+   "en": "Heard Island",
+   "q": "Q1592377",
+   "lang": 2,
+   "name": "赫德島",
+   "wd": [
+    "赫德岛",
+    "赫德岛"
+   ]
+  },
+  {
+   "en": "Heard Island",
+   "q": "Q1592377",
+   "lang": 6,
+   "name": "허드 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Burke Island",
+   "q": "Q4998950",
+   "lang": 1,
+   "name": "伯克岛",
+   "wd": [
+    "伯克島",
+    "伯克島"
+   ]
+  },
+  {
+   "en": "Burke Island",
+   "q": "Q4998950",
+   "lang": 5,
+   "name": "バーク島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Burke Island",
+   "q": "Q4998950",
+   "lang": 6,
+   "name": "버크 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "lang": 1,
+   "name": "法韦尔岛",
+   "wd": [
+    "法韋爾島",
+    "法韋爾島"
+   ]
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "lang": 3,
+   "name": "Isla Farwell",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "lang": 4,
+   "name": "Farwell Island",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "lang": 5,
+   "name": "ファーウェル島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "lang": 6,
+   "name": "파웰 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "lang": 0,
+   "name": "Ryan Bullard",
+   "wd": [
+    "Utupua Island",
+    "Utupua"
+   ]
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "lang": 1,
+   "name": "乌图普阿岛",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "lang": 2,
+   "name": "烏圖瓦島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "lang": 6,
+   "name": "우투푸아",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "lang": 1,
+   "name": "加德纳岛",
+   "wd": [
+    "加德纳礁",
+    "加德纳礁"
+   ]
+  },
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "lang": 2,
+   "name": "加德納島",
+   "wd": [
+    "加德纳礁",
+    "加德纳礁"
+   ]
+  },
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "lang": 6,
+   "name": "가드너 피나클스",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Manihiki",
+   "q": "Q967796",
+   "lang": 1,
+   "name": "马尼西基",
+   "wd": [
+    "马尼希基环礁",
+    "马尼希基环礁",
+    "马尼希基环礁"
+   ]
+  },
+  {
+   "en": "Manihiki",
+   "q": "Q967796",
+   "lang": 2,
+   "name": "馬尼西基",
+   "wd": [
+    "马尼希基环礁",
+    "馬尼希基環礁"
+   ]
+  },
+  {
+   "en": "Tubuai",
+   "q": "Q514626",
+   "lang": 2,
+   "name": "土布艾群島",
+   "wd": [
+    "土布艾群岛",
+    "土布艾岛"
+   ]
+  },
+  {
+   "en": "Niau",
+   "q": "Q1984650",
+   "lang": 1,
+   "name": "尼奥环礁",
+   "wd": [
+    "尼奧環礁",
+    "尼奧環礁"
+   ]
+  },
+  {
+   "en": "Niau",
+   "q": "Q1984650",
+   "lang": 6,
+   "name": "니아우",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Pitcairn Island",
+   "q": "Q1779748",
+   "lang": 1,
+   "name": "皮特肯岛",
+   "wd": [
+    "皮特肯島",
+    "皮特肯島"
+   ]
+  },
+  {
+   "en": "Pitcairn Island",
+   "q": "Q1779748",
+   "lang": 6,
+   "name": "핏케언 아일랜드",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Clarion Island",
+   "q": "Q1095657",
+   "lang": 2,
+   "name": "克拉里翁島",
+   "wd": [
+    "克拉里翁岛",
+    "克拉里昂岛",
+    "克拉里翁岛"
+   ]
+  },
+  {
+   "en": "Clarion Island",
+   "q": "Q1095657",
+   "lang": 6,
+   "name": "아일랜드 클라리온",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Nihoa",
+   "q": "Q843411",
+   "lang": 1,
+   "name": "尼华岛",
+   "wd": [
+    "尼華島"
+   ]
+  },
+  {
+   "en": "Nihoa",
+   "q": "Q843411",
+   "lang": 6,
+   "name": "니호아",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Lisianski Island",
+   "q": "Q661708",
+   "lang": 1,
+   "name": "里斯安斯基岛",
+   "wd": [
+    "利相斯基岛",
+    "里斯安斯基島"
+   ]
+  },
+  {
+   "en": "Lisianski Island",
+   "q": "Q661708",
+   "lang": 6,
+   "name": "리시안스키",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Johnston Atoll",
+   "q": "Q131008",
+   "lang": 2,
+   "name": "約翰斯頓環礁",
+   "wd": [
+    "強斯頓環礁",
+    "強斯頓環礁",
+    "约翰斯顿环礁"
+   ]
+  },
+  {
+   "en": "Niuafoʻou",
+   "q": "Q966941",
+   "lang": 1,
+   "name": "纽阿福欧岛",
+   "wd": [
+    "紐阿福歐島",
+    "紐阿福歐島"
+   ]
+  },
+  {
+   "en": "Suwarrow",
+   "q": "Q180547",
+   "lang": 1,
+   "name": "苏瓦若岛",
+   "wd": [
+    "苏沃罗夫环礁",
+    "苏瓦罗环礁",
+    "苏沃罗夫环礁"
+   ]
+  },
+  {
+   "en": "Suwarrow",
+   "q": "Q180547",
+   "lang": 2,
+   "name": "蘇瓦洛島",
+   "wd": [
+    "蘇沃羅夫環礁",
+    "苏沃罗夫环礁",
+    "苏沃洛夫岛"
+   ]
+  },
+  {
+   "en": "Suwarrow",
+   "q": "Q180547",
+   "lang": 6,
+   "name": "스와로",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Pukapuka",
+   "q": "Q1130629",
+   "lang": 1,
+   "name": "普卡普卡岛",
+   "wd": [
+    "普卡普卡环礁",
+    "普卡普卡环礁",
+    "普卡普卡环礁"
+   ]
+  },
+  {
+   "en": "Penrhyn",
+   "q": "Q950725",
+   "lang": 1,
+   "name": "彭林岛",
+   "wd": [
+    "彭林島",
+    "彭林环礁",
+    "彭林環礁"
+   ]
+  },
+  {
+   "en": "Mangaia",
+   "q": "Q1359323",
+   "lang": 1,
+   "name": "曼加伊亚岛",
+   "wd": [
+    "芒艾亚岛",
+    "芒艾亚岛",
+    "芒艾亚岛"
+   ]
+  },
+  {
+   "en": "Palmerston Island",
+   "q": "Q2048265",
+   "lang": 1,
+   "name": "帕尔莫斯顿环礁",
+   "wd": [
+    "帕默斯顿岛",
+    "帕默斯顿岛",
+    "帕默斯頓島"
+   ]
+  },
+  {
+   "en": "Palmerston Island",
+   "q": "Q2048265",
+   "lang": 2,
+   "name": "帕爾莫斯頓環礁",
+   "wd": [
+    "帕默斯頓島",
+    "帕默斯頓島",
+    "帕默斯頓島"
+   ]
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "lang": 1,
+   "name": "特马坦吉环礁",
+   "wd": [
+    "泰马唐伊环礁",
+    "泰马唐伊环礁",
+    "泰马唐伊环礁"
+   ]
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "lang": 2,
+   "name": "特馬坦吉環礁",
+   "wd": [
+    "泰馬唐伊環礁",
+    "泰马唐伊环礁",
+    "泰马唐伊环礁"
+   ]
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "lang": 5,
+   "name": "テマタンジ",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "lang": 6,
+   "name": "테마타기",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Isla Salas y Gómez",
+   "q": "Q118821",
+   "lang": 6,
+   "name": "아일랜드 살라 이 고메즈",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "San Félix Island",
+   "q": "Q1891390",
+   "lang": 6,
+   "name": "아일랜드 산 펠릭스",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "lang": 1,
+   "name": "阿纳岛",
+   "wd": [
+    "阿納環礁",
+    "阿納環礁"
+   ]
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "lang": 2,
+   "name": "阿納島",
+   "wd": [
+    "阿納環礁",
+    "阿納環礁"
+   ]
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "lang": 5,
+   "name": "アナー島",
+   "wd": [
+    "アナア環礁",
+    "アナー環礁",
+    "アナア環礁"
+   ]
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "lang": 6,
+   "name": "아나",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Tatakoto",
+   "q": "Q953358",
+   "lang": 1,
+   "name": "塔塔科托环礁",
+   "wd": [
+    "塔塔科托環礁",
+    "塔塔科托環礁"
+   ]
+  },
+  {
+   "en": "Tatakoto",
+   "q": "Q953358",
+   "lang": 6,
+   "name": "타타코토",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Vostok Island",
+   "q": "Q976570",
+   "lang": 1,
+   "name": "东方号岛",
+   "wd": [
+    "東方號島",
+    "沃斯托克島"
+   ]
+  },
+  {
+   "en": "Nukuoro",
+   "q": "Q187864",
+   "lang": 1,
+   "name": "努库奥罗环礁",
+   "wd": [
+    "努庫奧羅環礁",
+    "努庫奧羅環礁"
+   ]
+  },
+  {
+   "en": "Nukuoro",
+   "q": "Q187864",
+   "lang": 6,
+   "name": "누쿠로로",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "lang": 1,
+   "name": "奥罗卢克岛",
+   "wd": [
+    "奧羅盧克島",
+    "奧羅盧克島"
+   ]
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "lang": 5,
+   "name": "オロラック島",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "lang": 6,
+   "name": "오로룩",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "lang": 1,
+   "name": "乌蒂里克岛",
+   "wd": [
+    "乌蒂里克环礁",
+    "烏蒂里克環礁",
+    "烏蒂里克環礁"
+   ]
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "lang": 2,
+   "name": "烏帝里克島",
+   "wd": [
+    "烏蒂里克環礁",
+    "烏蒂里克環礁",
+    "烏蒂里克環礁"
+   ]
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "lang": 5,
+   "name": "ウトリク島",
+   "wd": [
+    "ウチリック環礁",
+    "ウチリック環礁"
+   ]
+  },
+  {
+   "en": "Enewetak",
+   "q": "Q649190",
+   "lang": 6,
+   "name": "에니웨톡",
+   "wd": [
+    "에네웨타크 환초",
+    "에네웨타크 환초"
+   ]
+  },
+  {
+   "en": "Huahine",
+   "q": "Q521020",
+   "lang": 6,
+   "name": "후아히네",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Eiao",
+   "q": "Q1301066",
+   "lang": 1,
+   "name": "埃奥岛",
+   "wd": [
+    "埃奧島",
+    "埃奧島"
+   ]
+  },
+  {
+   "en": "Eiao",
+   "q": "Q1301066",
+   "lang": 6,
+   "name": "아이아오",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "lang": 1,
+   "name": "阿尔达不拉岛",
+   "wd": [
+    "阿尔达布拉环礁",
+    "阿尔达布拉环礁",
+    "阿尔达布拉环礁"
+   ]
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "lang": 2,
+   "name": "阿達伯拉島",
+   "wd": [
+    "阿爾達布拉環礁",
+    "阿爾達布拉環礁",
+    "阿尔达布拉环礁"
+   ]
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "lang": 6,
+   "name": "알다브라 아일랜드",
+   "wd": [
+    "알다브라섬",
+    "알다브라 환초"
+   ]
+  },
+  {
+   "en": "Bora Bora",
+   "q": "Q183113",
+   "lang": 1,
+   "name": "博拉博拉岛",
+   "wd": [
+    "波拉波拉岛",
+    "波拉波拉岛",
+    "波拉波拉岛"
+   ]
+  },
+  {
+   "en": "Rowley Shoals",
+   "q": "Q1240906",
+   "lang": 1,
+   "name": "罗利群礁",
+   "wd": [
+    "羅利群礁"
+   ]
+  },
+  {
+   "en": "Rowley Shoals",
+   "q": "Q1240906",
+   "lang": 5,
+   "name": "ロウリー・ショールズ",
+   "wd": null,
+   "why": "no Wikidata label"
+  },
+  {
+   "en": "Rowley Shoals",
+   "q": "Q1240906",
+   "lang": 6,
+   "name": "롤리 숄즈",
+   "wd": null,
+   "why": "no Wikidata label"
+  }
+ ]
+}
