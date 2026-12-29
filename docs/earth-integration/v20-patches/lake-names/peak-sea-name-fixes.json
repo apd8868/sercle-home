@@ -1,0 +1,64 @@
+{
+ "fixes": [
+  {
+   "cls": "peak",
+   "lon": -7.916,
+   "lat": 31.062,
+   "q": "Q503433",
+   "lang": "ko",
+   "before": "제벨 투브칼",
+   "after": "투브칼산",
+   "why": "Arabic jbel transliterated"
+  },
+  {
+   "cls": "peak",
+   "lon": 101.879,
+   "lat": 29.596,
+   "q": "Q1537157",
+   "lang": "ko",
+   "before": "공가 샨",
+   "after": "공가산",
+   "why": "Chinese shan transliterated"
+  },
+  {
+   "cls": "peak",
+   "lon": -151.006,
+   "lat": 63.069,
+   "q": "Q130018",
+   "lang": "ko",
+   "before": "다닐리산",
+   "after": "디날리산",
+   "why": "misspelt"
+  },
+  {
+   "cls": "peak",
+   "lon": -112.1,
+   "lat": -76.3,
+   "q": "Q358755",
+   "lang": "ja",
+   "before": "タカへ山",
+   "after": "タカヘ山",
+   "why": "hiragana he in katakana name"
+  },
+  {
+   "cls": "peak",
+   "lon": -112.1,
+   "lat": -76.3,
+   "q": "Q358755",
+   "lang": "fr",
+   "before": "Mount Takahe",
+   "after": "Mont Takahé",
+   "why": "left in English"
+  },
+  {
+   "cls": "sea",
+   "lon": -67.609,
+   "lat": 59.558,
+   "q": "Q1165951",
+   "lang": "ko",
+   "before": "웅가바 베이",
+   "after": "웅가바만",
+   "why": "English bay transliterated"
+  }
+ ]
+}

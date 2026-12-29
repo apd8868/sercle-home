@@ -38,3 +38,11 @@ corrected file directly.
   (スコット・マウンテンズ -> スコット山脈), French/Spanish names left in English (Amazon Delta -> Delta de l'Amazone,
   Superior Upland -> Altiplanicie laurentina) and es "Tierras Altas de Guinea" for the Guiana Highlands.
   A first, wider rule also replaced correct French/Spanish proper names (Sahara, Tian Shan); it was narrowed before use.
+
+## Peaks and seas (2026-12-29 09:22)
+- `label-check.mjs` (now also point features): 76 peaks, QID from NE 1:10m elevation points within 1 deg: 66; 462 names:
+  344 match, 97 without a Wikidata label, 21 differ. 112 sea/ocean labels, QID from NE 1:10m marine polygons: 108;
+  756 names: 742 match, 9 differ (`peak-check.json`, `sea-check.json`).
+- `fix_peak_sea_names.py` changes 6 clear errors (`peak-sea-name-fixes.json`): ko 웅가바 베이 -> 웅가바만, 공가 샨 -> 공가산,
+  제벨 투브칼 -> 투브칼산, 다닐리산 -> 디날리산; ja タカへ山 (hiragana) -> タカヘ山; fr Mount Takahe -> Mont Takahé.
+  Other differences are valid variants (爱奥尼亚海, 西北水道, Ceram Sea) and are kept. Peak heights are not changed here.

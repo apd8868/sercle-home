@@ -1,0 +1,3137 @@
+{
+ "read": "2026-12-29T17:22:21.902Z",
+ "source": "Natural Earth 1:10m geography regions WIKIDATAID + Wikidata wbgetentities labels, aliases, Wikipedia titles",
+ "classes": [
+  "peak"
+ ],
+ "out": [
+  {
+   "cls": "peak",
+   "en": "Jbel Toubkal",
+   "names": [
+    "Jbel Toubkal",
+    "图卜卡勒峰",
+    "圖卜卡勒峯",
+    "Monte Tubqal",
+    "Jbel Toubkal",
+    "ツブカル山",
+    "제벨 투브칼"
+   ],
+   "lon": -7.916,
+   "lat": 31.062,
+   "q": "Q503433",
+   "wd": [
+    [
+     "Toubkal",
+     "Tubkal",
+     "Mont Toubkal Terk",
+     "Jbel Toubkal"
+    ],
+    [
+     "图卜卡勒峰",
+     "土白克尔峰"
+    ],
+    [
+     "圖卜卡勒峰",
+     "图卜卡勒峰",
+     "土白克尔峰"
+    ],
+    [
+     "Monte Tubqal",
+     "Jbel Toubkal",
+     "Monte Toubkal"
+    ],
+    [
+     "djebel Toubkal",
+     "Toukbal",
+     "Toubkal",
+     "Jebel Toubkal",
+     "Djebel Toubkal",
+     "Adrar N' Dern"
+    ],
+    [
+     "ツブカル山"
+    ],
+    [
+     "투브칼산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Thabana Ntlenyana",
+   "names": [
+    "Thabana Ntlenyana",
+    "塔巴纳恩特莱尼亚纳山",
+    "塔巴納恩特萊尼亞納山",
+    "Thabana Ntlenyana",
+    "Thabana Ntlenyana",
+    "タバナントレニャナ山",
+    "타바나은틀렌야나"
+   ],
+   "lon": 29.267,
+   "lat": -29.467,
+   "q": "Q733132",
+   "wd": [
+    [
+     "Thabana Ntlenyana"
+    ],
+    [
+     "塔巴纳恩特莱尼亚纳山",
+     "恩特莱尼亚纳山"
+    ],
+    [
+     "塔巴纳恩特莱尼亚纳山",
+     "恩特莱尼亚纳山"
+    ],
+    [
+     "Thabana Ntlenyana"
+    ],
+    [
+     "Thabana Ntlenyana"
+    ],
+    [
+     "タバナントレニャナ山",
+     "タバナヌトレニャナ山"
+    ],
+    [
+     "타바나은틀렌야나"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Batu",
+   "names": [
+    "Mount Batu",
+    "巴图山",
+    "巴圖山",
+    "Monte Batu",
+    "Mont Batu",
+    "バツ山",
+    "바투산"
+   ],
+   "lon": 39.417,
+   "lat": 6.667,
+   "q": "Q247952",
+   "wd": [
+    [
+     "Mount Batu",
+     "Mt. Batu"
+    ],
+    [
+     "巴圖山"
+    ],
+    [
+     "巴圖山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Argun",
+   "names": [
+    "Argun",
+    "阿尔贡山",
+    "額爾古納山",
+    "Argun",
+    "Argoun",
+    "アルグン山",
+    "아르군"
+   ],
+   "lon": 36.667,
+   "lat": 5.983,
+   "q": "Q24032213",
+   "wd": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Kinyeti",
+   "names": [
+    "Kinyeti",
+    "基涅提峰",
+    "基涅提峯",
+    "Kinyeti",
+    "Kinyeti",
+    "キヌエティ山",
+    "키네티"
+   ],
+   "lon": 32.909,
+   "lat": 3.947,
+   "q": "Q948298",
+   "wd": [
+    [
+     "Kinyeti",
+     "Mount Kinyeti"
+    ],
+    [
+     "基涅提峰",
+     "基涅提山"
+    ],
+    [
+     "基涅提峰",
+     "基涅提山"
+    ],
+    [
+     "Kinyeti"
+    ],
+    [
+     "Kinyeti",
+     "Mont Kinyeti"
+    ],
+    [
+     "キヌエティ山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Gara Muleta",
+   "names": [
+    "Gara Muleta",
+    "穆莱塔山",
+    "穆雷塔山",
+    "Muleta",
+    "Muleta",
+    "ムレータ山",
+    "물레타"
+   ],
+   "lon": 41.734,
+   "lat": 9.269,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Ras Dashen",
+   "names": [
+    "Ras Dashen",
+    "拉斯·达善峰",
+    "拉斯·達善峯",
+    "Monte Ras Dejen",
+    "Ras Dashan",
+    "ラス・ダシャン山",
+    "라스 데헨"
+   ],
+   "lon": 38.373,
+   "lat": 13.237,
+   "q": "Q275435",
+   "wd": [
+    [
+     "Ras Dashen",
+     "Ras Dejen",
+     "ራስ ዳሸን"
+    ],
+    [
+     "达尚峰",
+     "拉斯德真峰"
+    ],
+    [
+     "達尚峰",
+     "达尚峰",
+     "拉斯德真峰"
+    ],
+    [
+     "Monte Ras Dejen"
+    ],
+    [
+     "Ras Dashan"
+    ],
+    [
+     "ラス・ダシャン山"
+    ],
+    [
+     "라스다샨산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Elgon",
+   "names": [
+    "Mount Elgon",
+    "埃尔贡山",
+    "埃爾貢山",
+    "Monte Elgon",
+    "mont Elgon",
+    "エルゴン山",
+    "엘곤산"
+   ],
+   "lon": 34.526,
+   "lat": 1.119,
+   "q": "Q732838",
+   "wd": [
+    [
+     "Mount Elgon",
+     "Mt. Elgon"
+    ],
+    [
+     "埃尔贡山",
+     "埃爾貢山",
+     "埃塞貢山"
+    ],
+    [
+     "埃爾貢山",
+     "埃塞貢山"
+    ],
+    [
+     "Monte Elgon"
+    ],
+    [
+     "mont Elgon",
+     "Wagagai",
+     "Mount Elgon",
+     "Mont Elgon"
+    ],
+    [
+     "エルゴン山"
+    ],
+    [
+     "엘곤산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Talo",
+   "names": [
+    "Talo",
+    "塔洛山",
+    "塔洛山",
+    "Talo",
+    "Talo",
+    "タロ山",
+    "탈로"
+   ],
+   "lon": 37.882,
+   "lat": 10.657,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Satima",
+   "names": [
+    "Mount Satima",
+    "莱萨蒂马山",
+    "萊薩蒂馬山",
+    "Lesatima",
+    "Mount Satima",
+    "レサティマ",
+    "레사티마"
+   ],
+   "lon": 36.617,
+   "lat": -0.35,
+   "q": "Q6923490",
+   "wd": [
+    [
+     "Mount Satima"
+    ],
+    [
+     "萊薩蒂馬山"
+    ],
+    [
+     "萊薩蒂馬山"
+    ],
+    [],
+    [
+     "Oldoinyo Lesatima"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Kenya",
+   "names": [
+    "Mount Kenya",
+    "肯尼亚山",
+    "肯尼亞山",
+    "Monte Kenia",
+    "mont Kenya",
+    "ケニア山",
+    "케냐산"
+   ],
+   "lon": 37.3,
+   "lat": -0.15,
+   "q": "Q172070",
+   "wd": [
+    [
+     "Mount Kenya",
+     "Mount Kenia"
+    ],
+    [
+     "肯尼亚山"
+    ],
+    [
+     "肯尼亞山",
+     "肯亞山",
+     "肯尼亚山"
+    ],
+    [
+     "Monte Kenia",
+     "Monte Kenya"
+    ],
+    [
+     "mont Kenya",
+     "Mont Kenya"
+    ],
+    [
+     "ケニア山",
+     "ケニャ山"
+    ],
+    [
+     "케냐산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Stanley",
+   "names": [
+    "Mount Stanley",
+    "斯坦利山",
+    "斯坦利山",
+    "Monte Stanley",
+    "mont Stanley",
+    "スタンリー山",
+    "스탠리산"
+   ],
+   "lon": 29.872,
+   "lat": 0.38,
+   "q": "Q221666",
+   "wd": [
+    [
+     "Mount Stanley",
+     "Mount Ngaliema"
+    ],
+    [
+     "斯坦利山"
+    ],
+    [
+     "斯坦利山"
+    ],
+    [
+     "Monte Stanley",
+     "Monte Ngaliema"
+    ],
+    [
+     "mont Stanley",
+     "Pic Marguerite",
+     "Montagne Stanley",
+     "Mont Stanley"
+    ],
+    [
+     "スタンリー山",
+     "スタンリー山群"
+    ],
+    [
+     "스탠리산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Kilimanjaro",
+   "names": [
+    "Mount Kilimanjaro",
+    "乞力马扎罗山",
+    "乞力馬扎羅山",
+    "Kilimanjaro",
+    "Kilimanjaro",
+    "キリマンジャロ",
+    "킬리만자로산"
+   ],
+   "lon": 37.353,
+   "lat": -3.076,
+   "q": "Q7296",
+   "wd": [
+    [
+     "Mount Kilimanjaro",
+     "Mount Kilimawn",
+     "Kilimanjaro",
+     "Mt Kilimanjaro",
+     "Mt. Kilimanjaro",
+     "Kilima-Njaro"
+    ],
+    [
+     "乞力马扎罗山"
+    ],
+    [
+     "乞力马扎罗山"
+    ],
+    [
+     "Kilimanjaro"
+    ],
+    [
+     "Kilimandjaro",
+     "Kilimanjaro"
+    ],
+    [
+     "キリマンジャロ"
+    ],
+    [
+     "킬리만자로산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Vinson Massif",
+   "names": [
+    "Vinson Massif",
+    "文森山",
+    "文森山",
+    "Macizo Vinson",
+    "Massif Vinson",
+    "ヴィンソン・マシフ",
+    "빈슨 산괴"
+   ],
+   "lon": -85.634,
+   "lat": -78.529,
+   "q": "Q163758",
+   "wd": [
+    [
+     "Vinson Massif",
+     "Mount Vinson"
+    ],
+    [
+     "文森山"
+    ],
+    [
+     "文森山"
+    ],
+    [
+     "Macizo Vinson"
+    ],
+    [
+     "massif Vinson",
+     "Massif Vinson"
+    ],
+    [
+     "ヴィンソン・マシフ",
+     "ヴィンソン山脈",
+     "ビンソン山脈"
+    ],
+    [
+     "빈슨 산괴",
+     "빈슨매시프 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Takahe",
+   "names": [
+    "Mount Takahe",
+    "塔卡黑火山",
+    "塔卡黑火山",
+    "Monte Takahe",
+    "Mount Takahe",
+    "タカへ山",
+    "다카헤산"
+   ],
+   "lon": -112.1,
+   "lat": -76.3,
+   "q": "Q358755",
+   "wd": [
+    [
+     "Mount Takahe"
+    ],
+    [
+     "塔卡黑火山"
+    ],
+    [
+     "塔卡黑火山"
+    ],
+    [
+     "Monte Takahe"
+    ],
+    [
+     "mont Takahe",
+     "Mont Takahé"
+    ],
+    [
+     "タカヘ山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Sidley",
+   "names": [
+    "Mount Sidley",
+    "西德利火山",
+    "西德利火山",
+    "Monte Sidley",
+    "mont Sidley",
+    "シドリー山",
+    "시들리산"
+   ],
+   "lon": -126.1,
+   "lat": -77.04,
+   "q": "Q924312",
+   "wd": [
+    [
+     "Mount Sidley"
+    ],
+    [
+     "西德利火山"
+    ],
+    [
+     "西德利火山"
+    ],
+    [
+     "Monte Sidley"
+    ],
+    [
+     "mont Sidley",
+     "Mont Sidley"
+    ],
+    [
+     "シドリー山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Fridtjof Nansen",
+   "names": [
+    "Mount Fridtjof Nansen",
+    "弗里乔夫南森山",
+    "弗裏喬夫南森山",
+    "Monte Fridtjof Nansen",
+    "mont Fridtjof Nansen",
+    "フリチョフナンセン山",
+    "프리드조프 난센산"
+   ],
+   "lon": -167.555,
+   "lat": -85.348,
+   "q": "Q3321842",
+   "wd": [
+    [
+     "Mount Fridtjof Nansen",
+     "Fridtjof Nansen"
+    ],
+    [
+     "弗里喬夫南森山"
+    ],
+    [
+     "弗里喬夫南森山"
+    ],
+    [],
+    [
+     "mont Fridtjof Nansen",
+     "Mont Fridtjof Nansen"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Klyuchevskaya Sopka",
+   "names": [
+    "Klyuchevskaya Sopka",
+    "克柳切夫火山",
+    "克柳切夫火山",
+    "Kliuchevskoi",
+    "Klioutchevskoï",
+    "クリュチェフスカヤ山",
+    "클류쳅스카야산"
+   ],
+   "lon": 160.644,
+   "lat": 56.056,
+   "q": "Q210252",
+   "wd": [
+    [
+     "Klyuchevskaya Sopka",
+     "Klyuchevskoi"
+    ],
+    [
+     "克柳切夫火山"
+    ],
+    [
+     "克柳切夫火山"
+    ],
+    [
+     "Kliuchevskoi",
+     "Klyuchevskaya",
+     "Klyuchevskaya Sopka"
+    ],
+    [
+     "Klioutchevskoï",
+     "Klioutchevskaia Sopka",
+     "Klioutchevskaïa Sopka",
+     "Klyuchevskaya Sopka"
+    ],
+    [
+     "クリュチェフスカヤ山",
+     "クリュチェフ山",
+     "カムチャッカ富士"
+    ],
+    [
+     "클류쳅스카야산",
+     "클류체프스카야 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Otgontenger",
+   "names": [
+    "Otgontenger",
+    "鄂特冈腾格里峰",
+    "鄂特岡騰格里峯",
+    "Monte Otgontenger",
+    "Otgontenger",
+    "オトゴンテンゲル山",
+    "오트곤 텐거"
+   ],
+   "lon": 97.55,
+   "lat": 47.6,
+   "q": "Q1572208",
+   "wd": [
+    [
+     "Otgontenger"
+    ],
+    [
+     "鄂特冈腾格里峰",
+     "奧特贡騰格爾峰",
+     "鄂特贡腾格里峰",
+     "鄂特贡腾格尔山",
+     "奧特根騰格爾峰"
+    ],
+    [
+     "鄂特贡騰格里峰",
+     "奧特贡騰格爾峰",
+     "鄂特贡腾格里峰",
+     "鄂特贡腾格尔山",
+     "奧特根騰格爾峰",
+     "鄂特冈腾格里峰"
+    ],
+    [
+     "Monte Otgontenger"
+    ],
+    [
+     "Otgontenger"
+    ],
+    [
+     "オトゴンテンゲル山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Gora Korolenko",
+   "names": [
+    "Gora Korolenko",
+    "科罗连科山",
+    "科羅連科山",
+    "Gora Korolenko",
+    "Gora Korolenko",
+    "コロレンコ山",
+    "고라 코롤렌코"
+   ],
+   "lon": 115.007,
+   "lat": 58.288,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Amne Machin",
+   "names": [
+    "Amne Machin",
+    "玛卿岗日山",
+    "馬根崗日山",
+    "Magen Gangri",
+    "Amnye Machen",
+    "マチン山脈",
+    "마겐 강리"
+   ],
+   "lon": 99.467,
+   "lat": 34.8,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Taibai",
+   "names": [
+    "Mount Taibai",
+    "太白山",
+    "太白山",
+    "Taibai Shan",
+    "Taibai Shan",
+    "太白山",
+    "타이바이 샨"
+   ],
+   "lon": 107.75,
+   "lat": 33.95,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Nanda Devi",
+   "names": [
+    "Nanda Devi",
+    "楠达德维山",
+    "南達德維峯",
+    "Nanda Devi",
+    "Nanda Devi",
+    "ナンダ・デヴィ山",
+    "난다 데비"
+   ],
+   "lon": 79.971,
+   "lat": 30.542,
+   "q": "Q26794321",
+   "wd": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Daba Mountains",
+   "names": [
+    "Daba Mountains",
+    "大巴山",
+    "大巴山",
+    "Daba Shan",
+    "Daba Shan",
+    "大巴山",
+    "다바 샨"
+   ],
+   "lon": 109,
+   "lat": 32.25,
+   "q": "Q29613993",
+   "wd": [
+    [
+     "Daba Shan"
+    ],
+    [
+     "大巴山"
+    ],
+    [
+     "大巴山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mazong Mountain",
+   "names": [
+    "Mazong Mountain",
+    "马鬃山",
+    "馬鬃山",
+    "Mazong Shan",
+    "Mazong Shan",
+    "馬宗山",
+    "마종 샨"
+   ],
+   "lon": 97.119,
+   "lat": 41.524,
+   "q": "Q6798636",
+   "wd": [
+    [
+     "Mazong Mountain"
+    ],
+    [
+     "马鬃山"
+    ],
+    [
+     "马鬃山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Gora Burun-Shibertuy",
+   "names": [
+    "Gora Burun-Shibertuy",
+    "布伦希伯图伊山",
+    "布拉希伯圖山",
+    "Gora Burun-Shibertuy",
+    "Gora Burun-Shibertuy",
+    "バルン・シベルトゥイ山",
+    "고라 부룬-시베르투이"
+   ],
+   "lon": 109.983,
+   "lat": 49.7,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Skalistyy Golets",
+   "names": [
+    "Skalistyy Golets",
+    "斯卡利斯蒂戈雷山",
+    "斯卡利斯帝戈雷山",
+    "Skalisty Golets",
+    "Skalistyy Golets",
+    "スカリスチェイ・ゴレツ",
+    "스칼리스티 골렛"
+   ],
+   "lon": 119.096,
+   "lat": 56.4,
+   "q": "Q4421491",
+   "wd": [
+    [
+     "Skalisty Golets",
+     "Gora Skalistyy Golets"
+    ],
+    [
+     "炭岩山"
+    ],
+    [
+     "炭岩山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Golets Inyaptuk",
+   "names": [
+    "Golets Inyaptuk",
+    "因亚普图克戈勒克山",
+    "伊亞普圖克山",
+    "Inyaptuk Golets",
+    "Golets Inyaptuk",
+    "ゴレツ・イニャプトゥク山",
+    "인압툭 골렛츠"
+   ],
+   "lon": 111.632,
+   "lat": 56.364,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Grandiozny Peak",
+   "names": [
+    "Grandiozny Peak",
+    "格兰迪奥兹尼峰",
+    "格蘭迪奧茲尼峯",
+    "Pico Grandiozny",
+    "Monts Saïan",
+    "グランディオズニー山",
+    "그란디오즈니 피크"
+   ],
+   "lon": 96.039,
+   "lat": 53.926,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Bogda Peak",
+   "names": [
+    "Bogda Peak",
+    "博格达峰",
+    "博格達峯",
+    "Bogda Shan",
+    "pic Bogda",
+    "ボゴダ峰",
+    "보거다펑"
+   ],
+   "lon": 88.335,
+   "lat": 43.802,
+   "q": "Q1037396",
+   "wd": [
+    [
+     "Bogda Peak"
+    ],
+    [
+     "博格达峰"
+    ],
+    [
+     "博格达峰"
+    ],
+    [
+     "Bogda Shan",
+     "Montañas Bogda",
+     "Pico Bogda"
+    ],
+    [
+     "pic Bogda",
+     "Pic Bogda"
+    ],
+    [
+     "ボゴダ峰",
+     "ボグダ峰",
+     "ボゴタ峰",
+     "ボグダ山"
+    ],
+    [
+     "보거다펑"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Ismoil Somoni Peak",
+   "names": [
+    "Ismoil Somoni Peak",
+    "伊斯梅尔·索莫尼峰",
+    "伊斯梅爾·索莫尼峯",
+    "Pico Ismail Samani",
+    "Pic Ismail Samani",
+    "イスモイル・ソモニ峰",
+    "이스모일소모니봉"
+   ],
+   "lon": 72.015,
+   "lat": 38.943,
+   "q": "Q41413",
+   "wd": [
+    [
+     "Ismoil Somoni Peak",
+     "Communism Peak"
+    ],
+    [
+     "伊斯梅尔·索莫尼峰",
+     "共产主义峰",
+     "伊斯梅爾薩馬尼峰",
+     "伊斯梅爾索莫尼峰",
+     "斯大林峰",
+     "史達林峰",
+     "伊斯梅尔萨马尼峰",
+     "共產主義峰",
+     "史太林峰",
+     "伊斯瑪儀·薩馬尼峰"
+    ],
+    [
+     "伊斯梅尔·索莫尼峰",
+     "共产主义峰",
+     "伊斯梅爾薩馬尼峰",
+     "伊斯梅爾索莫尼峰",
+     "斯大林峰",
+     "史達林峰",
+     "伊斯梅尔萨马尼峰",
+     "共產主義峰",
+     "史太林峰",
+     "伊斯瑪儀·薩馬尼峰"
+    ],
+    [
+     "Pico Ismail Samani",
+     "Monte Garmo",
+     "Pico Stalin",
+     "Pico Comunismo"
+    ],
+    [
+     "pic Ismail Samani",
+     "pic Staline",
+     "pic Ismoil Somoni",
+     "pic du Communisme",
+     "pic Communiste",
+     "Pic Ismail Samani"
+    ],
+    [
+     "イスモイル・ソモニ峰",
+     "コミュニズム峰",
+     "イスモイルソモニ峰"
+    ],
+    [
+     "이스모일소모니봉",
+     "콤무니즘봉"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Gora Manas",
+   "names": [
+    "Gora Manas",
+    "玛纳斯山",
+    "瑪納斯山",
+    "Gora Manas",
+    "Gora Manas",
+    "マナス山",
+    "고라 마나스"
+   ],
+   "lon": 71.028,
+   "lat": 42.31,
+   "q": "Q13171265",
+   "wd": [
+    [
+     "Gora Manas"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Shāh Fōlādī",
+   "names": [
+    "Shāh Fōlādī",
+    "沙阿富拉迪山",
+    "富拉第山",
+    "Shah Fuladi",
+    "Shāh Fōlādī",
+    "シャー・フラディ",
+    "샤 풀라디"
+   ],
+   "lon": 67.628,
+   "lat": 34.642,
+   "q": "Q20191405",
+   "wd": [
+    [
+     "Shāh Fōlādī"
+    ],
+    [],
+    [],
+    [],
+    [
+     "Shāh Fōlādī"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Kuh-e Jang Qal'eh",
+   "names": [
+    "Kuh-e Jang Qal'eh",
+    "江盖勒山",
+    "傑奎山",
+    "Kuh-e Jang Qal'eh",
+    "Kuh-e Jang Qal'eh",
+    "クーヘ・ジャン・カレヘ山",
+    "구 장 칼레"
+   ],
+   "lon": 64.201,
+   "lat": 33.107,
+   "q": "Q20190966",
+   "wd": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mönkh Saridag",
+   "names": [
+    "Mönkh Saridag",
+    "蒙库萨尔德克山",
+    "慕科薩德山",
+    "Gora Munku-Sardyk",
+    "Gora Munku-Sardyk",
+    "ムンク・サルディク山",
+    "고라 문쿠-사르딕"
+   ],
+   "lon": 100.617,
+   "lat": 51.716,
+   "q": null
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Wutai",
+   "names": [
+    "Mount Wutai",
+    "五台山",
+    "五臺山",
+    "Monte Wutai",
+    "mont Wutai",
+    "五台山",
+    "우타이산"
+   ],
+   "lon": 113.567,
+   "lat": 39.081,
+   "q": "Q120314",
+   "wd": [
+    [
+     "Mount Wutai",
+     "Wutai Mountain",
+     "Wutai Shan",
+     "Wutaishan",
+     "Wu-tai-shan"
+    ],
+    [
+     "五台山",
+     "金五台",
+     "清凉山",
+     "五臺山"
+    ],
+    [
+     "五台山",
+     "金五台",
+     "清凉山",
+     "五臺山"
+    ],
+    [
+     "Monte Wutai"
+    ],
+    [
+     "mont Wutai",
+     "Mont Wutai"
+    ],
+    [
+     "五台山",
+     "清涼山"
+    ],
+    [
+     "우타이산",
+     "오대산",
+     "청량산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Gongga",
+   "names": [
+    "Mount Gongga",
+    "贡嘎山",
+    "貢嘎山",
+    "Monte Gongga",
+    "Minya Konka",
+    "ミニヤコンカ",
+    "공가 샨"
+   ],
+   "lon": 101.879,
+   "lat": 29.596,
+   "q": "Q1537157",
+   "wd": [
+    [
+     "Mount Gongga",
+     "Minya Konka",
+     "Gongga Shan",
+     "Mi-nyag",
+     "Mt. Gongga"
+    ],
+    [
+     "贡嘎山",
+     "貢嘎山",
+     "贡嘎山风景名胜区"
+    ],
+    [
+     "贡嘎山",
+     "貢嘎山",
+     "贡嘎山风景名胜区"
+    ],
+    [
+     "Monte Gongga"
+    ],
+    [
+     "Minya Konka",
+     "Gongga Shan"
+    ],
+    [
+     "ミニヤコンカ"
+    ],
+    [
+     "궁가산",
+     "궁가 산",
+     "공가산",
+     "공가 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Dhaulagiri",
+   "names": [
+    "Dhaulagiri",
+    "道拉吉里峰",
+    "道拉吉裏峯",
+    "Dhaulagiri",
+    "Dhaulagiri",
+    "ダウラギリ",
+    "다울라기리"
+   ],
+   "lon": 83.49,
+   "lat": 28.697,
+   "q": "Q165440",
+   "wd": [
+    [
+     "Dhaulagiri",
+     "Dhwalagiri",
+     "Dhaulagiri I"
+    ],
+    [
+     "道拉吉里峰",
+     "道拉奇里群山",
+     "道拉吉里II峰",
+     "道拉吉里I峰",
+     "道拉吉里IV峰",
+     "道拉吉里V峰"
+    ],
+    [
+     "道拉吉里峰",
+     "道拉奇里群山",
+     "道拉吉里II峰",
+     "道拉吉里I峰",
+     "道拉吉里IV峰",
+     "道拉吉里V峰"
+    ],
+    [
+     "Dhaulagiri",
+     "Dhaula giri",
+     "Dhaula-giri",
+     "Dhaulāgiri"
+    ],
+    [
+     "Dhaulagiri"
+    ],
+    [
+     "ダウラギリ",
+     "ダウラギリ・ヒマール"
+    ],
+    [
+     "다울라기리",
+     "다울라기리 산",
+     "다울라기리산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Belukha Mountain",
+   "names": [
+    "Belukha Mountain",
+    "别卢哈山",
+    "別盧哈山",
+    "Beluja",
+    "mont Béloukha",
+    "ベルーハ山",
+    "벨루하산"
+   ],
+   "lon": 86.606,
+   "lat": 49.807,
+   "q": "Q724367",
+   "wd": [
+    [
+     "Belukha Mountain",
+     "Bieluka",
+     "Muztau"
+    ],
+    [
+     "别卢哈山",
+     "別盧哈山"
+    ],
+    [
+     "別盧哈山"
+    ],
+    [
+     "Beluja",
+     "Monte Belukha",
+     "Monte Beluja",
+     "Muztau",
+     "Monte Muztau",
+     "Belukha"
+    ],
+    [
+     "mont Béloukha",
+     "Béloukha",
+     "Mont Beloukha",
+     "Beloukha",
+     "Mont Béloukha"
+    ],
+    [
+     "ベルーハ山",
+     "ベルハ山"
+    ],
+    [
+     "벨루하산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Nganglong Mountains",
+   "names": [
+    "Nganglong Mountains",
+    "昂龙岗日山",
+    "昂隆革吉山",
+    "Nganglong Kangri",
+    "Nganglong Kangri",
+    "港龍崗日",
+    "응강롱 캉리"
+   ],
+   "lon": 81.001,
+   "lat": 32.808,
+   "q": "Q4062402",
+   "wd": [
+    [
+     "Nganglong Mountains",
+     "Nganglung Kangri",
+     "Aling kangri",
+     "Nganglong Kangri"
+    ],
+    [
+     "昂龙岗日",
+     "阿陵山"
+    ],
+    [
+     "昂龙岗日",
+     "阿陵山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Geladaindong Peak",
+   "names": [
+    "Geladaindong Peak",
+    "各拉丹冬峰",
+    "各拉丹冬峯",
+    "Geladandong",
+    "Geladaindong",
+    "ゴラタントン山",
+    "젤라단동"
+   ],
+   "lon": 91.083,
+   "lat": 33.417,
+   "q": "Q5530346",
+   "wd": [
+    [
+     "Geladaindong Peak",
+     "Geladaindong"
+    ],
+    [
+     "各拉丹冬峰",
+     "格拉丹冬",
+     "各拉丹冬",
+     "各拉丹东",
+     "各拉丹冬雪山"
+    ],
+    [
+     "各拉丹冬峰",
+     "格拉丹冬",
+     "各拉丹冬",
+     "各拉丹东",
+     "各拉丹冬雪山"
+    ],
+    [],
+    [
+     "Geladaindong"
+    ],
+    [
+     "ゴラタントン山",
+     "各拉丹冬山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Everest",
+   "names": [
+    "Mount Everest",
+    "珠穆朗玛峰",
+    "珠穆朗瑪峯",
+    "Everest",
+    "Everest",
+    "エベレスト",
+    "에베레스트산"
+   ],
+   "lon": 86.925,
+   "lat": 27.988,
+   "q": "Q513",
+   "wd": [
+    [
+     "Mount Everest",
+     "Mount Qomolangma",
+     "Mount Sagarmatha",
+     "Chomolangma",
+     "Qomolangma Feng",
+     "Mount Chomolubutangma",
+     "Mt Everest",
+     "Himalaya Peak XV",
+     "Peak XV",
+     "World highest peak"
+    ],
+    [
+     "珠穆朗玛峰",
+     "珠峰",
+     "珠穆朗玛",
+     "额菲尔士峰",
+     "圣母峰",
+     "珠穆朗瑪峰",
+     "額菲爾士峰",
+     "聖母峰",
+     "珠穆朗玛peak"
+    ],
+    [
+     "聖母峰",
+     "珠穆朗瑪峰",
+     "珠穆朗玛峰",
+     "額菲爾士峰",
+     "额菲尔士峰",
+     "珠穆朗玛peak"
+    ],
+    [
+     "Everest",
+     "Qomolangma Feng",
+     "monte Everest",
+     "Monte Everest"
+    ],
+    [
+     "Everest",
+     "mont Everest"
+    ],
+    [
+     "エベレスト",
+     "チョモランマ",
+     "エベレスト山",
+     "サガルマータ",
+     "エヴェレスト"
+    ],
+    [
+     "에베레스트산",
+     "초모랑마",
+     "사가르마타",
+     "주무랑마펑",
+     "주무랑마봉",
+     "성모봉",
+     "에베레스트"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Kangto",
+   "names": [
+    "Kangto",
+    "康格多山",
+    "康格多山",
+    "Kangtö",
+    "Kangtö",
+    "カント山",
+    "강토"
+   ],
+   "lon": 92.532,
+   "lat": 27.875,
+   "q": "Q6362901",
+   "wd": [
+    [
+     "Kangto"
+    ],
+    [
+     "康格多山"
+    ],
+    [
+     "康格多山"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "K2",
+   "names": [
+    "K2",
+    "乔戈里峰",
+    "喬戈裏峯",
+    "K2",
+    "K2",
+    "K2",
+    "케이투"
+   ],
+   "lon": 76.513,
+   "lat": 35.881,
+   "q": "Q43512",
+   "wd": [
+    [
+     "K2",
+     "Mount Godwin-Austen",
+     "Chhogori",
+     "Mount K2",
+     "Mt. Qogir"
+    ],
+    [
+     "乔戈里峰",
+     "喬戈里峰",
+     "K2峰"
+    ],
+    [
+     "喬戈里峰",
+     "K2峰",
+     "乔戈里峰"
+    ],
+    [
+     "K2",
+     "Chogo Ri",
+     "Lambha Pahar",
+     "K-2",
+     "K 2",
+     "Monte Godwin-Austen",
+     "Monte Godwin Austen"
+    ],
+    [
+     "K2",
+     "Mont Godwin-Austen"
+    ],
+    [
+     "K2",
+     "K-2",
+     "ゴドウィン・オースティン",
+     "ゴッドウィンオースティン"
+    ],
+    [
+     "K2",
+     "K2 봉",
+     "K2 산",
+     "고드윈 오스턴 산",
+     "초고리",
+     "K2봉",
+     "고드윈오스턴 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Ulugh Muztagh",
+   "names": [
+    "Ulugh Muztagh",
+    "木孜塔格山",
+    "木孜塔格山",
+    "Ulugh Muztagh",
+    "Ulugh Muztagh",
+    "ウルグ・ムズタグ山",
+    "무즈타그 펑"
+   ],
+   "lon": 87.384,
+   "lat": 36.413,
+   "q": "Q1560829",
+   "wd": [
+    [
+     "Ulugh Muztagh"
+    ],
+    [
+     "木孜塔格山",
+     "木孜塔格峰"
+    ],
+    [
+     "木孜塔格山",
+     "木孜塔格峰"
+    ],
+    [
+     "Ulugh Muztagh"
+    ],
+    [
+     "Ulugh Muztagh"
+    ],
+    [],
+    [
+     "울루그무즈타그산맥"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Kailash",
+   "names": [
+    "Mount Kailash",
+    "冈仁波齐峰",
+    "岡仁波齊峯",
+    "Kailash",
+    "Kailash",
+    "カイラス山",
+    "카일라스산"
+   ],
+   "lon": 81.313,
+   "lat": 31.067,
+   "q": "Q229107",
+   "wd": [
+    [
+     "Mount Kailash",
+     "Kailash",
+     "Kailas"
+    ],
+    [
+     "冈仁波齐峰",
+     "冈仁波齐山",
+     "岗仁波钦神山",
+     "吉罗娑山",
+     "冈仁波钦",
+     "冈仁波齐"
+    ],
+    [
+     "岡仁波齊峰",
+     "岡仁波齊山",
+     "崗仁波欽神山",
+     "吉羅娑山",
+     "岡仁波欽",
+     "岡仁波齊",
+     "冈仁波齐峰",
+     "冈仁波齐山",
+     "岗仁波钦神山",
+     "吉罗娑山",
+     "冈仁波钦",
+     "冈仁波齐"
+    ],
+    [
+     "Kailash",
+     "Monte Kailasa",
+     "Monte Kailās",
+     "Kailāsh",
+     "Kailasa",
+     "Monte Kailash",
+     "Kailas",
+     "Kailāsa",
+     "Kailās",
+     "Kailásh",
+     "Kailás",
+     "Kailaśa",
+     "Kailâsh",
+     "Monte Kailas",
+     "Monte Kailás",
+     "Kailasha",
+     "Monte Kailāsh"
+    ],
+    [
+     "mont Kailash",
+     "Mount Kailash",
+     "Mont Kailash",
+     "Kailâs",
+     "Kailasa",
+     "Gang Rinpoche"
+    ],
+    [
+     "カイラス山",
+     "ドルマ・ラ",
+     "岡仁波斉峰",
+     "タルチェン",
+     "カイラス",
+     "カイラーサ",
+     "カン・リンポチェ"
+    ],
+    [
+     "카일라스산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mont Blanc",
+   "names": [
+    "Mont Blanc",
+    "勃朗峰",
+    "勃朗峯",
+    "Mont Blanc",
+    "mont Blanc",
+    "モンブラン",
+    "몽블랑산"
+   ],
+   "lon": 6.865,
+   "lat": 45.833,
+   "q": "Q583",
+   "wd": [
+    [
+     "Mont Blanc",
+     "Il Bianco",
+     "Mt Blanc",
+     "Mt. Blanc",
+     "La Dame blanche"
+    ],
+    [
+     "勃朗峰"
+    ],
+    [
+     "勃朗峰"
+    ],
+    [
+     "Mont Blanc",
+     "Monte Blanco"
+    ],
+    [
+     "mont Blanc",
+     "Mont Blanc"
+    ],
+    [
+     "モンブラン"
+    ],
+    [
+     "몽블랑산",
+     "몽블랑 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Elbrus",
+   "names": [
+    "Mount Elbrus",
+    "厄尔布鲁士山",
+    "厄爾布魯士山",
+    "Monte Elbrus",
+    "Elbrouz",
+    "エルブルス山",
+    "옐브루스산"
+   ],
+   "lon": 42.438,
+   "lat": 43.353,
+   "q": "Q43105",
+   "wd": [
+    [
+     "Mount Elbrus",
+     "Elbrus",
+     "Mingi Tau",
+     "Elbruz",
+     "Mount Elbruz"
+    ],
+    [
+     "厄尔布鲁士山",
+     "厄尔布鲁士峰",
+     "厄爾布魯斯峰",
+     "鄂爾布魯士山",
+     "厄爾布魯士峰"
+    ],
+    [
+     "厄爾布魯士山",
+     "厄尔布鲁士山",
+     "厄尔布鲁士峰",
+     "厄爾布魯斯峰",
+     "鄂爾布魯士山",
+     "厄爾布魯士峰"
+    ],
+    [
+     "Monte Elbrús",
+     "Elbrús",
+     "Elbrus"
+    ],
+    [
+     "Elbrouz",
+     "Elbrous",
+     "Mont Elbrouz"
+    ],
+    [
+     "エルブルス山",
+     "エルブルズ山",
+     "エリブルース山",
+     "エルブルース山",
+     "エルブルース",
+     "エルブルス"
+    ],
+    [
+     "옐브루스산",
+     "엘브루스 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Wheeler Peak",
+   "names": [
+    "Wheeler Peak",
+    "惠勒峰",
+    "惠勒峯",
+    "Pico Wheeler",
+    "pic Wheeler",
+    "ホイーラー・ピーク",
+    "휠러 피크"
+   ],
+   "lon": -114.313,
+   "lat": 38.986,
+   "q": "Q2566649",
+   "wd": [
+    [
+     "Wheeler Peak"
+    ],
+    [
+     "惠勒峰"
+    ],
+    [
+     "惠勒峰"
+    ],
+    [],
+    [
+     "pic Wheeler",
+     "Wheeler Peak",
+     "Pic Wheeler"
+    ],
+    [
+     "ホイーラー・ピーク (ネバダ州)",
+     "ホイーラーピーク"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Borah Peak",
+   "names": [
+    "Borah Peak",
+    "博拉峰",
+    "博拉峯",
+    "Pico Borah",
+    "Pic Borah",
+    "ボーラ山",
+    "보라 피크"
+   ],
+   "lon": -113.781,
+   "lat": 44.137,
+   "q": "Q893312",
+   "wd": [
+    [
+     "Borah Peak"
+    ],
+    [
+     "博拉峰"
+    ],
+    [
+     "博拉峰"
+    ],
+    [],
+    [
+     "pic Borah",
+     "Borah Peak",
+     "Pic Borah"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Sacajawea Peak",
+   "names": [
+    "Sacajawea Peak",
+    "萨卡贾维亚峰",
+    "薩卡賈維亞峯",
+    "Pico Sacajawea",
+    "Pic Sacajawea",
+    "サカジャウィア・ピーク",
+    "사카자위아 피크"
+   ],
+   "lon": -117.293,
+   "lat": 45.245,
+   "q": "Q7396563",
+   "wd": [
+    [
+     "Sacajawea Peak"
+    ],
+    [
+     "萨卡贾维亚峰"
+    ],
+    [
+     "薩卡賈維亞峰",
+     "萨卡贾维亚峰"
+    ],
+    [],
+    [
+     "pic Sacajawea",
+     "Pic Sacajawea"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Trapper Peak",
+   "names": [
+    "Trapper Peak",
+    "特拉珀峰",
+    "特拉珀峯",
+    "Pico Trapper",
+    "Trapper Peak",
+    "トラッパー・ピーク",
+    "트래퍼 피크"
+   ],
+   "lon": -114.298,
+   "lat": 45.89,
+   "q": "Q7835655",
+   "wd": [
+    [
+     "Trapper Peak"
+    ],
+    [
+     "特拉珀峰"
+    ],
+    [
+     "特拉珀峰"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "King's Peak",
+   "names": [
+    "King's Peak",
+    "国王峰",
+    "國王峯",
+    "Pico King",
+    "Pic Kings",
+    "キングス・ピーク",
+    "킹스 피크"
+   ],
+   "lon": -110.373,
+   "lat": 40.776,
+   "q": "Q1642538",
+   "wd": [
+    [
+     "King's Peak",
+     "Kings Peak"
+    ],
+    [
+     "國王峰"
+    ],
+    [
+     "國王峰"
+    ],
+    [],
+    [
+     "pic Kings",
+     "Kings Peak",
+     "Pic Kings"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Baker",
+   "names": [
+    "Mount Baker",
+    "贝克山",
+    "貝克山",
+    "Monte Baker",
+    "mont Baker",
+    "ベーカー山",
+    "베이커산"
+   ],
+   "lon": -121.813,
+   "lat": 48.777,
+   "q": "Q594387",
+   "wd": [
+    [
+     "Mount Baker",
+     "Koma Kulshan",
+     "Kulshan",
+     "Qwú’mə Kwəlshéːn",
+     "Kw’eq Smaenit",
+     "Kwelshán",
+     "Mt. Baker"
+    ],
+    [
+     "貝克山"
+    ],
+    [
+     "貝克山"
+    ],
+    [
+     "Monte Baker"
+    ],
+    [
+     "mont Baker",
+     "Mont Baker"
+    ],
+    [
+     "ベーカー山"
+    ],
+    [
+     "베이커산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Elbert",
+   "names": [
+    "Mount Elbert",
+    "埃尔伯特峰",
+    "埃爾伯特峯",
+    "Monte Elbert",
+    "mont Elbert",
+    "エルバート山",
+    "앨버트 산"
+   ],
+   "lon": -106.445,
+   "lat": 39.118,
+   "q": "Q657225",
+   "wd": [
+    [
+     "Mount Elbert",
+     "Mt. Elbert"
+    ],
+    [
+     "埃尔伯特峰",
+     "阿爾伯特峰"
+    ],
+    [
+     "埃爾伯特峰",
+     "阿爾伯特峰"
+    ],
+    [
+     "Monte Elbert",
+     "Mt. Elbert"
+    ],
+    [
+     "mont Elbert",
+     "Mont Elbert"
+    ],
+    [
+     "エルバート山"
+    ],
+    [
+     "앨버트 산",
+     "엘버트산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Uncompahgre Peak",
+   "names": [
+    "Uncompahgre Peak",
+    "乌马格里峰",
+    "安肯帕格裏峯",
+    "Pico Uncompahgre",
+    "pic Uncompahgre",
+    "アンコンパーグレ・ピーク",
+    "언컴파그레 피크"
+   ],
+   "lon": -107.462,
+   "lat": 38.072,
+   "q": "Q576184",
+   "wd": [
+    [
+     "Uncompahgre Peak"
+    ],
+    [
+     "安肯帕格里峰"
+    ],
+    [
+     "安肯帕格里峰"
+    ],
+    [
+     "Pico Uncompahgre"
+    ],
+    [
+     "pic Uncompahgre",
+     "Pic Uncompahgre"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Mitchell",
+   "names": [
+    "Mount Mitchell",
+    "米切尔峰",
+    "米切爾峯",
+    "Monte Michell",
+    "mont Mitchell",
+    "ミッチェル山",
+    "미첼산"
+   ],
+   "lon": -82.265,
+   "lat": 35.765,
+   "q": "Q615337",
+   "wd": [
+    [
+     "Mount Mitchell",
+     "Mt. Mitchell",
+     "The Mt. Attakulla",
+     "Attakulla",
+     "Mt. Attakulla",
+     "Mount Attakulla",
+     "Mountain of Attakulla",
+     "Attakulla Mountain"
+    ],
+    [
+     "米切爾峰"
+    ],
+    [
+     "米切爾峰"
+    ],
+    [
+     "Monte Michell",
+     "Monte Mitchell"
+    ],
+    [
+     "mont Mitchell",
+     "Mont Mitchell"
+    ],
+    [
+     "ミッチェル山"
+    ],
+    [
+     "미첼산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Clingmans Dome",
+   "names": [
+    "Clingmans Dome",
+    "克林曼山",
+    "克林曼穹丘",
+    "Clingmans Dome",
+    "dôme Clingmans",
+    "クリングマンズ・ドーム",
+    "클링만스 돔"
+   ],
+   "lon": -83.499,
+   "lat": 35.563,
+   "q": "Q685166",
+   "wd": [
+    [
+     "Kuwohi",
+     "Clingmans Dome",
+     "Kuwahi",
+     "Smoky Dome"
+    ],
+    [
+     "克灵曼斯峰"
+    ],
+    [
+     "克靈曼斯峰",
+     "克灵曼斯峰"
+    ],
+    [
+     "Clingmans Dome",
+     "Cúpula Clingmans",
+     "Domo de Clingman",
+     "Domo Clingmans",
+     "Kuwahi (nombre oficial)"
+    ],
+    [
+     "Kuwohi",
+     "dôme Clingmans"
+    ],
+    [
+     "クリングマンズ・ドーム"
+    ],
+    [
+     "쿠워히산",
+     "쿠워히",
+     "클링먼스돔"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Spruce Knob",
+   "names": [
+    "Spruce Knob",
+    "斯普鲁斯丘",
+    "斯普魯斯丘",
+    "Spruce Knob",
+    "Spruce Knob",
+    "スプルース山",
+    "스프루스 노브"
+   ],
+   "lon": -79.535,
+   "lat": 38.715,
+   "q": "Q1815535",
+   "wd": [
+    [
+     "Spruce Knob"
+    ],
+    [
+     "斯普鲁斯丘"
+    ],
+    [
+     "斯普鲁斯丘"
+    ],
+    [],
+    [
+     "Spruce Knob"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Rogers",
+   "names": [
+    "Mount Rogers",
+    "罗杰斯山",
+    "羅傑斯山",
+    "Monte Rogers",
+    "mont Rogers",
+    "ロジャース山",
+    "로저스산"
+   ],
+   "lon": -81.545,
+   "lat": 36.66,
+   "q": "Q688645",
+   "wd": [
+    [
+     "Mount Rogers",
+     "Mt. Rogers"
+    ],
+    [
+     "罗杰斯山"
+    ],
+    [
+     "罗杰斯山"
+    ],
+    [
+     "Monte Rogers"
+    ],
+    [
+     "mont Rogers",
+     "Mont Rogers"
+    ],
+    [
+     "ロジャーズ山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Washington",
+   "names": [
+    "Mount Washington",
+    "华盛顿山",
+    "華盛頓山",
+    "Monte Washington",
+    "mont Washington",
+    "ワシントン山",
+    "워싱턴산"
+   ],
+   "lon": -71.303,
+   "lat": 44.271,
+   "q": "Q572801",
+   "wd": [
+    [
+     "Mount Washington",
+     "Mt. Washington",
+     "Agiocochook",
+     "Agiochook",
+     "Kodaak Wadjo",
+     "Waumbik"
+    ],
+    [
+     "华盛顿山",
+     "華盛頓山"
+    ],
+    [
+     "華盛頓山"
+    ],
+    [
+     "Monte Washington"
+    ],
+    [
+     "mont Washington",
+     "Mont Washington"
+    ],
+    [
+     "ワシントン山",
+     "ワシントン山 (ニューハンプシャー州)",
+     "アジオコチョク"
+    ],
+    [
+     "워싱턴산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Katahdin",
+   "names": [
+    "Mount Katahdin",
+    "卡塔丁山",
+    "卡塔丁山",
+    "Monte Katahdin",
+    "mont Katahdin",
+    "カタディン山",
+    "카타딘 산"
+   ],
+   "lon": -68.921,
+   "lat": 45.904,
+   "q": "Q1858056",
+   "wd": [
+    [
+     "Katahdin",
+     "Mt. Katahdin"
+    ],
+    [
+     "卡塔丁山"
+    ],
+    [
+     "卡塔丁山"
+    ],
+    [
+     "Monte Katahdin",
+     "Katahdin"
+    ],
+    [
+     "mont Katahdin",
+     "Katahdin Mountain",
+     "Mont Katahdin"
+    ],
+    [
+     "カタディン山"
+    ],
+    [
+     "카타딘 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Shasta",
+   "names": [
+    "Mount Shasta",
+    "沙斯塔山",
+    "沙斯塔山",
+    "Monte Shasta",
+    "mont Shasta",
+    "シャスタ山",
+    "샤스타 산"
+   ],
+   "lon": -122.195,
+   "lat": 41.409,
+   "q": "Q748355",
+   "wd": [
+    [
+     "Mount Shasta",
+     "Bo-Lem-Poi'-Yok",
+     "Bo-lem-poi'-yok",
+     "Chasta Butte",
+     "I-eka",
+     "Mont Saste",
+     "Mont Saste'",
+     "Mount Chasta",
+     "Mount Chasty",
+     "Mount Jackson",
+     "Mount Sastine",
+     "Mount Sastise",
+     "Mount Sasty",
+     "Mount Shaste",
+     "Mount Simpson",
+     "Mount Tsashti",
+     "Mount Tsashtl",
+     "Pit Mountain",
+     "Sasty Peak",
+     "Shasta Butte",
+     "Shaste Peak",
+     "Shatasia",
+     "Snowy Butte",
+     "Wi'ke",
+     "Wy-E-Kah",
+     "Wy-e-kah"
+    ],
+    [
+     "沙斯塔山"
+    ],
+    [
+     "沙斯塔山"
+    ],
+    [
+     "Monte Shasta"
+    ],
+    [
+     "mont Shasta",
+     "Mount Shasta",
+     "Mont Sisson",
+     "Mount Sisson",
+     "Mont Shasta"
+    ],
+    [
+     "シャスタ山"
+    ],
+    [
+     "샤스타 산",
+     "섀스타산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Grand Teton",
+   "names": [
+    "Grand Teton",
+    "大提顿峰",
+    "大提頓峯",
+    "Grand Teton",
+    "Grand Teton",
+    "グランド・ティトン",
+    "그랜드 티턴"
+   ],
+   "lon": -110.802,
+   "lat": 43.741,
+   "q": "Q2078034",
+   "wd": [
+    [
+     "Grand Teton"
+    ],
+    [
+     "大提顿峰",
+     "大提頓峰"
+    ],
+    [
+     "大提頓峰"
+    ],
+    [
+     "Grand Teton"
+    ],
+    [
+     "Grand Teton"
+    ],
+    [
+     "グランド・ティトン",
+     "グランドティトン"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Hood",
+   "names": [
+    "Mount Hood",
+    "胡德山",
+    "胡德山",
+    "Monte Hood",
+    "mont Hood",
+    "フッド山",
+    "후드산"
+   ],
+   "lon": -121.696,
+   "lat": 45.374,
+   "q": "Q275662",
+   "wd": [
+    [
+     "Mount Hood",
+     "Wy'east"
+    ],
+    [
+     "胡德山"
+    ],
+    [
+     "胡德山"
+    ],
+    [
+     "Monte Hood"
+    ],
+    [
+     "mont Hood",
+     "Mount Hood",
+     "Mont Hood"
+    ],
+    [
+     "フッド山"
+    ],
+    [
+     "후드산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Denali",
+   "names": [
+    "Denali",
+    "丹奈利峰",
+    "丹奈利峯",
+    "Denali",
+    "Denali",
+    "デナリ",
+    "다닐리산"
+   ],
+   "lon": -151.006,
+   "lat": 63.069,
+   "q": "Q130018",
+   "wd": [
+    [
+     "Denali",
+     "Mount Denali",
+     "Mt. Denali",
+     "Bolshaya Gora",
+     "Mount McKinley",
+     "Tenada",
+     "Mt. McKinley"
+    ],
+    [
+     "丹奈利峰",
+     "麥金萊峰",
+     "麦金利峰",
+     "德纳利山",
+     "麦金莱山",
+     "麦金利山",
+     "麥金利山"
+    ],
+    [
+     "丹奈利峰",
+     "麥金萊峰",
+     "麦金利峰",
+     "德纳利山",
+     "麦金莱山",
+     "麦金利山",
+     "麥金利山"
+    ],
+    [
+     "Monte Denali",
+     "Monte McKinley",
+     "monte Denali",
+     "monte McKinley",
+     "Denali"
+    ],
+    [
+     "Denali",
+     "mont McKinley",
+     "mont Denali",
+     "Mont McKinley"
+    ],
+    [
+     "デナリ",
+     "デナリ山",
+     "マッキンリー山"
+    ],
+    [
+     "디날리산",
+     "매킨리산",
+     "데날리산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Chamberlin",
+   "names": [
+    "Mount Chamberlin",
+    "千柏林山",
+    "錢伯林山",
+    "Monte Chamberlin",
+    "mont Chamberlin",
+    "チェンバリン山",
+    "챔벌린산"
+   ],
+   "lon": -144.911,
+   "lat": 69.278,
+   "q": "Q3321738",
+   "wd": [
+    [
+     "Mount Chamberlin",
+     "Mt. Chamberlin"
+    ],
+    [],
+    [],
+    [],
+    [
+     "mont Chamberlin",
+     "Mont Chamberlin"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Whitney",
+   "names": [
+    "Mount Whitney",
+    "惠特尼峰",
+    "惠特尼峯",
+    "Monte Whitney",
+    "mont Whitney",
+    "ホイットニー山",
+    "휘트니산"
+   ],
+   "lon": -118.292,
+   "lat": 36.579,
+   "q": "Q235539",
+   "wd": [
+    [
+     "Mount Whitney",
+     "Mt. Whitney"
+    ],
+    [
+     "惠特尼峰",
+     "惠特尼山"
+    ],
+    [
+     "惠特尼峰",
+     "惠特尼山"
+    ],
+    [
+     "Monte Whitney"
+    ],
+    [
+     "mont Whitney",
+     "Mount Whitney",
+     "Mont Whitney"
+    ],
+    [
+     "ホイットニー山",
+     "マウント・ホイットニー"
+    ],
+    [
+     "휘트니산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Kosciuszko",
+   "names": [
+    "Mount Kosciuszko",
+    "科修斯科山",
+    "科修斯科山",
+    "Monte Kosciuszko",
+    "mont Kosciuszko",
+    "コジオスコ",
+    "코지어스코산"
+   ],
+   "lon": 148.264,
+   "lat": -36.456,
+   "q": "Q178167",
+   "wd": [
+    [
+     "Mount Kosciuszko",
+     "Kunama Namadgi"
+    ],
+    [
+     "科修斯科山",
+     "科西阿斯科山"
+    ],
+    [
+     "科修斯科山",
+     "科西阿斯科山"
+    ],
+    [
+     "Monte Kosciuszko",
+     "Monte Kosciusko"
+    ],
+    [
+     "mont Kosciuszko",
+     "Mont Kościuszko",
+     "Mont Kosciuszko"
+    ],
+    [
+     "コジオスコ",
+     "コジウスコ",
+     "コシアスコ",
+     "コシウスコ山",
+     "コジアスコ山",
+     "コジアスコ",
+     "コジウスコ山"
+    ],
+    [
+     "코지어스코산",
+     "코지우스코 산",
+     "코시치우슈코 산",
+     "코지오스코 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Kinabalu",
+   "names": [
+    "Mount Kinabalu",
+    "京那巴鲁山",
+    "京那巴魯山",
+    "Monte Kinabalu",
+    "mont Kinabalu",
+    "キナバル山",
+    "키나발루산"
+   ],
+   "lon": 116.559,
+   "lat": 6.075,
+   "q": "Q60967",
+   "wd": [
+    [
+     "Mount Kinabalu",
+     "Mt. Kinabalu"
+    ],
+    [
+     "基纳巴卢山",
+     "京那巴鲁山",
+     "金乃巴罗山",
+     "京那峇鲁山",
+     "金納巴路山",
+     "哥打京那峇魯山",
+     "金納巴魯山",
+     "神山",
+     "中国寡妇山"
+    ],
+    [
+     "京那巴鲁山",
+     "金乃巴罗山",
+     "基纳巴卢山",
+     "京那峇鲁山",
+     "金納巴路山",
+     "哥打京那峇魯山",
+     "金納巴魯山",
+     "神山",
+     "中国寡妇山"
+    ],
+    [
+     "Monte Kinabalu"
+    ],
+    [
+     "mont Kinabalu",
+     "Gunung Kinabalu",
+     "Kinabalu",
+     "Mont Kinabalu"
+    ],
+    [
+     "キナバル山"
+    ],
+    [
+     "키나발루산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Puncak Jaya",
+   "names": [
+    "Puncak Jaya",
+    "查亚峰",
+    "查亞峯",
+    "Jaya",
+    "Puncak Jaya",
+    "プンチャック・ジャヤ",
+    "푼착자야산"
+   ],
+   "lon": 137.183,
+   "lat": -4.083,
+   "q": "Q1045888",
+   "wd": [
+    [
+     "Puncak Jaya",
+     "Carstensz Pyramid",
+     "Mount Carstensz"
+    ],
+    [
+     "查亞峰",
+     "卡兹登兹峰",
+     "卡兹登兹金字塔"
+    ],
+    [
+     "查亞峰",
+     "卡兹登兹峰",
+     "卡兹登兹金字塔"
+    ],
+    [
+     "Jaya",
+     "Puncak Jaya",
+     "Pirámide Carstensz",
+     "Monte Carstensz",
+     "Pirámide de Cartensz",
+     "Puncak Jayadikesuma",
+     "Pirámide de Carstensz",
+     "Piramide Carstensz",
+     "Piramide de Cartensz",
+     "Piramide de Carstensz"
+    ],
+    [
+     "Puncak Jaya",
+     "Puntjak Jaya",
+     "Pyramide de Carstensz",
+     "Pic Sukarno",
+     "Puncak Sukarno",
+     "Pic Jaya",
+     "Pyramide Carstensz",
+     "Karstens Pyramid",
+     "Carstens Pyramid",
+     "Puncak Soekarno",
+     "Pic de la Victoire",
+     "Carstensz Pyramid",
+     "Puncak Jaja",
+     "Puncak Jaia",
+     "Puncak Jaya Kesuma",
+     "Jaya Kesuma",
+     "Puncak Jayakesuma",
+     "Mount Carstensz",
+     "Carstensz Toppen",
+     "Gunung Sukarno",
+     "Nemangkawi",
+     "Carstenzpiramide",
+     "Gunung Jaya",
+     "Mont Jaya",
+     "Puntiak Djaja",
+     "Jayakesuma",
+     "Punjak Jaya",
+     "Puncak Djaja",
+     "Peak Sukarno",
+     "Karstes Piramid",
+     "Karstesz Piramid",
+     "Karstenz Piramid",
+     "Karstensz Piramid",
+     "Carstez Piramid",
+     "Carstes Piramid",
+     "Carstesz Piramid",
+     "Carstenzs Piramid",
+     "Carstens Piramid",
+     "Karstens Piramid",
+     "Karstes Pyramid",
+     "Karstesz Pyramid",
+     "Karstenz Pyramid",
+     "Karstensz Pyramid",
+     "Carstez Pyramid",
+     "Carstes Pyramid",
+     "Carstesz Pyramid",
+     "Carstenzs Pyramid",
+     "Carstenz Pyramid",
+     "Carstensz Pyramida",
+     "Mount Jayakesumu"
+    ],
+    [
+     "プンチャック・ジャヤ",
+     "カルステンツ・ピラミッド",
+     "プンチャクジャヤ",
+     "ジャヤ峰",
+     "ジャヤ山"
+    ],
+    [
+     "푼착자야산",
+     "푼착자야",
+     "푼착 자야",
+     "푼칵자야",
+     "푼칵 자야"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Chimborazo volcano",
+   "names": [
+    "Chimborazo volcano",
+    "钦博拉索山",
+    "欽博拉索山",
+    "Volcán Chimborazo",
+    "Volcan Chimborazo",
+    "チンボラソ",
+    "침보라소산"
+   ],
+   "lon": -78.817,
+   "lat": -1.469,
+   "q": "Q14081",
+   "wd": [
+    [
+     "Chimborazo",
+     "Mount Chimborazo"
+    ],
+    [
+     "钦博拉索山"
+    ],
+    [
+     "钦博拉索山"
+    ],
+    [
+     "Volcán Chimborazo",
+     "Chimborazo",
+     "Volcan Chimborazo"
+    ],
+    [
+     "Chimborazo"
+    ],
+    [
+     "チンボラソ"
+    ],
+    [
+     "침보라소산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Pico Bolívar",
+   "names": [
+    "Pico Bolívar",
+    "玻利瓦尔峰",
+    "玻利瓦爾峯",
+    "Pico Bolívar",
+    "Pico Bolívar",
+    "ボリバル山",
+    "볼리바르봉"
+   ],
+   "lon": -71.046,
+   "lat": 8.541,
+   "q": "Q213704",
+   "wd": [
+    [
+     "Pico Bolívar",
+     "Pico Bolivar"
+    ],
+    [
+     "玻利瓦尔峰"
+    ],
+    [
+     "玻利瓦爾峰",
+     "玻利瓦尔峰"
+    ],
+    [
+     "Pico Bolívar",
+     "Pico Bolivar"
+    ],
+    [
+     "Pico Bolívar",
+     "Pico Bolivar",
+     "Pic Bolivar",
+     "Pic Bolívar"
+    ],
+    [
+     "ボリバル山"
+    ],
+    [
+     "볼리바르봉",
+     "볼리바르산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Aconcagua",
+   "names": [
+    "Aconcagua",
+    "阿空加瓜山",
+    "阿空加瓜山",
+    "Aconcagua",
+    "Aconcagua",
+    "アコンカグア",
+    "아콩카과산"
+   ],
+   "lon": -70.012,
+   "lat": -32.653,
+   "q": "Q39739",
+   "wd": [
+    [
+     "Aconcagua"
+    ],
+    [
+     "阿空加瓜山",
+     "阿空加瓜峰"
+    ],
+    [
+     "阿空加瓜山",
+     "阿空加瓜峰"
+    ],
+    [
+     "Cerro Aconcagua",
+     "Aconcagüa",
+     "Monte Aconcagua",
+     "Aconcagua"
+    ],
+    [
+     "Aconcagua"
+    ],
+    [
+     "アコンカグア"
+    ],
+    [
+     "아콩카과산",
+     "아콩카구아",
+     "아꼰까파 산",
+     "아콩카구아 산",
+     "아콩카과 산"
+    ]
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Mount Champaquí",
+   "names": [
+    "Mount Champaquí",
+    "钱帕基山",
+    "錢帕基山",
+    "Champaquí",
+    "Champaquí",
+    "セロ・チャンパキ山",
+    "세로 참파키"
+   ],
+   "lon": -64.916,
+   "lat": -31.992,
+   "q": "Q1061148",
+   "wd": [
+    [
+     "Mount Champaquí",
+     "マウント・チャンパキ",
+     "セロ・チャンパキ",
+     "チャンパキ",
+     "Cerro Champaquí"
+    ],
+    [
+     "錢帕基山"
+    ],
+    [
+     "錢帕基山"
+    ],
+    [
+     "Champaquí",
+     "Champaqui",
+     "Cerro Champaquí",
+     "Cerro Champaqui"
+    ],
+    [
+     "Champaquí"
+    ],
+    [
+     "チャンパキ山"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "peak",
+   "en": "Cerro La Raya",
+   "names": [
+    "Cerro La Raya",
+    "莱雅山",
+    "拉雅山",
+    "Cero Raya",
+    "Cero Raya",
+    "セロ・ラヤ山",
+    "세로 라야"
+   ],
+   "lon": -66.376,
+   "lat": 5.452,
+   "q": null
+  }
+ ]
+}

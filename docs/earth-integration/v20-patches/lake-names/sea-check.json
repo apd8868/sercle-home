@@ -1,0 +1,5339 @@
+{
+ "read": "2026-12-29T17:22:31.143Z",
+ "source": "Natural Earth 1:10m geography regions WIKIDATAID + Wikidata wbgetentities labels, aliases, Wikipedia titles",
+ "classes": [
+  "sea",
+  "ocean"
+ ],
+ "out": [
+  {
+   "cls": "ocean",
+   "en": "Arctic Ocean",
+   "names": [
+    "Arctic Ocean",
+    "北冰洋",
+    "北極海",
+    "océano Ártico",
+    "océan Arctique",
+    "北極海",
+    "북극해"
+   ],
+   "lon": -5.838,
+   "lat": 83.904,
+   "q": "Q788",
+   "wd": [
+    [
+     "Arctic Ocean",
+     "Northern Ocean",
+     "Arctic Sea",
+     "Tartar Sea",
+     "Tartar Ocean",
+     "Sea of Tartary",
+     "Ocean of Tartary",
+     "Tartaric Sea",
+     "Glacial Sea",
+     "Icy Ocean",
+     "Icy Sea",
+     "Yce Sea",
+     "Ice Sea",
+     "Ice Ocean",
+     "the Northern Ocean"
+    ],
+    [
+     "北冰洋"
+    ],
+    [
+     "北極海",
+     "北冰洋"
+    ],
+    [
+     "océano Ártico",
+     "océano Glacial Ártico",
+     "oceano Artico",
+     "oceano Glacial Artico",
+     "Océano Ártico"
+    ],
+    [
+     "océan Arctique",
+     "océan glacial arctique",
+     "Mer Glaciale",
+     "Océan Arctique"
+    ],
+    [
+     "北極海"
+    ],
+    [
+     "북극해"
+    ]
+   ]
+  },
+  {
+   "cls": "ocean",
+   "en": "Southern Ocean",
+   "names": [
+    "Southern Ocean",
+    "南冰洋",
+    "南極海",
+    "océano Antártico",
+    "océan Austral",
+    "南極海",
+    "남극해"
+   ],
+   "lon": -18.41,
+   "lat": -65.42,
+   "q": "Q7354",
+   "wd": [
+    [
+     "Southern Ocean",
+     "Antarctic Ocean",
+     "Great Southern Ocean",
+     "South Polar Ocean"
+    ],
+    [
+     "南冰洋",
+     "南太平洋",
+     "南極洋"
+    ],
+    [
+     "南極海",
+     "南冰洋",
+     "南太平洋",
+     "南極洋"
+    ],
+    [
+     "Océano Austral",
+     "océano Antártico",
+     "Océano Glacial Antártico"
+    ],
+    [
+     "océan Austral",
+     "océan Antarctique",
+     "Océan Austral"
+    ],
+    [
+     "南極海"
+    ],
+    [
+     "남극해"
+    ]
+   ]
+  },
+  {
+   "cls": "ocean",
+   "en": "Atlantic Ocean",
+   "names": [
+    "Atlantic Ocean",
+    "大西洋",
+    "大西洋",
+    "océano Atlántico",
+    "océan Atlantique",
+    "大西洋",
+    "대서양"
+   ],
+   "lon": -37.333,
+   "lat": 31.643,
+   "q": "Q97",
+   "wd": [
+    [
+     "Atlantic Ocean",
+     "Atlantic",
+     "Atlantic Sea",
+     "Great Western Ocean",
+     "Oceanus",
+     "the Atlantic",
+     "Atlantick",
+     "Atlantick Ocean",
+     "Atlantick Sea",
+     "the Atlantick",
+     "the Atlantic Ocean"
+    ],
+    [
+     "大西洋"
+    ],
+    [
+     "大西洋",
+     "亞特蘭蒂斯洋"
+    ],
+    [
+     "Océano Atlántico",
+     "Atlántico"
+    ],
+    [
+     "océan Atlantique",
+     "Atlantique",
+     "Océan Atlantique"
+    ],
+    [
+     "大西洋",
+     "たいせいよう"
+    ],
+    [
+     "대서양"
+    ]
+   ]
+  },
+  {
+   "cls": "ocean",
+   "en": "Pacific Ocean",
+   "names": [
+    "Pacific Ocean",
+    "太平洋",
+    "太平洋",
+    "océano Pacífico",
+    "océan Pacifique",
+    "太平洋",
+    "태평양"
+   ],
+   "lon": -141.497,
+   "lat": 23.751,
+   "q": null
+  },
+  {
+   "cls": "ocean",
+   "en": "Indian Ocean",
+   "names": [
+    "Indian Ocean",
+    "印度洋",
+    "印度洋",
+    "océano Índico",
+    "océan Indien",
+    "インド洋",
+    "인도양"
+   ],
+   "lon": 82.314,
+   "lat": -33.851,
+   "q": "Q1239",
+   "wd": [
+    [
+     "Indian Ocean",
+     "Eastern Ocean",
+     "Eastern Sea",
+     "Indian Sea",
+     "Oriental Sea",
+     "Oriental Ocean"
+    ],
+    [
+     "印度洋"
+    ],
+    [
+     "印度洋"
+    ],
+    [
+     "océano Índico",
+     "Índico",
+     "oceano Indico",
+     "Indico",
+     "Océano Índico"
+    ],
+    [
+     "océan Indien",
+     "Océan Indien"
+    ],
+    [
+     "インド洋",
+     "印度洋"
+    ],
+    [
+     "인도양"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Black Sea",
+   "names": [
+    "Black Sea",
+    "黑海",
+    "黑海",
+    "mar Negro",
+    "mer Noire",
+    "黒海",
+    "흑해"
+   ],
+   "lon": 34.159,
+   "lat": 43.252,
+   "q": "Q166",
+   "wd": [
+    [
+     "Black Sea",
+     "Euxine",
+     "Rucenum mare",
+     "Ponto mare"
+    ],
+    [
+     "黑海"
+    ],
+    [
+     "黑海"
+    ],
+    [
+     "mar Negro",
+     "Mar Negro"
+    ],
+    [
+     "mer Noire",
+     "Pont Euxin",
+     "Mer Noire"
+    ],
+    [
+     "黒海"
+    ],
+    [
+     "흑해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Philippine Sea",
+   "names": [
+    "Philippine Sea",
+    "菲律宾海",
+    "菲律賓海",
+    "mar de Filipinas",
+    "mer des Philippines",
+    "フィリピン海",
+    "필리핀해"
+   ],
+   "lon": 133.672,
+   "lat": 18.719,
+   "q": "Q159183",
+   "wd": [
+    [
+     "Philippine Sea",
+     "East Philippine Sea"
+    ],
+    [
+     "菲律宾海",
+     "菲律賓海"
+    ],
+    [
+     "菲律賓海",
+     "菲律宾海"
+    ],
+    [
+     "mar de Filipinas",
+     "mar de las Filipinas",
+     "mar de Filipinas Oriental",
+     "Mar de Filipinas"
+    ],
+    [
+     "mer des Philippines",
+     "Mer des Philippines"
+    ],
+    [
+     "フィリピン海",
+     "東フィリピン海"
+    ],
+    [
+     "필리핀해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Tasman Sea",
+   "names": [
+    "Tasman Sea",
+    "塔斯曼海",
+    "塔斯曼海",
+    "mar de Tasmania",
+    "mer de Tasman",
+    "タスマン海",
+    "태즈먼해"
+   ],
+   "lon": 160.676,
+   "lat": -39.641,
+   "q": "Q33254",
+   "wd": [
+    [
+     "Tasman Sea"
+    ],
+    [
+     "塔斯曼海"
+    ],
+    [
+     "塔斯曼海"
+    ],
+    [
+     "mar de Tasmania",
+     "Mar de Tasmania"
+    ],
+    [
+     "mer de Tasman",
+     "Mer de Tasmanie",
+     "Mer de Tasman"
+    ],
+    [
+     "タスマン海"
+    ],
+    [
+     "태즈먼해",
+     "타스만 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bay of Bengal",
+   "names": [
+    "Bay of Bengal",
+    "孟加拉湾",
+    "孟加拉灣",
+    "Bahía de Bengala",
+    "golfe du Bengale",
+    "ベンガル湾",
+    "벵골만"
+   ],
+   "lon": 87.521,
+   "lat": 13.574,
+   "q": "Q38684",
+   "wd": [
+    [
+     "Bay of Bengal"
+    ],
+    [
+     "孟加拉灣",
+     "孟加拉湾"
+    ],
+    [
+     "孟加拉灣",
+     "孟加拉湾"
+    ],
+    [
+     "Bahía de Bengala",
+     "Bahia de Bengala",
+     "Golfo de Bengala"
+    ],
+    [
+     "golfe du Bengale",
+     "Golfe de Bengale",
+     "Golfe du Bengale"
+    ],
+    [
+     "ベンガル湾"
+    ],
+    [
+     "벵골만",
+     "벵갈만",
+     "벵갈 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "South China Sea",
+   "names": [
+    "South China Sea",
+    "南海",
+    "南海",
+    "mar de China Meridional",
+    "mer de Chine méridionale",
+    "南シナ海",
+    "남중국해"
+   ],
+   "lon": 112.371,
+   "lat": 11.232,
+   "q": "Q37660",
+   "wd": [
+    [
+     "South China Sea",
+     "East Sea",
+     "West Philippine Sea",
+     "South Sea",
+     "South East Asia Sea",
+     "Nan Zhong Guo Hai",
+     "Nan Hai",
+     "East Vietnamese Sea",
+     "the South China Sea"
+    ],
+    [
+     "南海",
+     "南中国海",
+     "中国南海",
+     "呂宋海",
+     "南中國海",
+     "涨海",
+     "沸海",
+     "东海"
+    ],
+    [
+     "南海",
+     "南中國海",
+     "中國南海",
+     "东海",
+     "中国南海",
+     "呂宋海",
+     "南中国海",
+     "涨海",
+     "沸海"
+    ],
+    [
+     "mar de China Meridional",
+     "Mar de Luzon",
+     "Mar de Luzón",
+     "Mar de China Meridional",
+     "Mar de Filipinas Occidental",
+     "Mar de la China Meridional"
+    ],
+    [
+     "mer de Chine méridionale",
+     "Mer de Sud-Est Asiatique",
+     "Mer de Chine meridionale",
+     "Mer de Chine du Sud",
+     "South China Sea",
+     "Mer de Chine méridionale"
+    ],
+    [
+     "南シナ海",
+     "西フィリピン海",
+     "ナンハイ",
+     "南支那海",
+     "南中国海"
+    ],
+    [
+     "남중국해",
+     "서필리핀 해",
+     "루손 해",
+     "필리핀 서해",
+     "중국남해",
+     "루손해",
+     "남지나해",
+     "서필리핀해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Arabian Sea",
+   "names": [
+    "Arabian Sea",
+    "阿拉伯海",
+    "阿拉伯海",
+    "mar Arábigo",
+    "mer d'Arabie",
+    "アラビア海",
+    "아라비아해"
+   ],
+   "lon": 63.859,
+   "lat": 13.33,
+   "q": "Q58705",
+   "wd": [
+    [
+     "Arabian Sea",
+     "Indian Sea",
+     "Darya",
+     "Erythraean Sea",
+     "Akhzar Sea",
+     "Arab Sea"
+    ],
+    [
+     "阿拉伯海"
+    ],
+    [
+     "阿拉伯海"
+    ],
+    [
+     "mar Arábigo",
+     "Mar Arabigo",
+     "mar de Arabia",
+     "Mar Arábigo"
+    ],
+    [
+     "mer d'Arabie",
+     "mer Arabique",
+     "mer d'Oman",
+     "Mer d'Arabie"
+    ],
+    [
+     "アラビア海"
+    ],
+    [
+     "아라비아해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Beaufort Sea",
+   "names": [
+    "Beaufort Sea",
+    "波弗特海",
+    "波弗特海",
+    "mar de Beaufort",
+    "mer de Beaufort",
+    "ボーフォート海",
+    "보퍼트해"
+   ],
+   "lon": -136.635,
+   "lat": 72.23,
+   "q": "Q131274",
+   "wd": [
+    [
+     "Beaufort Sea"
+    ],
+    [
+     "波弗特海"
+    ],
+    [
+     "波弗特海"
+    ],
+    [
+     "mar de Beaufort",
+     "Mar de Beaufort"
+    ],
+    [
+     "mer de Beaufort",
+     "Mer de Beaufort"
+    ],
+    [
+     "ボーフォート海",
+     "ボフォート海",
+     "ビューフォート海"
+    ],
+    [
+     "보퍼트해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Caribbean Sea",
+   "names": [
+    "Caribbean Sea",
+    "加勒比海",
+    "加勒比海",
+    "mar Caribe",
+    "mer des Caraïbes",
+    "カリブ海",
+    "카리브해"
+   ],
+   "lon": -74.386,
+   "lat": 15.334,
+   "q": "Q1247",
+   "wd": [
+    [
+     "Caribbean Sea",
+     "The Caribbean",
+     "Caribbean",
+     "North Sea of the Spaniards"
+    ],
+    [
+     "加勒比海"
+    ],
+    [
+     "加勒比海"
+    ],
+    [
+     "Mar Caribe",
+     "El Caribe"
+    ],
+    [
+     "mer des Caraïbes",
+     "mer des Antilles",
+     "Mer des Caraïbes"
+    ],
+    [
+     "カリブ海"
+    ],
+    [
+     "카리브해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Mexico",
+   "names": [
+    "Gulf of Mexico",
+    "墨西哥湾",
+    "墨西哥灣",
+    "Golfo de México",
+    "golfe du Mexique",
+    "メキシコ湾",
+    "멕시코만"
+   ],
+   "lon": -89.917,
+   "lat": 25.494,
+   "q": "Q12630",
+   "wd": [
+    [
+     "Gulf of Mexico",
+     "Bay of Mexico",
+     "Mexican Gulf",
+     "The Gulf",
+     "Gulf of America"
+    ],
+    [
+     "墨西哥湾"
+    ],
+    [
+     "墨西哥灣",
+     "墨西哥湾"
+    ],
+    [
+     "golfo de México",
+     "Golfo de Mexico",
+     "Mar del Norte",
+     "Golfo de Cortés",
+     "Golfo de Florida",
+     "Golfo de Nueva España",
+     "Bahía de México",
+     "Seno Mexicano",
+     "Golfo de Yucatán",
+     "Golfo de San Miguel",
+     "Ensenada Mexicana",
+     "Golfo de México"
+    ],
+    [
+     "golfe du Mexique",
+     "Golfe du Mexique"
+    ],
+    [
+     "メキシコ湾"
+    ],
+    [
+     "멕시코만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Labrador Sea",
+   "names": [
+    "Labrador Sea",
+    "拉布拉多海",
+    "拉布拉多海",
+    "mar de Labrador",
+    "mer du Labrador",
+    "ラブラドル海",
+    "래브라도해"
+   ],
+   "lon": -53.62,
+   "lat": 56.09,
+   "q": "Q184189",
+   "wd": [
+    [
+     "Labrador Sea"
+    ],
+    [
+     "拉布拉多海"
+    ],
+    [
+     "拉布拉多海"
+    ],
+    [
+     "mar de Labrador",
+     "mar del Labrador",
+     "Mar de Labrador"
+    ],
+    [
+     "mer du Labrador",
+     "Mer du Labrador"
+    ],
+    [
+     "ラブラドル海"
+    ],
+    [
+     "래브라도해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Hudson Bay",
+   "names": [
+    "Hudson Bay",
+    "哈德森湾",
+    "哈德森灣",
+    "Bahía de Hudson",
+    "baie d'Hudson",
+    "ハドソン湾",
+    "허드슨만"
+   ],
+   "lon": -85.152,
+   "lat": 59.643,
+   "q": "Q3040",
+   "wd": [
+    [
+     "Hudson Bay",
+     "Hudson's Bay",
+     "HB",
+     "Hudsons Bay"
+    ],
+    [
+     "哈德森湾",
+     "哈德逊湾",
+     "哈得孙湾"
+    ],
+    [
+     "哈德森湾",
+     "哈德逊湾",
+     "哈得孙湾"
+    ],
+    [
+     "Bahía de Hudson",
+     "Bahia de Hudson"
+    ],
+    [
+     "baie d'Hudson",
+     "Baie d'Hudson"
+    ],
+    [
+     "ハドソン湾"
+    ],
+    [
+     "허드슨만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Caspian Sea",
+   "names": [
+    "Caspian Sea",
+    "里海",
+    "裏海",
+    "mar Caspio",
+    "mer Caspienne",
+    "カスピ海",
+    "카스피해"
+   ],
+   "lon": 50.668,
+   "lat": 41.79,
+   "q": "Q5484",
+   "wd": [
+    [
+     "Caspian Sea",
+     "Caspic Sea",
+     "Khazar Sea"
+    ],
+    [
+     "里海",
+     "裏海"
+    ],
+    [
+     "裏海",
+     "裡海",
+     "里海"
+    ],
+    [
+     "mar Caspio",
+     "Mar Caspio"
+    ],
+    [
+     "mer Caspienne",
+     "Mer Caspienne"
+    ],
+    [
+     "カスピ海"
+    ],
+    [
+     "카스피해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Baffin Bay",
+   "names": [
+    "Baffin Bay",
+    "巴芬湾",
+    "巴芬灣",
+    "bahía de Baffin",
+    "mer de Baffin",
+    "バフィン湾",
+    "배핀만"
+   ],
+   "lon": -67.588,
+   "lat": 73.578,
+   "q": "Q37040",
+   "wd": [
+    [
+     "Baffin Bay"
+    ],
+    [
+     "巴芬灣",
+     "巴芬湾"
+    ],
+    [
+     "巴芬灣",
+     "巴芬湾"
+    ],
+    [
+     "bahía de Baffin",
+     "bahía Baffin",
+     "bahia de Baffin",
+     "mar de Baffin",
+     "bahia Baffin",
+     "Bahía de Baffin"
+    ],
+    [
+     "baie de Baffin",
+     "mer de Baffin",
+     "Baie de Baffin"
+    ],
+    [
+     "バフィン湾"
+    ],
+    [
+     "배핀만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Alaska",
+   "names": [
+    "Gulf of Alaska",
+    "阿拉斯加湾",
+    "阿拉斯加灣",
+    "Golfo de Alaska",
+    "Golfe d'Alaska",
+    "アラスカ湾",
+    "알래스카만"
+   ],
+   "lon": -149.409,
+   "lat": 57.616,
+   "q": "Q180531",
+   "wd": [
+    [
+     "Gulf of Alaska"
+    ],
+    [
+     "阿拉斯加湾",
+     "阿拉斯加灣",
+     "阿拉斯加海湾",
+     "阿拉斯加海灣"
+    ],
+    [
+     "阿拉斯加灣",
+     "阿拉斯加海湾",
+     "阿拉斯加湾",
+     "阿拉斯加海灣"
+    ],
+    [
+     "Golfo de Alaska"
+    ],
+    [
+     "golfe d'Alaska",
+     "Golfe d'Alaska"
+    ],
+    [
+     "アラスカ湾"
+    ],
+    [
+     "알래스카만",
+     "얼래스커 만",
+     "얼래스커만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Red Sea",
+   "names": [
+    "Red Sea",
+    "红海",
+    "紅海",
+    "mar Rojo",
+    "mer Rouge",
+    "紅海",
+    "홍해"
+   ],
+   "lon": 38.752,
+   "lat": 20.29,
+   "q": "Q23406",
+   "wd": [
+    [
+     "Red Sea",
+     "Sinus Arabicus",
+     "Al Baḩr al Aḩmar",
+     "Erythraean Sea",
+     "Arabian Gulf",
+     "the Red Sea"
+    ],
+    [
+     "红海",
+     "紅海"
+    ],
+    [
+     "紅海",
+     "红海"
+    ],
+    [
+     "mar Rojo",
+     "mar Eritrea",
+     "Mar Rojo"
+    ],
+    [
+     "mer Rouge",
+     "Sinus Arabicus",
+     "golfe Arabique",
+     "golfe Arabe",
+     "sinus Arabicus",
+     "mer Érythrée",
+     "Mer Rouge"
+    ],
+    [
+     "紅海",
+     "エリスラ海",
+     "エリトラ海"
+    ],
+    [
+     "홍해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Sea of Okhotsk",
+   "names": [
+    "Sea of Okhotsk",
+    "鄂霍次克海",
+    "鄂霍次克海",
+    "mar de Ojotsk",
+    "mer d'Okhotsk",
+    "オホーツク海",
+    "오호츠크해"
+   ],
+   "lon": 148.231,
+   "lat": 52.743,
+   "q": "Q41602",
+   "wd": [
+    [
+     "Sea of Okhotsk",
+     "Okhotsk Sea",
+     "Sea of Kamchatka",
+     "Kamchatka Sea"
+    ],
+    [
+     "鄂霍次克海",
+     "鄂霍茨克海",
+     "鄂荷次克海"
+    ],
+    [
+     "鄂霍次克海",
+     "鄂霍茨克海",
+     "鄂荷次克海"
+    ],
+    [
+     "mar de Ojotsk",
+     "Okhotsk",
+     "mar de Okhotsk",
+     "Mar de Ojotsk"
+    ],
+    [
+     "mer d'Okhotsk",
+     "Mer d'Okhotsk"
+    ],
+    [
+     "オホーツク海"
+    ],
+    [
+     "오호츠크해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Weddell Sea",
+   "names": [
+    "Weddell Sea",
+    "威德尔海",
+    "威德爾海",
+    "mar de Weddell",
+    "mer de Weddell",
+    "ウェッデル海",
+    "웨들해"
+   ],
+   "lon": -46.873,
+   "lat": -76.395,
+   "q": "Q173343",
+   "wd": [
+    [
+     "Weddell Sea",
+     "George IV Sea"
+    ],
+    [
+     "威德尔海"
+    ],
+    [
+     "威德爾海",
+     "威德尔海"
+    ],
+    [
+     "mar de Weddell",
+     "Weddell Sea",
+     "Mar de Weddell"
+    ],
+    [
+     "mer de Weddell",
+     "Mer de Weddell"
+    ],
+    [
+     "ウェッデル海"
+    ],
+    [
+     "웨들해",
+     "웨델 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Persian Gulf",
+   "names": [
+    "Persian Gulf",
+    "波斯湾",
+    "波斯灣",
+    "golfo Pérsico",
+    "golfe Persique",
+    "ペルシア湾",
+    "페르시아만"
+   ],
+   "lon": 52.004,
+   "lat": 26.82,
+   "q": "Q34675",
+   "wd": [
+    [
+     "Persian Gulf",
+     "Gulf of Iran",
+     "Al-Farsi Gulf",
+     "The Gulf",
+     "Arabian Gulf"
+    ],
+    [
+     "波斯湾",
+     "阿拉伯湾",
+     "波斯灣",
+     "海湾地区"
+    ],
+    [
+     "波斯灣",
+     "波斯湾",
+     "阿拉伯湾",
+     "海湾地区"
+    ],
+    [
+     "golfo Pérsico",
+     "Golfo de Iran",
+     "Isla Yas",
+     "Golfo Persico",
+     "Golfo de Irán",
+     "pars",
+     "Golfo Pérsico"
+    ],
+    [
+     "golfe Persique",
+     "Golfe de l’Iran",
+     "Golfe de l'Iran",
+     "Golfe Persique"
+    ],
+    [
+     "ペルシア湾",
+     "ペルシャ湾",
+     "アラビア湾"
+    ],
+    [
+     "페르시아만",
+     "걸프만",
+     "페르샤 만",
+     "페르샤만",
+     "걸프 만",
+     "아라비아 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Mediterranean Sea",
+   "names": [
+    "Mediterranean Sea",
+    "地中海",
+    "地中海",
+    "Mediterráneo",
+    "mer Méditerranée",
+    "地中海",
+    "지중해"
+   ],
+   "lon": 17.97,
+   "lat": 35.758,
+   "q": "Q4918",
+   "wd": [
+    [
+     "Mediterranean Sea",
+     "The Mediterranean",
+     "the Mediterranean Sea"
+    ],
+    [
+     "地中海"
+    ],
+    [
+     "地中海"
+    ],
+    [
+     "mar Mediterráneo",
+     "Mediterráneo",
+     "Mar Mediterráneo"
+    ],
+    [
+     "mer Méditerranée",
+     "Méditerranée",
+     "Mer Méditerranée"
+    ],
+    [
+     "地中海"
+    ],
+    [
+     "지중해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Ross Sea",
+   "names": [
+    "Ross Sea",
+    "罗斯海",
+    "羅斯海",
+    "mar de Ross",
+    "mer de Ross",
+    "ロス海",
+    "로스해"
+   ],
+   "lon": -157.515,
+   "lat": -76.719,
+   "q": null
+  },
+  {
+   "cls": "sea",
+   "en": "Coral Sea",
+   "names": [
+    "Coral Sea",
+    "珊瑚海",
+    "珊瑚海",
+    "mar del Coral",
+    "mer de Corail",
+    "珊瑚海",
+    "산호해"
+   ],
+   "lon": 156.93,
+   "lat": -18.292,
+   "q": "Q82931",
+   "wd": [
+    [
+     "Coral Sea"
+    ],
+    [
+     "珊瑚海"
+    ],
+    [
+     "珊瑚海"
+    ],
+    [
+     "mar del Coral",
+     "mar de Coral",
+     "Mar del Coral"
+    ],
+    [
+     "mer de Corail",
+     "Mer de Corail"
+    ],
+    [
+     "珊瑚海",
+     "サンゴ海",
+     "コーラルシー"
+    ],
+    [
+     "산호해",
+     "코랄 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Sea of Japan",
+   "names": [
+    "Sea of Japan",
+    "日本海",
+    "日本海",
+    "mar del Japón",
+    "mer du Japon",
+    "日本海",
+    "동해"
+   ],
+   "lon": 135.737,
+   "lat": 41.277,
+   "q": "Q27092",
+   "wd": [
+    [
+     "Sea of Japan",
+     "East Sea",
+     "East Sea of Korea",
+     "the Sea of Japan"
+    ],
+    [
+     "日本海",
+     "鲸海",
+     "東海",
+     "东海",
+     "朝鮮东海"
+    ],
+    [
+     "日本海",
+     "鲸海",
+     "東海",
+     "东海",
+     "朝鮮东海"
+    ],
+    [
+     "mar del Japón",
+     "Mar de Oriente",
+     "mar de Japón",
+     "mar del Japon",
+     "mar de Japon",
+     "Mar del Japón"
+    ],
+    [
+     "mer du Japon",
+     "mer de Corée",
+     "mer de l'Est",
+     "Mer du Japon"
+    ],
+    [
+     "日本海",
+     "東海",
+     "朝鮮東海"
+    ],
+    [
+     "동해",
+     "조선동해",
+     "일본해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Celebes Sea",
+   "names": [
+    "Celebes Sea",
+    "西里伯斯海",
+    "西裏伯斯海",
+    "mar de Célebes",
+    "mer de Célèbes",
+    "セレベス海",
+    "술라웨시해"
+   ],
+   "lon": 121.926,
+   "lat": 3.726,
+   "q": "Q19270",
+   "wd": [
+    [
+     "Celebes Sea",
+     "Sulawesi Sea"
+    ],
+    [
+     "西里伯斯海",
+     "苏拉威西海",
+     "西里珀斯海"
+    ],
+    [
+     "西里伯斯海",
+     "苏拉威西海",
+     "西里珀斯海"
+    ],
+    [
+     "mar de Célebes",
+     "mar de Sulawesi",
+     "mar de Celebes",
+     "Mar de Célebes"
+    ],
+    [
+     "mer de Célèbes",
+     "Mer de Celebes",
+     "Mer des Célèbes",
+     "Mer de Sulawesi",
+     "Mer de Célèbes"
+    ],
+    [
+     "セレベス海",
+     "スラウェシ海"
+    ],
+    [
+     "술라웨시해",
+     "셀레베스해",
+     "셀레베스 해",
+     "셀레브 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Sulu Sea",
+   "names": [
+    "Sulu Sea",
+    "苏禄海",
+    "蘇祿海",
+    "mar de Sulú",
+    "mer de Sulu",
+    "スールー海",
+    "술루해"
+   ],
+   "lon": 120.158,
+   "lat": 8.556,
+   "q": "Q160194",
+   "wd": [
+    [
+     "Sulu Sea"
+    ],
+    [
+     "苏禄海"
+    ],
+    [
+     "蘇祿海",
+     "苏禄海"
+    ],
+    [
+     "mar de Joló",
+     "mar de Sulu",
+     "Mar de Joló"
+    ],
+    [
+     "mer de Soulou",
+     "Mer de Sulu"
+    ],
+    [
+     "スールー海",
+     "スル海",
+     "スルー海"
+    ],
+    [
+     "술루해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Norwegian Sea",
+   "names": [
+    "Norwegian Sea",
+    "挪威海",
+    "挪威海",
+    "mar de Noruega",
+    "mer de Norvège",
+    "ノルウェー海",
+    "노르웨이해"
+   ],
+   "lon": 4.747,
+   "lat": 68.577,
+   "q": "Q47545",
+   "wd": [
+    [
+     "Norwegian Sea",
+     "European Northern Sea",
+     "Northern Ocean"
+    ],
+    [
+     "挪威海"
+    ],
+    [
+     "挪威海"
+    ],
+    [
+     "mar de Noruega",
+     "Mar de Noruega"
+    ],
+    [
+     "mer de Norvège",
+     "Mer de Norvege",
+     "Mer de Norvège"
+    ],
+    [
+     "ノルウェー海"
+    ],
+    [
+     "노르웨이해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Greenland Sea",
+   "names": [
+    "Greenland Sea",
+    "格陵兰海",
+    "格陵蘭海",
+    "mar de Groenlandia",
+    "mer du Groenland",
+    "グリーンランド海",
+    "그린란드해"
+   ],
+   "lon": -8.134,
+   "lat": 75.429,
+   "q": "Q132868",
+   "wd": [
+    [
+     "Greenland Sea"
+    ],
+    [
+     "格陵兰海"
+    ],
+    [
+     "格陵蘭海",
+     "格陵兰海"
+    ],
+    [
+     "mar de Groenlandia",
+     "Mar de Groenlandia"
+    ],
+    [
+     "mer du Groenland",
+     "Mer du Groenland"
+    ],
+    [
+     "グリーンランド海"
+    ],
+    [
+     "그린란드해",
+     "그린랜드해",
+     "그린랜드 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Banda Sea",
+   "names": [
+    "Banda Sea",
+    "班达海",
+    "班達海",
+    "mar de Banda",
+    "mer de Banda",
+    "バンダ海",
+    "반다해"
+   ],
+   "lon": 126.131,
+   "lat": -5.388,
+   "q": "Q171510",
+   "wd": [
+    [
+     "Banda Sea"
+    ],
+    [
+     "班达海"
+    ],
+    [
+     "班達海",
+     "班达海"
+    ],
+    [
+     "mar de Banda",
+     "Mar de Banda"
+    ],
+    [
+     "mer de Banda",
+     "Mer de Banda"
+    ],
+    [
+     "バンダ海"
+    ],
+    [
+     "반다해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Luzon Strait",
+   "names": [
+    "Luzon Strait",
+    "吕宋海峡",
+    "呂宋海峽",
+    "Estrecho de Luzón",
+    "détroit de Luçon",
+    "ルソン海峡",
+    "루손 해협"
+   ],
+   "lon": 122,
+   "lat": 21,
+   "q": "Q908741",
+   "wd": [
+    [
+     "Luzon Strait"
+    ],
+    [
+     "吕宋海峡",
+     "呂宋海峽"
+    ],
+    [
+     "呂宋海峽",
+     "吕宋海峡"
+    ],
+    [
+     "Estrecho de Luzón",
+     "Estrecho de Luzon"
+    ],
+    [
+     "détroit de Luçon",
+     "Détroit de Luçon"
+    ],
+    [
+     "ルソン海峡"
+    ],
+    [
+     "루손 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bay of Biscay",
+   "names": [
+    "Bay of Biscay",
+    "比斯开湾",
+    "比斯開灣",
+    "Golfo de Vizcaya",
+    "golfe de Gascogne",
+    "ビスケー湾",
+    "비스케이만"
+   ],
+   "lon": -4.332,
+   "lat": 45.551,
+   "q": "Q41573",
+   "wd": [
+    [
+     "Bay of Biscay"
+    ],
+    [
+     "比斯开湾",
+     "比斯開灣"
+    ],
+    [
+     "比斯開灣",
+     "比斯开湾"
+    ],
+    [
+     "golfo de Vizcaya",
+     "Golf de gascogne",
+     "Golfo de Bizkaia",
+     "Golfo de Gascunya",
+     "Golfo de Bizcaya",
+     "Golfo de Gascuña",
+     "Golfo de Bizcaia",
+     "Golfo de Vizcaya"
+    ],
+    [
+     "golfe de Gascogne",
+     "Golfe de Biscaye",
+     "Golfe de Gascogne"
+    ],
+    [
+     "ビスケー湾",
+     "ガスコーニュ湾",
+     "ビスカヤ湾",
+     "カンタブリア海"
+    ],
+    [
+     "비스케이만",
+     "칸타브리아 해",
+     "비스까이만",
+     "가스코뉴 만",
+     "비스까이 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Mozambique Channel",
+   "names": [
+    "Mozambique Channel",
+    "莫桑比克海峡",
+    "莫桑比克海峽",
+    "Canal de Mozambique",
+    "canal du Mozambique",
+    "モザンビーク海峡",
+    "모잠비크 해협"
+   ],
+   "lon": 40.98,
+   "lat": -19.097,
+   "q": "Q165100",
+   "wd": [
+    [
+     "Mozambique Channel"
+    ],
+    [
+     "莫桑比克海峡"
+    ],
+    [
+     "莫桑比克海峽",
+     "莫三比克海峽",
+     "莫桑比克海峡"
+    ],
+    [
+     "Canal de Mozambique"
+    ],
+    [
+     "canal du Mozambique",
+     "canal de Mozambique",
+     "Canal du Mozambique"
+    ],
+    [
+     "モザンビーク海峡"
+    ],
+    [
+     "모잠비크 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Guinea",
+   "names": [
+    "Gulf of Guinea",
+    "几内亚湾",
+    "幾內亞灣",
+    "Golfo de Guinea",
+    "golfe de Guinée",
+    "ギニア湾",
+    "기니만"
+   ],
+   "lon": 2.766,
+   "lat": 3.062,
+   "q": "Q41430",
+   "wd": [
+    [
+     "Gulf of Guinea"
+    ],
+    [
+     "几内亚湾"
+    ],
+    [
+     "幾內亞灣",
+     "几内亚湾"
+    ],
+    [
+     "Golfo de Guinea"
+    ],
+    [
+     "golfe de Guinée",
+     "Golfe de Guinee",
+     "Golfe de Guinée"
+    ],
+    [
+     "ギニア湾"
+    ],
+    [
+     "기니만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Scotia Sea",
+   "names": [
+    "Scotia Sea",
+    "斯科舍海",
+    "斯科舍海",
+    "mar del Scotia",
+    "mer de la Scotia",
+    "スコシア海",
+    "스코샤해"
+   ],
+   "lon": -50.755,
+   "lat": -56.906,
+   "q": "Q204703",
+   "wd": [
+    [
+     "Scotia Sea"
+    ],
+    [
+     "斯科舍海"
+    ],
+    [
+     "斯科舍海"
+    ],
+    [
+     "mar de las Antillas Australes",
+     "mar de las Antillas del Sur",
+     "mar de Scotia",
+     "mar del Scotia",
+     "Mar de Scotia"
+    ],
+    [
+     "mer de la Scotia",
+     "Mer De Scotia",
+     "Mer de Scotia"
+    ],
+    [
+     "スコシア海"
+    ],
+    [
+     "스코샤해",
+     "스코티아 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Baltic Sea",
+   "names": [
+    "Baltic Sea",
+    "波罗的海",
+    "波羅的海",
+    "Mar Báltico",
+    "mer Baltique",
+    "バルト海",
+    "발트해"
+   ],
+   "lon": 18.284,
+   "lat": 56.8,
+   "q": "Q545",
+   "wd": [
+    [
+     "Baltic Sea",
+     "Baltic",
+     "the Baltic",
+     "Baltick Sea",
+     "East Sea",
+     "Sarmatian Ocean"
+    ],
+    [
+     "波罗的海"
+    ],
+    [
+     "波羅的海",
+     "波罗的海"
+    ],
+    [
+     "Mar Báltico",
+     "Mar Baltico"
+    ],
+    [
+     "mer Baltique",
+     "Baltique",
+     "Mer Baltique"
+    ],
+    [
+     "バルト海"
+    ],
+    [
+     "발트해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Barents Sea",
+   "names": [
+    "Barents Sea",
+    "巴伦支海",
+    "巴倫支海",
+    "Mar de Barents",
+    "mer de Barents",
+    "バレンツ海",
+    "바렌츠해"
+   ],
+   "lon": 43.017,
+   "lat": 75.354,
+   "q": "Q45823",
+   "wd": [
+    [
+     "Barents Sea",
+     "Murman Sea",
+     "Moscovian Sea",
+     "Sea of Moscow",
+     "Sea of Moscovy",
+     "Sea of Murmansk",
+     "Sea of Muscovy",
+     "Muscovites Sea"
+    ],
+    [
+     "巴伦支海",
+     "巴倫支海"
+    ],
+    [
+     "巴倫支海"
+    ],
+    [
+     "mar de Barents",
+     "Barents",
+     "Mar de Barents"
+    ],
+    [
+     "mer de Barents",
+     "Mer de Barentz",
+     "Mer de Moscovie",
+     "mer de Barentz",
+     "Mer de Barents",
+     "mer de Moscovie"
+    ],
+    [
+     "バレンツ海"
+    ],
+    [
+     "바렌츠해",
+     "바렌쯔해",
+     "바렌쯔 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "North Sea",
+   "names": [
+    "North Sea",
+    "北海",
+    "北海",
+    "mar del Norte",
+    "mer du Nord",
+    "北海",
+    "북해"
+   ],
+   "lon": 2.758,
+   "lat": 56.392,
+   "q": "Q1693",
+   "wd": [
+    [
+     "North Sea",
+     "German Sea",
+     "the North Sea",
+     "German Ocean",
+     "the German Sea",
+     "British Ocean",
+     "the British Ocean",
+     "Cumbric Sea",
+     "Cymbric Sea",
+     "Cimbric Sea"
+    ],
+    [
+     "北海"
+    ],
+    [
+     "北海"
+    ],
+    [
+     "mar del Norte",
+     "Mar del Norte"
+    ],
+    [
+     "mer du Nord",
+     "Mer du Nord"
+    ],
+    [
+     "北海"
+    ],
+    [
+     "북해",
+     "독일해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Irish Sea",
+   "names": [
+    "Irish Sea",
+    "爱尔兰海",
+    "愛爾蘭海",
+    "mar de Irlanda",
+    "mer d'Irlande",
+    "アイリッシュ海",
+    "아일랜드해"
+   ],
+   "lon": -4.866,
+   "lat": 53.383,
+   "q": "Q41735",
+   "wd": [
+    [
+     "Irish Sea",
+     "Manx Sea",
+     "Hiberian Sea",
+     "Vergive Sea"
+    ],
+    [
+     "愛爾蘭海"
+    ],
+    [
+     "愛爾蘭海"
+    ],
+    [
+     "mar de Irlanda",
+     "Irish Sea",
+     "Mar de Irlanda"
+    ],
+    [
+     "mer d'Irlande",
+     "Mer d’Irlande",
+     "Mer d'Irlande"
+    ],
+    [
+     "アイリッシュ海",
+     "アイルランド海"
+    ],
+    [
+     "아일랜드해",
+     "아이리시 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Java Sea",
+   "names": [
+    "Java Sea",
+    "爪哇海",
+    "爪哇海",
+    "mar de Java",
+    "mer de Java",
+    "ジャワ海",
+    "자와해"
+   ],
+   "lon": 111.954,
+   "lat": -5.144,
+   "q": "Q49364",
+   "wd": [
+    [
+     "Java Sea"
+    ],
+    [
+     "爪哇海"
+    ],
+    [
+     "爪哇海"
+    ],
+    [
+     "mar de Java",
+     "Mar de Java"
+    ],
+    [
+     "mer de Java",
+     "Mer de Java"
+    ],
+    [
+     "ジャワ海"
+    ],
+    [
+     "자와해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Andaman Sea",
+   "names": [
+    "Andaman Sea",
+    "安达曼海",
+    "安達曼海",
+    "mar de Andamán",
+    "mer d'Andaman",
+    "アンダマン海",
+    "안다만해"
+   ],
+   "lon": 95.442,
+   "lat": 11.005,
+   "q": "Q47632",
+   "wd": [
+    [
+     "Andaman Sea",
+     "Burma Sea"
+    ],
+    [
+     "安达曼海",
+     "缅甸海",
+     "Andaman Sea"
+    ],
+    [
+     "安达曼海",
+     "缅甸海",
+     "Andaman Sea"
+    ],
+    [
+     "mar de Andamán",
+     "mar de Andaman",
+     "Mar de Andamán"
+    ],
+    [
+     "mer d'Andaman",
+     "Mer de Birmanie",
+     "Mer d'Andaman"
+    ],
+    [
+     "アンダマン海",
+     "ビルマ海"
+    ],
+    [
+     "안다만해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Yellow Sea",
+   "names": [
+    "Yellow Sea",
+    "黄海",
+    "黃海",
+    "mar Amarillo",
+    "mer Jaune",
+    "黄海",
+    "황해"
+   ],
+   "lon": 123.368,
+   "lat": 35.774,
+   "q": "Q37960",
+   "wd": [
+    [
+     "Yellow Sea",
+     "Hwang Hai",
+     "Whang-hai",
+     "Huang Hai",
+     "Huanghai",
+     "Huanghai Sea",
+     "Whang-hai Sea",
+     "Hwang Hai Sea"
+    ],
+    [
+     "黄海",
+     "黃海",
+     "西海岸"
+    ],
+    [
+     "黄海",
+     "黃海",
+     "西海岸"
+    ],
+    [
+     "mar Amarillo",
+     "Mar Amarillo"
+    ],
+    [
+     "mer Jaune",
+     "Mer-Jaune",
+     "Mer Jaune"
+    ],
+    [
+     "黄海"
+    ],
+    [
+     "황해",
+     "서해안",
+     "황해안",
+     "서해",
+     "조선서해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "East China Sea",
+   "names": [
+    "East China Sea",
+    "东海",
+    "東海",
+    "mar de China Oriental",
+    "mer de Chine orientale",
+    "東シナ海",
+    "동중국해"
+   ],
+   "lon": 125.282,
+   "lat": 28.723,
+   "q": "Q45341",
+   "wd": [
+    [
+     "East China Sea",
+     "Eastern China Sea",
+     "East Sea",
+     "Eastern Sea",
+     "Chinese Sea",
+     "Donghai",
+     "Dong Hai",
+     "Tung Hai",
+     "Tung-hai",
+     "the East China Sea"
+    ],
+    [
+     "东海",
+     "东中国海",
+     "東支那海",
+     "東中國海",
+     "東海"
+    ],
+    [
+     "東海",
+     "东海",
+     "东中国海",
+     "東支那海",
+     "東中國海"
+    ],
+    [
+     "mar de China Oriental",
+     "mar de la China Oriental",
+     "Mar de la China Oriental"
+    ],
+    [
+     "mer de Chine orientale",
+     "Mer de Chine de l'Est",
+     "Mer de Chine orientale"
+    ],
+    [
+     "東シナ海",
+     "環東シナ海",
+     "環シナ海",
+     "東中国海",
+     "東支那海",
+     "東シナ",
+     "トンハイ"
+    ],
+    [
+     "동중국해",
+     "중국동해",
+     "동지나해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Chukchi Sea",
+   "names": [
+    "Chukchi Sea",
+    "楚科奇海",
+    "楚科奇海",
+    "mar de Chukotka",
+    "mer des Tchouktches",
+    "チュクチ海",
+    "축치해"
+   ],
+   "lon": -170.216,
+   "lat": 69.179,
+   "q": null
+  },
+  {
+   "cls": "sea",
+   "en": "Bay of Campeche",
+   "names": [
+    "Bay of Campeche",
+    "坎佩切湾",
+    "坎佩切灣",
+    "Golfo de Campeche",
+    "baie de Campêche",
+    "カンペチェ湾",
+    "캄페체 만"
+   ],
+   "lon": -93.559,
+   "lat": 19.79,
+   "q": "Q61304",
+   "wd": [
+    [
+     "Bay of Campeche"
+    ],
+    [
+     "坎佩切湾"
+    ],
+    [
+     "坎佩切灣",
+     "坎佩切湾"
+    ],
+    [
+     "Golfo de Campeche"
+    ],
+    [
+     "baie de Campêche",
+     "Baie de Campêche"
+    ],
+    [
+     "カンペチェ湾"
+    ],
+    [
+     "캄페체만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Arafura Sea",
+   "names": [
+    "Arafura Sea",
+    "阿拉弗拉海",
+    "阿拉弗拉海",
+    "mar de Arafura",
+    "mer d'Arafura",
+    "アラフラ海",
+    "아라푸라해"
+   ],
+   "lon": 136.142,
+   "lat": -8.81,
+   "q": "Q128880",
+   "wd": [
+    [
+     "Arafura Sea",
+     "Arafuru Sea"
+    ],
+    [
+     "阿拉弗拉海",
+     "亚拉科拉海"
+    ],
+    [
+     "阿拉弗拉海",
+     "亚拉科拉海"
+    ],
+    [
+     "mar de Arafura",
+     "Mar de Arafura"
+    ],
+    [
+     "mer d'Arafura",
+     "Mer d’Arafura",
+     "Mer d'Arafoura",
+     "Arafura",
+     "Mer d'Arafura"
+    ],
+    [
+     "アラフラ海"
+    ],
+    [
+     "아라푸라해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Timor Sea",
+   "names": [
+    "Timor Sea",
+    "帝汶海",
+    "帝汶海",
+    "mar de Timor",
+    "mer de Timor",
+    "ティモール海",
+    "티모르해"
+   ],
+   "lon": 128.047,
+   "lat": -10.987,
+   "q": "Q131418",
+   "wd": [
+    [
+     "Timor Sea"
+    ],
+    [
+     "帝汶海",
+     "蒂汶海"
+    ],
+    [
+     "帝汶海",
+     "蒂汶海"
+    ],
+    [
+     "mar de Timor",
+     "Mar de Timor"
+    ],
+    [
+     "mer de Timor",
+     "Mer du Timor",
+     "Mer de Timor"
+    ],
+    [
+     "ティモール海",
+     "チモール海"
+    ],
+    [
+     "티모르해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Thailand",
+   "names": [
+    "Gulf of Thailand",
+    "泰国湾",
+    "泰國灣",
+    "Golfo de Tailandia",
+    "Golfe de Thaïlande",
+    "タイランド湾",
+    "타이만"
+   ],
+   "lon": 101.874,
+   "lat": 9.701,
+   "q": "Q131217",
+   "wd": [
+    [
+     "Gulf of Thailand",
+     "Gulf of Siam"
+    ],
+    [
+     "泰国湾",
+     "泰國灣",
+     "暹罗湾",
+     "อ่าวไทย"
+    ],
+    [
+     "泰國灣",
+     "暹罗湾",
+     "อ่าวไทย"
+    ],
+    [
+     "golfo de Tailandia",
+     "Golfo de Siam",
+     "Golfo de Tailandia"
+    ],
+    [
+     "golfe de Thaïlande",
+     "Golfe du Siam",
+     "Golfe de Thailande",
+     "Golfe de Thaïlande"
+    ],
+    [
+     "タイランド湾",
+     "バンコク湾",
+     "シャム湾",
+     "タイ湾"
+    ],
+    [
+     "타이만",
+     "태국 만",
+     "시암 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Laccadive Sea",
+   "names": [
+    "Laccadive Sea",
+    "拉克代夫海",
+    "拉克代夫海",
+    "mar de Laquedivas",
+    "mer des Laquedives",
+    "ラッカディブ海",
+    "라카디브 해"
+   ],
+   "lon": 74.799,
+   "lat": 6.955,
+   "q": "Q544914",
+   "wd": [
+    [
+     "Laccadive Sea"
+    ],
+    [
+     "拉克代夫海"
+    ],
+    [
+     "拉克代夫海"
+    ],
+    [
+     "mar de Laquedivas",
+     "Mar de Laquedivas"
+    ],
+    [
+     "mer des Laquedives",
+     "Mer des Laquedives"
+    ],
+    [
+     "ラッカディブ海"
+    ],
+    [
+     "라카디브해",
+     "래카다이브해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bellingshausen Sea",
+   "names": [
+    "Bellingshausen Sea",
+    "别林斯高晋海",
+    "別林斯高晉海",
+    "mar de Bellingshausen",
+    "mer de Bellingshausen",
+    "ベリングスハウゼン海",
+    "벨링스하우젠해"
+   ],
+   "lon": -81.855,
+   "lat": -71.719,
+   "q": "Q183455",
+   "wd": [
+    [
+     "Bellingshausen Sea"
+    ],
+    [
+     "别林斯高晋海"
+    ],
+    [
+     "別林斯高晉海",
+     "别林斯高晋海"
+    ],
+    [
+     "mar de Bellingshausen",
+     "Mar de Bellingshausen"
+    ],
+    [
+     "mer de Bellingshausen",
+     "Mer de Bellingshausen"
+    ],
+    [
+     "ベリングスハウゼン海"
+    ],
+    [
+     "벨링스하우젠해",
+     "벨린스가우젠해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Amundsen Sea",
+   "names": [
+    "Amundsen Sea",
+    "阿蒙森海",
+    "阿蒙森海",
+    "mar de Amundsen",
+    "mer d'Amundsen",
+    "アムンゼン海",
+    "아문센해"
+   ],
+   "lon": -106.37,
+   "lat": -74.032,
+   "q": "Q72154",
+   "wd": [
+    [
+     "Amundsen Sea"
+    ],
+    [
+     "阿蒙森海"
+    ],
+    [
+     "阿蒙森海"
+    ],
+    [
+     "mar de Amundsen",
+     "Mar de Amundsen"
+    ],
+    [
+     "mer d'Amundsen",
+     "Mer d'Amundsen"
+    ],
+    [
+     "アムンゼン海"
+    ],
+    [
+     "아문센해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Davis Strait",
+   "names": [
+    "Davis Strait",
+    "戴维斯海峡",
+    "戴維斯海峽",
+    "Estrecho de Davis",
+    "détroit de Davis",
+    "デービス海峡",
+    "데이비스 해협"
+   ],
+   "lon": -58.012,
+   "lat": 64.78,
+   "q": "Q189262",
+   "wd": [
+    [
+     "Davis Strait"
+    ],
+    [
+     "戴维斯海峡"
+    ],
+    [
+     "戴維斯海峽",
+     "戴维斯海峡"
+    ],
+    [
+     "Estrecho de Davis"
+    ],
+    [
+     "détroit de Davis",
+     "Détroit de Davis"
+    ],
+    [
+     "デービス海峡",
+     "デーヴィス海峡",
+     "ディヴィス海峡",
+     "デイビス海峡",
+     "デイヴィス海峡"
+    ],
+    [
+     "데이비스 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Kara Sea",
+   "names": [
+    "Kara Sea",
+    "喀拉海",
+    "喀拉海",
+    "mar de Kara",
+    "mer de Kara",
+    "カラ海",
+    "카라해"
+   ],
+   "lon": 77.018,
+   "lat": 76.252,
+   "q": "Q33629",
+   "wd": [
+    [
+     "Kara Sea",
+     "Icy Sea",
+     "the Icy Sea",
+     "Karskoye More",
+     "Karskoye Sea",
+     "Glacial Sea",
+     "the Glacial Sea"
+    ],
+    [
+     "喀拉海",
+     "卡拉海"
+    ],
+    [
+     "喀拉海",
+     "卡拉海"
+    ],
+    [
+     "mar de Kara",
+     "mar Kara",
+     "Mar de Kara"
+    ],
+    [
+     "mer de Kara",
+     "Mer Glaciale",
+     "Mer de Kara"
+    ],
+    [
+     "カラ海"
+    ],
+    [
+     "카라해",
+     "까라 해",
+     "까라해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Laptev Sea",
+   "names": [
+    "Laptev Sea",
+    "拉普捷夫海",
+    "拉普捷夫海",
+    "mar de Láptev",
+    "mer de Laptev",
+    "ラプテフ海",
+    "랍테프해"
+   ],
+   "lon": 120.588,
+   "lat": 76.221,
+   "q": "Q7988",
+   "wd": [
+    [
+     "Laptev Sea"
+    ],
+    [
+     "拉普捷夫海"
+    ],
+    [
+     "拉普提夫海",
+     "拉普捷夫海"
+    ],
+    [
+     "mar de Láptev",
+     "mar de Laptev",
+     "Mar de Láptev"
+    ],
+    [
+     "mer des Laptev",
+     "mer de Laptev",
+     "Mer des Laptev"
+    ],
+    [
+     "ラプテフ海"
+    ],
+    [
+     "랍테프해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Drake Passage",
+   "names": [
+    "Drake Passage",
+    "德雷克海峡",
+    "德雷克海峽",
+    "Pasaje de Drake",
+    "passage de Drake",
+    "ドレーク海峡",
+    "드레이크 해협"
+   ],
+   "lon": -63.993,
+   "lat": -64.54,
+   "q": "Q143650",
+   "wd": [
+    [
+     "Drake Passage",
+     "Hoces Sea",
+     "Drake Pass"
+    ],
+    [
+     "德雷克海峡",
+     "德瑞克海峽"
+    ],
+    [
+     "德累克海峽",
+     "德雷克海峡",
+     "德瑞克海峽"
+    ],
+    [
+     "Mar de Hoces",
+     "Paso de Drake",
+     "Paso Drake",
+     "Pasaje Drake",
+     "Estrecho de Drake",
+     "Pasaje de Drake"
+    ],
+    [
+     "passage de Drake",
+     "Passage Drake",
+     "Détroit de Drake",
+     "mer de Hoces",
+     "Passage de Drake"
+    ],
+    [
+     "ドレーク海峡",
+     "ドレイク海峡"
+    ],
+    [
+     "드레이크 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bering Sea",
+   "names": [
+    "Bering Sea",
+    "白令海",
+    "白令海",
+    "mar de Bering",
+    "mer de Béring",
+    "ベーリング海",
+    "베링해"
+   ],
+   "lon": -171.654,
+   "lat": 58.107,
+   "q": null
+  },
+  {
+   "cls": "sea",
+   "en": "Sargasso Sea",
+   "names": [
+    "Sargasso Sea",
+    "马尾藻海",
+    "馬尾藻海",
+    "mar de los Sargazos",
+    "mer des Sargasses",
+    "サルガッソ海",
+    "사르가소해"
+   ],
+   "lon": -59.716,
+   "lat": 27.891,
+   "q": "Q169274",
+   "wd": [
+    [
+     "Sargasso Sea"
+    ],
+    [
+     "马尾藻海"
+    ],
+    [
+     "馬尾藻海",
+     "马尾藻海"
+    ],
+    [
+     "Mar de los Sargazos"
+    ],
+    [
+     "mer des Sargasses",
+     "Mer des Sargasses"
+    ],
+    [
+     "サルガッソ海",
+     "サルガッソ",
+     "サルガッソー海",
+     "サルガッソー"
+    ],
+    [
+     "사르가소해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Great Australian Bight",
+   "names": [
+    "Great Australian Bight",
+    "大澳洲湾",
+    "大澳洲灣",
+    "Gran Bahía Australiana",
+    "Grande baie australienne",
+    "グレートオーストラリア湾",
+    "그레이트오스트레일리아만"
+   ],
+   "lon": 132.643,
+   "lat": -36.706,
+   "q": "Q186733",
+   "wd": [
+    [
+     "Great Australian Bight"
+    ],
+    [
+     "大澳洲湾",
+     "大澳洲灣",
+     "大澳大利亞灣"
+    ],
+    [
+     "大澳洲灣",
+     "大澳大利亞灣"
+    ],
+    [
+     "Gran Bahía Australiana",
+     "Gran bahia australiana"
+    ],
+    [
+     "Grande baie australienne",
+     "Grande anse australienne",
+     "Grande Baie australienne"
+    ],
+    [
+     "グレートオーストラリア湾"
+    ],
+    [
+     "그레이트오스트레일리아만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Aden",
+   "names": [
+    "Gulf of Aden",
+    "亚丁湾",
+    "亞丁灣",
+    "Golfo de Adén",
+    "golfe d'Aden",
+    "アデン湾",
+    "아덴만"
+   ],
+   "lon": 47.644,
+   "lat": 12.524,
+   "q": "Q41837",
+   "wd": [
+    [
+     "Gulf of Aden",
+     "Gulf of Berbera"
+    ],
+    [
+     "亚丁湾",
+     "亞丁灣",
+     "亚丁海"
+    ],
+    [
+     "亚丁湾",
+     "亞丁灣",
+     "亚丁海"
+    ],
+    [
+     "Golfo de Adén",
+     "Mar Adén",
+     "Golfo de Aden",
+     "Mar Aden"
+    ],
+    [
+     "golfe d'Aden",
+     "Golfe d'Aden"
+    ],
+    [
+     "アデン湾"
+    ],
+    [
+     "아덴만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Oman",
+   "names": [
+    "Gulf of Oman",
+    "阿曼湾",
+    "阿曼灣",
+    "Golfo de Omán",
+    "Golfe d'Oman",
+    "オマーン湾",
+    "오만만"
+   ],
+   "lon": 58.767,
+   "lat": 24.541,
+   "q": "Q79948",
+   "wd": [
+    [
+     "Gulf of Oman",
+     "Makrān Sea",
+     "Sea of Oman",
+     "Persian Sea"
+    ],
+    [
+     "阿曼灣"
+    ],
+    [
+     "阿曼灣"
+    ],
+    [
+     "Golfo de Omán",
+     "Mar de Omán",
+     "Golfo de Oman",
+     "Mar de Oman"
+    ],
+    [
+     "golfe d'Oman",
+     "Oman",
+     "Golfe d'Oman"
+    ],
+    [
+     "オマーン湾"
+    ],
+    [
+     "오만만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Tyrrhenian Sea",
+   "names": [
+    "Tyrrhenian Sea",
+    "第勒尼安海",
+    "第勒尼安海",
+    "mar Tirreno",
+    "mer Tyrrhénienne",
+    "ティレニア海",
+    "티레니아해"
+   ],
+   "lon": 12.141,
+   "lat": 40.147,
+   "q": "Q38882",
+   "wd": [
+    [
+     "Tyrrhenian Sea"
+    ],
+    [
+     "第勒尼安海",
+     "提雷尼亞海"
+    ],
+    [
+     "第勒尼安海",
+     "提雷尼亞海"
+    ],
+    [
+     "mar Tirreno",
+     "El Tirreno",
+     "Mar Tirreno"
+    ],
+    [
+     "mer Tyrrhénienne",
+     "mer Tyrrhenienne",
+     "Tyrrhénien",
+     "Mer Tyrrhénienne"
+    ],
+    [
+     "ティレニア海",
+     "チレニア海",
+     "テュレニア",
+     "チレニア"
+    ],
+    [
+     "티레니아해",
+     "띠레니아 해",
+     "띠레니아해",
+     "티레니아 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "White Sea",
+   "names": [
+    "White Sea",
+    "白海",
+    "白海",
+    "mar Blanco",
+    "mer Blanche",
+    "白海",
+    "백해"
+   ],
+   "lon": 39.451,
+   "lat": 66.122,
+   "q": "Q44133",
+   "wd": [
+    [
+     "White Sea",
+     "Sea of Darkness"
+    ],
+    [
+     "白海"
+    ],
+    [
+     "白海"
+    ],
+    [
+     "mar Blanco",
+     "Mar Blanco"
+    ],
+    [
+     "mer Blanche",
+     "Mer Blanche"
+    ],
+    [
+     "白海"
+    ],
+    [
+     "백해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "James Bay",
+   "names": [
+    "James Bay",
+    "詹姆斯湾",
+    "詹姆斯灣",
+    "Bahía James",
+    "baie James",
+    "ジェームズ湾",
+    "제임스만"
+   ],
+   "lon": -80.452,
+   "lat": 53.17,
+   "q": "Q223810",
+   "wd": [
+    [
+     "James Bay",
+     "Baie James"
+    ],
+    [
+     "詹姆斯湾",
+     "詹姆斯灣"
+    ],
+    [
+     "詹姆斯灣"
+    ],
+    [
+     "Bahía James",
+     "Bahia James",
+     "Bahía de James",
+     "James Bay",
+     "Bahia de James"
+    ],
+    [
+     "baie James",
+     "James Bay",
+     "Baie James"
+    ],
+    [
+     "ジェームズ湾"
+    ],
+    [
+     "제임스만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Carpentaria",
+   "names": [
+    "Gulf of Carpentaria",
+    "卡奔塔利亚湾",
+    "卡奔塔利亞灣",
+    "Golfo de Carpentaria",
+    "Golfe de Carpentarie",
+    "カーペンタリア湾",
+    "카펀테리아만"
+   ],
+   "lon": 138.992,
+   "lat": -14.546,
+   "q": "Q180844",
+   "wd": [
+    [
+     "Gulf of Carpentaria"
+    ],
+    [
+     "卡奔塔利亚湾",
+     "卡奔塔利亞灣",
+     "澳北湾",
+     "卡奔塔尼亚湾",
+     "喀本塔利亞灣"
+    ],
+    [
+     "卡奔塔利亞灣",
+     "澳北湾",
+     "卡奔塔尼亚湾",
+     "喀本塔利亞灣"
+    ],
+    [
+     "Golfo de Carpentaria"
+    ],
+    [
+     "golfe de Carpentarie",
+     "Golfe de Carpentaria",
+     "Golfe de Carpentarie"
+    ],
+    [
+     "カーペンタリア湾"
+    ],
+    [
+     "카펀테리아만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of California",
+   "names": [
+    "Gulf of California",
+    "加利福尼亚湾",
+    "加利福尼亞灣",
+    "Golfo de California",
+    "golfe de Californie",
+    "カリフォルニア湾",
+    "캘리포니아 만"
+   ],
+   "lon": -111.129,
+   "lat": 27.08,
+   "q": "Q132811",
+   "wd": [
+    [
+     "Gulf of California",
+     "Sea of Cortez",
+     "Sea of Cortés",
+     "Vermilion Sea",
+     "Sea of Cortes"
+    ],
+    [
+     "加利福尼亚湾",
+     "加利福尼亞灣",
+     "加里弗尼亚海湾",
+     "科爾蒂斯海"
+    ],
+    [
+     "加利福尼亞灣",
+     "加利福尼亚湾",
+     "加里弗尼亚海湾",
+     "科爾蒂斯海"
+    ],
+    [
+     "Golfo de California",
+     "Mar de Cortes",
+     "Mar Bermejo",
+     "Mar de Cortés"
+    ],
+    [
+     "golfe de Californie",
+     "mer de Cortès",
+     "mer Vermeille",
+     "mer de Cortez",
+     "mer de Cortés",
+     "Golfe de Californie"
+    ],
+    [
+     "カリフォルニア湾",
+     "コルテス海",
+     "カリフォルニア湾の島々と保護地域群"
+    ],
+    [
+     "캘리포니아 만",
+     "캘리포니아만",
+     "깔리포르니아 해",
+     "코르테스 해",
+     "칼리포르니아 만",
+     "깔리포르니아해",
+     "칼리포르니아만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Hudson Strait",
+   "names": [
+    "Hudson Strait",
+    "哈得逊海峡",
+    "哈得遜海峽",
+    "Estrecho de Hudson",
+    "détroit d'Hudson",
+    "ハドソン海峡",
+    "허드슨 해협"
+   ],
+   "lon": -72.533,
+   "lat": 62.581,
+   "q": "Q207702",
+   "wd": [
+    [
+     "Hudson Strait",
+     "Détroit d'Hudson"
+    ],
+    [
+     "哈得逊海峡"
+    ],
+    [
+     "哈得遜海峽",
+     "哈得逊海峡"
+    ],
+    [
+     "Estrecho de Hudson"
+    ],
+    [
+     "détroit d'Hudson",
+     "Detroit d'Hudson",
+     "Détroit d'Hudson"
+    ],
+    [
+     "ハドソン海峡"
+    ],
+    [
+     "허드슨 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "English Channel",
+   "names": [
+    "English Channel",
+    "英吉利海峡",
+    "英吉利海峽",
+    "canal de la Mancha",
+    "Manche",
+    "イギリス海峡",
+    "영국 해협"
+   ],
+   "lon": -2.611,
+   "lat": 49.75,
+   "q": "Q34640",
+   "wd": [
+    [
+     "English Channel",
+     "the Channel",
+     "British Ocean",
+     "Britannic Ocean",
+     "the English Channel",
+     "British Channel"
+    ],
+    [
+     "英吉利海峡",
+     "英伦海峡",
+     "拉芒什海峡"
+    ],
+    [
+     "英吉利海峽",
+     "英倫海峽",
+     "拉芒什海峽",
+     "英吉利海峡"
+    ],
+    [
+     "canal de la Mancha",
+     "mar de la Mancha",
+     "Canal de la Mancha"
+    ],
+    [
+     "Manche",
+     "Mer Manche",
+     "Mer de la Manche"
+    ],
+    [
+     "イギリス海峡",
+     "ラマンシュ海峡",
+     "英国海峡",
+     "英仏海峡"
+    ],
+    [
+     "영국 해협",
+     "영국해협",
+     "영불 해협",
+     "라망슈",
+     "영불해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Honduras",
+   "names": [
+    "Gulf of Honduras",
+    "洪都拉斯湾",
+    "洪都拉斯灣",
+    "Golfo de Honduras",
+    "Golfe du Honduras",
+    "ホンジュラス湾",
+    "온두라스만"
+   ],
+   "lon": -88.001,
+   "lat": 16.264,
+   "q": "Q795608",
+   "wd": [
+    [
+     "Gulf of Honduras"
+    ],
+    [
+     "洪都拉斯湾",
+     "洪都拉斯灣"
+    ],
+    [
+     "洪都拉斯灣"
+    ],
+    [
+     "Golfo de Honduras"
+    ],
+    [
+     "golfe du Honduras",
+     "Golfe du Honduras"
+    ],
+    [
+     "ホンジュラス湾"
+    ],
+    [
+     "온두라스만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Bothnia",
+   "names": [
+    "Gulf of Bothnia",
+    "波的尼亚湾",
+    "波的尼亞灣",
+    "Golfo de Botnia",
+    "golfe de Botnie",
+    "ボスニア湾",
+    "보트니아만"
+   ],
+   "lon": 20.793,
+   "lat": 62.573,
+   "q": "Q122574",
+   "wd": [
+    [
+     "Gulf of Bothnia",
+     "Pohjanlahti",
+     "Bottniska viken",
+     "Bothnia"
+    ],
+    [
+     "波的尼亞灣"
+    ],
+    [
+     "波的尼亞灣"
+    ],
+    [
+     "Golfo de Botnia"
+    ],
+    [
+     "golfe de Botnie",
+     "Golfe de Botnie"
+    ],
+    [
+     "ボスニア湾"
+    ],
+    [
+     "보트니아만",
+     "보스니아 만",
+     "보스니아만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Adriatic Sea",
+   "names": [
+    "Adriatic Sea",
+    "亚得里亚海",
+    "亞得裏亞海",
+    "mar Adriático",
+    "mer Adriatique",
+    "アドリア海",
+    "아드리아해"
+   ],
+   "lon": 16.034,
+   "lat": 42.758,
+   "q": "Q13924",
+   "wd": [
+    [
+     "Adriatic Sea",
+     "Adria",
+     "Mare Adriatico",
+     "Riviera Adriatica",
+     "Adriatic Riviera",
+     "the Adriatic",
+     "Gulf of Venice",
+     "Gulph of Venice",
+     "Jadran"
+    ],
+    [
+     "亚得里亚海"
+    ],
+    [
+     "亞得里亞海",
+     "亚得里亚海"
+    ],
+    [
+     "mar Adriático",
+     "Adriatico",
+     "Mar Adriático"
+    ],
+    [
+     "mer Adriatique",
+     "Mer Adriatique"
+    ],
+    [
+     "アドリア海"
+    ],
+    [
+     "아드리아해",
+     "아드리아 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Great Barrier Reef",
+   "names": [
+    "Great Barrier Reef",
+    "大堡礁",
+    "大堡礁",
+    "Gran barrera de coral",
+    "grande barrière de corail",
+    "グレート・バリア・リーフ",
+    "그레이트배리어리프"
+   ],
+   "lon": 148.37,
+   "lat": -18.422,
+   "q": "Q7343",
+   "wd": [
+    [
+     "Great Barrier Reef",
+     "The Great Barrier Reef",
+     "Great Barrier Reef World Heritage Site (natural or mixed)",
+     "La Grande Barrière"
+    ],
+    [
+     "大堡礁"
+    ],
+    [
+     "大堡礁"
+    ],
+    [
+     "Gran barrera de coral",
+     "Gran Barrera de Coral"
+    ],
+    [
+     "grande barrière de corail",
+     "Grande Barrière de corail"
+    ],
+    [
+     "グレートバリアリーフ",
+     "グレート・バリア・リーフ",
+     "大堡礁",
+     "グレートバリアーリーフ",
+     "グレート・バリアリーフ"
+    ],
+    [
+     "그레이트배리어리프"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bristol Channel",
+   "names": [
+    "Bristol Channel",
+    "布里斯托湾",
+    "布裏斯託灣",
+    "Canal de Bristol",
+    "canal de Bristol",
+    "ブリストル海峡",
+    "브리스틀 해협"
+   ],
+   "lon": -5.038,
+   "lat": 51.153,
+   "q": "Q188203",
+   "wd": [
+    [
+     "Bristol Channel",
+     "Bristoll Channel"
+    ],
+    [
+     "布里斯托湾",
+     "布里斯托尔湾",
+     "布里斯托海峽"
+    ],
+    [
+     "布里斯托湾",
+     "布里斯托尔湾",
+     "布里斯托海峽"
+    ],
+    [
+     "Canal de Bristol"
+    ],
+    [
+     "canal de Bristol",
+     "Bristol Channel",
+     "Canal de Bristol"
+    ],
+    [
+     "ブリストル海峡"
+    ],
+    [
+     "브리스틀 해협",
+     "브리스톨 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Sea of the Hebrides",
+   "names": [
+    "Sea of the Hebrides",
+    "赫布里底海",
+    "赫布裏底海",
+    "mar de las Hébridas",
+    "mer des Hébrides",
+    "ヘブリディーズ海",
+    "헤브리디스해"
+   ],
+   "lon": -6.394,
+   "lat": 56.431,
+   "q": "Q1971856",
+   "wd": [
+    [
+     "Sea of the Hebrides"
+    ],
+    [
+     "赫布里底海"
+    ],
+    [
+     "赫布里底海"
+    ],
+    [
+     "mar de las Hébridas",
+     "mar de las Hebridas",
+     "Mar de las Hébridas"
+    ],
+    [
+     "mer des Hébrides",
+     "Mer des Hébrides"
+    ],
+    [
+     "ヘブリディーズ海"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Finland",
+   "names": [
+    "Gulf of Finland",
+    "芬兰湾",
+    "芬蘭灣",
+    "Golfo de Finlandia",
+    "golfe de Finlande",
+    "フィンランド湾",
+    "핀란드만"
+   ],
+   "lon": 26.384,
+   "lat": 59.929,
+   "q": "Q14686",
+   "wd": [
+    [
+     "Gulf of Finland"
+    ],
+    [
+     "芬蘭灣"
+    ],
+    [
+     "芬蘭灣"
+    ],
+    [
+     "Golfo de Finlandia"
+    ],
+    [
+     "golfe de Finlande",
+     "Golfe de Finlande"
+    ],
+    [
+     "フィンランド湾"
+    ],
+    [
+     "핀란드만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Lion",
+   "names": [
+    "Gulf of Lion",
+    "利翁湾",
+    "利翁灣",
+    "Golfo de León",
+    "Golfe du Lion",
+    "リオン湾",
+    "리옹만"
+   ],
+   "lon": 3.994,
+   "lat": 42.911,
+   "q": "Q210118",
+   "wd": [
+    [
+     "Gulf of Lion"
+    ],
+    [
+     "利翁湾",
+     "利翁灣"
+    ],
+    [
+     "利翁灣"
+    ],
+    [
+     "Golfo de León",
+     "Golfo de Leon"
+    ],
+    [
+     "golfe du Lion",
+     "Golfe du Lion"
+    ],
+    [
+     "リオン湾",
+     "リヨン湾"
+    ],
+    [
+     "리옹만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Florida Strait",
+   "names": [
+    "Florida Strait",
+    "佛罗里达海峡",
+    "佛羅裏達海峽",
+    "Estrecho de Florida",
+    "détroit de Floride",
+    "フロリダ海峡",
+    "플로리다 해협"
+   ],
+   "lon": -80.255,
+   "lat": 24.607,
+   "q": "Q232912",
+   "wd": [
+    [
+     "Florida Strait",
+     "Straits of Florida",
+     "Florida Straits",
+     "New Bahama Channel"
+    ],
+    [
+     "佛罗里达海峡",
+     "佛羅里達海峽"
+    ],
+    [
+     "佛羅里達海峽",
+     "佛罗里达海峡"
+    ],
+    [
+     "Estrecho de Florida",
+     "Estrecho de la Florida"
+    ],
+    [
+     "détroit de Floride",
+     "Detroit de Floride",
+     "Détroit de Floride"
+    ],
+    [
+     "フロリダ海峡"
+    ],
+    [
+     "플로리다 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bay of Plenty",
+   "names": [
+    "Bay of Plenty",
+    "丰盛湾",
+    "豐盛灣",
+    "bahía de Plenty",
+    "baie de l'Abondance",
+    "プレンティ湾",
+    "플렌티만"
+   ],
+   "lon": 176.827,
+   "lat": -37.443,
+   "q": "Q140290",
+   "wd": [
+    [
+     "Bay of Plenty"
+    ],
+    [
+     "丰盛湾",
+     "普伦蒂湾"
+    ],
+    [
+     "丰盛湾",
+     "普伦蒂湾"
+    ],
+    [
+     "Bay of Plenty",
+     "Bahia de la Abundancia",
+     "Bahía de la Abundancia"
+    ],
+    [
+     "baie de l'Abondance",
+     "Baie de l'Abondance"
+    ],
+    [
+     "プレンティ湾",
+     "ベイ・オブ・プレンティ"
+    ],
+    [
+     "베이오브플렌티 지방",
+     "베이 오브 플렌티",
+     "베이오브플렌티",
+     "플렌티만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Northwest Passage",
+   "names": [
+    "Northwest Passage",
+    "西北水道",
+    "西北水道",
+    "paso del Noroeste",
+    "passage du Nord-Ouest",
+    "北西航路",
+    "북서항로"
+   ],
+   "lon": -99.287,
+   "lat": 74.316,
+   "q": "Q81136",
+   "wd": [
+    [
+     "Northwest Passage",
+     "strait of Anián",
+     "Northwestern Passages",
+     "Canadian Northwest Passage",
+     "strait of Anian",
+     "NWP",
+     "North-West Passage"
+    ],
+    [
+     "西北航道",
+     "西北通道",
+     "西北走廊",
+     "西北航走廊"
+    ],
+    [
+     "西北航道",
+     "西北通道",
+     "西北走廊",
+     "西北航走廊"
+    ],
+    [
+     "paso del Noroeste",
+     "Paso del Noroeste"
+    ],
+    [
+     "passage du Nord-Ouest",
+     "Passage du Nord-Ouest"
+    ],
+    [
+     "北西航路",
+     "ノースウェスト・パッセージ"
+    ],
+    [
+     "북서항로",
+     "서북항로",
+     "북서 항로"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Ionian Sea",
+   "names": [
+    "Ionian Sea",
+    "爱奥尼亚海",
+    "伊奧尼亞海",
+    "mar Jónico",
+    "mer Ionienne",
+    "イオニア海",
+    "이오니아해"
+   ],
+   "lon": 18.626,
+   "lat": 38.023,
+   "q": "Q37495",
+   "wd": [
+    [
+     "Ionian Sea"
+    ],
+    [
+     "伊奥尼亚海",
+     "伊奧尼亞海"
+    ],
+    [
+     "伊奧尼亞海",
+     "伊奥尼亚海"
+    ],
+    [
+     "mar Jónico",
+     "Mar Jonico",
+     "Mar Jónico"
+    ],
+    [
+     "mer Ionienne",
+     "Mer Ionienne"
+    ],
+    [
+     "イオニア海"
+    ],
+    [
+     "이오니아해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Saint Lawrence",
+   "names": [
+    "Gulf of Saint Lawrence",
+    "圣罗伦斯湾",
+    "聖羅倫斯灣",
+    "Golfo de San Lorenzo",
+    "golfe du Saint-Laurent",
+    "セントローレンス湾",
+    "세인트로렌스만"
+   ],
+   "lon": -61.002,
+   "lat": 48.286,
+   "q": "Q169523",
+   "wd": [
+    [
+     "Gulf of Saint Lawrence",
+     "Gulf of St. Lawrence",
+     "St Lawrence Gulf",
+     "Saint Lawrence Gulf"
+    ],
+    [
+     "圣罗伦斯湾",
+     "聖羅倫斯灣",
+     "圣劳伦斯湾"
+    ],
+    [
+     "聖羅倫斯灣",
+     "圣劳伦斯湾"
+    ],
+    [
+     "Golfo de San Lorenzo",
+     "Gulf of St. Lawrence",
+     "Gulf of St Lawrence"
+    ],
+    [
+     "golfe du Saint-Laurent",
+     "Golfe Saint-Laurent",
+     "Golfe du St-Laurent",
+     "Golfe St-Laurent",
+     "Golfe du Saint-Laurent"
+    ],
+    [
+     "セントローレンス湾",
+     "セント・ローレンス湾"
+    ],
+    [
+     "세인트로렌스만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Molucca Sea",
+   "names": [
+    "Molucca Sea",
+    "马鲁古海",
+    "馬魯古海",
+    "mar de Molucas",
+    "mer des Moluques",
+    "モルッカ海",
+    "말루쿠해"
+   ],
+   "lon": 126.09,
+   "lat": 0.681,
+   "q": "Q185291",
+   "wd": [
+    [
+     "Molucca Sea",
+     "Molukka Sea"
+    ],
+    [
+     "马鲁古海",
+     "馬魯古海"
+    ],
+    [
+     "馬魯古海"
+    ],
+    [
+     "mar de Molucas",
+     "mar de las Molucas",
+     "Mar de Molucas"
+    ],
+    [
+     "mer des Moluques",
+     "Mer des Moluques"
+    ],
+    [
+     "モルッカ海",
+     "マルク海"
+    ],
+    [
+     "말루쿠해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bismarck Sea",
+   "names": [
+    "Bismarck Sea",
+    "俾斯麦海",
+    "俾斯麥海",
+    "mar de Bismarck",
+    "mer de Bismarck",
+    "ビスマルク海",
+    "비스마르크해"
+   ],
+   "lon": 147.372,
+   "lat": -3.594,
+   "q": "Q199436",
+   "wd": [
+    [
+     "Bismarck Sea"
+    ],
+    [
+     "俾斯麦海"
+    ],
+    [
+     "俾斯麥海",
+     "俾斯麦海"
+    ],
+    [
+     "mar de Bismarck",
+     "Mar de Bismarck"
+    ],
+    [
+     "mer de Bismarck",
+     "Mer de Bismarck"
+    ],
+    [
+     "ビスマルク海",
+     "ビスマーク海"
+    ],
+    [
+     "비스마르크해",
+     "비스마르크 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Solomon Sea",
+   "names": [
+    "Solomon Sea",
+    "所罗门海",
+    "所羅門海",
+    "mar de Salomón",
+    "mer des Salomon",
+    "ソロモン海",
+    "솔로몬해"
+   ],
+   "lon": 154.335,
+   "lat": -8.617,
+   "q": "Q199479",
+   "wd": [
+    [
+     "Solomon Sea"
+    ],
+    [
+     "所罗门海"
+    ],
+    [
+     "所羅門海",
+     "所罗门海"
+    ],
+    [
+     "mar de Salomón",
+     "mar de Salomon",
+     "Mar de Salomón"
+    ],
+    [
+     "mer des Salomon",
+     "Mer des Salomon"
+    ],
+    [
+     "ソロモン海",
+     "ニューブリテン海溝"
+    ],
+    [
+     "솔로몬해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Tonkin",
+   "names": [
+    "Gulf of Tonkin",
+    "北部湾",
+    "北部灣",
+    "Golfo de Tonkín",
+    "Golfe du Tonkin",
+    "トンキン湾",
+    "통킹만"
+   ],
+   "lon": 107.764,
+   "lat": 19.86,
+   "q": "Q212428",
+   "wd": [
+    [
+     "Gulf of Tonkin",
+     "Tong King Gulf"
+    ],
+    [
+     "北部湾",
+     "东京湾",
+     "東京灣",
+     "北部灣"
+    ],
+    [
+     "北部灣",
+     "東京灣",
+     "北部湾"
+    ],
+    [
+     "Golfo de Tonkín",
+     "Golfo de Tonkin"
+    ],
+    [
+     "golfe du Tonkin",
+     "Golfe de tonkin",
+     "Baie beibu",
+     "Baie de Beibu",
+     "Vịnh Bắc Bộ",
+     "北部湾",
+     "Golfe du Tonkin"
+    ],
+    [
+     "トンキン湾",
+     "バクホ湾",
+     "北部湾"
+    ],
+    [
+     "통킹만",
+     "박보 만",
+     "통킨 만",
+     "베이부 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bay of Fundy",
+   "names": [
+    "Bay of Fundy",
+    "芬迪湾",
+    "芬迪灣",
+    "Bahía de Fundy",
+    "baie de Fundy",
+    "ファンディ湾",
+    "펀디만"
+   ],
+   "lon": -65.762,
+   "lat": 44.993,
+   "q": "Q181857",
+   "wd": [
+    [
+     "Bay of Fundy",
+     "Fundy Bay",
+     "Baie de Fundy"
+    ],
+    [
+     "芬迪湾"
+    ],
+    [
+     "芬迪灣",
+     "芬迪湾"
+    ],
+    [
+     "Bahía de Fundy",
+     "Bahia de Fundy"
+    ],
+    [
+     "baie de Fundy",
+     "Baie française",
+     "Baie de Fundy"
+    ],
+    [
+     "ファンディ湾",
+     "ファンディー湾"
+    ],
+    [
+     "펀디만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Río de la Plata",
+   "names": [
+    "Río de la Plata",
+    "拉普拉塔河",
+    "拉普拉塔河",
+    "Río de la Plata",
+    "Río de la Plata",
+    "ラプラタ川",
+    "라플라타강"
+   ],
+   "lon": -56.82,
+   "lat": -35.128,
+   "q": "Q35827",
+   "wd": [
+    [
+     "Río de la Plata",
+     "River Plate",
+     "Plata River",
+     "La Plata River"
+    ],
+    [
+     "拉普拉塔河"
+    ],
+    [
+     "拉普拉塔河"
+    ],
+    [
+     "Río de la Plata",
+     "El Plata"
+    ],
+    [
+     "río de la Plata",
+     "Rio de la Plata",
+     "Río de la Plata"
+    ],
+    [
+     "ラプラタ川"
+    ],
+    [
+     "라플라타강"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Strait of Malacca",
+   "names": [
+    "Strait of Malacca",
+    "马六甲海峡",
+    "馬六甲海峽",
+    "Estrecho de Malaca",
+    "détroit de Malacca",
+    "マラッカ海峡",
+    "믈라카 해협"
+   ],
+   "lon": 99.298,
+   "lat": 4.904,
+   "q": "Q48359",
+   "wd": [
+    [
+     "Strait of Malacca",
+     "Malacca Strait",
+     "Strait of Kra",
+     "Kra Strait"
+    ],
+    [
+     "马六甲海峡",
+     "麻六甲海峽",
+     "馬六甲海峽"
+    ],
+    [
+     "馬六甲海峽",
+     "马六甲海峡",
+     "麻六甲海峽"
+    ],
+    [
+     "Estrecho de Malaca",
+     "Estrecho de Melaka"
+    ],
+    [
+     "détroit de Malacca",
+     "détroit de Kra",
+     "Détroit de Malacca"
+    ],
+    [
+     "マラッカ海峡",
+     "シンガポール海峡"
+    ],
+    [
+     "믈라카 해협",
+     "말라카 해협",
+     "말라까 해협",
+     "말라까해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Singapore Strait",
+   "names": [
+    "Singapore Strait",
+    "新加坡海峡",
+    "新加坡海峽",
+    "Estrecho de Singapur",
+    "détroit de Singapour",
+    "シンガポール海峡",
+    "싱가포르 해협"
+   ],
+   "lon": 103.919,
+   "lat": 1.266,
+   "q": "Q205655",
+   "wd": [
+    [
+     "Singapore Strait",
+     "Straits of Singapore"
+    ],
+    [
+     "新加坡海峡"
+    ],
+    [
+     "新加坡海峽",
+     "新加坡海峡"
+    ],
+    [
+     "Estrecho de Singapur"
+    ],
+    [
+     "détroit de Singapour",
+     "Détroit de Singapour"
+    ],
+    [
+     "シンガポール海峡"
+    ],
+    [
+     "싱가포르 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Makassar Strait",
+   "names": [
+    "Makassar Strait",
+    "望加锡海峡",
+    "望加錫海峽",
+    "Estrecho de Macasar",
+    "détroit de Macassar",
+    "マカッサル海峡",
+    "마카사르 해협"
+   ],
+   "lon": 118.215,
+   "lat": -2.027,
+   "q": "Q194477",
+   "wd": [
+    [
+     "Makassar Strait"
+    ],
+    [
+     "望加锡海峡",
+     "馬加撒海峽"
+    ],
+    [
+     "望加錫海峽",
+     "望加锡海峡",
+     "馬加撒海峽"
+    ],
+    [
+     "Estrecho de Macasar",
+     "Estrecho de Makasar",
+     "Estrecho de Makassar"
+    ],
+    [
+     "détroit de Macassar",
+     "detroit de Macassar",
+     "détroit de Makassar",
+     "detroit de Makassar",
+     "Détroit de Macassar"
+    ],
+    [
+     "マカッサル海峡"
+    ],
+    [
+     "마카사르 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Ceram Sea",
+   "names": [
+    "Ceram Sea",
+    "塞兰海",
+    "塞蘭海",
+    "mar de Ceram",
+    "mer de Seram",
+    "セラム海",
+    "스람해"
+   ],
+   "lon": 130.231,
+   "lat": -2.697,
+   "q": "Q210855",
+   "wd": [
+    [
+     "Seram Sea"
+    ],
+    [
+     "塞兰海",
+     "塞蘭海"
+    ],
+    [
+     "塞蘭海"
+    ],
+    [
+     "mar de Ceram",
+     "Laut Seram",
+     "Mar de Ceram"
+    ],
+    [
+     "mer de Seram",
+     "mer de Ceram",
+     "Mer de Céram"
+    ],
+    [
+     "セラム海"
+    ],
+    [
+     "스람해",
+     "세람 해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Seto Inland Sea",
+   "names": [
+    "Seto Inland Sea",
+    "濑户内海",
+    "瀨戶內海",
+    "mar interior de Seto",
+    "mer intérieure de Seto",
+    "瀬戸内海",
+    "세토 내해"
+   ],
+   "lon": 133.138,
+   "lat": 33.973,
+   "q": "Q231312",
+   "wd": [
+    [
+     "Seto Inland Sea",
+     "Inland Sea",
+     "Setouchi Sea"
+    ],
+    [
+     "濑户内海",
+     "瀨戶內海",
+     "瀬戸内海"
+    ],
+    [
+     "瀨戶內海",
+     "濑户内海",
+     "瀬戸内海"
+    ],
+    [
+     "mar interior de Seto",
+     "Seto Naikai",
+     "Seto-naikai",
+     "mar de Seto",
+     "Mar interior de Seto"
+    ],
+    [
+     "mer intérieure de Seto",
+     "Seto Naikai",
+     "Mer intérieure de Seto"
+    ],
+    [
+     "瀬戸内海"
+    ],
+    [
+     "세토 내해",
+     "세토나이카이",
+     "세토내해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Taiwan Strait",
+   "names": [
+    "Taiwan Strait",
+    "台湾海峡",
+    "臺灣海峽",
+    "Estrecho de Taiwán",
+    "détroit de Taïwan",
+    "台湾海峡",
+    "타이완 해협"
+   ],
+   "lon": 119.359,
+   "lat": 24.238,
+   "q": "Q127031",
+   "wd": [
+    [
+     "Taiwan Strait",
+     "Formosa Strait",
+     "Strait of Formosa",
+     "Strait of Fokien",
+     "Strait of Fujian",
+     "Black Ditch",
+     "Fokien Strait",
+     "Fokien Str.",
+     "Fujian Strait",
+     "Fujian Str.",
+     "Formosa Str.",
+     "Taiwan Str.",
+     "Strait of Taiwan"
+    ],
+    [
+     "台湾海峡",
+     "台灣海峽",
+     "閩海",
+     "台海",
+     "福摩沙海峡",
+     "福摩萨海峡",
+     "福尔摩沙海峡",
+     "臺灣海峽",
+     "黑水溝",
+     "烏水溝"
+    ],
+    [
+     "臺灣海峽",
+     "台海",
+     "福爾摩沙海峽",
+     "黑水溝",
+     "台灣海峽",
+     "臺海",
+     "閩海",
+     "福摩沙海峡",
+     "福摩萨海峡",
+     "福尔摩沙海峡",
+     "台湾海峡",
+     "烏水溝"
+    ],
+    [
+     "Estrecho de Taiwán",
+     "Estrecho de Taiwan",
+     "Estrecho de Formosa"
+    ],
+    [
+     "détroit de Taïwan",
+     "Detroit de Taiwan",
+     "Détroit de Formose",
+     "Détroit de Taiwan",
+     "frontière entre la République de Chine et la République populaire de Chine",
+     "Détroit de Taïwan"
+    ],
+    [
+     "台湾海峡",
+     "中台国境"
+    ],
+    [
+     "대만 해협",
+     "타이완 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Tikahtnu Inlet",
+   "names": [
+    "Tikahtnu Inlet",
+    "库克湾",
+    "庫克灣",
+    "Ensenada de Tikahtnu",
+    "Golfe de Cook",
+    "クック湾",
+    "쿡 인렛"
+   ],
+   "lon": -152.14,
+   "lat": 59.992,
+   "q": "Q1129590",
+   "wd": [
+    [
+     "Cook Inlet",
+     "Tikahtnu Inlet",
+     "Baie Kenaiskaia",
+     "Baie de Cook",
+     "Cook's Arm",
+     "Cook's Inlet",
+     "Cooks Inlet",
+     "Cooks River",
+     "Danse",
+     "Groosgincloose",
+     "Kenai Bay",
+     "Kenaiaskoi Golfe",
+     "Kenaischev Ttunaiskysch",
+     "Kenaiskischer",
+     "Kenaiskischev Meerbusen",
+     "Nuti",
+     "Nuti Tikahtnu",
+     "Sund Kenai",
+     "Tika'atnu",
+     "Tikahtnu",
+     "Too Chux Bogha",
+     "Zaliv Kenayskoy"
+    ],
+    [
+     "库克湾",
+     "科克灣"
+    ],
+    [
+     "库克湾",
+     "科克灣"
+    ],
+    [
+     "Ensenada de Tikahtnu",
+     "Cook Inlet",
+     "Ensenada de cook",
+     "Ensenada de Cook"
+    ],
+    [
+     "golfe de Cook",
+     "Cook Inlet",
+     "Golfe de Cook"
+    ],
+    [
+     "クック湾"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bristol Bay",
+   "names": [
+    "Bristol Bay",
+    "布里斯托尔湾",
+    "布裏斯託爾灣",
+    "Bahía de Bristol",
+    "baie de Bristol",
+    "ブリストル湾",
+    "브리스틀만"
+   ],
+   "lon": -159.956,
+   "lat": 57.679,
+   "q": "Q917872",
+   "wd": [
+    [
+     "Bristol Bay"
+    ],
+    [
+     "布里斯托爾灣 (阿拉斯加)",
+     "布里斯托爾灣"
+    ],
+    [
+     "布里斯托爾灣 (阿拉斯加)",
+     "布里斯托爾灣"
+    ],
+    [
+     "Bahía de Bristol",
+     "Bahia de Bristol"
+    ],
+    [
+     "baie de Bristol",
+     "Baie de Bristol"
+    ],
+    [
+     "ブリストル湾"
+    ],
+    [
+     "브리스틀만",
+     "브리스톨 만",
+     "브리스톨만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Melville Bay",
+   "names": [
+    "Melville Bay",
+    "梅尔维尔湾",
+    "麥爾維爾灣",
+    "Bahía Melville",
+    "baie de Melville",
+    "メルヴィル湾",
+    "멜빌 베이"
+   ],
+   "lon": -61.146,
+   "lat": 75.419,
+   "q": "Q2336534",
+   "wd": [
+    [
+     "Melville Bay",
+     "Melville Bugt"
+    ],
+    [
+     "梅爾維爾灣"
+    ],
+    [
+     "梅爾維爾灣"
+    ],
+    [
+     "Bahía Melville",
+     "Bahía de Melville",
+     "Bahia de Melville",
+     "Bahia Melville",
+     "Melville Bay"
+    ],
+    [
+     "baie de Melville",
+     "Baie de Melville"
+    ],
+    [
+     "メルヴィル湾",
+     "メルビル湾"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Maine",
+   "names": [
+    "Gulf of Maine",
+    "缅因湾",
+    "緬因灣",
+    "Golfo de Maine",
+    "golfe du Maine",
+    "メイン湾",
+    "메인만"
+   ],
+   "lon": -68.465,
+   "lat": 43.331,
+   "q": "Q876470",
+   "wd": [
+    [
+     "Gulf of Maine"
+    ],
+    [
+     "缅因湾"
+    ],
+    [
+     "緬因灣",
+     "缅因湾"
+    ],
+    [
+     "Golfo de Maine"
+    ],
+    [
+     "golfe du Maine",
+     "Golfe du Maine"
+    ],
+    [
+     "メイン湾",
+     "メーン湾"
+    ],
+    [
+     "메인만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Chesapeake Bay",
+   "names": [
+    "Chesapeake Bay",
+    "切萨皮克湾",
+    "契沙比克灣",
+    "bahía de Chesapeake",
+    "baie de Chesapeake",
+    "チェサピーク湾",
+    "체서피크만"
+   ],
+   "lon": -76.295,
+   "lat": 38.048,
+   "q": "Q216868",
+   "wd": [
+    [
+     "Chesapeake Bay"
+    ],
+    [
+     "切萨皮克湾",
+     "乞沙比克灣",
+     "契沙比克灣"
+    ],
+    [
+     "契沙比克灣",
+     "切萨皮克湾",
+     "乞沙比克灣"
+    ],
+    [
+     "bahía de Chesapeake",
+     "bahia de Chesapeake",
+     "bahia Chesapeake",
+     "Chesapeake Bay",
+     "bahía Chesapeake",
+     "Bahía de Chesapeake"
+    ],
+    [
+     "baie de Chesapeake",
+     "Chesapeake Bay",
+     "Baie de la Cheasapeake",
+     "Baie de Cheasapeake",
+     "Baie de la Chesapeake",
+     "Baie de Chesapeak",
+     "Baie de Chesapeake"
+    ],
+    [
+     "チェサピーク湾"
+    ],
+    [
+     "체서피크만",
+     "체서피크 베이",
+     "체사피크 베이",
+     "체사피크 만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Strait of Gibraltar",
+   "names": [
+    "Strait of Gibraltar",
+    "直布罗陀海峡",
+    "直布羅陀海峽",
+    "Estrecho de Gibraltar",
+    "détroit de Gibraltar",
+    "ジブラルタル海峡",
+    "지브롤터 해협"
+   ],
+   "lon": -5.685,
+   "lat": 35.98,
+   "q": "Q36124",
+   "wd": [
+    [
+     "Strait of Gibraltar"
+    ],
+    [
+     "直布羅陀海峽",
+     "直布罗陀海峡"
+    ],
+    [
+     "直布羅陀海峽",
+     "直布罗陀海峡"
+    ],
+    [
+     "Estrecho de Gibraltar"
+    ],
+    [
+     "détroit de Gibraltar",
+     "Detroit de Gibraltar",
+     "Colonnes d'Héraclès",
+     "Détroit de Gibraltar"
+    ],
+    [
+     "ジブラルタル海峡",
+     "ジベルテッラ海峡"
+    ],
+    [
+     "지브롤터 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "San Jorge Gulf",
+   "names": [
+    "San Jorge Gulf",
+    "圣豪尔赫湾",
+    "聖豪爾赫灣",
+    "Golfo San Jorge",
+    "Golfe San Jorge",
+    "サンホルヘ湾",
+    "골포 산 호르헤"
+   ],
+   "lon": -66.508,
+   "lat": -46.053,
+   "q": "Q1536292",
+   "wd": [
+    [
+     "San Jorge Gulf"
+    ],
+    [
+     "聖豪爾赫灣"
+    ],
+    [
+     "聖豪爾赫灣"
+    ],
+    [
+     "Golfo San Jorge",
+     "Golfo de San Jorge"
+    ],
+    [
+     "golfe San Jorge",
+     "Golfe San Jorge"
+    ],
+    [
+     "サンホルヘ湾"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Balearic Sea",
+   "names": [
+    "Balearic Sea",
+    "巴利阿里海",
+    "巴利阿里海",
+    "mar Balear",
+    "mer des Baléares",
+    "バレアレス海",
+    "발레아레스해"
+   ],
+   "lon": 1.975,
+   "lat": 40.078,
+   "q": "Q200712",
+   "wd": [
+    [
+     "Balearic Sea",
+     "Iberian Sea"
+    ],
+    [
+     "巴利阿里海"
+    ],
+    [
+     "巴利阿里海"
+    ],
+    [
+     "mar Balear",
+     "mar Balearico",
+     "mar Baleárico",
+     "mar Iberico",
+     "mar Ibérico",
+     "mar de las Baleares",
+     "Mar Balear"
+    ],
+    [
+     "mer des Baléares",
+     "Mer Ibérique",
+     "Mer des Baléares"
+    ],
+    [
+     "バレアレス海"
+    ],
+    [
+     "발레아레스해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Aegean Sea",
+   "names": [
+    "Aegean Sea",
+    "爱琴海",
+    "愛琴海",
+    "mar Egeo",
+    "mer Égée",
+    "エーゲ海",
+    "에게해"
+   ],
+   "lon": 25.184,
+   "lat": 38.786,
+   "q": "Q34575",
+   "wd": [
+    [
+     "Aegean Sea"
+    ],
+    [
+     "爱琴海",
+     "愛琴海"
+    ],
+    [
+     "愛琴海",
+     "爱琴海"
+    ],
+    [
+     "mar Egeo",
+     "Egeo",
+     "Mar Egeo"
+    ],
+    [
+     "mer Égée",
+     "Mer Egee",
+     "Égée",
+     "Mer Egée",
+     "Mer Égée"
+    ],
+    [
+     "エーゲ海",
+     "エーゲウス海"
+    ],
+    [
+     "에게해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Mannar",
+   "names": [
+    "Gulf of Mannar",
+    "马纳尔湾",
+    "馬納灣",
+    "Golfo de Mannar",
+    "golfe de Mannar",
+    "マンナール湾",
+    "만나르만"
+   ],
+   "lon": 78.982,
+   "lat": 8.368,
+   "q": "Q622811",
+   "wd": [
+    [
+     "Gulf of Mannar",
+     "Gulf of Manaar"
+    ],
+    [
+     "马纳尔湾",
+     "曼納灣"
+    ],
+    [
+     "馬納灣",
+     "曼納灣",
+     "马纳尔湾"
+    ],
+    [
+     "Golfo de Mannar",
+     "Golfo de Mannār"
+    ],
+    [
+     "golfe de Mannar",
+     "golfe de Manaar",
+     "Golfe de Mannar"
+    ],
+    [
+     "マンナール湾"
+    ],
+    [
+     "만나르만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Shelikhov Gulf",
+   "names": [
+    "Shelikhov Gulf",
+    "舍利霍夫湾",
+    "舍利霍夫灣",
+    "Golfo de Shélijov",
+    "Golfe de Chelikhov",
+    "シェリホフ湾",
+    "셸리호바 걸프"
+   ],
+   "lon": 158.758,
+   "lat": 60.191,
+   "q": "Q639399",
+   "wd": [
+    [
+     "Shelikhov Gulf"
+    ],
+    [
+     "舍利霍夫灣"
+    ],
+    [
+     "舍利霍夫灣"
+    ],
+    [
+     "Golfo de Shélijov",
+     "Golfo de Shelijov"
+    ],
+    [
+     "golfe de Chelikhov",
+     "Golfe de Chelikhov"
+    ],
+    [
+     "シェリホフ湾"
+    ],
+    []
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Bohai Sea",
+   "names": [
+    "Bohai Sea",
+    "渤海",
+    "渤海",
+    "mar de Bohai",
+    "mer de Bohai",
+    "渤海",
+    "보하이해"
+   ],
+   "lon": 120.019,
+   "lat": 38.986,
+   "q": "Q181969",
+   "wd": [
+    [
+     "Bohai Sea",
+     "Gulf of Pechili",
+     "Gulf of Pe-Chili",
+     "Gulf of Chihli",
+     "Gulf of Beizhili",
+     "Beizhili Gulf",
+     "Bohai Gulf",
+     "Gulf of Bohai",
+     "Bohai"
+    ],
+    [
+     "渤海"
+    ],
+    [
+     "渤海"
+    ],
+    [
+     "mar de Bohai",
+     "golfo de Bohai",
+     "golfo de Chihli",
+     "golfo de Pechihli",
+     "Mar de Bohai"
+    ],
+    [
+     "mer de Bohai",
+     "Golfe de Bohai",
+     "Golfe-Petcheli",
+     "Golfe de Petcheli"
+    ],
+    [
+     "渤海",
+     "渤海海峡",
+     "莱州湾",
+     "遼東湾",
+     "渤海湾"
+    ],
+    [
+     "보하이해",
+     "라이저우 만",
+     "보하이",
+     "발해해"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Kutch",
+   "names": [
+    "Gulf of Kutch",
+    "嘎奇湾",
+    "嘠奇灣",
+    "Golfo de Kutch",
+    "Golfe de Kutch",
+    "カッチ湾",
+    "쿠치만"
+   ],
+   "lon": 69.56,
+   "lat": 22.676,
+   "q": "Q844917",
+   "wd": [
+    [
+     "Gulf of Kutch"
+    ],
+    [
+     "卡奇湾"
+    ],
+    [
+     "卡奇灣",
+     "卡奇湾"
+    ],
+    [
+     "Golfo de Kutch",
+     "Golfo de Katch"
+    ],
+    [
+     "golfe de Kutch",
+     "Golfe de Kutch"
+    ],
+    [
+     "カッチ湾"
+    ],
+    [
+     "쿠치만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Gulf of Panama",
+   "names": [
+    "Gulf of Panama",
+    "巴拿马湾",
+    "巴拿馬灣",
+    "Golfo de Panamá",
+    "Golfe de Panama",
+    "パナマ湾",
+    "파나마만"
+   ],
+   "lon": -79.237,
+   "lat": 8.15,
+   "q": "Q645012",
+   "wd": [
+    [
+     "Gulf of Panama",
+     "Panama Bight"
+    ],
+    [
+     "巴拿马湾"
+    ],
+    [
+     "巴拿马湾"
+    ],
+    [
+     "Golfo de Panamá",
+     "Golfo de Panama"
+    ],
+    [
+     "golfe de Panama",
+     "Golfe de Panamá",
+     "Golfe de Panama"
+    ],
+    [
+     "パナマ湾"
+    ],
+    [
+     "파나마만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Amundsen Gulf",
+   "names": [
+    "Amundsen Gulf",
+    "阿蒙森湾",
+    "阿蒙森灣",
+    "Golfo de Amundsen",
+    "Golfe d'Amundsen",
+    "アムンゼン湾",
+    "아문센만"
+   ],
+   "lon": -122.408,
+   "lat": 70.585,
+   "q": "Q1974744",
+   "wd": [
+    [
+     "Amundsen Gulf"
+    ],
+    [
+     "阿蒙森灣"
+    ],
+    [
+     "阿蒙森灣"
+    ],
+    [
+     "Golfo de Amundsen"
+    ],
+    [
+     "golfe d'Amundsen",
+     "Golfe d'Amundsen"
+    ],
+    [
+     "アムンゼン湾"
+    ],
+    [
+     "아문센만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Viscount Melville Sound",
+   "names": [
+    "Viscount Melville Sound",
+    "梅尔维尔子爵海峡",
+    "梅爾維爾子爵海峽",
+    "Viscount Melville Sound",
+    "détroit du Vicomte Melville",
+    "バイカウントメルビル海峡",
+    "비스카운트멜빌 해협"
+   ],
+   "lon": -109.902,
+   "lat": 73.942,
+   "q": "Q5605258",
+   "wd": [
+    [
+     "Viscount Melville Sound"
+    ],
+    [
+     "梅尔维尔子爵海峡"
+    ],
+    [
+     "梅爾維爾子爵海峽",
+     "梅尔维尔子爵海峡"
+    ],
+    [
+     "Viscount Melville Sound",
+     "Vizconde Melville Sound",
+     "Estrecho Vizconde Melville",
+     "Estrecho Viscount Melville",
+     "Melville Sound"
+    ],
+    [
+     "détroit du Vicomte Melville",
+     "Viscont Melville Sound",
+     "Viscount Melville Sound",
+     "Détroit du Vicomte-Melville"
+    ],
+    [
+     "バイカウントメルビル海峡",
+     "ヴァイカウントメルヴィル海峡"
+    ],
+    [
+     "비스카운트멜빌 해협"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Ungava Bay",
+   "names": [
+    "Ungava Bay",
+    "昂加瓦湾",
+    "昂加瓦灣",
+    "Bahía de Ungava",
+    "baie d'Ungava",
+    "アンガヴァ湾",
+    "웅가바 베이"
+   ],
+   "lon": -67.609,
+   "lat": 59.558,
+   "q": "Q1165951",
+   "wd": [
+    [
+     "Ungava Bay"
+    ],
+    [
+     "昂加瓦湾",
+     "昂加瓦灣"
+    ],
+    [
+     "昂加瓦灣"
+    ],
+    [
+     "Bahía de Ungava",
+     "Bahia de ungava"
+    ],
+    [
+     "baie d'Ungava",
+     "Baie d'Ungava"
+    ],
+    [
+     "アンガヴァ湾"
+    ],
+    [
+     "웅가바만",
+     "엉게이바만"
+    ]
+   ]
+  },
+  {
+   "cls": "sea",
+   "en": "Korea Strait",
+   "names": [
+    "Korea Strait",
+    "朝鲜海峡",
+    "朝鮮海峽",
+    "Estrecho de Corea",
+    "détroit de Corée",
+    "対馬海峡",
+    "대한해협"
+   ],
+   "lon": 128.739,
+   "lat": 34.031,
+   "q": "Q52052",
+   "wd": [
+    [
+     "Korea Strait",
+     "Strait of Korea",
+     "Corea Strait",
+     "Strait of Corea",
+     "Korea Str.",
+     "Corea Str.",
+     "Str. of Korea",
+     "Str. of Corea"
+    ],
+    [
+     "朝鲜海峡",
+     "大韓海峽",
+     "朝鮮海峽",
+     "조선해협",
+     "대한해협",
+     "조선해협（朝鮮海峽）"
+    ],
+    [
+     "朝鮮海峽",
+     "朝鲜海峡",
+     "大韓海峽",
+     "조선해협",
+     "대한해협",
+     "조선해협（朝鮮海峽）"
+    ],
+    [
+     "Estrecho de Corea"
+    ],
+    [
+     "détroit de Corée",
+     "Détroit de Corée"
+    ],
+    [
+     "対馬海峡",
+     "大韓海峡",
+     "朝鮮海峡"
+    ],
+    [
+     "대한해협",
+     "조선해협"
+    ]
+   ]
+  }
+ ]
+}
