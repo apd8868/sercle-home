@@ -25,3 +25,16 @@ corrected file directly.
 - Follow-up (same day): the first rule needed our whole name inside the Wikidata label, so truncated forms ("Gran
   Esclavo") were not fixed although listed above; the rule now needs all our words in the label (364 fields).
   Laguna Madre has no wikidataid in Natural Earth and keeps "Lake Laguna Madre" (unverified).
+
+## Rivers, ranges and land regions (2026-12-29 08:00-08:40)
+- `river-check.mjs`: the 38 river labels, Wikidata item via the English Wikipedia title (batched): 36 found, all 252
+  names match Wikidata labels, aliases or titles. No change. Lancang and Yenisey not found by title.
+- `label-check.mjs`: the 301 range/land/canyon labels, QID from Natural Earth 1:10m geography regions (WIKIDATAID,
+  nearest feature of the same English name): 275 with QID, 1,925 names: 1,608 match, 238 without a Wikidata label,
+  79 differ (`range-check.json`). Most differences are other valid renderings (Chinese transliterations, Manchurian
+  vs Northeast China Plain) and are kept.
+- `fix_region_names.py` changes only 15 clear errors (`region-name-fixes.json`): Korean transliterated generic words
+  (체인 아나미틱 -> 안남산맥, 중가 베이신 -> 준가얼 분지, 페닌슐라 웅가바 -> 웅가바반도), Japanese katakana generics
+  (スコット・マウンテンズ -> スコット山脈), French/Spanish names left in English (Amazon Delta -> Delta de l'Amazone,
+  Superior Upland -> Altiplanicie laurentina) and es "Tierras Altas de Guinea" for the Guiana Highlands.
+  A first, wider rule also replaced correct French/Spanish proper names (Sahara, Tian Shan); it was narrowed before use.

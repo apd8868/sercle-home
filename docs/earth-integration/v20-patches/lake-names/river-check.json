@@ -1,0 +1,1854 @@
+{
+ "read": "2026-12-29T15:55:15.402Z",
+ "source": "Wikidata via enwiki title lookup (P31 river or similar), labels, aliases, Wikipedia titles",
+ "out": [
+  {
+   "en": "Euphrates",
+   "names": [
+    "Euphrates",
+    "幼发拉底河",
+    "幼發拉底河",
+    "Éufrates",
+    "Euphrate",
+    "ユーフラテス川",
+    "유프라테스강"
+   ],
+   "q": "Q34589",
+   "wd": [
+    [
+     "Euphrates"
+    ],
+    [
+     "幼发拉底河",
+     "伯拉大河",
+     "伯拉河",
+     "幼发拉的河",
+     "幼發拉底河"
+    ],
+    [
+     "幼发拉底河",
+     "伯拉大河",
+     "伯拉河",
+     "幼发拉的河",
+     "幼發拉底河"
+    ],
+    [
+     "Éufrates",
+     "Rio Eufrates",
+     "Río Éufrates",
+     "Rio Éufrates",
+     "Eúfrates",
+     "Río Eufrates",
+     "Eufrates"
+    ],
+    [
+     "Euphrate"
+    ],
+    [
+     "ユーフラテス川",
+     "ユーフラテス",
+     "エウフラテス川",
+     "ユーフラテス河"
+    ],
+    [
+     "유프라테스강",
+     "에우프라테스 강",
+     "푸라트강",
+     "푸라트 강",
+     "유프라테스"
+    ]
+   ]
+  },
+  {
+   "en": "Nile",
+   "names": [
+    "Nile",
+    "尼罗河",
+    "尼羅河",
+    "Nilo",
+    "Nil",
+    "ナイル川",
+    "나일강"
+   ],
+   "q": "Q3392",
+   "wd": [
+    [
+     "Nile",
+     "Nile River",
+     "River Nile",
+     "Bahr en Nīl",
+     "Nahr an Nīl",
+     "Nīl River",
+     "Nilus River",
+     "Nahr an Nil",
+     "The Nile",
+     "Shihor"
+    ],
+    [
+     "尼罗河",
+     "尼羅河"
+    ],
+    [
+     "尼羅河",
+     "尼罗河"
+    ],
+    [
+     "Nilo",
+     "Río Nilo",
+     "Rio Nilo",
+     "río Nile"
+    ],
+    [
+     "Nil",
+     "nil",
+     "Shihor",
+     "étang d'Horus",
+     "rivière Nile"
+    ],
+    [
+     "ナイル川",
+     "ナイル渓谷"
+    ],
+    [
+     "나일강",
+     "나일"
+    ]
+   ]
+  },
+  {
+   "en": "Amazon",
+   "names": [
+    "Amazon",
+    "亚马孙河",
+    "亞馬遜河",
+    "Amazonas",
+    "Amazone",
+    "アマゾン川",
+    "아마존강"
+   ],
+   "q": "Q3783",
+   "wd": [
+    [
+     "Amazon River",
+     "River Amazon",
+     "Amazonian River",
+     "The Amazon",
+     "The Amazon River"
+    ],
+    [
+     "亚马逊河",
+     "亚马孙河"
+    ],
+    [
+     "亞馬孫河",
+     "亚马孙河",
+     "亚马逊河"
+    ],
+    [
+     "Amazonas",
+     "Rio Amazonas",
+     "río Amazonas",
+     "Río Amazonas"
+    ],
+    [
+     "Amazone",
+     "fleuve Amazone"
+    ],
+    [
+     "アマゾン川"
+    ],
+    [
+     "아마존강"
+    ]
+   ]
+  },
+  {
+   "en": "Amur",
+   "names": [
+    "Amur",
+    "黑龙江",
+    "黑龍江",
+    "Amur",
+    "Amour",
+    "アムール川",
+    "아무르강"
+   ],
+   "q": "Q6862",
+   "wd": [
+    [
+     "Amur River",
+     "Heilong Jiang",
+     "Heilong River",
+     "Amur",
+     "Black River",
+     "Black Dragon River",
+     "Heilongjiang River",
+     "Saghalien-Oula",
+     "Saghalien Oula",
+     "Saghalien River"
+    ],
+    [
+     "黑龙江",
+     "阿穆尔河",
+     "弱水",
+     "完水",
+     "難水",
+     "黑水",
+     "望建水",
+     "混同江",
+     "阿穆爾河",
+     "黑龍江",
+     "阿穆尔河（黑龙江）"
+    ],
+    [
+     "黑龍江",
+     "阿穆爾河",
+     "黑龙江",
+     "弱水",
+     "完水",
+     "難水",
+     "黑水",
+     "望建水",
+     "混同江",
+     "阿穆尔河",
+     "阿穆尔河（黑龙江）"
+    ],
+    [
+     "Amur",
+     "Río Amur"
+    ],
+    [
+     "Amour",
+     "Fleuve Saghalien-Oula",
+     "Saghalien-Oula"
+    ],
+    [
+     "アムール川",
+     "黒竜江",
+     "黒龍江",
+     "アムール"
+    ],
+    [
+     "아무르강",
+     "아무르 강"
+    ]
+   ]
+  },
+  {
+   "en": "Angara",
+   "names": [
+    "Angara",
+    "安加拉河",
+    "安加拉河",
+    "Angara",
+    "Angara",
+    "アンガラ川",
+    "앙가라강"
+   ],
+   "q": "Q162737",
+   "wd": [
+    [
+     "Angara",
+     "Angara River"
+    ],
+    [
+     "安加拉河"
+    ],
+    [
+     "安加拉河"
+    ],
+    [
+     "Angará",
+     "Río Angara",
+     "Rio Angará",
+     "Río Tunguska Superior",
+     "Angara",
+     "Rio Angara",
+     "Rio Tunguska Superior",
+     "Río Angará"
+    ],
+    [
+     "Angara"
+    ],
+    [
+     "アンガラ川"
+    ],
+    [
+     "안가라강",
+     "앙가라",
+     "앙가라 강",
+     "안가르 강"
+    ]
+   ]
+  },
+  {
+   "en": "Irrawaddy",
+   "names": [
+    "Irrawaddy",
+    "伊洛瓦底江",
+    "伊洛瓦底江",
+    "Irrawaddy",
+    "Irrawaddy",
+    "エーヤワディー川",
+    "이라와디강"
+   ],
+   "q": "Q26076",
+   "wd": [
+    [
+     "Irrawaddy River",
+     "Ayeyarwadi River",
+     "Irawadi"
+    ],
+    [
+     "伊洛瓦底江",
+     "伊洛瓦底河"
+    ],
+    [
+     "伊洛瓦底江",
+     "伊洛瓦底河"
+    ],
+    [
+     "Irawadi",
+     "Rio Irrawaddy",
+     "Rio Irrawady",
+     "Irrawaddy",
+     "Rio irawadi",
+     "Río Ayeyarwady",
+     "Río Irrawady",
+     "Rio Ayeyarwady",
+     "Río Irrawaddy",
+     "Río Irawadi"
+    ],
+    [
+     "Irrawaddy",
+     "Iraouaddy",
+     "Ayeyarwady"
+    ],
+    [
+     "エーヤワディー川",
+     "イワラジ川",
+     "イラワジ川",
+     "イワラディ川",
+     "イラワディ川"
+    ],
+    [
+     "이라와디강",
+     "에야와디 강",
+     "에야와디강"
+    ]
+   ]
+  },
+  {
+   "en": "Brahmaputra",
+   "names": [
+    "Brahmaputra",
+    "布拉马普特拉河",
+    "布拉馬普特拉河",
+    "Brahmaputra",
+    "Brahmapoutre",
+    "ブラマプトラ川",
+    "브라마푸트라강"
+   ],
+   "q": "Q45403",
+   "wd": [
+    [
+     "Brahmaputra River",
+     "Tsangpo-Brahmaputra",
+     "Dihong",
+     "Brahmaputra",
+     "Brahmapoutra",
+     "Brahmapoutra River",
+     "Brahmapoutra R.",
+     "Brahmaputra R.",
+     "Sky river"
+    ],
+    [
+     "布拉马普特拉河",
+     "布拉馬普特拉河",
+     "梵子河"
+    ],
+    [
+     "布拉马普特拉河",
+     "布拉馬普特拉河",
+     "梵子河"
+    ],
+    [
+     "Brahmaputra",
+     "Río Brahmaputra",
+     "Rio Brahmaputra"
+    ],
+    [
+     "Brahmapoutre",
+     "Brâhmapoutre",
+     "Yarlung Tsangpo",
+     "Yarlung Zangbo",
+     "Jamuna",
+     "Brahmaputra"
+    ],
+    [
+     "ブラマプトラ川",
+     "ブラフマプトラ川",
+     "ヤルンツァンポ河",
+     "ヤルンツァンポ川",
+     "ジャムナ川"
+    ],
+    [
+     "브라마푸트라강"
+    ]
+   ]
+  },
+  {
+   "en": "Yangtze",
+   "names": [
+    "Yangtze",
+    "长江",
+    "長江",
+    "Yangtsé",
+    "Yangzi Jiang",
+    "長江",
+    "양쯔강"
+   ],
+   "q": "Q5413",
+   "wd": [
+    [
+     "Yangtze River",
+     "Chang Jiang",
+     "Changjiang",
+     "Yangzi",
+     "Changjiang River",
+     "Chang Jiang River",
+     "Yang-tsze-kiang",
+     "Jiang",
+     "Kiang",
+     "Blue River",
+     "Yang-tze",
+     "Yang-tse",
+     "Yang-tsze",
+     "Yang-tse River",
+     "Yang-tze River",
+     "Yangtse River",
+     "Yangtsze River",
+     "Jiang River",
+     "Kiang River",
+     "Yangzi River",
+     "Kyang",
+     "Kyang River",
+     "Yan-tse",
+     "Kian",
+     "Yan-tse-kian",
+     "Yantse Kiang",
+     "Yangtzekiang",
+     "Ch'ang Chiang",
+     "Yangtse-chiang",
+     "Yang-tse-kiang",
+     "Yangtze"
+    ],
+    [
+     "长江",
+     "江",
+     "扬子江",
+     "長江",
+     "揚子江"
+    ],
+    [
+     "長江",
+     "江",
+     "揚子江",
+     "长江"
+    ],
+    [
+     "Yangtsé",
+     "Yangtse"
+    ],
+    [
+     "Yangzi Jiang",
+     "Yang Tsé Kiang",
+     "Yangtze",
+     "Chang Jiang",
+     "Fleuve Bleu",
+     "Rivière Ian tzi Tzian",
+     "Rivière Ian tzi",
+     "Ian tzi Tzian",
+     "Yangtsé"
+    ],
+    [
+     "長江",
+     "揚子江"
+    ],
+    [
+     "창 강",
+     "양쯔 강",
+     "양자강",
+     "장강",
+     "창장 강"
+    ]
+   ]
+  },
+  {
+   "en": "Columbia",
+   "names": [
+    "Columbia",
+    "哥伦比亚河",
+    "哥倫比亞河",
+    "Columbia",
+    "Columbia",
+    "コロンビア川",
+    "컬럼비아강"
+   ],
+   "q": "Q2251",
+   "wd": [
+    [
+     "Columbia River"
+    ],
+    [
+     "哥倫比亞河",
+     "哥伦比亚河"
+    ],
+    [
+     "哥倫比亞河",
+     "哥伦比亚河"
+    ],
+    [
+     "Río Columbia",
+     "Rio Columbia"
+    ],
+    [
+     "fleuve Columbia",
+     "Columbia"
+    ],
+    [
+     "コロンビア川"
+    ],
+    [
+     "컬럼비아강"
+    ]
+   ]
+  },
+  {
+   "en": "Congo",
+   "names": [
+    "Congo",
+    "刚果河",
+    "剛果河",
+    "Congo",
+    "Congo",
+    "コンゴ川",
+    "콩고강"
+   ],
+   "q": "Q3503",
+   "wd": [
+    [
+     "Congo River",
+     "Zaire River",
+     "Zaire",
+     "River Congo"
+    ],
+    [
+     "刚果河"
+    ],
+    [
+     "剛果河",
+     "刚果河"
+    ],
+    [
+     "Congo",
+     "río Congo",
+     "Río Congo"
+    ],
+    [
+     "Congo",
+     "fleuve Congo",
+     "fleuve Zaïre",
+     "Zaïre"
+    ],
+    [
+     "コンゴ川"
+    ],
+    [
+     "콩고강"
+    ]
+   ]
+  },
+  {
+   "en": "Danube",
+   "names": [
+    "Danube",
+    "多瑙河",
+    "多瑙河",
+    "Danubio",
+    "Danube",
+    "ドナウ川",
+    "도나우강"
+   ],
+   "q": "Q1653",
+   "wd": [
+    [
+     "Danube",
+     "Donau",
+     "Danube River",
+     "River Danube"
+    ],
+    [
+     "多瑙河"
+    ],
+    [
+     "多瑙河"
+    ],
+    [
+     "Danubio"
+    ],
+    [
+     "Danube"
+    ],
+    [
+     "ドナウ川"
+    ],
+    [
+     "다뉴브강",
+     "다뉴브 강",
+     "도나우강",
+     "도나우 강"
+    ]
+   ]
+  },
+  {
+   "en": "Darling",
+   "names": [
+    "Darling",
+    "达令河",
+    "達令河",
+    "Darling",
+    "Darling",
+    "ダーリング川",
+    "달링강"
+   ],
+   "q": "Q181482",
+   "wd": [
+    [
+     "Darling River"
+    ],
+    [
+     "达令河",
+     "達令河",
+     "大令河"
+    ],
+    [
+     "達令河",
+     "达令河",
+     "大令河"
+    ],
+    [
+     "Río Darling",
+     "Rio Darling"
+    ],
+    [
+     "Darling",
+     "Darling river"
+    ],
+    [
+     "ダーリング川",
+     "ダーリング・リバー",
+     "Darling川"
+    ],
+    [
+     "달링강"
+    ]
+   ]
+  },
+  {
+   "en": "Tigris",
+   "names": [
+    "Tigris",
+    "底格里斯河",
+    "底格里斯河",
+    "Tigris",
+    "Tigre",
+    "ティグリス川",
+    "티그리스강"
+   ],
+   "q": "Q35591",
+   "wd": [
+    [
+     "Tigris",
+     "Tigris River"
+    ],
+    [
+     "底格里斯河",
+     "希底结河"
+    ],
+    [
+     "底格里斯河",
+     "希底結河",
+     "希底结河"
+    ],
+    [
+     "Tigris",
+     "Rio Tigris",
+     "Hidequel",
+     "Río Tigris"
+    ],
+    [
+     "Tigre",
+     "Hiddékel"
+    ],
+    [
+     "チグリス川",
+     "ティグリス川",
+     "チグリス",
+     "ティグリス"
+    ],
+    [
+     "티그리스강",
+     "히데켈",
+     "디쥘라 강",
+     "티그리스",
+     "디쥘라강"
+    ]
+   ]
+  },
+  {
+   "en": "Irtysh",
+   "names": [
+    "Irtysh",
+    "额尔齐斯河",
+    "額爾齊斯河",
+    "Irtish",
+    "Irtych",
+    "イルティシ川",
+    "이르티시강"
+   ],
+   "q": "Q128102",
+   "wd": [
+    [
+     "Irtysh",
+     "Irtish",
+     "Ertix River",
+     "Irtysh River",
+     "R. Irtish",
+     "River Irtish",
+     "Irtish R.",
+     "Irtish River",
+     "Irtysh R.",
+     "River Irtysh",
+     "R. Irtysh",
+     "Ertix R.",
+     "River Ertix",
+     "R. Ertix"
+    ],
+    [
+     "额尔齐斯河",
+     "也儿的石河",
+     "額爾齊斯河",
+     "額爾濟斯河"
+    ],
+    [
+     "額爾濟斯河",
+     "额尔齐斯河",
+     "也儿的石河",
+     "額爾齊斯河"
+    ],
+    [
+     "Río Irtich",
+     "Río Irtys",
+     "Irtich",
+     "Río Irtis",
+     "Río Irtish"
+    ],
+    [
+     "Irtych",
+     "Ertis",
+     "Ertix",
+     "Rivière Irtich",
+     "Irtich",
+     "R. Irtich"
+    ],
+    [
+     "エルティシ川",
+     "イルティシ川",
+     "イルティシュ川",
+     "イルチシ川",
+     "額爾斉斯河"
+    ],
+    [
+     "이르티시강"
+    ]
+   ]
+  },
+  {
+   "en": "Ganges",
+   "names": [
+    "Ganges",
+    "恒河",
+    "恆河",
+    "Ganges",
+    "Gange",
+    "ガンジス川",
+    "갠지스강"
+   ],
+   "q": "Q5089",
+   "wd": [
+    [
+     "Ganges",
+     "Ganga",
+     "Ganges River",
+     "River Ganges",
+     "Ganga Nadi"
+    ],
+    [
+     "恒河"
+    ],
+    [
+     "恆河",
+     "恒河"
+    ],
+    [
+     "río Ganges",
+     "Ganges",
+     "Ganga"
+    ],
+    [
+     "Gange"
+    ],
+    [
+     "ガンジス川",
+     "バングラデシュ"
+    ],
+    [
+     "갠지스강"
+    ]
+   ]
+  },
+  {
+   "en": "Yellow River",
+   "names": [
+    "Yellow River",
+    "黄河",
+    "黃河",
+    "río Amarillo",
+    "fleuve Jaune",
+    "黄河",
+    "황허강"
+   ],
+   "q": "Q7355",
+   "wd": [
+    [
+     "Yellow River",
+     "Huang He River",
+     "Huanghe River",
+     "Hoang-ho",
+     "Hoan-ho",
+     "Yellow R.",
+     "Hoan-ho R.",
+     "Hoan-ho River",
+     "Hoang-ho R.",
+     "Hoang-ho River",
+     "Huang-ho",
+     "Huang-ho R.",
+     "Huang-ho River",
+     "Huanghe R.",
+     "Huang He",
+     "Huanghe",
+     "Huang He R.",
+     "Hoang ho",
+     "Hoangho",
+     "Whang-ho River"
+    ],
+    [
+     "黄河",
+     "黃河"
+    ],
+    [
+     "黃河",
+     "黄河"
+    ],
+    [
+     "Río Amarillo",
+     "Rio Amarillo"
+    ],
+    [
+     "fleuve Jaune",
+     "Huang He",
+     "rivière Hoang ho",
+     "R. Hoang ho",
+     "Fleuve Jaune"
+    ],
+    [
+     "黄河"
+    ],
+    [
+     "황하",
+     "황허",
+     "황허 강"
+    ]
+   ]
+  },
+  {
+   "en": "Indus",
+   "names": [
+    "Indus",
+    "印度河",
+    "印度河",
+    "Indo",
+    "Indus",
+    "インダス川",
+    "인더스강"
+   ],
+   "q": "Q7348",
+   "wd": [
+    [
+     "Indus River",
+     "Sindhu River",
+     "Sindh River",
+     "Mehran River",
+     "River Indus",
+     "Indus R.",
+     "R. Indus",
+     "Indus"
+    ],
+    [
+     "印度河"
+    ],
+    [
+     "印度河"
+    ],
+    [
+     "Indo",
+     "Río Indo"
+    ],
+    [
+     "Indus",
+     "Rivière Indus",
+     "R. Indus",
+     "R. Ind."
+    ],
+    [
+     "インダス川"
+    ],
+    [
+     "인더스강"
+    ]
+   ]
+  },
+  {
+   "en": "Lancang",
+   "names": [
+    "Lancang",
+    "澜沧江",
+    "瀾滄江",
+    "Lancang",
+    "Lancang",
+    "瀾滄江",
+    "란창강"
+   ],
+   "q": null,
+   "wd": null
+  },
+  {
+   "en": "Lena",
+   "names": [
+    "Lena",
+    "勒拿河",
+    "勒拿河",
+    "Lena",
+    "Léna",
+    "レナ川",
+    "레나강"
+   ],
+   "q": "Q46841",
+   "wd": [
+    [
+     "Lena River",
+     "Lena"
+    ],
+    [
+     "勒拿河",
+     "勒那河"
+    ],
+    [
+     "勒拿河",
+     "勒那河"
+    ],
+    [
+     "Lena",
+     "Rio Lena",
+     "Río Lena"
+    ],
+    [
+     "Léna"
+    ],
+    [
+     "レナ川"
+    ],
+    [
+     "레나강"
+    ]
+   ]
+  },
+  {
+   "en": "Mackenzie",
+   "names": [
+    "Mackenzie",
+    "马更些河",
+    "馬更些河",
+    "Mackenzie",
+    "Mackenzie",
+    "マッケンジー川",
+    "매켄지강"
+   ],
+   "q": "Q3411",
+   "wd": [
+    [
+     "Mackenzie River",
+     "Fleuve Mackenzie",
+     "Mackenzie (Severozápadní teritoria : řeka)",
+     "Dehcho",
+     "Kuukpak",
+     "Deh Cho"
+    ],
+    [
+     "马更些河",
+     "馬更些河"
+    ],
+    [
+     "馬更些河",
+     "马更些河"
+    ],
+    [
+     "Río Mackenzie",
+     "Rio Mackenzie"
+    ],
+    [
+     "fleuve Mackenzie",
+     "Mackenzie"
+    ],
+    [
+     "マッケンジー川"
+    ],
+    [
+     "매켄지강"
+    ]
+   ]
+  },
+  {
+   "en": "Madeira",
+   "names": [
+    "Madeira",
+    "马德拉河",
+    "馬德拉河",
+    "Madeira",
+    "Madeira",
+    "マデイラ川",
+    "마데이라강"
+   ],
+   "q": "Q118251",
+   "wd": [
+    [
+     "Madeira River"
+    ],
+    [
+     "马代拉河",
+     "馬代拉河",
+     "瑪代拉河",
+     "玛代拉河",
+     "马德拉河"
+    ],
+    [
+     "馬代拉河",
+     "瑪代拉河",
+     "玛代拉河",
+     "马德拉河",
+     "马代拉河"
+    ],
+    [
+     "Río Madeira",
+     "Madeira",
+     "Rio Madeira",
+     "Río Madera"
+    ],
+    [
+     "rio Madeira",
+     "Río Madeira",
+     "Rio Madeira"
+    ],
+    [
+     "マデイラ川"
+    ],
+    [
+     "마데이라강"
+    ]
+   ]
+  },
+  {
+   "en": "Mekong",
+   "names": [
+    "Mekong",
+    "湄公河",
+    "湄公河",
+    "Mekong",
+    "Mékong",
+    "メコン川",
+    "메콩강"
+   ],
+   "q": "Q41179",
+   "wd": [
+    [
+     "Mekong River",
+     "Mékong",
+     "Mekhong",
+     "Lancang River",
+     "Lancang Jiang",
+     "Lantzan-kiang",
+     "Lantzan Kiang",
+     "Lantzan River",
+     "Mekong R.",
+     "Lancang R.",
+     "Mekhong R.",
+     "Lantzan R.",
+     "Mekong"
+    ],
+    [
+     "湄公河",
+     "澜沧江"
+    ],
+    [
+     "湄公河",
+     "澜沧江"
+    ],
+    [
+     "Mekong",
+     "Rio Mekong",
+     "Río Mekong"
+    ],
+    [
+     "Mékong",
+     "Lancang Jiang",
+     "Lantsang",
+     "Fleuve de Mékong",
+     "Rivière Lancang",
+     "Rivière Lancang-Mékong"
+    ],
+    [
+     "メコン川",
+     "メコン河",
+     "メコン"
+    ],
+    [
+     "메콩강",
+     "끄울룽 강",
+     "메콩 강"
+    ]
+   ]
+  },
+  {
+   "en": "Mississippi",
+   "names": [
+    "Mississippi",
+    "密西西比河",
+    "密西西比河",
+    "Misisipi",
+    "Mississippi",
+    "ミシシッピ川",
+    "미시시피강"
+   ],
+   "q": "Q1497",
+   "wd": [
+    [
+     "Mississippi River",
+     "The Mississippi"
+    ],
+    [
+     "密西西比河"
+    ],
+    [
+     "密西西比河"
+    ],
+    [
+     "río Misisipi",
+     "Río Misisipi",
+     "río Mississippi"
+    ],
+    [
+     "Mississippi",
+     "fleuve Mississippi",
+     "Mississippi River"
+    ],
+    [
+     "ミシシッピ川",
+     "ミシシッピー川"
+    ],
+    [
+     "미시시피강"
+    ]
+   ]
+  },
+  {
+   "en": "Missouri",
+   "names": [
+    "Missouri",
+    "密苏里河",
+    "密蘇里河",
+    "Misuri",
+    "Missouri",
+    "ミズーリ川",
+    "미주리강"
+   ],
+   "q": "Q5419",
+   "wd": [
+    [
+     "Missouri River",
+     "Missouri",
+     "The Missouri"
+    ],
+    [
+     "密蘇里河",
+     "密苏里河"
+    ],
+    [
+     "密蘇里河",
+     "密苏里河"
+    ],
+    [
+     "Río Misuri"
+    ],
+    [
+     "rivière Missouri",
+     "Missouri"
+    ],
+    [
+     "ミズーリ川"
+    ],
+    [
+     "미주리강"
+    ]
+   ]
+  },
+  {
+   "en": "Murray",
+   "names": [
+    "Murray",
+    "墨累河",
+    "墨累河",
+    "Murray",
+    "Murray",
+    "マーレー川",
+    "머리강"
+   ],
+   "q": "Q183078",
+   "wd": [
+    [
+     "Murray River",
+     "River Murray",
+     "Indi Miky",
+     "the Murray River",
+     "the River Murray"
+    ],
+    [
+     "墨累河",
+     "美利河",
+     "墨瑞河"
+    ],
+    [
+     "美利河",
+     "墨累河",
+     "墨瑞河"
+    ],
+    [
+     "río Murray",
+     "Río Murray"
+    ],
+    [
+     "Murray",
+     "River Murray",
+     "Murray River"
+    ],
+    [
+     "マレー川",
+     "マーレー川"
+    ],
+    [
+     "머리강"
+    ]
+   ]
+  },
+  {
+   "en": "Niger",
+   "names": [
+    "Niger",
+    "尼日尔河",
+    "尼日河",
+    "Níger",
+    "Niger",
+    "ニジェール川",
+    "니제르강"
+   ],
+   "q": "Q3542",
+   "wd": [
+    [
+     "Niger River",
+     "fleuve Niger",
+     "Niger",
+     "Quorra",
+     "River Niger"
+    ],
+    [
+     "尼日尔河"
+    ],
+    [
+     "尼日河",
+     "尼日尔河"
+    ],
+    [
+     "Níger",
+     "Niger",
+     "Río Níger"
+    ],
+    [
+     "Niger"
+    ],
+    [
+     "ニジェール川"
+    ],
+    [
+     "나이저강",
+     "니제르 강"
+    ]
+   ]
+  },
+  {
+   "en": "Ob",
+   "names": [
+    "Ob",
+    "鄂毕河",
+    "鄂畢河",
+    "Obi",
+    "Ob",
+    "オビ川",
+    "오비강"
+   ],
+   "q": "Q973",
+   "wd": [
+    [
+     "Ob",
+     "River Ob",
+     "Ob River",
+     "Obi",
+     "River Obi",
+     "R. Ob",
+     "R. Obi",
+     "Obi River",
+     "Ob R.",
+     "Obi R."
+    ],
+    [
+     "鄂毕河",
+     "鄂畢河"
+    ],
+    [
+     "鄂畢河"
+    ],
+    [
+     "Obi",
+     "Ob",
+     "Río Obi"
+    ],
+    [
+     "Ob",
+     "Obi",
+     "Obil",
+     "R. Ob",
+     "R. Obil",
+     "R. Obi",
+     "Rivière Obil",
+     "Rivière Obi",
+     "Rivière Ob"
+    ],
+    [
+     "オビ川"
+    ],
+    [
+     "오비강"
+    ]
+   ]
+  },
+  {
+   "en": "Ohio",
+   "names": [
+    "Ohio",
+    "俄亥俄河",
+    "俄亥俄河",
+    "Ohio",
+    "Ohio",
+    "オハイオ川",
+    "오하이오강"
+   ],
+   "q": "Q4915",
+   "wd": [
+    [
+     "Ohio River"
+    ],
+    [
+     "俄亥俄河"
+    ],
+    [
+     "俄亥俄河"
+    ],
+    [
+     "río Ohio",
+     "Río Ohio"
+    ],
+    [
+     "rivière Ohio",
+     "rivière Oyo",
+     "Ohio"
+    ],
+    [
+     "オハイオ川"
+    ],
+    [
+     "오하이오강"
+    ]
+   ]
+  },
+  {
+   "en": "Orinoco",
+   "names": [
+    "Orinoco",
+    "奥里诺科河",
+    "奧里諾科河",
+    "Orinoco",
+    "Orénoque",
+    "オリノコ川",
+    "오리노코강"
+   ],
+   "q": "Q131792",
+   "wd": [
+    [
+     "Orinoco River",
+     "Orinoco"
+    ],
+    [
+     "奥里诺科河",
+     "奧利諾科河"
+    ],
+    [
+     "奧里諾科河",
+     "奥里诺科河",
+     "奧利諾科河"
+    ],
+    [
+     "Río Orinoco",
+     "Orinoco"
+    ],
+    [
+     "Orénoque",
+     "Orenoque",
+     "L'Orénoque"
+    ],
+    [
+     "オリノコ川",
+     "オリノコ水系"
+    ],
+    [
+     "오리노코강"
+    ]
+   ]
+  },
+  {
+   "en": "Paraná",
+   "names": [
+    "Paraná",
+    "巴拉那河",
+    "巴拉那河",
+    "Paraná",
+    "Paraná",
+    "パラナ川",
+    "파라나강"
+   ],
+   "q": "Q127892",
+   "wd": [
+    [
+     "Paraná River",
+     "Parana",
+     "Parana River"
+    ],
+    [
+     "巴拉那河"
+    ],
+    [
+     "巴拉那河"
+    ],
+    [
+     "río Paraná",
+     "Parana",
+     "Río Paraná",
+     "Rio Parana"
+    ],
+    [
+     "Paraná",
+     "Río Paraná",
+     "Rio Parana",
+     "fleuve Parana",
+     "Rio Paraná"
+    ],
+    [
+     "パラナ川"
+    ],
+    [
+     "파라나강"
+    ]
+   ]
+  },
+  {
+   "en": "Rhine",
+   "names": [
+    "Rhine",
+    "莱茵河",
+    "萊茵河",
+    "Rin",
+    "Rhin",
+    "ライン川",
+    "라인강"
+   ],
+   "q": "Q584",
+   "wd": [
+    [
+     "Rhine",
+     "Rhine River"
+    ],
+    [
+     "莱茵河"
+    ],
+    [
+     "萊茵河",
+     "莱茵河"
+    ],
+    [
+     "Rin"
+    ],
+    [
+     "Rhin",
+     "le Rhin"
+    ],
+    [
+     "ライン川"
+    ],
+    [
+     "라인강"
+    ]
+   ]
+  },
+  {
+   "en": "Seine",
+   "names": [
+    "Seine",
+    "塞纳河",
+    "塞納河",
+    "Sena",
+    "Seine",
+    "セーヌ川",
+    "센강"
+   ],
+   "q": "Q1471",
+   "wd": [
+    [
+     "Seine",
+     "river Seine",
+     "Seine River",
+     "the Seine"
+    ],
+    [
+     "塞纳河"
+    ],
+    [
+     "塞納河",
+     "塞纳河"
+    ],
+    [
+     "Sena",
+     "Río Sena"
+    ],
+    [
+     "Seine",
+     "la Seine"
+    ],
+    [
+     "セーヌ川"
+    ],
+    [
+     "센강"
+    ]
+   ]
+  },
+  {
+   "en": "St. Lawrence",
+   "names": [
+    "St. Lawrence",
+    "圣劳伦斯河",
+    "聖勞倫斯河",
+    "San Lorenzo",
+    "Saint-Laurent",
+    "セントローレンス川",
+    "세인트로렌스강"
+   ],
+   "q": "Q134750",
+   "wd": [
+    [
+     "St. Lawrence River",
+     "Fleuve Saint-Laurent",
+     "St Lawrence River",
+     "Saint Lawrence River",
+     "St. Lawrence"
+    ],
+    [
+     "圣劳伦斯河",
+     "聖羅倫斯河",
+     "圣罗伦斯河",
+     "聖勞倫斯河"
+    ],
+    [
+     "聖羅倫斯河",
+     "圣劳伦斯河",
+     "圣罗伦斯河",
+     "聖勞倫斯河"
+    ],
+    [
+     "río San Lorenzo",
+     "San Lorenzo",
+     "Rio San Lorenzo",
+     "Río San Lorenzo"
+    ],
+    [
+     "fleuve Saint-Laurent",
+     "Vallée du Saint-Laurent",
+     "Saint-Laurent",
+     "Laurentianisme",
+     "Fleuve Saint-Laurent"
+    ],
+    [
+     "セイント・ローレンス川",
+     "セント・ローレンス川",
+     "サンローラン川",
+     "セントローレンス川"
+    ],
+    [
+     "세인트로렌스강",
+     "세인트 로렌스 강",
+     "쎄인트로런스 강",
+     "세인트로렌스 강"
+    ]
+   ]
+  },
+  {
+   "en": "Volga",
+   "names": [
+    "Volga",
+    "伏尔加河",
+    "窩瓦河",
+    "Volga",
+    "Volga",
+    "ヴォルガ川",
+    "볼가강"
+   ],
+   "q": "Q626",
+   "wd": [
+    [
+     "Volga",
+     "Volga River",
+     "River Volga",
+     "Wolga",
+     "River Wolga",
+     "Wolga River",
+     "R. Volga",
+     "R. Wolga",
+     "Volga R.",
+     "Wolga R.",
+     "Rha river (in Scythian)",
+     "Rā (in Scythian)",
+     "Oares (in Greek)"
+    ],
+    [
+     "伏尔加河"
+    ],
+    [
+     "窩瓦河",
+     "伏尔加河"
+    ],
+    [
+     "Volga"
+    ],
+    [
+     "Volga",
+     "Fleuve Volga"
+    ],
+    [
+     "ヴォルガ川",
+     "ヴォルガ河"
+    ],
+    [
+     "볼가강"
+    ]
+   ]
+  },
+  {
+   "en": "Yarlung Tsangpo",
+   "names": [
+    "Yarlung Tsangpo",
+    "雅鲁藏布江",
+    "雅魯藏布江",
+    "Yarlung Tsangpo",
+    "Yarlung Tsangpo",
+    "ヤルンツァンポ川",
+    "얄룽창포강"
+   ],
+   "q": "Q3244259",
+   "wd": [
+    [
+     "Yarlung Tsangpo River",
+     "Yalu Zangbu River",
+     "Yarlung Zangbo River",
+     "Yar klung gtsang po",
+     "Yarlung Tsangpo"
+    ],
+    [
+     "雅鲁藏布江",
+     "布拉馬普得拉河",
+     "雅魯藏布江",
+     "布拉马普特拉河"
+    ],
+    [
+     "雅魯藏布江",
+     "雅鲁藏布江",
+     "布拉馬普得拉河",
+     "布拉马普特拉河"
+    ],
+    [
+     "Yarlung Tsangpo"
+    ],
+    [
+     "Yarlung Tsangpo"
+    ],
+    [
+     "ヤルツァンポ川",
+     "ヤル・ツアンポー川",
+     "ヤルンツァンポ川"
+    ],
+    [
+     "얄룽창포강"
+    ]
+   ]
+  },
+  {
+   "en": "Yenisey",
+   "names": [
+    "Yenisey",
+    "叶尼塞河",
+    "葉尼塞河",
+    "Yeniséi",
+    "Ienisseï",
+    "エニセイ川",
+    "예니세이강"
+   ],
+   "q": null,
+   "wd": null
+  },
+  {
+   "en": "Yukon",
+   "names": [
+    "Yukon",
+    "育空河",
+    "育空河",
+    "Yukón",
+    "Yukon",
+    "ユーコン川",
+    "유콘강"
+   ],
+   "q": "Q104437",
+   "wd": [
+    [
+     "Yukon River",
+     "Yukon"
+    ],
+    [
+     "育空河"
+    ],
+    [
+     "育空河"
+    ],
+    [
+     "Yukón",
+     "Río yukon",
+     "Río Lewes",
+     "Rio Yukon",
+     "Rio Yukón",
+     "Yukon River",
+     "Yukon",
+     "Rio Lewes",
+     "Río Yukón"
+    ],
+    [
+     "Fleuve Yukon",
+     "Rivière Yukon",
+     "Yukon"
+    ],
+    [
+     "ユーコン川"
+    ],
+    [
+     "유콘강"
+    ]
+   ]
+  },
+  {
+   "en": "Zambezi",
+   "names": [
+    "Zambezi",
+    "赞比西河",
+    "尚比西河",
+    "Zambeze",
+    "Zambèze",
+    "ザンベジ川",
+    "잠베지강"
+   ],
+   "q": "Q43106",
+   "wd": [
+    [
+     "Zambezi River",
+     "Zambezi"
+    ],
+    [
+     "赞比西河",
+     "尚比西河",
+     "三比西河",
+     "利巴河"
+    ],
+    [
+     "贊比西河",
+     "赞比西河",
+     "尚比西河",
+     "三比西河",
+     "利巴河"
+    ],
+    [
+     "río Zambeze",
+     "Río Zambezi",
+     "Rio Zambeze",
+     "Rio Zambezi",
+     "Río Zambeze"
+    ],
+    [
+     "Zambèze",
+     "Zambèse",
+     "Sambèse"
+    ],
+    [
+     "ザンベジ川",
+     "ザンベジ"
+    ],
+    [
+     "잠베지강",
+     "잠베지"
+    ]
+   ]
+  }
+ ]
+}

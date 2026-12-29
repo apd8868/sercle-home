@@ -1,0 +1,141 @@
+{
+ "read": "2026-12-29T16:23:24.429Z",
+ "rule": "see fix_region_names.py",
+ "fixes": [
+  {
+   "cls": "range",
+   "lon": 106.196,
+   "lat": 16.428,
+   "q": "Q842139",
+   "lang": "ko",
+   "before": "체인 아나미틱",
+   "after": "안남산맥"
+  },
+  {
+   "cls": "land",
+   "lon": 73.244,
+   "lat": -74.155,
+   "q": "Q470049",
+   "lang": "fr",
+   "before": "American Highland",
+   "after": "Haut-plateau américain"
+  },
+  {
+   "cls": "land",
+   "lon": -99.027,
+   "lat": -79.175,
+   "q": "Q5881339",
+   "lang": "fr",
+   "before": "Hollick-Kenyon Plateau",
+   "after": "Plateau Hollick-Kenyon"
+  },
+  {
+   "cls": "range",
+   "lon": -66.281,
+   "lat": -19.378,
+   "q": "Q1132302",
+   "lang": "ko",
+   "before": "코디렐라 리얼",
+   "after": "레알산맥"
+  },
+  {
+   "cls": "land",
+   "lon": -50.782,
+   "lat": -1.512,
+   "q": "Q10264912",
+   "lang": "fr",
+   "before": "Amazon Delta",
+   "after": "Delta de l'Amazone"
+  },
+  {
+   "cls": "land",
+   "lon": 105.037,
+   "lat": 8.848,
+   "q": "Q1394226",
+   "lang": "ko",
+   "before": "까 마우 포인트",
+   "after": "까마우 곶"
+  },
+  {
+   "cls": "land",
+   "lon": -104.009,
+   "lat": 26.129,
+   "q": "Q1753873",
+   "lang": "ko",
+   "before": "알티 플래니시 멕시카나",
+   "after": "멕시코 고원"
+  },
+  {
+   "cls": "range",
+   "lon": -63.397,
+   "lat": 5.286,
+   "q": "Q208807",
+   "lang": "es",
+   "before": "Tierras Altas de Guinea",
+   "after": "Tierras altas de Guayana"
+  },
+  {
+   "cls": "range",
+   "lon": 159.633,
+   "lat": 63.099,
+   "q": "Q1245603",
+   "lang": "ja",
+   "before": "コリマ・レンジ",
+   "after": "コリマ山脈"
+  },
+  {
+   "cls": "land",
+   "lon": -73.857,
+   "lat": 59.522,
+   "q": "Q84127",
+   "lang": "ko",
+   "before": "페닌슐라 웅가바",
+   "after": "웅가바반도"
+  },
+  {
+   "cls": "land",
+   "lon": -89.908,
+   "lat": 46.58,
+   "q": "Q15241934",
+   "lang": "es",
+   "before": "Superior Upland",
+   "after": "Altiplanicie laurentina"
+  },
+  {
+   "cls": "land",
+   "lon": -89.908,
+   "lat": 46.58,
+   "q": "Q15241934",
+   "lang": "ja",
+   "before": "スペリオール・アップランド",
+   "after": "ローレンシャン高原"
+  },
+  {
+   "cls": "land",
+   "lon": 86.514,
+   "lat": 44.914,
+   "q": "Q1156656",
+   "lang": "ko",
+   "before": "중가 베이신",
+   "after": "준가얼 분지"
+  },
+  {
+   "cls": "range",
+   "lon": -133.592,
+   "lat": -75.91,
+   "q": "Q5460053",
+   "lang": "ja",
+   "before": "フラッド・レンジ",
+   "after": "フラッド山脈"
+  },
+  {
+   "cls": "range",
+   "lon": 50.284,
+   "lat": -67.612,
+   "q": "Q6111566",
+   "lang": "ja",
+   "before": "スコット・マウンテンズ",
+   "after": "スコット山脈"
+  }
+ ]
+}
