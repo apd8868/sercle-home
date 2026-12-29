@@ -1,0 +1,1160 @@
+{
+ "read": "2026-12-29T07:54:07.980Z",
+ "out": [
+  {
+   "lake": "Lake Erie",
+   "hole": 0,
+   "km2": 6,
+   "hits": [
+    {
+     "q": "Q942395",
+     "lon": -78.959166666,
+     "lat": 43.011944444,
+     "sl": 28,
+     "en": "Grand Island"
+    },
+    {
+     "q": "Q34646636",
+     "lon": -78.988611111,
+     "lat": 43.061944444,
+     "sl": 1,
+     "en": "Buckhorn Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Erie",
+   "hole": 1,
+   "km2": 8,
+   "hits": [
+    {
+     "q": "Q22509227",
+     "lon": -82.656111111,
+     "lat": 41.778333333,
+     "sl": 10,
+     "en": "Pelee Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Malawi",
+   "hole": 0,
+   "km2": 78,
+   "hits": [
+    {
+     "q": "Q182414",
+     "lon": 34.6225,
+     "lat": -12.0225,
+     "sl": 28,
+     "en": "Chizumulu Island"
+    },
+    {
+     "q": "Q27766499",
+     "lon": 34.608611111,
+     "lat": -12.015555555,
+     "sl": 1,
+     "en": "Machili Island"
+    },
+    {
+     "q": "Q27766628",
+     "lon": 34.615833333,
+     "lat": -12.050833333,
+     "sl": 1,
+     "en": "Membe Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Malawi",
+   "hole": 1,
+   "km2": 87,
+   "hits": [
+    {
+     "q": "Q9135742",
+     "lon": 34.733333333,
+     "lat": -12.066666666,
+     "sl": 38,
+     "en": "Likoma Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 0,
+   "km2": 427,
+   "hits": [
+    {
+     "q": "Q49675774",
+     "lon": 31.866666666,
+     "lat": -2.333333333,
+     "sl": 5,
+     "en": "Rubondo Island"
+    },
+    {
+     "q": "Q49656113",
+     "lon": 32.033333333,
+     "lat": -2.3,
+     "sl": 2
+    }
+   ]
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 1,
+   "km2": 384,
+   "hits": [
+    {
+     "q": "Q941273",
+     "lon": 32.243888888,
+     "lat": -0.320277777,
+     "sl": 15,
+     "en": "Bugala Island"
+    },
+    {
+     "q": "Q49660630",
+     "lon": 32.233333333,
+     "lat": -0.483333333,
+     "sl": 2,
+     "en": "Mukalanga Island"
+    },
+    {
+     "q": "Q49661660",
+     "lon": 32.133333333,
+     "lat": -0.316666666,
+     "sl": 2,
+     "en": "Namubega Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 2,
+   "km2": 617,
+   "hits": [
+    {
+     "q": "Q373323",
+     "lon": 33.0075,
+     "lat": -2.0325,
+     "sl": 28,
+     "en": "Ukerewe Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 3,
+   "km2": 285,
+   "hits": [
+    {
+     "q": "Q5003218",
+     "lon": 33.2667,
+     "lat": 0.216667,
+     "sl": 8,
+     "en": "Buvuma Island"
+    },
+    {
+     "q": "Q5003218",
+     "lon": 33.273333333,
+     "lat": 0.224444444,
+     "sl": 8,
+     "en": "Buvuma Island"
+    },
+    {
+     "q": "Q5003218",
+     "lon": 33.276953737,
+     "lat": 0.2419937,
+     "sl": 8,
+     "en": "Buvuma Island"
+    },
+    {
+     "q": "Q10661294",
+     "lon": 33.325833333,
+     "lat": 0.191111111,
+     "sl": 3,
+     "en": "Sanga Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Baikal",
+   "hole": 0,
+   "km2": 246,
+   "hits": [
+    {
+     "q": "Q756774",
+     "lon": 107.4,
+     "lat": 53.15,
+     "sl": 49,
+     "en": "Olkhon Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Winnipeg",
+   "hole": 0,
+   "km2": 111,
+   "hits": [
+    {
+     "q": "Q3544326",
+     "lon": -98.000278,
+     "lat": 52.416667,
+     "sl": 9,
+     "en": "Reindeer Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Winnipeg",
+   "hole": 1,
+   "km2": 39,
+   "hits": [
+    {
+     "q": "Q22612455",
+     "lon": -96.71,
+     "lat": 51.114167,
+     "sl": 4,
+     "en": "Hecla Island"
+    }
+   ]
+  },
+  {
+   "lake": "Great Slave Lake",
+   "hole": 0,
+   "km2": 853,
+   "hits": [
+    {
+     "q": "Q22563158",
+     "lon": -112.46876,
+     "lat": 61.65028,
+     "sl": 3,
+     "en": "Preble Island"
+    },
+    {
+     "q": "Q22370516",
+     "lon": -111.8343407,
+     "lat": 62.0669108,
+     "sl": 1,
+     "en": "Keith Island"
+    },
+    {
+     "q": "Q22386923",
+     "lon": -111.9343296,
+     "lat": 61.9335552,
+     "sl": 1,
+     "en": "Union Island"
+    },
+    {
+     "q": "Q22622922",
+     "lon": -112.8216196,
+     "lat": 61.8222997,
+     "sl": 1,
+     "en": "Wilson Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Ontario",
+   "hole": 0,
+   "km2": 12,
+   "hits": [
+    {
+     "q": "Q470618",
+     "lon": -76.727909,
+     "lat": 44.131922,
+     "sl": 6,
+     "en": "Amherst Island"
+    },
+    {
+     "q": "Q22387046",
+     "lon": -76.73272,
+     "lat": 44.16682,
+     "sl": 1,
+     "en": "Kerr Point Shoal"
+    },
+    {
+     "q": "Q22394168",
+     "lon": -76.76612,
+     "lat": 44.15012,
+     "sl": 1,
+     "en": "Berdans Shoal"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Ontario",
+   "hole": 1,
+   "km2": 7,
+   "hits": []
+  },
+  {
+   "lake": "Lake Ontario",
+   "hole": 2,
+   "km2": 28,
+   "hits": [
+    {
+     "q": "Q680569",
+     "lon": -76.4080556,
+     "lat": 44.1702778,
+     "sl": 10,
+     "en": "Wolfe Island"
+    },
+    {
+     "q": "Q22372133",
+     "lon": -76.44707,
+     "lat": 44.1965,
+     "sl": 1,
+     "en": "Goose Island"
+    },
+    {
+     "q": "Q22520214",
+     "lon": -76.33269,
+     "lat": 44.23342,
+     "sl": 1,
+     "en": "Cold Bath Shoal"
+    },
+    {
+     "q": "Q22601598",
+     "lon": -76.34939,
+     "lat": 44.23342,
+     "sl": 1,
+     "en": "Dugans Shoal"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Onega",
+   "hole": 0,
+   "km2": 19,
+   "hits": [
+    {
+     "q": "Q4092676",
+     "lon": 35.27,
+     "lat": 61.975833333,
+     "sl": 4,
+     "en": "Bolshoy Klimetsky"
+    },
+    {
+     "q": "Q37906208",
+     "lon": 35.24448,
+     "lat": 61.95752,
+     "sl": 1
+    }
+   ]
+  },
+  {
+   "lake": "Great Salt Lake",
+   "hole": 0,
+   "km2": 41,
+   "hits": [
+    {
+     "q": "Q8272605",
+     "lon": -112.21,
+     "lat": 40.95,
+     "sl": 10,
+     "en": "Antelope Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Michigan",
+   "hole": 0,
+   "km2": 39,
+   "hits": [
+    {
+     "q": "Q813485",
+     "lon": -85.533333333,
+     "lat": 45.666666666,
+     "sl": 18,
+     "en": "Beaver Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Michigan",
+   "hole": 2,
+   "km2": 5,
+   "hits": [
+    {
+     "q": "Q2550456",
+     "lon": -86.8964,
+     "lat": 45.377,
+     "sl": 6,
+     "en": "Washington Island"
+    },
+    {
+     "q": "Q49633051",
+     "lon": -86.932222222,
+     "lat": 45.349166666,
+     "sl": 1,
+     "en": "Big Susie Island"
+    },
+    {
+     "q": "Q49653679",
+     "lon": -86.9325,
+     "lat": 45.3475,
+     "sl": 1,
+     "en": "Little Susie Island"
+    },
+    {
+     "q": "Q130311361",
+     "lon": -86.924166666,
+     "lat": 45.350555555,
+     "sl": 1,
+     "en": "Snake Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Michigan",
+   "hole": 3,
+   "km2": 144,
+   "hits": [
+    {
+     "q": "Q117037476",
+     "lon": -87.2095,
+     "lat": 45.0449,
+     "sl": 0,
+     "en": "Upper Door Peninsula"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 1,
+   "km2": 30,
+   "hits": [
+    {
+     "q": "Q3593127",
+     "lon": -90.6890719,
+     "lat": 46.8163241,
+     "sl": 8,
+     "en": "Madeline Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 3,
+   "km2": 11,
+   "hits": [
+    {
+     "q": "Q7111982",
+     "lon": -90.431111111,
+     "lat": 47.035277777,
+     "sl": 3,
+     "en": "Outer Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 4,
+   "km2": 70,
+   "hits": [
+    {
+     "q": "Q2318827",
+     "lon": -87.923439,
+     "lat": 48.805656,
+     "sl": 8,
+     "en": "St. Ignace Island"
+    },
+    {
+     "q": "Q22438083",
+     "lon": -88.0430556,
+     "lat": 48.8305555,
+     "sl": 1,
+     "en": "Caribou Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 5,
+   "km2": 238,
+   "hits": [
+    {
+     "q": "Q163503",
+     "lon": -88.916666666,
+     "lat": 48,
+     "sl": 25,
+     "en": "Isle Royale"
+    },
+    {
+     "q": "Q815848",
+     "lon": -88.589444444,
+     "lat": 48.1525,
+     "sl": 3,
+     "en": "Belle Isle"
+    },
+    {
+     "q": "Q34644151",
+     "lon": -88.793611111,
+     "lat": 48.063611111,
+     "sl": 1,
+     "en": "Arch Island"
+    },
+    {
+     "q": "Q34667180",
+     "lon": -89.17,
+     "lat": 47.907777777,
+     "sl": 1,
+     "en": "Beaver Island"
+    },
+    {
+     "q": "Q34674120",
+     "lon": -88.684722222,
+     "lat": 48.110833333,
+     "sl": 1,
+     "en": "Birch Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 6,
+   "km2": 313,
+   "hits": [
+    {
+     "q": "Q49670249",
+     "lon": -87.883055555,
+     "lat": 47.475,
+     "sl": 1,
+     "en": "Porters Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 7,
+   "km2": 14,
+   "hits": [
+    {
+     "q": "Q7521108",
+     "lon": -87.691093,
+     "lat": 48.787969,
+     "sl": 3,
+     "en": "Simpson Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 8,
+   "km2": 66,
+   "hits": [
+    {
+     "q": "Q1474508",
+     "lon": -85.7824418,
+     "lat": 47.752682,
+     "sl": 7,
+     "en": "Michipicoten Island"
+    },
+    {
+     "q": "Q22635958",
+     "lon": -85.91665,
+     "lat": 47.7668,
+     "sl": 1,
+     "en": "Quebec Rocks"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 0,
+   "km2": 45,
+   "hits": [
+    {
+     "q": "Q22465005",
+     "lon": -83.3491667,
+     "lat": 45.9922222,
+     "sl": 1,
+     "en": "Avis Island"
+    },
+    {
+     "q": "Q22518050",
+     "lon": -83.3691123,
+     "lat": 45.9192147,
+     "sl": 1,
+     "en": "Cockburn Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 1,
+   "km2": 147,
+   "hits": [
+    {
+     "q": "Q1261310",
+     "lon": -83.6667,
+     "lat": 46,
+     "sl": 17,
+     "en": "Drummond Township"
+    },
+    {
+     "q": "Q29567773",
+     "lon": -83.804722222,
+     "lat": 46.005555555,
+     "sl": 2,
+     "en": "Fairbank Island"
+    },
+    {
+     "q": "Q49658033",
+     "lon": -83.637222222,
+     "lat": 45.945,
+     "sl": 1,
+     "en": "Meade Island"
+    },
+    {
+     "q": "Q49669105",
+     "lon": -83.790555555,
+     "lat": 46.007777777,
+     "sl": 1,
+     "en": "Picnic Island"
+    },
+    {
+     "q": "Q130311352",
+     "lon": -83.772777777,
+     "lat": 46.014166666,
+     "sl": 1,
+     "en": "Willoughby Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 2,
+   "km2": 132,
+   "hits": [
+    {
+     "q": "Q6638058",
+     "lon": -83.9586254,
+     "lat": 46.2075086,
+     "sl": 10,
+     "en": "St. Joseph Island"
+    },
+    {
+     "q": "Q22385775",
+     "lon": -84.07344,
+     "lat": 46.29962,
+     "sl": 1,
+     "en": "Kerby Island"
+    },
+    {
+     "q": "Q22397980",
+     "lon": -84.01663,
+     "lat": 46.30008,
+     "sl": 1,
+     "en": "Morton Rock"
+    },
+    {
+     "q": "Q22410069",
+     "lon": -84.06663,
+     "lat": 46.30008,
+     "sl": 1,
+     "en": "Leonard Reef"
+    },
+    {
+     "q": "Q22463921",
+     "lon": -83.99993,
+     "lat": 46.30007,
+     "sl": 1,
+     "en": "McAllister Reef"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 3,
+   "km2": 7,
+   "hits": [
+    {
+     "q": "Q14716243",
+     "lon": -84.1546,
+     "lat": 46.2708,
+     "sl": 3,
+     "en": "Neebish Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 4,
+   "km2": 38,
+   "hits": [
+    {
+     "q": "Q7634848",
+     "lon": -84.2167,
+     "lat": 46.4333,
+     "sl": 5,
+     "en": "Sugar Island"
+    },
+    {
+     "q": "Q34784559",
+     "lon": -84.269444444,
+     "lat": 46.491666666,
+     "sl": 1,
+     "en": "Hog Island"
+    },
+    {
+     "q": "Q49635578",
+     "lon": -84.265277777,
+     "lat": 46.494444444,
+     "sl": 1,
+     "en": "Cook Island"
+    },
+    {
+     "q": "Q49638962",
+     "lon": -84.177222222,
+     "lat": 46.4325,
+     "sl": 1,
+     "en": "Gem Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 5,
+   "km2": 42,
+   "hits": [
+    {
+     "q": "Q891060",
+     "lon": -84.4789,
+     "lat": 45.775,
+     "sl": 6,
+     "en": "Bois Blanc Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 6,
+   "km2": 1161,
+   "hits": [
+    {
+     "q": "Q654405",
+     "lon": -82.2529357,
+     "lat": 45.790575,
+     "sl": 41,
+     "en": "Manitoulin Island"
+    },
+    {
+     "q": "Q7836693",
+     "lon": -82.1772222,
+     "lat": 45.7641667,
+     "sl": 8,
+     "en": "Treasure Island"
+    },
+    {
+     "q": "Q22506264",
+     "lon": -82.30516,
+     "lat": 45.81454,
+     "sl": 2,
+     "en": "Kakawaie Island"
+    },
+    {
+     "q": "Q22648658",
+     "lon": -82.01875,
+     "lat": 45.79117,
+     "sl": 1,
+     "en": "Lone Tree Island"
+    },
+    {
+     "q": "Q22653819",
+     "lon": -81.95819,
+     "lat": 45.777,
+     "sl": 1,
+     "en": "Gull Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 7,
+   "km2": 6,
+   "hits": [
+    {
+     "q": "Q22477361",
+     "lon": -81.7712634,
+     "lat": 45.4878863,
+     "sl": 1,
+     "en": "Fitzwilliam Island"
+    },
+    {
+     "q": "Q22565576",
+     "lon": -81.83309,
+     "lat": 45.48337,
+     "sl": 1,
+     "en": "Little Rock"
+    }
+   ]
+  },
+  {
+   "lake": "Lake IJsselmeer",
+   "hole": 0,
+   "km2": 168,
+   "hits": [
+    {
+     "q": "Q3073667",
+     "lon": 5.5,
+     "lat": 52.45,
+     "sl": 15,
+     "en": "Flevopolder"
+    },
+    {
+     "q": "Q3020080",
+     "lon": 5.56528,
+     "lat": 52.3625,
+     "sl": 4,
+     "en": "De Biezen"
+    },
+    {
+     "q": "Q17300157",
+     "lon": 5.417194,
+     "lat": 52.502333,
+     "sl": 1
+    },
+    {
+     "q": "Q131580447",
+     "lon": 5.5968,
+     "lat": 52.36089,
+     "sl": 0,
+     "en": "Knarland"
+    }
+   ]
+  },
+  {
+   "lake": "Lake of the Woods",
+   "hole": 0,
+   "km2": 58,
+   "hits": [
+    {
+     "q": "Q22564790",
+     "lon": -94.52268,
+     "lat": 49.129085,
+     "sl": 1,
+     "en": "Dawson Island"
+    },
+    {
+     "q": "Q22584126",
+     "lon": -94.741314,
+     "lat": 49.19091,
+     "sl": 1,
+     "en": "Haas Island"
+    },
+    {
+     "q": "Q22658026",
+     "lon": -94.748923,
+     "lat": 49.18447,
+     "sl": 1,
+     "en": "South Haas Island"
+    },
+    {
+     "q": "Q22383606",
+     "lon": -94.556077,
+     "lat": 49.141473,
+     "sl": 1,
+     "en": "North Snake Island"
+    },
+    {
+     "q": "Q22397470",
+     "lon": -94.53067,
+     "lat": 49.164483,
+     "sl": 1,
+     "en": "Campfire Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Nipigon",
+   "hole": 0,
+   "km2": 62,
+   "hits": [
+    {
+     "q": "Q15235421",
+     "lon": -88.666395,
+     "lat": 49.859057,
+     "sl": 3,
+     "en": "Kelvin Island"
+    },
+    {
+     "q": "Q22633505",
+     "lon": -88.596203,
+     "lat": 50.005028,
+     "sl": 1,
+     "en": "Geikie Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Nipigon",
+   "hole": 1,
+   "km2": 7,
+   "hits": [
+    {
+     "q": "Q22577780",
+     "lon": -88.424762,
+     "lat": 49.640305,
+     "sl": 1,
+     "en": "Shakespeare Island"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Volta",
+   "hole": 0,
+   "km2": 196,
+   "hits": []
+  },
+  {
+   "lake": "Lake Volta",
+   "hole": 1,
+   "km2": 196,
+   "hits": []
+  },
+  {
+   "lake": "Lake Réservoir Manicouagan",
+   "hole": 0,
+   "km2": 579,
+   "hits": [
+    {
+     "q": "Q1263027",
+     "lon": -68.6917,
+     "lat": 51.3972,
+     "sl": 19,
+     "en": "Île René-Levasseur"
+    },
+    {
+     "q": "Q1263027",
+     "lon": -68.737171,
+     "lat": 51.439949,
+     "sl": 19,
+     "en": "Île René-Levasseur"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Saimaa",
+   "hole": 0,
+   "km2": 107,
+   "hits": [
+    {
+     "q": "Q24541806",
+     "lon": 27.98299,
+     "lat": 62.97273,
+     "sl": 2,
+     "en": "Kyyhkysaari"
+    },
+    {
+     "q": "Q24541875",
+     "lon": 27.9615,
+     "lat": 62.96337,
+     "sl": 2,
+     "en": "Vaittilansaari"
+    },
+    {
+     "q": "Q24541878",
+     "lon": 27.91368,
+     "lat": 62.95129,
+     "sl": 2,
+     "en": "Iso Leväsaari"
+    },
+    {
+     "q": "Q24541877",
+     "lon": 27.91494,
+     "lat": 62.94821,
+     "sl": 2,
+     "en": "Pieni Leväsaari"
+    },
+    {
+     "q": "Q24541893",
+     "lon": 27.86241,
+     "lat": 62.94675,
+     "sl": 2,
+     "en": "Puitinsaari"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Saimaa",
+   "hole": 1,
+   "km2": 171,
+   "hits": [
+    {
+     "q": "Q24539886",
+     "lon": 27.51473,
+     "lat": 61.40875,
+     "sl": 2,
+     "en": "Känninluoto"
+    },
+    {
+     "q": "Q24539908",
+     "lon": 27.44505,
+     "lat": 61.40083,
+     "sl": 2,
+     "en": "Kautiosaari"
+    },
+    {
+     "q": "Q24539914",
+     "lon": 27.40736,
+     "lat": 61.4057,
+     "sl": 2,
+     "en": "Petäikönsaari"
+    },
+    {
+     "q": "Q24539919",
+     "lon": 27.47802,
+     "lat": 61.38655,
+     "sl": 2,
+     "en": "Hakkuusaaret"
+    },
+    {
+     "q": "Q24539924",
+     "lon": 27.49491,
+     "lat": 61.34925,
+     "sl": 2,
+     "en": "Haikaa"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Saimaa",
+   "hole": 2,
+   "km2": 32,
+   "hits": [
+    {
+     "q": "Q11863843",
+     "lon": 27.816667,
+     "lat": 61.5,
+     "sl": 3,
+     "en": "Hurissalo"
+    },
+    {
+     "q": "Q24539591",
+     "lon": 27.74271,
+     "lat": 61.5162,
+     "sl": 2,
+     "en": "Liipisaari"
+    },
+    {
+     "q": "Q24539595",
+     "lon": 27.74572,
+     "lat": 61.49571,
+     "sl": 2,
+     "en": "Sakkosaari"
+    },
+    {
+     "q": "Q24539639",
+     "lon": 27.71506,
+     "lat": 61.4652,
+     "sl": 2,
+     "en": "Nurhosensaari"
+    },
+    {
+     "q": "Q24539637",
+     "lon": 27.73874,
+     "lat": 61.46471,
+     "sl": 2,
+     "en": "Paitakkasaari"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Saimaa",
+   "hole": 3,
+   "km2": 27,
+   "hits": [
+    {
+     "q": "Q5475870",
+     "lon": 28.375,
+     "lat": 61.675,
+     "sl": 5,
+     "en": "Partalansaari"
+    },
+    {
+     "q": "Q29993493",
+     "lon": 28.41822,
+     "lat": 61.56231,
+     "sl": 4,
+     "en": "Viljakansaari"
+    },
+    {
+     "q": "Q29993493",
+     "lon": 28.4018,
+     "lat": 61.5724,
+     "sl": 4,
+     "en": "Viljakansaari"
+    },
+    {
+     "q": "Q24305776",
+     "lon": 28.44735,
+     "lat": 61.5299,
+     "sl": 2,
+     "en": "Viitasaari"
+    },
+    {
+     "q": "Q24440871",
+     "lon": 28.50513,
+     "lat": 61.68938,
+     "sl": 2,
+     "en": "Enonsaari"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Saimaa",
+   "hole": 4,
+   "km2": 98,
+   "hits": [
+    {
+     "q": "Q2338357",
+     "lon": 29,
+     "lat": 62,
+     "sl": 11,
+     "en": "Sääminginsalo"
+    },
+    {
+     "q": "Q6426678",
+     "lon": 29.21666667,
+     "lat": 61.98666667,
+     "sl": 6,
+     "en": "Kokkosaari"
+    },
+    {
+     "q": "Q2176815",
+     "lon": 28.997276,
+     "lat": 62.084174,
+     "sl": 3,
+     "en": "Rusisaari"
+    },
+    {
+     "q": "Q1722499",
+     "lon": 28.989143,
+     "lat": 62.090949,
+     "sl": 3
+    },
+    {
+     "q": "Q24440210",
+     "lon": 29.10573,
+     "lat": 61.81822,
+     "sl": 2,
+     "en": "Halmesaari"
+    }
+   ]
+  },
+  {
+   "lake": "Lake Represa de Sobradinho",
+   "hole": 0,
+   "km2": 342,
+   "hits": [
+    {
+     "q": "Q22041767",
+     "lon": -42.866666666,
+     "lat": -10.9,
+     "sl": 1,
+     "en": "Ilha do Gado Bravo"
+    }
+   ]
+  }
+ ]
+}

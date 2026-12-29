@@ -1,0 +1,1370 @@
+{
+ "read": "2026-12-29T07:54:28.545Z",
+ "acc": [
+  {
+   "lake": "Lake Erie",
+   "hole": 0,
+   "km2": 6,
+   "hits": [
+    {
+     "q": "Q942395",
+     "lon": -78.959166666,
+     "lat": 43.011944444,
+     "sl": 28,
+     "en": "Grand Island"
+    },
+    {
+     "q": "Q34646636",
+     "lon": -78.988611111,
+     "lat": 43.061944444,
+     "sl": 1,
+     "en": "Buckhorn Island"
+    }
+   ],
+   "pick": {
+    "q": "Q942395",
+    "lon": -78.959166666,
+    "lat": 43.011944444,
+    "sl": 28,
+    "en": "Grand Island"
+   },
+   "labels": {
+    "en": "Grand Island",
+    "es": "Grand Island",
+    "fr": "Grand Island",
+    "zh": "格兰德艾兰",
+    "ja": "グランド島",
+    "ko": "그랜드아일랜드"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Grand Island",
+    "zhs": "格兰德艾兰",
+    "zht": "格兰德艾兰",
+    "es": "Grand Island",
+    "fr": "Grand Island",
+    "ja": "グランド島",
+    "ko": "그랜드아일랜드"
+   }
+  },
+  {
+   "lake": "Lake Erie",
+   "hole": 1,
+   "km2": 8,
+   "hits": [
+    {
+     "q": "Q22509227",
+     "lon": -82.656111111,
+     "lat": 41.778333333,
+     "sl": 10,
+     "en": "Pelee Island"
+    }
+   ],
+   "pick": {
+    "q": "Q22509227",
+    "lon": -82.656111111,
+    "lat": 41.778333333,
+    "sl": 10,
+    "en": "Pelee Island"
+   },
+   "labels": {
+    "fr": "île Pelée",
+    "en": "Pelee Island",
+    "ja": "ピーリー島",
+    "zh": "皮利"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Pelee Island",
+    "zhs": "皮利",
+    "zht": "皮利",
+    "es": null,
+    "fr": "île Pelée",
+    "ja": "ピーリー島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Malawi",
+   "hole": 0,
+   "km2": 78,
+   "hits": [
+    {
+     "q": "Q182414",
+     "lon": 34.6225,
+     "lat": -12.0225,
+     "sl": 28,
+     "en": "Chizumulu Island"
+    },
+    {
+     "q": "Q27766499",
+     "lon": 34.608611111,
+     "lat": -12.015555555,
+     "sl": 1,
+     "en": "Machili Island"
+    },
+    {
+     "q": "Q27766628",
+     "lon": 34.615833333,
+     "lat": -12.050833333,
+     "sl": 1,
+     "en": "Membe Island"
+    }
+   ],
+   "pick": {
+    "q": "Q182414",
+    "lon": 34.6225,
+    "lat": -12.0225,
+    "sl": 28,
+    "en": "Chizumulu Island"
+   },
+   "labels": {
+    "en": "Chizumulu Island",
+    "es": "Isla Chizumulu",
+    "fr": "Chizumulu",
+    "ja": "チズムル島",
+    "ko": "치주물루섬",
+    "zh": "奇祖穆卢岛",
+    "zh-cn": "奇祖穆卢岛"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Chizumulu Island",
+    "zhs": "奇祖穆卢岛",
+    "zht": "奇祖穆卢岛",
+    "es": "Isla Chizumulu",
+    "fr": "Chizumulu",
+    "ja": "チズムル島",
+    "ko": "치주물루섬"
+   }
+  },
+  {
+   "lake": "Lake Malawi",
+   "hole": 1,
+   "km2": 87,
+   "hits": [
+    {
+     "q": "Q9135742",
+     "lon": 34.733333333,
+     "lat": -12.066666666,
+     "sl": 38,
+     "en": "Likoma Island"
+    }
+   ],
+   "pick": {
+    "q": "Q9135742",
+    "lon": 34.733333333,
+    "lat": -12.066666666,
+    "sl": 38,
+    "en": "Likoma Island"
+   },
+   "labels": {
+    "zh-hans": "利科马岛",
+    "zh-hant": "利科馬島",
+    "fr": "Likoma",
+    "en": "Likoma Island",
+    "ja": "リコマ島",
+    "zh": "利科馬島",
+    "es": "Isla Likoma",
+    "ko": "리코마섬"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Likoma Island",
+    "zhs": "利科马岛",
+    "zht": "利科馬島",
+    "es": "Isla Likoma",
+    "fr": "Likoma",
+    "ja": "リコマ島",
+    "ko": "리코마섬"
+   }
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 1,
+   "km2": 384,
+   "hits": [
+    {
+     "q": "Q941273",
+     "lon": 32.243888888,
+     "lat": -0.320277777,
+     "sl": 15,
+     "en": "Bugala Island"
+    },
+    {
+     "q": "Q49660630",
+     "lon": 32.233333333,
+     "lat": -0.483333333,
+     "sl": 2,
+     "en": "Mukalanga Island"
+    },
+    {
+     "q": "Q49661660",
+     "lon": 32.133333333,
+     "lat": -0.316666666,
+     "sl": 2,
+     "en": "Namubega Island"
+    }
+   ],
+   "pick": {
+    "q": "Q941273",
+    "lon": 32.243888888,
+    "lat": -0.320277777,
+    "sl": 15,
+    "en": "Bugala Island"
+   },
+   "labels": {
+    "en": "Bugala Island",
+    "es": "Isla Bugala",
+    "zh": "布加拉島",
+    "fr": "île Bugala",
+    "ko": "부갈라섬"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": null,
+    "ko": "label"
+   },
+   "names": {
+    "en": "Bugala Island",
+    "zhs": "布加拉島",
+    "zht": "布加拉島",
+    "es": "Isla Bugala",
+    "fr": "île Bugala",
+    "ja": null,
+    "ko": "부갈라섬"
+   }
+  },
+  {
+   "lake": "Lake Victoria",
+   "hole": 2,
+   "km2": 617,
+   "hits": [
+    {
+     "q": "Q373323",
+     "lon": 33.0075,
+     "lat": -2.0325,
+     "sl": 28,
+     "en": "Ukerewe Island"
+    }
+   ],
+   "pick": {
+    "q": "Q373323",
+    "lon": 33.0075,
+    "lat": -2.0325,
+    "sl": 28,
+    "en": "Ukerewe Island"
+   },
+   "labels": {
+    "en": "Ukerewe Island",
+    "es": "Ukerewe",
+    "fr": "île Oukéréoué",
+    "ja": "ウケレウェ島",
+    "ko": "우케레웨섬",
+    "zh": "烏凱雷豐島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Ukerewe Island",
+    "zhs": "烏凱雷豐島",
+    "zht": "烏凱雷豐島",
+    "es": "Ukerewe",
+    "fr": "île Oukéréoué",
+    "ja": "ウケレウェ島",
+    "ko": "우케레웨섬"
+   }
+  },
+  {
+   "lake": "Lake Baikal",
+   "hole": 0,
+   "km2": 246,
+   "hits": [
+    {
+     "q": "Q756774",
+     "lon": 107.4,
+     "lat": 53.15,
+     "sl": 49,
+     "en": "Olkhon Island"
+    }
+   ],
+   "pick": {
+    "q": "Q756774",
+    "lon": 107.4,
+    "lat": 53.15,
+    "sl": 49,
+    "en": "Olkhon Island"
+   },
+   "labels": {
+    "zh-hans": "奥尔洪岛",
+    "zh-hant": "奧爾洪島",
+    "fr": "Olkhon",
+    "ko": "올혼섬",
+    "en": "Olkhon Island",
+    "es": "Isla de Oljón",
+    "ja": "オリホン島",
+    "zh": "奧爾洪島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Olkhon Island",
+    "zhs": "奥尔洪岛",
+    "zht": "奧爾洪島",
+    "es": "Isla de Oljón",
+    "fr": "Olkhon",
+    "ja": "オリホン島",
+    "ko": "올혼섬"
+   }
+  },
+  {
+   "lake": "Lake Winnipeg",
+   "hole": 0,
+   "km2": 111,
+   "hits": [
+    {
+     "q": "Q3544326",
+     "lon": -98.000278,
+     "lat": 52.416667,
+     "sl": 9,
+     "en": "Reindeer Island"
+    }
+   ],
+   "pick": {
+    "q": "Q3544326",
+    "lon": -98.000278,
+    "lat": 52.416667,
+    "sl": 9,
+    "en": "Reindeer Island"
+   },
+   "labels": {
+    "es": "Isla Reindeer",
+    "en": "Reindeer Island",
+    "ja": "レインディア島",
+    "fr": "Reindeer Island"
+   },
+   "src": {
+    "en": "label",
+    "zhs": null,
+    "zht": null,
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Reindeer Island",
+    "zhs": null,
+    "zht": null,
+    "es": "Isla Reindeer",
+    "fr": "Reindeer Island",
+    "ja": "レインディア島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Ontario",
+   "hole": 0,
+   "km2": 12,
+   "hits": [
+    {
+     "q": "Q470618",
+     "lon": -76.727909,
+     "lat": 44.131922,
+     "sl": 6,
+     "en": "Amherst Island"
+    },
+    {
+     "q": "Q22387046",
+     "lon": -76.73272,
+     "lat": 44.16682,
+     "sl": 1,
+     "en": "Kerr Point Shoal"
+    },
+    {
+     "q": "Q22394168",
+     "lon": -76.76612,
+     "lat": 44.15012,
+     "sl": 1,
+     "en": "Berdans Shoal"
+    }
+   ],
+   "pick": {
+    "q": "Q470618",
+    "lon": -76.727909,
+    "lat": 44.131922,
+    "sl": 6,
+    "en": "Amherst Island"
+   },
+   "labels": {
+    "en": "Amherst Island",
+    "fr": "île Amherst"
+   },
+   "src": {
+    "en": "label",
+    "zhs": null,
+    "zht": null,
+    "es": null,
+    "fr": "label",
+    "ja": null,
+    "ko": null
+   },
+   "names": {
+    "en": "Amherst Island",
+    "zhs": null,
+    "zht": null,
+    "es": null,
+    "fr": "île Amherst",
+    "ja": null,
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Ontario",
+   "hole": 2,
+   "km2": 28,
+   "hits": [
+    {
+     "q": "Q680569",
+     "lon": -76.4080556,
+     "lat": 44.1702778,
+     "sl": 10,
+     "en": "Wolfe Island"
+    },
+    {
+     "q": "Q22372133",
+     "lon": -76.44707,
+     "lat": 44.1965,
+     "sl": 1,
+     "en": "Goose Island"
+    },
+    {
+     "q": "Q22520214",
+     "lon": -76.33269,
+     "lat": 44.23342,
+     "sl": 1,
+     "en": "Cold Bath Shoal"
+    },
+    {
+     "q": "Q22601598",
+     "lon": -76.34939,
+     "lat": 44.23342,
+     "sl": 1,
+     "en": "Dugans Shoal"
+    }
+   ],
+   "pick": {
+    "q": "Q680569",
+    "lon": -76.4080556,
+    "lat": 44.1702778,
+    "sl": 10,
+    "en": "Wolfe Island"
+   },
+   "labels": {
+    "en": "Wolfe Island",
+    "ja": "ウルフ島",
+    "fr": "Wolfe Island",
+    "zh": "沃爾夫島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Wolfe Island",
+    "zhs": "沃爾夫島",
+    "zht": "沃爾夫島",
+    "es": null,
+    "fr": "Wolfe Island",
+    "ja": "ウルフ島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Great Salt Lake",
+   "hole": 0,
+   "km2": 41,
+   "hits": [
+    {
+     "q": "Q8272605",
+     "lon": -112.21,
+     "lat": 40.95,
+     "sl": 10,
+     "en": "Antelope Island"
+    }
+   ],
+   "pick": {
+    "q": "Q8272605",
+    "lon": -112.21,
+    "lat": 40.95,
+    "sl": 10,
+    "en": "Antelope Island"
+   },
+   "labels": {
+    "en": "Antelope Island",
+    "fr": "Antelope Island",
+    "es": "Isla Antílope",
+    "zh": "安蒂洛普島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": null,
+    "ko": null
+   },
+   "names": {
+    "en": "Antelope Island",
+    "zhs": "安蒂洛普島",
+    "zht": "安蒂洛普島",
+    "es": "Isla Antílope",
+    "fr": "Antelope Island",
+    "ja": null,
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Michigan",
+   "hole": 0,
+   "km2": 39,
+   "hits": [
+    {
+     "q": "Q813485",
+     "lon": -85.533333333,
+     "lat": 45.666666666,
+     "sl": 18,
+     "en": "Beaver Island"
+    }
+   ],
+   "pick": {
+    "q": "Q813485",
+    "lon": -85.533333333,
+    "lat": 45.666666666,
+    "sl": 18,
+    "en": "Beaver Island"
+   },
+   "labels": {
+    "en": "Beaver Island",
+    "fr": "île Beaver",
+    "zh": "比弗島 (密西根湖)",
+    "ja": "ビーバー島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Beaver Island",
+    "zhs": "比弗島",
+    "zht": "比弗島",
+    "es": null,
+    "fr": "île Beaver",
+    "ja": "ビーバー島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Michigan",
+   "hole": 2,
+   "km2": 5,
+   "hits": [
+    {
+     "q": "Q2550456",
+     "lon": -86.8964,
+     "lat": 45.377,
+     "sl": 6,
+     "en": "Washington Island"
+    },
+    {
+     "q": "Q49633051",
+     "lon": -86.932222222,
+     "lat": 45.349166666,
+     "sl": 1,
+     "en": "Big Susie Island"
+    },
+    {
+     "q": "Q49653679",
+     "lon": -86.9325,
+     "lat": 45.3475,
+     "sl": 1,
+     "en": "Little Susie Island"
+    },
+    {
+     "q": "Q130311361",
+     "lon": -86.924166666,
+     "lat": 45.350555555,
+     "sl": 1,
+     "en": "Snake Island"
+    }
+   ],
+   "pick": {
+    "q": "Q2550456",
+    "lon": -86.8964,
+    "lat": 45.377,
+    "sl": 6,
+    "en": "Washington Island"
+   },
+   "labels": {
+    "en": "Washington Island",
+    "zh": "華盛頓島",
+    "zh-hans": "华盛顿岛",
+    "fr": "île Washington",
+    "ja": "ワシントン島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Washington Island",
+    "zhs": "华盛顿岛",
+    "zht": "華盛頓島",
+    "es": null,
+    "fr": "île Washington",
+    "ja": "ワシントン島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 1,
+   "km2": 30,
+   "hits": [
+    {
+     "q": "Q3593127",
+     "lon": -90.6890719,
+     "lat": 46.8163241,
+     "sl": 8,
+     "en": "Madeline Island"
+    }
+   ],
+   "pick": {
+    "q": "Q3593127",
+    "lon": -90.6890719,
+    "lat": 46.8163241,
+    "sl": 8,
+    "en": "Madeline Island"
+   },
+   "labels": {
+    "fr": "île Madeline",
+    "en": "Madeline Island",
+    "zh-hant": "德馬德萊恩島",
+    "zh-cn": "德马德莱恩岛",
+    "ja": "マデリン島",
+    "zh-hans": "德马德莱恩岛",
+    "zh": "德马德莱恩岛"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Madeline Island",
+    "zhs": "德马德莱恩岛",
+    "zht": "德馬德萊恩島",
+    "es": null,
+    "fr": "île Madeline",
+    "ja": "マデリン島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 4,
+   "km2": 70,
+   "hits": [
+    {
+     "q": "Q2318827",
+     "lon": -87.923439,
+     "lat": 48.805656,
+     "sl": 8,
+     "en": "St. Ignace Island"
+    },
+    {
+     "q": "Q22438083",
+     "lon": -88.0430556,
+     "lat": 48.8305555,
+     "sl": 1,
+     "en": "Caribou Island"
+    }
+   ],
+   "pick": {
+    "q": "Q2318827",
+    "lon": -87.923439,
+    "lat": 48.805656,
+    "sl": 8,
+    "en": "St. Ignace Island"
+   },
+   "labels": {
+    "en": "St. Ignace Island",
+    "zh": "聖伊格納斯島",
+    "ja": "セントイグナス島",
+    "fr": "île Saint-Ignace"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "St. Ignace Island",
+    "zhs": "聖伊格納斯島",
+    "zht": "聖伊格納斯島",
+    "es": null,
+    "fr": "île Saint-Ignace",
+    "ja": "セントイグナス島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 5,
+   "km2": 238,
+   "hits": [
+    {
+     "q": "Q163503",
+     "lon": -88.916666666,
+     "lat": 48,
+     "sl": 25,
+     "en": "Isle Royale"
+    },
+    {
+     "q": "Q815848",
+     "lon": -88.589444444,
+     "lat": 48.1525,
+     "sl": 3,
+     "en": "Belle Isle"
+    },
+    {
+     "q": "Q34644151",
+     "lon": -88.793611111,
+     "lat": 48.063611111,
+     "sl": 1,
+     "en": "Arch Island"
+    },
+    {
+     "q": "Q34667180",
+     "lon": -89.17,
+     "lat": 47.907777777,
+     "sl": 1,
+     "en": "Beaver Island"
+    },
+    {
+     "q": "Q34674120",
+     "lon": -88.684722222,
+     "lat": 48.110833333,
+     "sl": 1,
+     "en": "Birch Island"
+    }
+   ],
+   "pick": {
+    "q": "Q163503",
+    "lon": -88.916666666,
+    "lat": 48,
+    "sl": 25,
+    "en": "Isle Royale"
+   },
+   "labels": {
+    "en": "Isle Royale",
+    "es": "Isla Royale",
+    "fr": "Isle Royale",
+    "zh": "羅亞爾島",
+    "ja": "ロイヤル島",
+    "zh-hant": "羅亞爾島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Isle Royale",
+    "zhs": "羅亞爾島",
+    "zht": "羅亞爾島",
+    "es": "Isla Royale",
+    "fr": "Isle Royale",
+    "ja": "ロイヤル島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Superior",
+   "hole": 8,
+   "km2": 66,
+   "hits": [
+    {
+     "q": "Q1474508",
+     "lon": -85.7824418,
+     "lat": 47.752682,
+     "sl": 7,
+     "en": "Michipicoten Island"
+    },
+    {
+     "q": "Q22635958",
+     "lon": -85.91665,
+     "lat": 47.7668,
+     "sl": 1,
+     "en": "Quebec Rocks"
+    }
+   ],
+   "pick": {
+    "q": "Q1474508",
+    "lon": -85.7824418,
+    "lat": 47.752682,
+    "sl": 7,
+    "en": "Michipicoten Island"
+   },
+   "labels": {
+    "en": "Michipicoten Island",
+    "fr": "île Michipicoten",
+    "ja": "ミシピコテン島",
+    "zh": "米奇皮科滕島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Michipicoten Island",
+    "zhs": "米奇皮科滕島",
+    "zht": "米奇皮科滕島",
+    "es": null,
+    "fr": "île Michipicoten",
+    "ja": "ミシピコテン島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 2,
+   "km2": 132,
+   "hits": [
+    {
+     "q": "Q6638058",
+     "lon": -83.9586254,
+     "lat": 46.2075086,
+     "sl": 10,
+     "en": "St. Joseph Island"
+    },
+    {
+     "q": "Q22385775",
+     "lon": -84.07344,
+     "lat": 46.29962,
+     "sl": 1,
+     "en": "Kerby Island"
+    },
+    {
+     "q": "Q22397980",
+     "lon": -84.01663,
+     "lat": 46.30008,
+     "sl": 1,
+     "en": "Morton Rock"
+    },
+    {
+     "q": "Q22410069",
+     "lon": -84.06663,
+     "lat": 46.30008,
+     "sl": 1,
+     "en": "Leonard Reef"
+    },
+    {
+     "q": "Q22463921",
+     "lon": -83.99993,
+     "lat": 46.30007,
+     "sl": 1,
+     "en": "McAllister Reef"
+    }
+   ],
+   "pick": {
+    "q": "Q6638058",
+    "lon": -83.9586254,
+    "lat": 46.2075086,
+    "sl": 10,
+    "en": "St. Joseph Island"
+   },
+   "labels": {
+    "en": "St. Joseph Island",
+    "zh": "聖約瑟夫島",
+    "ja": "セントジョゼフ島",
+    "fr": "St. Joseph Island"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "St. Joseph Island",
+    "zhs": "聖約瑟夫島",
+    "zht": "聖約瑟夫島",
+    "es": null,
+    "fr": "St. Joseph Island",
+    "ja": "セントジョゼフ島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 4,
+   "km2": 38,
+   "hits": [
+    {
+     "q": "Q7634848",
+     "lon": -84.2167,
+     "lat": 46.4333,
+     "sl": 5,
+     "en": "Sugar Island"
+    },
+    {
+     "q": "Q34784559",
+     "lon": -84.269444444,
+     "lat": 46.491666666,
+     "sl": 1,
+     "en": "Hog Island"
+    },
+    {
+     "q": "Q49635578",
+     "lon": -84.265277777,
+     "lat": 46.494444444,
+     "sl": 1,
+     "en": "Cook Island"
+    },
+    {
+     "q": "Q49638962",
+     "lon": -84.177222222,
+     "lat": 46.4325,
+     "sl": 1,
+     "en": "Gem Island"
+    }
+   ],
+   "pick": {
+    "q": "Q7634848",
+    "lon": -84.2167,
+    "lat": 46.4333,
+    "sl": 5,
+    "en": "Sugar Island"
+   },
+   "labels": {
+    "en": "Sugar Island",
+    "ja": "シュガー島",
+    "zh": "糖島",
+    "fr": "Sugar Island"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Sugar Island",
+    "zhs": "糖島",
+    "zht": "糖島",
+    "es": null,
+    "fr": "Sugar Island",
+    "ja": "シュガー島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 5,
+   "km2": 42,
+   "hits": [
+    {
+     "q": "Q891060",
+     "lon": -84.4789,
+     "lat": 45.775,
+     "sl": 6,
+     "en": "Bois Blanc Island"
+    }
+   ],
+   "pick": {
+    "q": "Q891060",
+    "lon": -84.4789,
+    "lat": 45.775,
+    "sl": 6,
+    "en": "Bois Blanc Island"
+   },
+   "labels": {
+    "fr": "île Bois Blanc",
+    "en": "Bois Blanc Island",
+    "zh": "博伊布朗克島",
+    "ja": "ボイ・ブランク島"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": null,
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Bois Blanc Island",
+    "zhs": "博伊布朗克島",
+    "zht": "博伊布朗克島",
+    "es": null,
+    "fr": "île Bois Blanc",
+    "ja": "ボイ・ブランク島",
+    "ko": null
+   }
+  },
+  {
+   "lake": "Lake Huron",
+   "hole": 6,
+   "km2": 1161,
+   "hits": [
+    {
+     "q": "Q654405",
+     "lon": -82.2529357,
+     "lat": 45.790575,
+     "sl": 41,
+     "en": "Manitoulin Island"
+    },
+    {
+     "q": "Q7836693",
+     "lon": -82.1772222,
+     "lat": 45.7641667,
+     "sl": 8,
+     "en": "Treasure Island"
+    },
+    {
+     "q": "Q22506264",
+     "lon": -82.30516,
+     "lat": 45.81454,
+     "sl": 2,
+     "en": "Kakawaie Island"
+    },
+    {
+     "q": "Q22648658",
+     "lon": -82.01875,
+     "lat": 45.79117,
+     "sl": 1,
+     "en": "Lone Tree Island"
+    },
+    {
+     "q": "Q22653819",
+     "lon": -81.95819,
+     "lat": 45.777,
+     "sl": 1,
+     "en": "Gull Island"
+    }
+   ],
+   "pick": {
+    "q": "Q654405",
+    "lon": -82.2529357,
+    "lat": 45.790575,
+    "sl": 41,
+    "en": "Manitoulin Island"
+   },
+   "labels": {
+    "zh-hans": "马尼图林岛",
+    "zh-hant": "馬尼圖林島",
+    "fr": "île Manitoulin",
+    "es": "Isla Manitoulin",
+    "ja": "マニトゥーリン島",
+    "en": "Manitoulin Island",
+    "zh": "馬尼圖林島",
+    "ko": "매니툴린섬"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": "label"
+   },
+   "names": {
+    "en": "Manitoulin Island",
+    "zhs": "马尼图林岛",
+    "zht": "馬尼圖林島",
+    "es": "Isla Manitoulin",
+    "fr": "île Manitoulin",
+    "ja": "マニトゥーリン島",
+    "ko": "매니툴린섬"
+   }
+  },
+  {
+   "lake": "Lake Réservoir Manicouagan",
+   "hole": 0,
+   "km2": 579,
+   "hits": [
+    {
+     "q": "Q1263027",
+     "lon": -68.6917,
+     "lat": 51.3972,
+     "sl": 19,
+     "en": "Île René-Levasseur"
+    },
+    {
+     "q": "Q1263027",
+     "lon": -68.737171,
+     "lat": 51.439949,
+     "sl": 19,
+     "en": "Île René-Levasseur"
+    }
+   ],
+   "pick": {
+    "q": "Q1263027",
+    "lon": -68.737171,
+    "lat": 51.439949,
+    "sl": 19,
+    "en": "Île René-Levasseur"
+   },
+   "labels": {
+    "en": "Île René-Levasseur",
+    "es": "René-Levasseur",
+    "fr": "île René-Levasseur",
+    "zh": "勒内-勒瓦瑟岛",
+    "ja": "ルネ・ルヴァスール島",
+    "zh-cn": "勒内-勒瓦瑟岛"
+   },
+   "src": {
+    "en": "label",
+    "zhs": "label",
+    "zht": "label",
+    "es": "label",
+    "fr": "label",
+    "ja": "label",
+    "ko": null
+   },
+   "names": {
+    "en": "Île René-Levasseur",
+    "zhs": "勒内-勒瓦瑟岛",
+    "zht": "勒内-勒瓦瑟岛",
+    "es": "René-Levasseur",
+    "fr": "île René-Levasseur",
+    "ja": "ルネ・ルヴァスール島",
+    "ko": null
+   }
+  }
+ ],
+ "rej": [
+  [
+   "Lake Victoria",
+   0,
+   "Rubondo Island not dominant (5 vs undefined 2)"
+  ],
+  [
+   "Lake Victoria",
+   3,
+   "Buvuma Island not dominant (8 vs Sanga Island 3)"
+  ],
+  [
+   "Lake Winnipeg",
+   1,
+   "Hecla Island sitelinks 4 < 5"
+  ],
+  [
+   "Great Slave Lake",
+   0,
+   "Preble Island sitelinks 3 < 5"
+  ],
+  [
+   "Lake Ontario",
+   1,
+   "no island item"
+  ],
+  [
+   "Lake Onega",
+   0,
+   "Bolshoy Klimetsky sitelinks 4 < 5"
+  ],
+  [
+   "Lake Michigan",
+   3,
+   "Upper Door Peninsula sitelinks 0 < 5"
+  ],
+  [
+   "Lake Superior",
+   3,
+   "Outer Island sitelinks 3 < 5"
+  ],
+  [
+   "Lake Superior",
+   6,
+   "Porters Island sitelinks 1 < 5"
+  ],
+  [
+   "Lake Superior",
+   7,
+   "Simpson Island sitelinks 3 < 5"
+  ],
+  [
+   "Lake Huron",
+   0,
+   "Avis Island sitelinks 1 < 5"
+  ],
+  [
+   "Lake Huron",
+   1,
+   "Drummond Township not an island name"
+  ],
+  [
+   "Lake Huron",
+   3,
+   "Neebish Island sitelinks 3 < 5"
+  ],
+  [
+   "Lake Huron",
+   7,
+   "Fitzwilliam Island sitelinks 1 < 5"
+  ],
+  [
+   "Lake IJsselmeer",
+   0,
+   "Flevopolder not an island name"
+  ],
+  [
+   "Lake of the Woods",
+   0,
+   "Dawson Island sitelinks 1 < 5"
+  ],
+  [
+   "Lake Nipigon",
+   0,
+   "Kelvin Island sitelinks 3 < 5"
+  ],
+  [
+   "Lake Nipigon",
+   1,
+   "Shakespeare Island sitelinks 1 < 5"
+  ],
+  [
+   "Lake Volta",
+   0,
+   "no island item"
+  ],
+  [
+   "Lake Volta",
+   1,
+   "no island item"
+  ],
+  [
+   "Lake Saimaa",
+   0,
+   "Kyyhkysaari sitelinks 2 < 5"
+  ],
+  [
+   "Lake Saimaa",
+   1,
+   "Känninluoto sitelinks 2 < 5"
+  ],
+  [
+   "Lake Saimaa",
+   2,
+   "Hurissalo sitelinks 3 < 5"
+  ],
+  [
+   "Lake Saimaa",
+   3,
+   "Partalansaari not dominant (5 vs Viljakansaari 4)"
+  ],
+  [
+   "Lake Saimaa",
+   4,
+   "Sääminginsalo not dominant (11 vs Kokkosaari 6)"
+  ],
+  [
+   "Lake Represa de Sobradinho",
+   0,
+   "Ilha do Gado Bravo sitelinks 1 < 5"
+  ]
+ ]
+}

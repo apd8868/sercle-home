@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -98,3 +98,20 @@ simplified Oahu outline but inside the Hawaiian Islands hull, and the panel said
 group whose label point lies inside the chosen hull and which is within 2 km wins over the hull. Neighbouring groups
 that are not nested keep the old rule. Grid 16,800 points: no change. Rings 0.3-1.7 km off 6 nested groups: 772 points
 change, all from the archipelago to the island (Oahu 138, Maui 120, Hawaii 183, Kauai 81, Okinawa 132, Amami 118).
+
+## Lake islands (`apply_lakeisl.py`, `add_lake_islands.py`, 2026-12-29; earth-056 finding 4)
+
+A click on an island in a lake named the lake (Olkhon → Lake Baikal at the distance to the shore): a lake within
+10 km scores at most 1, below the island tier 1.015, and no lake island had an outline.
+- Outlines: the 53 island holes already in lake-shapes.json (Natural Earth 1:50m). Names: `wd-lakeislands.mjs`
+  queries Wikidata for island items whose coordinate lies inside each hole (box query, read 2026-12-29);
+  `pick.mjs` keeps the top item when it has 5+ sitelinks, 3x the next item's, and is not a township, county,
+  peninsula or polder (26 holes rejected, e.g. Saimaa clusters, Flevopolder, Drummond Township); `fill.mjs` takes
+  the 7 names from labels, else Wikipedia titles. Only items with all 7 names and no 아일랜드: 5 islands appended to
+  island-shapes.json with field 9 'lake' (Olkhon, Manitoulin, Ukerewe, Likoma, Chizumulu). 17 named items lack a
+  language (Isle Royale: no Korean) and stay unnamed.
+- Matcher: a click inside a 'lake' island scores 0 (beats its lake). Open water still names the lake.
+- Limits: 1:50m holes are coarse (Little Current on Manitoulin's north shore lies in the lake polygon, so it still
+  names Lake Huron); Ometepe has no hole in Lake Nicaragua at this scale.
+- Grid 16,800 points: no change (the holes are small); targeted points: Khuzhir, central Manitoulin, Nansio, Likoma,
+  Chizumulu → island (en, zh-CN); Baikal and Huron water → lake.
