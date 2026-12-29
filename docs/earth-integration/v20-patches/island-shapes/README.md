@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`, then `python apply_lakescore.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -121,3 +121,17 @@ A click on an island in a lake named the lake (Olkhon → Lake Baikal at the dis
 The 00:55 headless check showed the source note "Natural Earth" for Olkhon Island, whose name comes from Wikidata.
 Island-group results and lake-island results now carry `wd:1`, and the panel note reads "Natural Earth · Wikidata"
 (outline · names). Grid 4,240 points: no change except the new field (116 results).
+
+## Review earth-063 (2026-12-29): 4 findings
+
+1. **Fixed** (`apply_lakescore.py`): a click inside a lake island scored 0 and so also hid peaks, rivers and canyons on
+   the island. Now the lake whose hole is that island is skipped and the island scores `TIER.valley-0.005` (0.985): it
+   beats valleys, ranges and land regions that enclose the whole lake (Great Rift Valley over Likoma and Chizumulu,
+   Central Lowlands over Manitoulin) and loses to a point feature within 98.5% of its radius, as the reviewer's synthetic
+   peak 0.55 km from the click on Olkhon now does. Grid 4,240 points: no change; the 5 lake-island probes unchanged.
+2. **Documented**: Chizumulu zh-TW 奇祖穆盧島 and Ukerewe zh-CN 乌凯雷丰岛 are zhconv conversions of the single Wikidata
+   `zh` label (add_lake_islands.py converts every name to the target script); they are not separate Wikidata labels.
+3. **Fixed** (evidence only, `fix_evidence.py`): `names.zhs` / `names.zht` in evidence-lake-islands.json now hold the
+   converted forms that ship, with `names.zh_label` the label used and `src` "label zh, converted with zhconv".
+4. **Fixed** (evidence only): "not dominant" reasons name both items with their QIDs ("(no en label)" instead of
+   `undefined`); `pick.mjs` writes them that way. Shipped island-shapes.json rebuilt from the new evidence: identical.

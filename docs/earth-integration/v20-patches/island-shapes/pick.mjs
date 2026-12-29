@@ -3,7 +3,7 @@ const W=JSON.parse(fs.readFileSync('wd-lakeislands.json','utf8'));const acc=[],r
 for(const o of W.out){const uniq=[...new Map(o.hits.map(h=>[h.q,h])).values()];const [a,b]=uniq;
  if(!a){rej.push([o.lake,o.hole,'no island item']);continue;}
  if(a.sl<5){rej.push([o.lake,o.hole,a.en+' sitelinks '+a.sl+' < 5']);continue;}
- if(b&&b.sl*3>a.sl){rej.push([o.lake,o.hole,a.en+' not dominant ('+a.sl+' vs '+b.en+' '+b.sl+')']);continue;}
+ if(b&&b.sl*3>a.sl){rej.push([o.lake,o.hole,a.en+' '+a.q+' not dominant ('+a.sl+' vs '+(b.en||'(no en label)')+' '+b.q+' '+b.sl+')']);continue;}
  if(/Township|County|Municipality|Peninsula|polder/i.test(a.en||'')){rej.push([o.lake,o.hole,a.en+' not an island name']);continue;}
  acc.push({...o,pick:a});}
 const ids=acc.map(o=>o.pick.q).join('|');
