@@ -32,7 +32,11 @@
   "sha256": "6046aa27868ecc6c"
  },
  "site-b/lake-shapes.json": {
-  "bytes": 143628,
-  "sha256": "a3e395e3bcc4b403"
+  "bytes": 143593,
+  "sha256": "871434ff92ca9382"
+ },
+ "site-b/natural-features.json": {
+  "bytes": 417016,
+  "sha256": "21c7715049ceb34b"
  }
 }
