@@ -1,0 +1,2917 @@
+{
+ "read": "2026-12-29",
+ "fixes": [
+  {
+   "q": "Q184492",
+   "lon": 17.237,
+   "lat": 59.442,
+   "lang": "es",
+   "before": "Mälar",
+   "after": "Lago Mälar"
+  },
+  {
+   "q": "Q184492",
+   "lon": 17.237,
+   "lat": 59.442,
+   "lang": "fr",
+   "before": "Mälar",
+   "after": "Lac Mälar"
+  },
+  {
+   "q": "Q15288",
+   "lon": 31.453,
+   "lat": 60.858,
+   "lang": "es",
+   "before": "Ládoga",
+   "after": "Lago de Ládoga"
+  },
+  {
+   "q": "Q15288",
+   "lon": 31.453,
+   "lat": 60.858,
+   "lang": "fr",
+   "before": "Ladoga",
+   "after": "Lac Ladoga"
+  },
+  {
+   "q": "Q125888",
+   "lon": 30.922,
+   "lat": 1.652,
+   "lang": "es",
+   "before": "Alberto",
+   "after": "Lago Alberto"
+  },
+  {
+   "q": "Q125888",
+   "lon": 30.922,
+   "lat": 1.652,
+   "lang": "fr",
+   "before": "Albert",
+   "after": "Lac Albert"
+  },
+  {
+   "q": "Q5492",
+   "lon": -81.236,
+   "lat": 42.159,
+   "lang": "es",
+   "before": "Erie",
+   "after": "Lago Erie"
+  },
+  {
+   "q": "Q5492",
+   "lon": -81.236,
+   "lat": 42.159,
+   "lang": "fr",
+   "before": "Érié",
+   "after": "Lac Érié"
+  },
+  {
+   "q": "Q125309",
+   "lon": 14.486,
+   "lat": 13.069,
+   "lang": "es",
+   "before": "Chad",
+   "after": "Lago Chad"
+  },
+  {
+   "q": "Q125309",
+   "lon": 14.486,
+   "lat": 13.069,
+   "lang": "fr",
+   "before": "Tchad",
+   "after": "Lac Tchad"
+  },
+  {
+   "q": "Q5532",
+   "lon": 34.514,
+   "lat": -11.973,
+   "lang": "es",
+   "before": "Malaui",
+   "after": "Lago Malaui"
+  },
+  {
+   "q": "Q5532",
+   "lon": 34.514,
+   "lat": -11.973,
+   "lang": "fr",
+   "before": "Malawi",
+   "after": "Lac Malawi"
+  },
+  {
+   "q": "Q5505",
+   "lon": 32.901,
+   "lat": -1.099,
+   "lang": "es",
+   "before": "Victoria",
+   "after": "Lago Victoria"
+  },
+  {
+   "q": "Q5505",
+   "lon": 32.901,
+   "lat": -1.099,
+   "lang": "fr",
+   "before": "Victoria",
+   "after": "Lac Victoria"
+  },
+  {
+   "q": "Q5513",
+   "lon": 107.698,
+   "lat": 53.414,
+   "lang": "es",
+   "before": "Baikal",
+   "after": "Lago Baikal"
+  },
+  {
+   "q": "Q5513",
+   "lon": 107.698,
+   "lat": 53.414,
+   "lang": "fr",
+   "before": "Baïkal",
+   "after": "Lac Baïkal"
+  },
+  {
+   "q": "Q3272",
+   "lon": -97.796,
+   "lat": 52.585,
+   "lang": "es",
+   "before": "Winnipeg",
+   "after": "Lago Winnipeg"
+  },
+  {
+   "q": "Q3272",
+   "lon": -97.796,
+   "lat": 52.585,
+   "lang": "fr",
+   "before": "Winnipeg",
+   "after": "Lac Winnipeg"
+  },
+  {
+   "q": "Q1062",
+   "lon": -77.731,
+   "lat": 43.682,
+   "lang": "es",
+   "before": "Ontario",
+   "after": "Lago Ontario"
+  },
+  {
+   "q": "Q1062",
+   "lon": -77.731,
+   "lat": 43.682,
+   "lang": "fr",
+   "before": "Ontario",
+   "after": "Lac Ontario"
+  },
+  {
+   "q": "Q736707",
+   "lon": -82.695,
+   "lat": 42.457,
+   "lang": "es",
+   "before": "Sainte-Claire",
+   "after": "Lago Sainte-Claire"
+  },
+  {
+   "q": "Q736707",
+   "lon": -82.695,
+   "lat": 42.457,
+   "lang": "fr",
+   "before": "Sainte-Claire",
+   "after": "Lac Sainte-Claire"
+  },
+  {
+   "q": "Q173596",
+   "lon": 13.275,
+   "lat": 58.911,
+   "lang": "es",
+   "before": "Vänern",
+   "after": "Lago Vänern"
+  },
+  {
+   "q": "Q173596",
+   "lon": 13.275,
+   "lat": 58.911,
+   "lang": "fr",
+   "before": "Vänern",
+   "after": "Lac Vänern"
+  },
+  {
+   "q": "Q202905",
+   "lon": -80.823,
+   "lat": 26.941,
+   "lang": "es",
+   "before": "Okeechobee",
+   "after": "Lago Okeechobee"
+  },
+  {
+   "q": "Q202905",
+   "lon": -80.823,
+   "lat": 26.941,
+   "lang": "fr",
+   "before": "Okeechobee",
+   "after": "Lac Okeechobee"
+  },
+  {
+   "q": "Q173862",
+   "lon": -85.401,
+   "lat": 11.532,
+   "lang": "es",
+   "before": "Cocibolca",
+   "after": "Lago Cocibolca"
+  },
+  {
+   "q": "Q173862",
+   "lon": -85.401,
+   "lat": 11.532,
+   "lang": "fr",
+   "before": "Nicaragua",
+   "after": "Lac Nicaragua"
+  },
+  {
+   "q": "Q116685",
+   "lon": 37.301,
+   "lat": 12.018,
+   "lang": "es",
+   "before": "Tana",
+   "after": "Lago Tana"
+  },
+  {
+   "q": "Q116685",
+   "lon": 37.301,
+   "lat": 12.018,
+   "lang": "fr",
+   "before": "Tana",
+   "after": "Lac Tana"
+  },
+  {
+   "q": "Q35342",
+   "lon": -69.366,
+   "lat": -15.878,
+   "lang": "es",
+   "before": "Titicaca",
+   "after": "Lago titicaca"
+  },
+  {
+   "q": "Q35342",
+   "lon": -69.366,
+   "lat": -15.878,
+   "lang": "fr",
+   "before": "Titicaca",
+   "after": "Lac Titicaca"
+  },
+  {
+   "q": "Q1052532",
+   "lon": -100.119,
+   "lat": 53.548,
+   "lang": "es",
+   "before": "Cedar",
+   "after": "Lago Cedar"
+  },
+  {
+   "q": "Q1052532",
+   "lon": -100.119,
+   "lat": 53.548,
+   "lang": "fr",
+   "before": "Cèdres",
+   "after": "Lac des Cèdres"
+  },
+  {
+   "q": "Q166162",
+   "lon": 35.368,
+   "lat": 61.791,
+   "lang": "es",
+   "before": "Onega",
+   "after": "Lago Onega"
+  },
+  {
+   "q": "Q166162",
+   "lon": 35.368,
+   "lat": 61.791,
+   "lang": "fr",
+   "before": "Onega",
+   "after": "Lac Onega"
+  },
+  {
+   "q": "Q1169",
+   "lon": -86.763,
+   "lat": 44.042,
+   "lang": "es",
+   "before": "Míchigan",
+   "after": "Lago Míchigan"
+  },
+  {
+   "q": "Q1169",
+   "lon": -86.763,
+   "lat": 44.042,
+   "lang": "fr",
+   "before": "Michigan",
+   "after": "Lac Michigan"
+  },
+  {
+   "q": "Q1066",
+   "lon": -87.777,
+   "lat": 47.546,
+   "lang": "es",
+   "before": "Superior",
+   "after": "Lago Superior"
+  },
+  {
+   "q": "Q1066",
+   "lon": -87.777,
+   "lat": 47.546,
+   "lang": "fr",
+   "before": "Supérieur",
+   "after": "Lac Supérieur"
+  },
+  {
+   "q": "Q1383",
+   "lon": -82.282,
+   "lat": 45.029,
+   "lang": "es",
+   "before": "Hurón",
+   "after": "Lago Hurón"
+  },
+  {
+   "q": "Q1383",
+   "lon": -82.282,
+   "lat": 45.029,
+   "lang": "fr",
+   "before": "Huron",
+   "after": "Lac Huron"
+  },
+  {
+   "q": "Q1640500",
+   "lon": -103.332,
+   "lat": 58.192,
+   "lang": "es",
+   "before": "Wollaston",
+   "after": "Lago Wollaston"
+  },
+  {
+   "q": "Q1640500",
+   "lon": -103.332,
+   "lat": 58.192,
+   "lang": "fr",
+   "before": "Wollaston",
+   "after": "Lac Wollaston"
+  },
+  {
+   "q": "Q272463",
+   "lon": -109.311,
+   "lat": 59.174,
+   "lang": "es",
+   "before": "Athabasca",
+   "after": "Lago Athabasca"
+  },
+  {
+   "q": "Q272463",
+   "lon": -109.311,
+   "lat": 59.174,
+   "lang": "fr",
+   "before": "Athabasca",
+   "after": "Lac Athabasca"
+  },
+  {
+   "q": "Q1458051",
+   "lon": -73.517,
+   "lat": 50.916,
+   "lang": "es",
+   "before": "Mistassini",
+   "after": "Lago Mistassini"
+  },
+  {
+   "q": "Q1458051",
+   "lon": -73.517,
+   "lat": 50.916,
+   "lang": "fr",
+   "before": "Mistassini",
+   "after": "Lac Mistassini"
+  },
+  {
+   "q": "Q375029",
+   "lon": 38.195,
+   "lat": 58.57,
+   "lang": "es",
+   "before": "Rybinsk",
+   "after": "Embalse Rybinsk"
+  },
+  {
+   "q": "Q375029",
+   "lon": 38.195,
+   "lat": 58.57,
+   "lang": "fr",
+   "before": "Rybinsk",
+   "after": "Réservoir de Rybinsk"
+  },
+  {
+   "q": "Q42191",
+   "lon": 77.272,
+   "lat": 42.443,
+   "lang": "es",
+   "before": "Issyk-Kul",
+   "after": "Lago Issyk-Kul"
+  },
+  {
+   "q": "Q845876",
+   "lon": -94.696,
+   "lat": 49.292,
+   "lang": "es",
+   "before": "los Bosques",
+   "after": "Lago de los Bosques"
+  },
+  {
+   "q": "Q845876",
+   "lon": -94.696,
+   "lat": 49.292,
+   "lang": "fr",
+   "before": "Bois",
+   "after": "Lac des Bois"
+  },
+  {
+   "q": "Q122184",
+   "lon": -88.528,
+   "lat": 49.836,
+   "lang": "es",
+   "before": "Nipigon",
+   "after": "Lago Nipigon"
+  },
+  {
+   "q": "Q122184",
+   "lon": -88.528,
+   "lat": 49.836,
+   "lang": "fr",
+   "before": "Nipigon",
+   "after": "Lac Nipigon"
+  },
+  {
+   "q": "Q1134446",
+   "lon": -102.377,
+   "lat": 57.288,
+   "lang": "es",
+   "before": "Reindeer",
+   "after": "Lago Reindeer"
+  },
+  {
+   "q": "Q1134446",
+   "lon": -102.377,
+   "lat": 57.288,
+   "lang": "fr",
+   "before": "Reindeer",
+   "after": "Lac Reindeer"
+  },
+  {
+   "q": "Q1134446",
+   "lon": -102.377,
+   "lat": 57.288,
+   "lang": "ja",
+   "before": "Reindeer Lake",
+   "after": "レインディア湖"
+  },
+  {
+   "q": "Q965436",
+   "lon": -155.065,
+   "lat": 59.559,
+   "lang": "es",
+   "before": "Iliamna",
+   "after": "Lago Iliamna"
+  },
+  {
+   "q": "Q965436",
+   "lon": -155.065,
+   "lat": 59.559,
+   "lang": "fr",
+   "before": "Iliamna",
+   "after": "Lac Iliamna"
+  },
+  {
+   "q": "Q169962",
+   "lon": -120.02,
+   "lat": 39.102,
+   "lang": "es",
+   "before": "Tahoe",
+   "after": "Lago Tahoe"
+  },
+  {
+   "q": "Q169962",
+   "lon": -120.02,
+   "lat": 39.102,
+   "lang": "fr",
+   "before": "Tahoe",
+   "after": "Lac Tahoe"
+  },
+  {
+   "q": "Q216621",
+   "lon": 83.771,
+   "lat": 48.409,
+   "lang": "es",
+   "before": "Zaysan",
+   "after": "Lago Zaysan"
+  },
+  {
+   "q": "Q216621",
+   "lon": 83.771,
+   "lat": 48.409,
+   "lang": "fr",
+   "before": "Zaïssan",
+   "after": "Lac Zaïssan"
+  },
+  {
+   "q": "Q1801110",
+   "lon": -88.413,
+   "lat": 44.017,
+   "lang": "es",
+   "before": "Winnebago",
+   "after": "Lago Winnebago"
+  },
+  {
+   "q": "Q1801110",
+   "lon": -88.413,
+   "lat": 44.017,
+   "lang": "fr",
+   "before": "Winnebago",
+   "after": "Lac Winnebago"
+  },
+  {
+   "q": "Q1132211",
+   "lon": -70.525,
+   "lat": 66.508,
+   "lang": "es",
+   "before": "Nettilling",
+   "after": "Lago Nettilling"
+  },
+  {
+   "q": "Q1132211",
+   "lon": -70.525,
+   "lat": 66.508,
+   "lang": "fr",
+   "before": "Nettilling",
+   "after": "Lac Nettilling"
+  },
+  {
+   "q": "Q182719",
+   "lon": 36.182,
+   "lat": 3.569,
+   "lang": "es",
+   "before": "Turkana",
+   "after": "Lago Turkana"
+  },
+  {
+   "q": "Q182719",
+   "lon": 36.182,
+   "lat": 3.569,
+   "lang": "fr",
+   "before": "Turkana",
+   "after": "Lac Turkana"
+  },
+  {
+   "q": "Q1262967",
+   "lon": -101.408,
+   "lat": 63.116,
+   "lang": "es",
+   "before": "Dubawnt",
+   "after": "Lago Dubawnt"
+  },
+  {
+   "q": "Q1262967",
+   "lon": -101.408,
+   "lat": 63.116,
+   "lang": "fr",
+   "before": "Dubawnt",
+   "after": "Lac Dubawnt"
+  },
+  {
+   "q": "Q1391737",
+   "lon": -95.317,
+   "lat": 64.165,
+   "lang": "es",
+   "before": "Baker",
+   "after": "Lago Baker"
+  },
+  {
+   "q": "Q1391737",
+   "lon": -95.317,
+   "lat": 64.165,
+   "lang": "fr",
+   "before": "Baker",
+   "after": "Lac Baker"
+  },
+  {
+   "q": "Q5605",
+   "lon": 20.01,
+   "lat": 54.596,
+   "lang": "en",
+   "before": "Lake Kaliningradskiy Zaliv",
+   "after": "Vistula Lagoon"
+  },
+  {
+   "q": "Q5605",
+   "lon": 20.01,
+   "lat": 54.596,
+   "lang": "es",
+   "before": "del Vístula",
+   "after": "Laguna del Vístula"
+  },
+  {
+   "q": "Q68467",
+   "lon": -73.315,
+   "lat": 44.593,
+   "lang": "es",
+   "before": "Champlain",
+   "after": "Lago Champlain"
+  },
+  {
+   "q": "Q68467",
+   "lon": -73.315,
+   "lat": 44.593,
+   "lang": "fr",
+   "before": "Champlain",
+   "after": "Lac Champlain"
+  },
+  {
+   "q": "Q1516443",
+   "lon": -117.958,
+   "lat": 63.328,
+   "lang": "es",
+   "before": "Martre",
+   "after": "Lago la Martre"
+  },
+  {
+   "q": "Q1516443",
+   "lon": -117.958,
+   "lat": 63.328,
+   "lang": "fr",
+   "before": "Martre",
+   "after": "Lac La Martre"
+  },
+  {
+   "q": "Q826464",
+   "lon": -72.821,
+   "lat": -41.136,
+   "lang": "es",
+   "before": "Llanquihue",
+   "after": "Lago Llanquihue"
+  },
+  {
+   "q": "Q826464",
+   "lon": -72.821,
+   "lat": -41.136,
+   "lang": "fr",
+   "before": "Llanquihue",
+   "after": "Lac Llanquihue"
+  },
+  {
+   "q": "Q31845950",
+   "lon": 118.477,
+   "lat": 33.238,
+   "lang": "en",
+   "before": "Lake Hongze Hu",
+   "after": "Hongze Lake"
+  },
+  {
+   "q": "Q31845950",
+   "lon": 118.477,
+   "lat": 33.238,
+   "lang": "ko",
+   "before": "홍제 후",
+   "after": "훙쩌호"
+  },
+  {
+   "q": "Q192215",
+   "lon": 100.48,
+   "lat": 51.084,
+   "lang": "en",
+   "before": "Lake Khövsgöl Nuur",
+   "after": "Khövsgöl Lake"
+  },
+  {
+   "q": "Q192215",
+   "lon": 100.48,
+   "lat": 51.084,
+   "lang": "es",
+   "before": "Ubsugul",
+   "after": "Lago Ubsugul"
+  },
+  {
+   "q": "Q192215",
+   "lon": 100.48,
+   "lat": 51.084,
+   "lang": "fr",
+   "before": "Khövsgöl",
+   "after": "Lac Khövsgöl"
+  },
+  {
+   "q": "Q81150",
+   "lon": 92.744,
+   "lat": 50.316,
+   "lang": "en",
+   "before": "Lake Uvs Nuur",
+   "after": "Uvs Lake"
+  },
+  {
+   "q": "Q81150",
+   "lon": 92.744,
+   "lat": 50.316,
+   "lang": "es",
+   "before": "Uvs",
+   "after": "Lago Uvs"
+  },
+  {
+   "q": "Q81150",
+   "lon": 92.744,
+   "lat": 50.316,
+   "lang": "ko",
+   "before": "우브스 누르",
+   "after": "우브스호"
+  },
+  {
+   "q": "Q504433",
+   "lon": 28.706,
+   "lat": -9.008,
+   "lang": "es",
+   "before": "Moero",
+   "after": "Lago Moero"
+  },
+  {
+   "q": "Q504433",
+   "lon": 28.706,
+   "lat": -9.008,
+   "lang": "fr",
+   "before": "Moero",
+   "after": "Lac Moero"
+  },
+  {
+   "q": "Q201843",
+   "lon": 132.39,
+   "lat": 44.986,
+   "lang": "es",
+   "before": "Janka",
+   "after": "Lago Janka"
+  },
+  {
+   "q": "Q201843",
+   "lon": 132.39,
+   "lat": 44.986,
+   "lang": "fr",
+   "before": "Khanka",
+   "after": "Lac Khanka"
+  },
+  {
+   "q": "Q201294",
+   "lon": 100.204,
+   "lat": 36.881,
+   "lang": "en",
+   "before": "Lake Qinghai Hu",
+   "after": "Qinghai Lake"
+  },
+  {
+   "q": "Q201294",
+   "lon": 100.204,
+   "lat": 36.881,
+   "lang": "es",
+   "before": "Qinghai",
+   "after": "Lago Qinghai"
+  },
+  {
+   "q": "Q201294",
+   "lon": 100.204,
+   "lat": 36.881,
+   "lang": "fr",
+   "before": "Qinghai",
+   "after": "Lac Qinghai"
+  },
+  {
+   "q": "Q1640519",
+   "lon": 43.262,
+   "lat": 33.963,
+   "lang": "es",
+   "before": "Tharthar",
+   "after": "Lago Tharthar"
+  },
+  {
+   "q": "Q1640519",
+   "lon": 43.262,
+   "lat": 33.963,
+   "lang": "fr",
+   "before": "du Thartar",
+   "after": "Lac-réservoir du Thartar"
+  },
+  {
+   "q": "Q2007652",
+   "lon": 43.622,
+   "lat": 32.763,
+   "lang": "es",
+   "before": "Razzaza",
+   "after": "Lago Razzaza"
+  },
+  {
+   "q": "Q1144905",
+   "lon": 27.866,
+   "lat": 58.04,
+   "lang": "es",
+   "before": "Pskos",
+   "after": "Lago Pskos"
+  },
+  {
+   "q": "Q1144905",
+   "lon": 27.866,
+   "lat": 58.04,
+   "lang": "fr",
+   "before": "Pihkva",
+   "after": "Lac Pihkva"
+  },
+  {
+   "q": "Q979922",
+   "lon": -72.045,
+   "lat": 48.599,
+   "lang": "es",
+   "before": "Saint-Jean",
+   "after": "Lago Saint-Jean"
+  },
+  {
+   "q": "Q979922",
+   "lon": -72.045,
+   "lat": 48.599,
+   "lang": "fr",
+   "before": "Saint-Jean",
+   "after": "Lac Saint-Jean"
+  },
+  {
+   "q": "Q770141",
+   "lon": 4.557,
+   "lat": 10.317,
+   "lang": "es",
+   "before": "Kainji",
+   "after": "Lago Kainji"
+  },
+  {
+   "q": "Q770141",
+   "lon": 4.557,
+   "lat": 10.317,
+   "lang": "fr",
+   "before": "Kainji",
+   "after": "Lac Kainji"
+  },
+  {
+   "q": "Q199551",
+   "lon": 45.431,
+   "lat": 37.694,
+   "lang": "es",
+   "before": "Urmía",
+   "after": "Lago Urmía"
+  },
+  {
+   "q": "Q199551",
+   "lon": 45.431,
+   "lat": 37.694,
+   "lang": "fr",
+   "before": "Ourmia",
+   "after": "Lac d'Ourmia"
+  },
+  {
+   "q": "Q945023",
+   "lon": -106.543,
+   "lat": 57.474,
+   "lang": "es",
+   "before": "Cree",
+   "after": "Lago Cree"
+  },
+  {
+   "q": "Q945023",
+   "lon": -106.543,
+   "lat": 57.474,
+   "lang": "fr",
+   "before": "Cree",
+   "after": "Lac Cree"
+  },
+  {
+   "q": "Q719538",
+   "lon": -102.172,
+   "lat": 60.298,
+   "lang": "es",
+   "before": "Kasba",
+   "after": "Lago Kasba"
+  },
+  {
+   "q": "Q719538",
+   "lon": -102.172,
+   "lat": 60.298,
+   "lang": "fr",
+   "before": "Kasba",
+   "after": "Lac Kasba"
+  },
+  {
+   "q": "Q257416",
+   "lon": 57.426,
+   "lat": 41.918,
+   "lang": "en",
+   "before": "Lake Sarygamysh Köli",
+   "after": "Sarygamysh Lake"
+  },
+  {
+   "q": "Q257416",
+   "lon": 57.426,
+   "lat": 41.918,
+   "lang": "es",
+   "before": "Sariqamish",
+   "after": "Lago Sariqamish"
+  },
+  {
+   "q": "Q257416",
+   "lon": 57.426,
+   "lat": 41.918,
+   "lang": "fr",
+   "before": "Sary Kamysh",
+   "after": "Lac Sary Kamysh"
+  },
+  {
+   "q": "Q257416",
+   "lon": 57.426,
+   "lat": 41.918,
+   "lang": "ko",
+   "before": "사리가미시 콜리",
+   "after": "사리가미시호"
+  },
+  {
+   "q": "Q1520895",
+   "lon": 77.404,
+   "lat": 54.845,
+   "lang": "en",
+   "before": "Lake L. Chany",
+   "after": "Lake Chany"
+  },
+  {
+   "q": "Q1520895",
+   "lon": 77.404,
+   "lat": 54.845,
+   "lang": "es",
+   "before": "Chany",
+   "after": "Lago Chany"
+  },
+  {
+   "q": "Q1520895",
+   "lon": 77.404,
+   "lat": 54.845,
+   "lang": "fr",
+   "before": "Tchany",
+   "after": "Lac Tchany"
+  },
+  {
+   "q": "Q310547",
+   "lon": 81.745,
+   "lat": 46.136,
+   "lang": "es",
+   "before": "Alakol",
+   "after": "Lago Alakol"
+  },
+  {
+   "q": "Q310547",
+   "lon": 81.745,
+   "lat": 46.136,
+   "lang": "fr",
+   "before": "Alakol",
+   "after": "Lac Alakol"
+  },
+  {
+   "q": "Q1699973",
+   "lon": -74.431,
+   "lat": 56.15,
+   "lang": "fr",
+   "before": "Wiyâshâkimî",
+   "after": "Lac Wiyâshâkimî"
+  },
+  {
+   "q": "Q1356838",
+   "lon": -79.819,
+   "lat": 46.266,
+   "lang": "es",
+   "before": "Nipissing",
+   "after": "Lago Nipissing"
+  },
+  {
+   "q": "Q1356838",
+   "lon": -79.819,
+   "lat": 46.266,
+   "lang": "fr",
+   "before": "Nipissing",
+   "after": "Lac Nipissing"
+  },
+  {
+   "q": "Q537374",
+   "lon": 117.425,
+   "lat": 48.956,
+   "lang": "en",
+   "before": "Lake Hulun Nuur",
+   "after": "Hulun Lake"
+  },
+  {
+   "q": "Q537374",
+   "lon": 117.425,
+   "lat": 48.956,
+   "lang": "es",
+   "before": "Hulun",
+   "after": "Lago Hulun"
+  },
+  {
+   "q": "Q537374",
+   "lon": 117.425,
+   "lat": 48.956,
+   "lang": "fr",
+   "before": "Hulun",
+   "after": "Lac Hulun"
+  },
+  {
+   "q": "Q673169",
+   "lon": 29.778,
+   "lat": -11.156,
+   "lang": "es",
+   "before": "Bangweulu",
+   "after": "Lago Bangweulu"
+  },
+  {
+   "q": "Q673169",
+   "lon": 29.778,
+   "lat": -11.156,
+   "lang": "fr",
+   "before": "Bangwelo",
+   "after": "Lac Bangwelo"
+  },
+  {
+   "q": "Q203137",
+   "lon": 27.922,
+   "lat": 69.017,
+   "lang": "es",
+   "before": "Inari",
+   "after": "Lago Inari"
+  },
+  {
+   "q": "Q203137",
+   "lon": 27.922,
+   "lat": 69.017,
+   "lang": "fr",
+   "before": "Inari",
+   "after": "Lac Inari"
+  },
+  {
+   "q": "Q580019",
+   "lon": 27.324,
+   "lat": 64.321,
+   "lang": "es",
+   "before": "Oulu",
+   "after": "Lago Oulu"
+  },
+  {
+   "q": "Q580019",
+   "lon": 27.324,
+   "lat": 64.321,
+   "lang": "fr",
+   "before": "Oulu",
+   "after": "Lac Oulu"
+  },
+  {
+   "q": "Q19253",
+   "lon": 27.447,
+   "lat": 58.677,
+   "lang": "es",
+   "before": "Peipus",
+   "after": "Lago Peipus"
+  },
+  {
+   "q": "Q19253",
+   "lon": 27.447,
+   "lat": 58.677,
+   "lang": "fr",
+   "before": "Peïpous",
+   "after": "Lac Peïpous"
+  },
+  {
+   "q": "Q125912",
+   "lon": 29.093,
+   "lat": -2.017,
+   "lang": "es",
+   "before": "Kivu",
+   "after": "Lago Kivu"
+  },
+  {
+   "q": "Q125912",
+   "lon": 29.093,
+   "lat": -2.017,
+   "lang": "fr",
+   "before": "Kivu",
+   "after": "Lac Kivu"
+  },
+  {
+   "q": "Q125211",
+   "lon": 29.597,
+   "lat": -0.354,
+   "lang": "es",
+   "before": "Eduardo",
+   "after": "Lago Eduardo"
+  },
+  {
+   "q": "Q125211",
+   "lon": 29.597,
+   "lat": -0.354,
+   "lang": "fr",
+   "before": "Édouard",
+   "after": "Lac Édouard"
+  },
+  {
+   "q": "Q140712",
+   "lon": 120.205,
+   "lat": 31.206,
+   "lang": "en",
+   "before": "Lake Tai Hu",
+   "after": "Lake Tai"
+  },
+  {
+   "q": "Q140712",
+   "lon": 120.205,
+   "lat": 31.206,
+   "lang": "es",
+   "before": "Taihu",
+   "after": "Lago Taihu"
+  },
+  {
+   "q": "Q140712",
+   "lon": 120.205,
+   "lat": 31.206,
+   "lang": "fr",
+   "before": "Tai",
+   "after": "Lac Tai"
+  },
+  {
+   "q": "Q21837060",
+   "lon": -62.582,
+   "lat": -30.71,
+   "lang": "en",
+   "before": "Lake Laguna Mar Chiquita",
+   "after": "Mar Chiquita"
+  },
+  {
+   "q": "Q1431500",
+   "lon": 32.656,
+   "lat": 49.305,
+   "lang": "es",
+   "before": "Kremenchuk",
+   "after": "Embalse de Kremenchuk"
+  },
+  {
+   "q": "Q1431500",
+   "lon": 32.656,
+   "lat": 49.305,
+   "lang": "fr",
+   "before": "Krementchouk",
+   "after": "Réservoir de Krementchouk"
+  },
+  {
+   "q": "Q1431500",
+   "lon": 32.656,
+   "lat": 49.305,
+   "lang": "ko",
+   "before": "크레멘추크 레저보어",
+   "after": "크레멘추크호"
+  },
+  {
+   "q": "Q2179011",
+   "lon": -75.479,
+   "lat": 53.705,
+   "lang": "en",
+   "before": "Lake Rés. de La Grande 3",
+   "after": "Réservoir La Grande 3"
+  },
+  {
+   "q": "Q2179011",
+   "lon": -75.479,
+   "lat": 53.705,
+   "lang": "fr",
+   "before": "La Grande 3",
+   "after": "Réservoir La Grande 3"
+  },
+  {
+   "q": "Q1337872",
+   "lon": -76.826,
+   "lat": 53.76,
+   "lang": "en",
+   "before": "Lake Rés. de La Grande 2",
+   "after": "Robert-Bourassa Reservoir"
+  },
+  {
+   "q": "Q1337872",
+   "lon": -76.826,
+   "lat": 53.76,
+   "lang": "es",
+   "before": "Robert-Bourassa",
+   "after": "Embalse Robert-Bourassa"
+  },
+  {
+   "q": "Q1337872",
+   "lon": -76.826,
+   "lat": 53.76,
+   "lang": "fr",
+   "before": "Robert-Bourassa",
+   "after": "Réservoir Robert-Bourassa"
+  },
+  {
+   "q": "Q1799611",
+   "lon": -76.758,
+   "lat": 53.269,
+   "lang": "fr",
+   "before": "Sakami",
+   "after": "Lac Sakami"
+  },
+  {
+   "q": "Q753898",
+   "lon": -72.732,
+   "lat": -50.259,
+   "lang": "es",
+   "before": "Argentino",
+   "after": "Lago Argentino"
+  },
+  {
+   "q": "Q753898",
+   "lon": -72.732,
+   "lat": -50.259,
+   "lang": "fr",
+   "before": "Argentino",
+   "after": "Lac Argentino"
+  },
+  {
+   "q": "Q651294",
+   "lon": 90.591,
+   "lat": 30.743,
+   "lang": "en",
+   "before": "Lake Nam Co",
+   "after": "Namtso"
+  },
+  {
+   "q": "Q651294",
+   "lon": 90.591,
+   "lat": 30.743,
+   "lang": "es",
+   "before": "Nam",
+   "after": "Lago Nam"
+  },
+  {
+   "q": "Q651294",
+   "lon": 90.591,
+   "lat": 30.743,
+   "lang": "fr",
+   "before": "Namtso",
+   "after": "Lac Namtso"
+  },
+  {
+   "q": "Q211823",
+   "lon": 33.407,
+   "lat": 38.776,
+   "lang": "es",
+   "before": "Tuz",
+   "after": "Lago Tuz"
+  },
+  {
+   "q": "Q211823",
+   "lon": 33.407,
+   "lat": 38.776,
+   "lang": "fr",
+   "before": "Tuz",
+   "after": "Lac Tuz"
+  },
+  {
+   "q": "Q1315765",
+   "lon": 34.741,
+   "lat": 63.543,
+   "lang": "es",
+   "before": "Vygózero",
+   "after": "Lago Vygózero"
+  },
+  {
+   "q": "Q1315765",
+   "lon": 34.741,
+   "lat": 63.543,
+   "lang": "fr",
+   "before": "Vygozero",
+   "after": "Lac Vygozero"
+  },
+  {
+   "q": "Q1416209",
+   "lon": 33.655,
+   "lat": 63.322,
+   "lang": "es",
+   "before": "Segozero",
+   "after": "Lago Segozero"
+  },
+  {
+   "q": "Q1416209",
+   "lon": 33.655,
+   "lat": 63.322,
+   "lang": "fr",
+   "before": "Segozero",
+   "after": "Lac Segozero"
+  },
+  {
+   "q": "Q845891",
+   "lon": 29.64,
+   "lat": 63.23,
+   "lang": "es",
+   "before": "Pielinen",
+   "after": "Lago Pielinen"
+  },
+  {
+   "q": "Q845891",
+   "lon": 29.64,
+   "lat": 63.23,
+   "lang": "fr",
+   "before": "Pielinen",
+   "after": "Lac Pielinen"
+  },
+  {
+   "q": "Q1458409",
+   "lon": 30.98,
+   "lat": 66.09,
+   "lang": "es",
+   "before": "Piaozero",
+   "after": "Lago Piaozero"
+  },
+  {
+   "q": "Q1458409",
+   "lon": 30.98,
+   "lat": 66.09,
+   "lang": "fr",
+   "before": "Piaozero",
+   "after": "Lac Piaozero"
+  },
+  {
+   "q": "Q709323",
+   "lon": 32.057,
+   "lat": 65.683,
+   "lang": "es",
+   "before": "Topozero",
+   "after": "Lago Topozero"
+  },
+  {
+   "q": "Q709323",
+   "lon": 32.057,
+   "lat": 65.683,
+   "lang": "fr",
+   "before": "Topozero",
+   "after": "Lac Topozero"
+  },
+  {
+   "q": "Q611206",
+   "lon": 87.032,
+   "lat": 41.966,
+   "lang": "en",
+   "before": "Lake Bosten Hu",
+   "after": "Bosten Lake"
+  },
+  {
+   "q": "Q611206",
+   "lon": 87.032,
+   "lat": 41.966,
+   "lang": "es",
+   "before": "Bosten",
+   "after": "Lago Bosten"
+  },
+  {
+   "q": "Q611206",
+   "lon": 87.032,
+   "lat": 41.966,
+   "lang": "fr",
+   "before": "Bosten",
+   "after": "Lac Bosten"
+  },
+  {
+   "q": "Q203462",
+   "lon": 31.309,
+   "lat": 58.286,
+   "lang": "es",
+   "before": "Ilmen",
+   "after": "Lago Ilmen"
+  },
+  {
+   "q": "Q203462",
+   "lon": 31.309,
+   "lat": 58.286,
+   "lang": "fr",
+   "before": "Ilmen",
+   "after": "Lac Ilmen"
+  },
+  {
+   "q": "Q207690",
+   "lon": 116.283,
+   "lat": 29.213,
+   "lang": "en",
+   "before": "Lake Poyang Hu",
+   "after": "Poyang Lake"
+  },
+  {
+   "q": "Q207690",
+   "lon": 116.283,
+   "lat": 29.213,
+   "lang": "es",
+   "before": "Poyang",
+   "after": "Lago Poyang"
+  },
+  {
+   "q": "Q207690",
+   "lon": 116.283,
+   "lat": 29.213,
+   "lang": "fr",
+   "before": "Poyang",
+   "after": "Lac Poyang"
+  },
+  {
+   "q": "Q7374197",
+   "lon": 114.506,
+   "lat": 30.222,
+   "lang": "en",
+   "before": "Lake Liangzi Hu",
+   "after": "Liangzi Lake"
+  },
+  {
+   "q": "Q1404973",
+   "lon": 88.989,
+   "lat": 31.779,
+   "lang": "en",
+   "before": "Lake Siling Co",
+   "after": "Siling Lake"
+  },
+  {
+   "q": "Q1404973",
+   "lon": 88.989,
+   "lat": 31.779,
+   "lang": "es",
+   "before": "Siling",
+   "after": "Lago Siling"
+  },
+  {
+   "q": "Q1404973",
+   "lon": 88.989,
+   "lat": 31.779,
+   "lang": "fr",
+   "before": "Siling",
+   "after": "Lac Siling"
+  },
+  {
+   "q": "Q1404973",
+   "lon": 88.989,
+   "lat": 31.779,
+   "lang": "ko",
+   "before": "실링 코",
+   "after": "씨링호"
+  },
+  {
+   "q": "Q1323267",
+   "lon": 92.336,
+   "lat": 48.078,
+   "lang": "en",
+   "before": "Lake Har Us Nuur",
+   "after": "Khar-Us Lake"
+  },
+  {
+   "q": "Q1323267",
+   "lon": 92.336,
+   "lat": 48.078,
+   "lang": "es",
+   "before": "Khar-Us",
+   "after": "Lago Khar-Us"
+  },
+  {
+   "q": "Q1323267",
+   "lon": 92.336,
+   "lat": 48.078,
+   "lang": "fr",
+   "before": "Khar-Us",
+   "after": "Lac Khar-Us"
+  },
+  {
+   "q": "Q199903",
+   "lon": 175.902,
+   "lat": -38.795,
+   "lang": "es",
+   "before": "Taupo",
+   "after": "Lago Taupo"
+  },
+  {
+   "q": "Q199903",
+   "lon": 175.902,
+   "lat": -38.795,
+   "lang": "fr",
+   "before": "Taupo",
+   "after": "Lac Taupo"
+  },
+  {
+   "q": "Q6403",
+   "lon": 6.501,
+   "lat": 46.412,
+   "lang": "es",
+   "before": "Lemán",
+   "after": "Lago Lemán"
+  },
+  {
+   "q": "Q6403",
+   "lon": 6.501,
+   "lat": 46.412,
+   "lang": "fr",
+   "before": "Léman",
+   "after": "Lac Léman"
+  },
+  {
+   "q": "Q188195",
+   "lon": 14.531,
+   "lat": 58.339,
+   "lang": "es",
+   "before": "Vättern",
+   "after": "Lago Vättern"
+  },
+  {
+   "q": "Q188195",
+   "lon": 14.531,
+   "lat": 58.339,
+   "lang": "fr",
+   "before": "Vättern",
+   "after": "Lac Vättern"
+  },
+  {
+   "q": "Q126307",
+   "lon": 42.961,
+   "lat": 38.647,
+   "lang": "es",
+   "before": "Van",
+   "after": "Lago de Van"
+  },
+  {
+   "q": "Q126307",
+   "lon": 42.961,
+   "lat": 38.647,
+   "lang": "fr",
+   "before": "Van",
+   "after": "Lac de Van"
+  },
+  {
+   "q": "Q3518981",
+   "lon": -153.621,
+   "lat": 70.605,
+   "lang": "fr",
+   "before": "Teshekpuk",
+   "after": "Lac Teshekpuk"
+  },
+  {
+   "q": "Q1427364",
+   "lon": -114.107,
+   "lat": 47.89,
+   "lang": "es",
+   "before": "Flathead",
+   "after": "Lago Flathead"
+  },
+  {
+   "q": "Q1427364",
+   "lon": -114.107,
+   "lat": 47.89,
+   "lang": "fr",
+   "before": "Flathead",
+   "after": "Lac Flathead"
+  },
+  {
+   "q": "Q654515",
+   "lon": -114.313,
+   "lat": 36.123,
+   "lang": "es",
+   "before": "Mead",
+   "after": "Lago Mead"
+  },
+  {
+   "q": "Q654515",
+   "lon": -114.313,
+   "lat": 36.123,
+   "lang": "fr",
+   "before": "Mead",
+   "after": "Lac Mead"
+  },
+  {
+   "q": "Q1534419",
+   "lon": -112.067,
+   "lat": 58.577,
+   "lang": "es",
+   "before": "Claire",
+   "after": "Lago Claire"
+  },
+  {
+   "q": "Q1534419",
+   "lon": -112.067,
+   "lat": 58.577,
+   "lang": "fr",
+   "before": "Claire",
+   "after": "Lac Claire"
+  },
+  {
+   "q": "Q1539726",
+   "lon": -64.959,
+   "lat": 54.179,
+   "lang": "es",
+   "before": "Smallwood",
+   "after": "Embalse de Smallwood"
+  },
+  {
+   "q": "Q1539726",
+   "lon": -64.959,
+   "lat": 54.179,
+   "lang": "fr",
+   "before": "Smallwood",
+   "after": "Réservoir Smallwood"
+  },
+  {
+   "q": "Q845868",
+   "lon": 102.091,
+   "lat": 74.578,
+   "lang": "es",
+   "before": "Taimir",
+   "after": "Lago Taimir"
+  },
+  {
+   "q": "Q845868",
+   "lon": 102.091,
+   "lat": 74.578,
+   "lang": "fr",
+   "before": "Taïmyr",
+   "after": "Lac Taïmyr"
+  },
+  {
+   "q": "Q138637",
+   "lon": -89.142,
+   "lat": 15.529,
+   "lang": "es",
+   "before": "Izabal",
+   "after": "Lago de Izabal"
+  },
+  {
+   "q": "Q138637",
+   "lon": -89.142,
+   "lat": 15.529,
+   "lang": "fr",
+   "before": "Izabal",
+   "after": "Lac Izabal"
+  },
+  {
+   "q": "Q631714",
+   "lon": 89.401,
+   "lat": 37.561,
+   "lang": "en",
+   "before": "Lake Ayakkum Hu",
+   "after": "Ayakum Lake"
+  },
+  {
+   "q": "Q631714",
+   "lon": 89.401,
+   "lat": 37.561,
+   "lang": "es",
+   "before": "Ayakum",
+   "after": "Lago Ayakum"
+  },
+  {
+   "q": "Q659225",
+   "lon": -90.883,
+   "lat": 51.048,
+   "lang": "fr",
+   "before": "Saint-Joseph",
+   "after": "Lac Saint-Joseph"
+  },
+  {
+   "q": "Q1143935",
+   "lon": 32.081,
+   "lat": -7.836,
+   "lang": "es",
+   "before": "Rukwa",
+   "after": "Lago Rukwa"
+  },
+  {
+   "q": "Q1143935",
+   "lon": 32.081,
+   "lat": -7.836,
+   "lang": "fr",
+   "before": "Rukwa",
+   "after": "Lac Rukwa"
+  },
+  {
+   "q": "Q1540136",
+   "lon": -74.81,
+   "lat": 48.556,
+   "lang": "en",
+   "before": "Lake Réservoir Gouin",
+   "after": "Gouin Reservoir"
+  },
+  {
+   "q": "Q1540136",
+   "lon": -74.81,
+   "lat": 48.556,
+   "lang": "es",
+   "before": "Gouin",
+   "after": "Embalse Gouin"
+  },
+  {
+   "q": "Q1540136",
+   "lon": -74.81,
+   "lat": 48.556,
+   "lang": "fr",
+   "before": "Gouin",
+   "after": "Réservoir Gouin"
+  },
+  {
+   "q": "Q630331",
+   "lon": 119.245,
+   "lat": 32.92,
+   "lang": "en",
+   "before": "Lake Gaoyou Hu",
+   "after": "Gaoyou Lake"
+  },
+  {
+   "q": "Q630331",
+   "lon": 119.245,
+   "lat": 32.92,
+   "lang": "es",
+   "before": "Gaoyou",
+   "after": "Lago Gaoyou"
+  },
+  {
+   "q": "Q1535541",
+   "lon": 87.756,
+   "lat": 69.785,
+   "lang": "en",
+   "before": "Lake Ozero Pyasino",
+   "after": "Pyasino"
+  },
+  {
+   "q": "Q1535541",
+   "lon": 87.756,
+   "lat": 69.785,
+   "lang": "es",
+   "before": "Piasino",
+   "after": "Lago Piasino"
+  },
+  {
+   "q": "Q1535541",
+   "lon": 87.756,
+   "lat": 69.785,
+   "lang": "fr",
+   "before": "Piassino",
+   "after": "Lac Piassino"
+  },
+  {
+   "q": "Q211425",
+   "lon": 15.821,
+   "lat": 59.246,
+   "lang": "es",
+   "before": "Hjälmaren",
+   "after": "Lago Hjälmaren"
+  },
+  {
+   "q": "Q1496993",
+   "lon": -72.875,
+   "lat": 55.085,
+   "lang": "es",
+   "before": "Bienville",
+   "after": "Lago Bienville"
+  },
+  {
+   "q": "Q1496993",
+   "lon": -72.875,
+   "lat": 55.085,
+   "lang": "fr",
+   "before": "Bienville",
+   "after": "Lac Bienville"
+  },
+  {
+   "q": "Q953140",
+   "lon": 37.645,
+   "lat": 60.195,
+   "lang": "es",
+   "before": "Béloye",
+   "after": "Lago Béloye"
+  },
+  {
+   "q": "Q953140",
+   "lon": 37.645,
+   "lat": 60.195,
+   "lang": "fr",
+   "before": "Beloïe",
+   "after": "Lac Beloïe"
+  },
+  {
+   "q": "Q926100",
+   "lon": -55.077,
+   "lat": 4.731,
+   "lang": "en",
+   "before": "Lake Van Blommestein Meer",
+   "after": "Brokopondo Reservoir"
+  },
+  {
+   "q": "Q926100",
+   "lon": -55.077,
+   "lat": 4.731,
+   "lang": "es",
+   "before": "Brokopondo",
+   "after": "Embalse de Brokopondo"
+  },
+  {
+   "q": "Q304933",
+   "lon": 37.935,
+   "lat": 6.339,
+   "lang": "es",
+   "before": "Abaya",
+   "after": "Lago Abaya"
+  },
+  {
+   "q": "Q304933",
+   "lon": 37.935,
+   "lat": 6.339,
+   "lang": "fr",
+   "before": "Abaya",
+   "after": "Lac Abaya"
+  },
+  {
+   "q": "Q6383",
+   "lon": 17.765,
+   "lat": 46.871,
+   "lang": "fr",
+   "before": "Balaton",
+   "after": "Lac Balaton"
+  },
+  {
+   "q": "Q1329423",
+   "lon": -75.825,
+   "lat": 46.834,
+   "lang": "en",
+   "before": "Lake Réservoir Baskatong",
+   "after": "Baskatong Reservoir"
+  },
+  {
+   "q": "Q1329423",
+   "lon": -75.825,
+   "lat": 46.834,
+   "lang": "fr",
+   "before": "Baskatong",
+   "after": "Réservoir Baskatong"
+  },
+  {
+   "q": "Q918713",
+   "lon": -72.587,
+   "lat": -49.615,
+   "lang": "es",
+   "before": "Viedma",
+   "after": "Lago Viedma"
+  },
+  {
+   "q": "Q918713",
+   "lon": -72.587,
+   "lat": -49.615,
+   "lang": "fr",
+   "before": "Viedma",
+   "after": "Lac Viedma"
+  },
+  {
+   "q": "Q1324212",
+   "lon": 18.012,
+   "lat": -0.79,
+   "lang": "es",
+   "before": "Tumba",
+   "after": "Lago Tumba"
+  },
+  {
+   "q": "Q1324212",
+   "lon": 18.012,
+   "lat": -0.79,
+   "lang": "fr",
+   "before": "Tumba",
+   "after": "Lac Tumba"
+  },
+  {
+   "q": "Q715788",
+   "lon": 117.696,
+   "lat": 47.816,
+   "lang": "en",
+   "before": "Lake Buyr Nuur",
+   "after": "Buir Lake"
+  },
+  {
+   "q": "Q715788",
+   "lon": 117.696,
+   "lat": 47.816,
+   "lang": "es",
+   "before": "Buir",
+   "after": "Lago Buir"
+  },
+  {
+   "q": "Q715788",
+   "lon": 117.696,
+   "lat": 47.816,
+   "lang": "fr",
+   "before": "Buir",
+   "after": "Lac Buir"
+  },
+  {
+   "q": "Q4761833",
+   "lon": 83.088,
+   "lat": 31.546,
+   "lang": "en",
+   "before": "Lake Ngangla Ringeo",
+   "after": "Ang Laren Lake"
+  },
+  {
+   "q": "Q731761",
+   "lon": 79.593,
+   "lat": 52.987,
+   "lang": "en",
+   "before": "Lake Ozero Kulundinskoye",
+   "after": "Lake Kulunda"
+  },
+  {
+   "q": "Q731761",
+   "lon": 79.593,
+   "lat": 52.987,
+   "lang": "es",
+   "before": "Kulunda",
+   "after": "Lago Kulunda"
+  },
+  {
+   "q": "Q731761",
+   "lon": 79.593,
+   "lat": 52.987,
+   "lang": "fr",
+   "before": "Koulounda",
+   "after": "Lac de Koulounda"
+  },
+  {
+   "q": "Q4244492",
+   "lon": 73.232,
+   "lat": 53.276,
+   "lang": "en",
+   "before": "Lake Siletitengiz Köli",
+   "after": "Siletiteniz"
+  },
+  {
+   "q": "Q240398",
+   "lon": 32.036,
+   "lat": 66.7,
+   "lang": "es",
+   "before": "Kovdozero",
+   "after": "Embalse de Kovdozero"
+  },
+  {
+   "q": "Q240398",
+   "lon": 32.036,
+   "lat": 66.7,
+   "lang": "fr",
+   "before": "Kovdozero",
+   "after": "Lac Kovdozero"
+  },
+  {
+   "q": "Q939604",
+   "lon": 90.701,
+   "lat": 28.979,
+   "lang": "es",
+   "before": "Yamdrok",
+   "after": "Lago Yamdrok"
+  },
+  {
+   "q": "Q1062495",
+   "lon": 117.562,
+   "lat": 31.572,
+   "lang": "en",
+   "before": "Lake Chao Hu",
+   "after": "Chao Lake"
+  },
+  {
+   "q": "Q1062495",
+   "lon": 117.562,
+   "lat": 31.572,
+   "lang": "es",
+   "before": "Chao",
+   "after": "Lago Chao"
+  },
+  {
+   "q": "Q1062495",
+   "lon": 117.562,
+   "lat": 31.572,
+   "lang": "fr",
+   "before": "Chao",
+   "after": "Lac Chao"
+  },
+  {
+   "q": "Q181932",
+   "lon": 45.337,
+   "lat": 40.348,
+   "lang": "es",
+   "before": "Sevan",
+   "after": "Lago Sevan"
+  },
+  {
+   "q": "Q181932",
+   "lon": 45.337,
+   "lat": 40.348,
+   "lang": "fr",
+   "before": "Sevan",
+   "after": "Lac Sevan"
+  },
+  {
+   "q": "Q1471254",
+   "lon": -70.347,
+   "lat": 49.568,
+   "lang": "en",
+   "before": "Lake Réservoir Pipmuacan",
+   "after": "Réservoir Pipmuacan"
+  },
+  {
+   "q": "Q1471254",
+   "lon": -70.347,
+   "lat": 49.568,
+   "lang": "fr",
+   "before": "Pipmuacan",
+   "after": "Réservoir Pipmuacan"
+  },
+  {
+   "q": "Q1631233",
+   "lon": -118.471,
+   "lat": 65.055,
+   "lang": "es",
+   "before": "Hottah",
+   "after": "Lago Hottah"
+  },
+  {
+   "q": "Q1631233",
+   "lon": -118.471,
+   "lat": 65.055,
+   "lang": "fr",
+   "before": "Hottah",
+   "after": "Lac Hottah"
+  },
+  {
+   "q": "Q859461",
+   "lon": -90.002,
+   "lat": 53.779,
+   "lang": "fr",
+   "before": "Big Trout",
+   "after": "Lac Big Trout"
+  },
+  {
+   "q": "Q179505",
+   "lon": -94.515,
+   "lat": 53.831,
+   "lang": "es",
+   "before": "Island",
+   "after": "Lago Island"
+  },
+  {
+   "q": "Q179505",
+   "lon": -94.515,
+   "lat": 53.831,
+   "lang": "fr",
+   "before": "Island",
+   "after": "Lac Island"
+  },
+  {
+   "q": "Q3215083",
+   "lon": -70.652,
+   "lat": 52.873,
+   "lang": "fr",
+   "before": "Naococane",
+   "after": "Lac Naococane"
+  },
+  {
+   "q": "Q250257",
+   "lon": -104.9,
+   "lat": 55.144,
+   "lang": "es",
+   "before": "Ronge",
+   "after": "Lago La Ronge"
+  },
+  {
+   "q": "Q250257",
+   "lon": -104.9,
+   "lat": 55.144,
+   "lang": "fr",
+   "before": "Ronge",
+   "after": "Lac la Ronge"
+  },
+  {
+   "q": "Q1600016",
+   "lon": -93.646,
+   "lat": 46.243,
+   "lang": "es",
+   "before": "Mille Lacs",
+   "after": "Lago Mille Lacs"
+  },
+  {
+   "q": "Q1600016",
+   "lon": -93.646,
+   "lat": 46.243,
+   "lang": "fr",
+   "before": "Mille Lacs",
+   "after": "Lac Mille Lacs"
+  },
+  {
+   "q": "Q366985",
+   "lon": -79.369,
+   "lat": 44.449,
+   "lang": "es",
+   "before": "Simcoe",
+   "after": "Lago Simcoe"
+  },
+  {
+   "q": "Q366985",
+   "lon": -79.369,
+   "lat": 44.449,
+   "lang": "fr",
+   "before": "Simcoe",
+   "after": "Lac Simcoe"
+  },
+  {
+   "q": "Q1533897",
+   "lon": -94.265,
+   "lat": 54.692,
+   "lang": "es",
+   "before": "Gods",
+   "after": "Lago Gods"
+  },
+  {
+   "q": "Q1533897",
+   "lon": -94.265,
+   "lat": 54.692,
+   "lang": "fr",
+   "before": "Gods",
+   "after": "Lac Gods"
+  },
+  {
+   "q": "Q2668029",
+   "lon": 47.131,
+   "lat": 30.779,
+   "lang": "es",
+   "before": "Hammar",
+   "after": "Lago Hammar"
+  },
+  {
+   "q": "Q1125601",
+   "lon": 93.32,
+   "lat": 49.172,
+   "lang": "en",
+   "before": "Lake Khyargas Nuur",
+   "after": "Khyargas Nuur"
+  },
+  {
+   "q": "Q1125601",
+   "lon": 93.32,
+   "lat": 49.172,
+   "lang": "es",
+   "before": "Khyargas",
+   "after": "Lago Khyargas"
+  },
+  {
+   "q": "Q1125601",
+   "lon": 93.32,
+   "lat": 49.172,
+   "lang": "fr",
+   "before": "Khyargas",
+   "after": "Lac Khyargas"
+  },
+  {
+   "q": "Q202019",
+   "lon": -93.032,
+   "lat": 48.633,
+   "lang": "es",
+   "before": "Rainy",
+   "after": "Lago Rainy"
+  },
+  {
+   "q": "Q202019",
+   "lon": -93.032,
+   "lat": 48.633,
+   "lang": "fr",
+   "before": "Pluie",
+   "after": "Lac à la Pluie"
+  },
+  {
+   "q": "Q967775",
+   "lon": -123.708,
+   "lat": 56.05,
+   "lang": "es",
+   "before": "Williston",
+   "after": "Lago Williston"
+  },
+  {
+   "q": "Q967775",
+   "lon": -123.708,
+   "lat": 56.05,
+   "lang": "fr",
+   "before": "Williston",
+   "after": "Lac Williston"
+  },
+  {
+   "q": "Q1801077",
+   "lon": -102.364,
+   "lat": 47.798,
+   "lang": "es",
+   "before": "Sakakawea",
+   "after": "Lago Sakakawea"
+  },
+  {
+   "q": "Q1801077",
+   "lon": -102.364,
+   "lat": 47.798,
+   "lang": "fr",
+   "before": "Sakakawea",
+   "after": "Lac Sakakawea"
+  },
+  {
+   "q": "Q283793",
+   "lon": -132.609,
+   "lat": 60.068,
+   "lang": "fr",
+   "before": "Teslin",
+   "after": "Lac Teslin"
+  },
+  {
+   "q": "Q1320568",
+   "lon": -95.035,
+   "lat": 47.964,
+   "lang": "es",
+   "before": "Red",
+   "after": "Lago Red"
+  },
+  {
+   "q": "Q1888261",
+   "lon": -97.881,
+   "lat": 62.68,
+   "lang": "es",
+   "before": "Yathkyed",
+   "after": "Lago Yathkyed"
+  },
+  {
+   "q": "Q452088",
+   "lon": -71.227,
+   "lat": 64.915,
+   "lang": "es",
+   "before": "Amadjuak",
+   "after": "Lago Amadjuak"
+  },
+  {
+   "q": "Q452088",
+   "lon": -71.227,
+   "lat": 64.915,
+   "lang": "fr",
+   "before": "Amadjuak",
+   "after": "Lac Amadjuak"
+  },
+  {
+   "q": "Q1328792",
+   "lon": -76.594,
+   "lat": 47.36,
+   "lang": "fr",
+   "before": "Cabonga",
+   "after": "Réservoir Cabonga"
+  },
+  {
+   "q": "Q318350",
+   "lon": -103.016,
+   "lat": 20.233,
+   "lang": "es",
+   "before": "Chapala",
+   "after": "Lago de Chapala"
+  },
+  {
+   "q": "Q318350",
+   "lon": -103.016,
+   "lat": 20.233,
+   "lang": "fr",
+   "before": "Chapala",
+   "after": "Lac de Chapala"
+  },
+  {
+   "q": "Q318350",
+   "lon": -103.016,
+   "lat": 20.233,
+   "lang": "ko",
+   "before": "라고 데 차팔라",
+   "after": "차팔라호"
+  },
+  {
+   "q": "Q272380",
+   "lon": -86.329,
+   "lat": 12.328,
+   "lang": "es",
+   "before": "Xolotlán",
+   "after": "Lago Xolotlán"
+  },
+  {
+   "q": "Q272380",
+   "lon": -86.329,
+   "lat": 12.328,
+   "lang": "fr",
+   "before": "Managua",
+   "after": "Lac Managua"
+  },
+  {
+   "q": "Q313637",
+   "lon": -79.884,
+   "lat": 9.154,
+   "lang": "es",
+   "before": "Gatún",
+   "after": "Lago Gatún"
+  },
+  {
+   "q": "Q313637",
+   "lon": -79.884,
+   "lat": 9.154,
+   "lang": "fr",
+   "before": "Gatún",
+   "after": "Lac Gatún"
+  },
+  {
+   "q": "Q313637",
+   "lon": -79.884,
+   "lat": 9.154,
+   "lang": "ko",
+   "before": "라고 가툰",
+   "after": "가툰호"
+  },
+  {
+   "q": "Q1047206",
+   "lon": 28.021,
+   "lat": -16.99,
+   "lang": "es",
+   "before": "Kariba",
+   "after": "Lago Kariba"
+  },
+  {
+   "q": "Q1047206",
+   "lon": 28.021,
+   "lat": -16.99,
+   "lang": "fr",
+   "before": "Kariba",
+   "after": "Lac Kariba"
+  },
+  {
+   "q": "Q124978",
+   "lon": 33.006,
+   "lat": 1.472,
+   "lang": "es",
+   "before": "Kyoga",
+   "after": "Lago Kyoga"
+  },
+  {
+   "q": "Q124978",
+   "lon": 33.006,
+   "lat": 1.472,
+   "lang": "fr",
+   "before": "Kyoga",
+   "after": "Lac Kyoga"
+  },
+  {
+   "q": "Q1463552",
+   "lon": 39.469,
+   "lat": 59.657,
+   "lang": "en",
+   "before": "Lake Ozero Kubenskoye",
+   "after": "Kubenskoe"
+  },
+  {
+   "q": "Q1463552",
+   "lon": 39.469,
+   "lat": 59.657,
+   "lang": "es",
+   "before": "Kubenskoye",
+   "after": "Lago Kubenskoye"
+  },
+  {
+   "q": "Q1463552",
+   "lon": 39.469,
+   "lat": 59.657,
+   "lang": "fr",
+   "before": "Koubenskoïe",
+   "after": "Lac Koubenskoïe"
+  },
+  {
+   "q": "Q4127",
+   "lon": 9.4,
+   "lat": 47.612,
+   "lang": "es",
+   "before": "Constanza",
+   "after": "Lago de Constanza"
+  },
+  {
+   "q": "Q4127",
+   "lon": 9.4,
+   "lat": 47.612,
+   "lang": "fr",
+   "before": "Constance",
+   "after": "Lac de Constance"
+  },
+  {
+   "q": "Q1757739",
+   "lon": 128.755,
+   "lat": -16.389,
+   "lang": "fr",
+   "before": "Argyle",
+   "after": "Lac Argyle"
+  },
+  {
+   "q": "Q847864",
+   "lon": 97.707,
+   "lat": 34.917,
+   "lang": "en",
+   "before": "Lake Ngoring Hu",
+   "after": "Ngoring Lake"
+  },
+  {
+   "q": "Q847864",
+   "lon": 97.707,
+   "lat": 34.917,
+   "lang": "es",
+   "before": "Eling",
+   "after": "Lago Eling"
+  },
+  {
+   "q": "Q4128895",
+   "lon": 97.254,
+   "lat": 34.938,
+   "lang": "en",
+   "before": "Lake Gyaring Hu",
+   "after": "Gyaring Lake"
+  },
+  {
+   "q": "Q4128895",
+   "lon": 97.254,
+   "lat": 34.938,
+   "lang": "es",
+   "before": "Zaling",
+   "after": "Lago Zaling"
+  },
+  {
+   "q": "Q4128895",
+   "lon": 97.254,
+   "lat": 34.938,
+   "lang": "fr",
+   "before": "Gyaring",
+   "after": "Lac Gyaring"
+  },
+  {
+   "q": "Q16508570",
+   "lon": 72.899,
+   "lat": 41.8,
+   "lang": "en",
+   "before": "Lake Toktogul Res",
+   "after": "Toktogul Reservoir"
+  },
+  {
+   "q": "Q16508570",
+   "lon": 72.899,
+   "lat": 41.8,
+   "lang": "es",
+   "before": "Toktogul",
+   "after": "Embalse de Toktogul"
+  },
+  {
+   "q": "Q16508570",
+   "lon": 72.899,
+   "lat": 41.8,
+   "lang": "fr",
+   "before": "Toktogoul",
+   "after": "Lac de Toktogoul"
+  },
+  {
+   "q": "Q201679",
+   "lon": -0.189,
+   "lat": 7.519,
+   "lang": "es",
+   "before": "Volta",
+   "after": "Lago Volta"
+  },
+  {
+   "q": "Q201679",
+   "lon": -0.189,
+   "lat": 7.519,
+   "lang": "fr",
+   "before": "Volta",
+   "after": "Lac Volta"
+  },
+  {
+   "q": "Q276776",
+   "lon": 58.558,
+   "lat": 45.153,
+   "lang": "ko",
+   "before": "사우스 아랄 씨",
+   "after": "남아랄해"
+  },
+  {
+   "q": "Q134485",
+   "lon": 75.615,
+   "lat": 46.544,
+   "lang": "es",
+   "before": "Baljash",
+   "after": "Lago Baljash"
+  },
+  {
+   "q": "Q134485",
+   "lon": 75.615,
+   "lat": 46.544,
+   "lang": "fr",
+   "before": "Balkhach",
+   "after": "Lac Balkhach"
+  },
+  {
+   "q": "Q5511",
+   "lon": 29.753,
+   "lat": -6.338,
+   "lang": "es",
+   "before": "Tanganica",
+   "after": "Lago Tanganica"
+  },
+  {
+   "q": "Q5511",
+   "lon": 29.753,
+   "lat": -6.338,
+   "lang": "fr",
+   "before": "Tanganyika",
+   "after": "Lac Tanganyika"
+  },
+  {
+   "q": "Q876280",
+   "lon": -53.082,
+   "lat": -32.81,
+   "lang": "en",
+   "before": "Lake Mirim Lagoon",
+   "after": "Lagoa Mirim"
+  },
+  {
+   "q": "Q876280",
+   "lon": -53.082,
+   "lat": -32.81,
+   "lang": "es",
+   "before": "Merín",
+   "after": "Laguna Merín"
+  },
+  {
+   "q": "Q645901",
+   "lon": -98.63,
+   "lat": 50.873,
+   "lang": "es",
+   "before": "Manitoba",
+   "after": "Lago Manitoba"
+  },
+  {
+   "q": "Q645901",
+   "lon": -98.63,
+   "lat": 50.873,
+   "lang": "fr",
+   "before": "Manitoba",
+   "after": "Lac Manitoba"
+  },
+  {
+   "q": "Q934638",
+   "lon": -100.25,
+   "lat": 52.657,
+   "lang": "es",
+   "before": "Winnipegosis",
+   "after": "Lago Winnipegosis"
+  },
+  {
+   "q": "Q934638",
+   "lon": -100.25,
+   "lat": 52.657,
+   "lang": "fr",
+   "before": "Winnipegosis",
+   "after": "Lac Winnipegosis"
+  },
+  {
+   "q": "Q756106",
+   "lon": -68.565,
+   "lat": 51.445,
+   "lang": "en",
+   "before": "Lake Réservoir Manicouagan",
+   "after": "Manicouagan Reservoir"
+  },
+  {
+   "q": "Q756106",
+   "lon": -68.565,
+   "lat": 51.445,
+   "lang": "es",
+   "before": "Manicouagan",
+   "after": "Lago Manicouagan"
+  },
+  {
+   "q": "Q756106",
+   "lon": -68.565,
+   "lat": 51.445,
+   "lang": "fr",
+   "before": "Manicouagan",
+   "after": "Réservoir Manicouagan"
+  },
+  {
+   "q": "Q1130771",
+   "lon": 34.524,
+   "lat": 45.913,
+   "lang": "fr",
+   "before": "Syvach",
+   "after": "Mer de Syvach"
+  },
+  {
+   "q": "Q192770",
+   "lon": 28.44,
+   "lat": 62.074,
+   "lang": "es",
+   "before": "Saimaa",
+   "after": "Lago Saimaa"
+  },
+  {
+   "q": "Q192770",
+   "lon": 28.44,
+   "lat": 62.074,
+   "lang": "fr",
+   "before": "Saimaa",
+   "after": "Lac Saimaa"
+  },
+  {
+   "q": "Q1089891",
+   "lon": -108.427,
+   "lat": 56.088,
+   "lang": "fr",
+   "before": "Churchill",
+   "after": "Lac Churchill"
+  },
+  {
+   "q": "Q503842",
+   "lon": -71.992,
+   "lat": -46.511,
+   "lang": "es",
+   "before": "Buenos Aires/General Carrera",
+   "after": "Lago Buenos Aires/General Carrera"
+  },
+  {
+   "q": "Q503842",
+   "lon": -71.992,
+   "lat": -46.511,
+   "lang": "fr",
+   "before": "Buenos Aires/General Carrera",
+   "after": "Lac Buenos Aires/General Carrera"
+  },
+  {
+   "q": "Q213769",
+   "lon": 25.947,
+   "lat": 62.188,
+   "lang": "es",
+   "before": "Päijänne",
+   "after": "Lago Päijänne"
+  },
+  {
+   "q": "Q213769",
+   "lon": 25.947,
+   "lat": 62.188,
+   "lang": "fr",
+   "before": "Päijänne",
+   "after": "Lac Päijänne"
+  },
+  {
+   "q": "Q1540436",
+   "lon": 34.465,
+   "lat": 47.51,
+   "lang": "es",
+   "before": "Kajovka",
+   "after": "Embalse de Kajovka"
+  },
+  {
+   "q": "Q1540436",
+   "lon": 34.465,
+   "lat": 47.51,
+   "lang": "fr",
+   "before": "Kakhovka",
+   "after": "Réservoir de Kakhovka"
+  },
+  {
+   "q": "Q745937",
+   "lon": 49.001,
+   "lat": 54.743,
+   "lang": "es",
+   "before": "Kúibyshev",
+   "after": "Embalse de Kúibyshev"
+  },
+  {
+   "q": "Q745937",
+   "lon": 49.001,
+   "lat": 54.743,
+   "lang": "fr",
+   "before": "Kouïbychev",
+   "after": "Réservoir de Kouïbychev"
+  },
+  {
+   "q": "Q667507",
+   "lon": -110.919,
+   "lat": 37.215,
+   "lang": "es",
+   "before": "Powell",
+   "after": "Lago Powell"
+  },
+  {
+   "q": "Q667507",
+   "lon": -110.919,
+   "lat": 37.215,
+   "lang": "fr",
+   "before": "Powell",
+   "after": "Lac Powell"
+  },
+  {
+   "q": "Q1888211",
+   "lon": -98.714,
+   "lat": 57.097,
+   "lang": "es",
+   "before": "Southern Indian",
+   "after": "Lago Southern Indian"
+  },
+  {
+   "q": "Q1888211",
+   "lon": -98.714,
+   "lat": 57.097,
+   "lang": "fr",
+   "before": "Southern Indian",
+   "after": "Lac Southern Indian"
+  },
+  {
+   "q": "Q3234165",
+   "lon": -42.129,
+   "lat": -10.116,
+   "lang": "en",
+   "before": "Lake Represa de Sobradinho",
+   "after": "Sobradinho Reservoir"
+  },
+  {
+   "q": "Q3234165",
+   "lon": -42.129,
+   "lat": -10.116,
+   "lang": "es",
+   "before": "Sobradinho",
+   "after": "Embalse de Sobradinho"
+  },
+  {
+   "q": "Q3234165",
+   "lon": -42.129,
+   "lat": -10.116,
+   "lang": "fr",
+   "before": "Sobradinho",
+   "after": "Lac de Sobradinho"
+  },
+  {
+   "q": "Q4492006",
+   "lon": -106.959,
+   "lat": 47.709,
+   "lang": "fr",
+   "before": "Fort Peck",
+   "after": "Lac Fort Peck"
+  },
+  {
+   "q": "Q899803",
+   "lon": 102.385,
+   "lat": 55.296,
+   "lang": "es",
+   "before": "Bratsk",
+   "after": "Embalse Bratsk"
+  },
+  {
+   "q": "Q899803",
+   "lon": 102.385,
+   "lat": 55.296,
+   "lang": "fr",
+   "before": "Bratsk",
+   "after": "Réservoir de Bratsk"
+  },
+  {
+   "q": "Q4967120",
+   "lon": -99.268,
+   "lat": 26.8,
+   "lang": "es",
+   "before": "Falcón",
+   "after": "Lago Falcón"
+  },
+  {
+   "q": "Q3561541",
+   "lon": -87.277,
+   "lat": 34.743,
+   "lang": "es",
+   "before": "Wheeler",
+   "after": "Lago Wheeler"
+  },
+  {
+   "q": "Q3561541",
+   "lon": -87.277,
+   "lat": 34.743,
+   "lang": "fr",
+   "before": "Wheeler",
+   "after": "Lac Wheeler"
+  },
+  {
+   "q": "Q1638191",
+   "lon": 122.799,
+   "lat": -23.457,
+   "lang": "es",
+   "before": "Disappointment",
+   "after": "Lago Disappointment"
+  },
+  {
+   "q": "Q1638191",
+   "lon": 122.799,
+   "lat": -23.457,
+   "lang": "fr",
+   "before": "Disappointment",
+   "after": "Lac Disappointment"
+  },
+  {
+   "q": "Q1074063",
+   "lon": 128.807,
+   "lat": -22.394,
+   "lang": "es",
+   "before": "Mackay",
+   "after": "Lago Mackay"
+  },
+  {
+   "q": "Q1074063",
+   "lon": 128.807,
+   "lat": -22.394,
+   "lang": "fr",
+   "before": "Mackay",
+   "after": "Lac Mackay"
+  },
+  {
+   "q": "Q965973",
+   "lon": 135.948,
+   "lat": -31.639,
+   "lang": "es",
+   "before": "Gairdner",
+   "after": "Lago Gairdner"
+  },
+  {
+   "q": "Q965973",
+   "lon": 135.948,
+   "lat": -31.639,
+   "lang": "fr",
+   "before": "Gairdner",
+   "after": "Lac Gairdner"
+  },
+  {
+   "q": "Q163855",
+   "lon": 137.766,
+   "lat": -31.037,
+   "lang": "es",
+   "before": "Torrens",
+   "after": "Lago Torrens"
+  },
+  {
+   "q": "Q163855",
+   "lon": 137.766,
+   "lat": -31.037,
+   "lang": "fr",
+   "before": "Torrens",
+   "after": "Lac Torrens"
+  },
+  {
+   "q": "Q626907",
+   "lon": 139.806,
+   "lat": -30.753,
+   "lang": "es",
+   "before": "Frome",
+   "after": "Lago Frome"
+  }
+ ],
+ "renamed_en": {
+  "Lake Kaliningradskiy Zaliv": "Vistula Lagoon",
+  "Lake Hongze Hu": "Hongze Lake",
+  "Lake Khövsgöl Nuur": "Khövsgöl Lake",
+  "Lake Uvs Nuur": "Uvs Lake",
+  "Lake Qinghai Hu": "Qinghai Lake",
+  "Lake Sarygamysh Köli": "Sarygamysh Lake",
+  "Lake L. Chany": "Lake Chany",
+  "Lake Hulun Nuur": "Hulun Lake",
+  "Lake Tai Hu": "Lake Tai",
+  "Lake Laguna Mar Chiquita": "Mar Chiquita",
+  "Lake Rés. de La Grande 3": "Réservoir La Grande 3",
+  "Lake Rés. de La Grande 2": "Robert-Bourassa Reservoir",
+  "Lake Nam Co": "Namtso",
+  "Lake Bosten Hu": "Bosten Lake",
+  "Lake Poyang Hu": "Poyang Lake",
+  "Lake Liangzi Hu": "Liangzi Lake",
+  "Lake Siling Co": "Siling Lake",
+  "Lake Har Us Nuur": "Khar-Us Lake",
+  "Lake Ayakkum Hu": "Ayakum Lake",
+  "Lake Réservoir Gouin": "Gouin Reservoir",
+  "Lake Gaoyou Hu": "Gaoyou Lake",
+  "Lake Ozero Pyasino": "Pyasino",
+  "Lake Van Blommestein Meer": "Brokopondo Reservoir",
+  "Lake Réservoir Baskatong": "Baskatong Reservoir",
+  "Lake Buyr Nuur": "Buir Lake",
+  "Lake Ngangla Ringeo": "Ang Laren Lake",
+  "Lake Ozero Kulundinskoye": "Lake Kulunda",
+  "Lake Siletitengiz Köli": "Siletiteniz",
+  "Lake Chao Hu": "Chao Lake",
+  "Lake Réservoir Pipmuacan": "Réservoir Pipmuacan",
+  "Lake Khyargas Nuur": "Khyargas Nuur",
+  "Lake Ozero Kubenskoye": "Kubenskoe",
+  "Lake Ngoring Hu": "Ngoring Lake",
+  "Lake Gyaring Hu": "Gyaring Lake",
+  "Lake Toktogul Res": "Toktogul Reservoir",
+  "Lake Mirim Lagoon": "Lagoa Mirim",
+  "Lake Réservoir Manicouagan": "Manicouagan Reservoir",
+  "Lake Represa de Sobradinho": "Sobradinho Reservoir"
+ }
+}

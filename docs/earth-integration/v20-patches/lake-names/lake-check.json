@@ -1,0 +1,10532 @@
+{
+ "read": "2026-12-29T15:22:57.345Z",
+ "source": "Natural Earth 1:50m lakes wikidataid + Wikidata wbgetentities (labels, aliases, Wikipedia titles, P2046 with units)",
+ "out": [
+  {
+   "en": "Lake Mälaren",
+   "names": [
+    "Lake Mälaren",
+    "梅拉伦湖",
+    "梅拉倫湖",
+    "Mälar",
+    "Mälar",
+    "メーラレン湖",
+    "멜라렌호"
+   ],
+   "lon": 17.237,
+   "lat": 59.442,
+   "q": "Q184492",
+   "ne": "Mälaren",
+   "shape_km2": 1864.2,
+   "wd": [
+    [
+     "Mälaren",
+     "Lake Mälaren",
+     "Lake Malar",
+     "Mälar Lake"
+    ],
+    [
+     "梅拉伦湖"
+    ],
+    [
+     "梅拉倫湖",
+     "梅拉伦湖"
+    ],
+    [
+     "Lago Mälar",
+     "Lago Mälaren",
+     "Lago Malaren",
+     "Mälaren",
+     "Malaren",
+     "Mälar"
+    ],
+    [
+     "lac Mälar",
+     "Lac Malaren",
+     "Lac Mälaren",
+     "Lac Malar",
+     "Mälaren",
+     "Lac Mälar"
+    ],
+    [
+     "メーラレン湖"
+    ],
+    [
+     "멜라렌호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1072,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1072,
+   "ratio": 1.74
+  },
+  {
+   "en": "Lake Ladoga",
+   "names": [
+    "Lake Ladoga",
+    "拉多加湖",
+    "拉多加湖",
+    "Ládoga",
+    "Ladoga",
+    "ラドガ湖",
+    "라도가호"
+   ],
+   "lon": 31.453,
+   "lat": 60.858,
+   "q": "Q15288",
+   "ne": "Lake Ladoga",
+   "shape_km2": 17748.8,
+   "wd": [
+    [
+     "Lake Ladoga",
+     "Ladoga",
+     "Laatokka",
+     "Luadogu",
+     "Lake Nevo"
+    ],
+    [
+     "拉多加湖"
+    ],
+    [
+     "拉多加湖"
+    ],
+    [
+     "Ládoga",
+     "Ladoga",
+     "Lago de Ládoga"
+    ],
+    [
+     "lac Ladoga",
+     "Lac Ladoga"
+    ],
+    [
+     "ラドガ湖"
+    ],
+    [
+     "라도가호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 17700,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 17700,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Albert",
+   "names": [
+    "Lake Albert",
+    "艾伯特湖",
+    "艾伯特湖",
+    "Alberto",
+    "Albert",
+    "アルバート湖",
+    "앨버트호"
+   ],
+   "lon": 30.922,
+   "lat": 1.652,
+   "q": "Q125888",
+   "ne": "Lake Albert",
+   "shape_km2": 5442.9,
+   "wd": [
+    [
+     "Lake Albert",
+     "Albert Nyanza",
+     "Lake Mwitanzige",
+     "Lake Mobutu Sese Seko"
+    ],
+    [
+     "艾伯特湖"
+    ],
+    [
+     "艾伯特湖"
+    ],
+    [
+     "Lago Alberto",
+     "Albert Nyanza",
+     "lago Mobutu Sese Seko"
+    ],
+    [
+     "lac Albert",
+     "Albert Nyanza",
+     "M'vouta-N'zighé",
+     "lac Mobutu Sese Seko",
+     "Lac Albert"
+    ],
+    [
+     "アルバート湖",
+     "モブツ湖",
+     "アルベルト湖",
+     "モブツ・セセ・セコ湖",
+     "アルベール湖"
+    ],
+    [
+     "앨버트호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5270,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5270,
+   "ratio": 1.03
+  },
+  {
+   "en": "Lake Erie",
+   "names": [
+    "Lake Erie",
+    "伊利湖",
+    "伊利湖",
+    "Erie",
+    "Érié",
+    "エリー湖",
+    "이리호"
+   ],
+   "lon": -81.236,
+   "lat": 42.159,
+   "q": "Q5492",
+   "ne": "Lake Erie",
+   "shape_km2": 25550.3,
+   "wd": [
+    [
+     "Lake Erie",
+     "Erie"
+    ],
+    [
+     "伊利湖"
+    ],
+    [
+     "伊利湖"
+    ],
+    [
+     "Erie",
+     "Lago Erie"
+    ],
+    [
+     "lac Érié",
+     "Lac Érié"
+    ],
+    [
+     "エリー湖"
+    ],
+    [
+     "이리호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 25744,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 25744,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake Chad",
+   "names": [
+    "Lake Chad",
+    "乍得湖",
+    "乍得湖",
+    "Chad",
+    "Tchad",
+    "チャド湖",
+    "차드호"
+   ],
+   "lon": 14.486,
+   "lat": 13.069,
+   "q": "Q125309",
+   "ne": "Lake Chad",
+   "shape_km2": 1308.7,
+   "wd": [
+    [
+     "Lake Chad",
+     "Lac Tchad",
+     "Tchad Lake",
+     "Chad Lake",
+     "Lake_Chad"
+    ],
+    [
+     "乍得湖",
+     "查德湖"
+    ],
+    [
+     "乍得湖",
+     "查德湖"
+    ],
+    [
+     "Lago Chad",
+     "Lake Chad"
+    ],
+    [
+     "lac Tchad",
+     "Lac Tchad"
+    ],
+    [
+     "チャド湖"
+    ],
+    [
+     "차드호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1540,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1540,
+   "ratio": 0.85
+  },
+  {
+   "en": "Lake Malawi",
+   "names": [
+    "Lake Malawi",
+    "马拉维湖",
+    "馬拉維湖",
+    "Malaui",
+    "Malawi",
+    "マラウイ湖",
+    "말라위호"
+   ],
+   "lon": 34.514,
+   "lat": -11.973,
+   "q": "Q5532",
+   "ne": "Lake Malawi",
+   "shape_km2": 28717.9,
+   "wd": [
+    [
+     "Lake Malawi",
+     "Lake Nyasa",
+     "Lago Niassa",
+     "Lake Nyassa"
+    ],
+    [
+     "马拉维湖"
+    ],
+    [
+     "马拉维湖"
+    ],
+    [
+     "Lago Malaui"
+    ],
+    [
+     "lac Malawi",
+     "Lac Malawi"
+    ],
+    [
+     "マラウイ湖"
+    ],
+    [
+     "말라위호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 29600,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 29600,
+   "ratio": 0.97
+  },
+  {
+   "en": "Lake Victoria",
+   "names": [
+    "Lake Victoria",
+    "维多利亚湖",
+    "維多利亞湖",
+    "Victoria",
+    "Victoria",
+    "ヴィクトリア湖",
+    "빅토리아호"
+   ],
+   "lon": 32.901,
+   "lat": -1.099,
+   "q": "Q5505",
+   "ne": "Lake Victoria",
+   "shape_km2": 67712.9,
+   "wd": [
+    [
+     "Lake Victoria",
+     "Victoria Nyanza",
+     "Lake Nyanza"
+    ],
+    [
+     "維多利亞湖"
+    ],
+    [
+     "維多利亞湖"
+    ],
+    [
+     "Victoria",
+     "Lago Victoria"
+    ],
+    [
+     "lac Victoria",
+     "Lac Victoria"
+    ],
+    [
+     "ヴィクトリア湖"
+    ],
+    [
+     "빅토리아호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 68100,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 68100,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake Baikal",
+   "names": [
+    "Lake Baikal",
+    "贝加尔湖",
+    "貝加爾湖",
+    "Baikal",
+    "Baïkal",
+    "バイカル湖",
+    "바이칼호"
+   ],
+   "lon": 107.698,
+   "lat": 53.414,
+   "q": "Q5513",
+   "ne": "Lake Baikal",
+   "shape_km2": 31392.5,
+   "wd": [
+    [
+     "Lake Baikal",
+     "Baikal",
+     "Baykal",
+     "Baikal Sea",
+     "Ozero Bajkal",
+     "Bajkal"
+    ],
+    [
+     "贝加尔湖"
+    ],
+    [
+     "贝加尔湖"
+    ],
+    [
+     "Baikal",
+     "Lago Baikal"
+    ],
+    [
+     "lac Baïkal",
+     "lac Baikal",
+     "Lac Baïkal"
+    ],
+    [
+     "バイカル湖"
+    ],
+    [
+     "바이칼호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 31722,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 31722,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake Winnipeg",
+   "names": [
+    "Lake Winnipeg",
+    "温尼伯湖",
+    "溫尼伯湖",
+    "Winnipeg",
+    "Winnipeg",
+    "ウィニペグ湖",
+    "위니펙호"
+   ],
+   "lon": -97.796,
+   "lat": 52.585,
+   "q": "Q3272",
+   "ne": "Lake Winnipeg",
+   "shape_km2": 24738.5,
+   "wd": [
+    [
+     "Lake Winnipeg"
+    ],
+    [
+     "溫尼伯湖"
+    ],
+    [
+     "溫尼伯湖"
+    ],
+    [
+     "Lago Winnipeg"
+    ],
+    [
+     "Lac Winnipeg"
+    ],
+    [
+     "ウィニペグ湖"
+    ],
+    [
+     "위니펙호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 24400,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 24400,
+   "ratio": 1.01
+  },
+  {
+   "en": "Great Slave Lake",
+   "names": [
+    "Great Slave Lake",
+    "大奴湖",
+    "大奴湖",
+    "Gran Esclavo",
+    "Grand Esclaves",
+    "グレートスレーブ湖",
+    "그레이트슬레이브호"
+   ],
+   "lon": -113.761,
+   "lat": 61.773,
+   "q": "Q5539",
+   "ne": "Great Slave Lake",
+   "shape_km2": 27668.1,
+   "wd": [
+    [
+     "Great Slave Lake",
+     "Tıdeè",
+     "Tinde’e",
+     "Tu Nedhé",
+     "Tucho"
+    ],
+    [
+     "大奴湖"
+    ],
+    [
+     "大奴湖"
+    ],
+    [
+     "Gran Lago del Esclavo"
+    ],
+    [
+     "Grand Lac des Esclaves",
+     "Great Slave Lake",
+     "Grand lac des Esclaves"
+    ],
+    [
+     "グレートスレーブ湖"
+    ],
+    [
+     "그레이트슬레이브호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 27209,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 27209,
+   "ratio": 1.02
+  },
+  {
+   "en": "Lake Ontario",
+   "names": [
+    "Lake Ontario",
+    "安大略湖",
+    "安大略湖",
+    "Ontario",
+    "Ontario",
+    "オンタリオ湖",
+    "온타리오호"
+   ],
+   "lon": -77.731,
+   "lat": 43.682,
+   "q": "Q1062",
+   "ne": "Lake Ontario",
+   "shape_km2": 19532.3,
+   "wd": [
+    [
+     "Lake Ontario",
+     "Lake America"
+    ],
+    [
+     "安大略湖"
+    ],
+    [
+     "安大略湖"
+    ],
+    [
+     "lago Ontario",
+     "Lago Ontario"
+    ],
+    [
+     "lac Ontario",
+     "lac Cataraqui",
+     "Lac Cataraqui",
+     "Lac Ontario"
+    ],
+    [
+     "オンタリオ湖"
+    ],
+    [
+     "온타리오호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 18529,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 18529,
+   "ratio": 1.05
+  },
+  {
+   "en": "Great Bear Lake",
+   "names": [
+    "Great Bear Lake",
+    "大熊湖",
+    "大熊湖",
+    "Gran Oso",
+    "grand l'Ours",
+    "グレートベア湖",
+    "그레이트베어호"
+   ],
+   "lon": -120.928,
+   "lat": 66.015,
+   "q": "Q5525",
+   "ne": "Great Bear Lake",
+   "shape_km2": 31247.4,
+   "wd": [
+    [
+     "Great Bear Lake",
+     "Sahtú"
+    ],
+    [
+     "大熊湖"
+    ],
+    [
+     "大熊湖"
+    ],
+    [
+     "Gran Lago del Oso"
+    ],
+    [
+     "Grand Lac de l'Ours",
+     "Great Bear Lake",
+     "Grand lac de l'Ours"
+    ],
+    [
+     "グレートベア湖"
+    ],
+    [
+     "그레이트베어호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 31153,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 31153,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Saint Clair",
+   "names": [
+    "Lake Saint Clair",
+    "圣克莱尔湖",
+    "聖克萊爾湖",
+    "Sainte-Claire",
+    "Sainte-Claire",
+    "セントクレア湖",
+    "세인트클레어호"
+   ],
+   "lon": -82.695,
+   "lat": 42.457,
+   "q": "Q736707",
+   "ne": "Lake Saint Clair",
+   "shape_km2": 1153.3,
+   "wd": [
+    [
+     "Lake Saint Clair",
+     "Lake St. Clair",
+     "Lake St Clair",
+     "Lac Sainte-Claire"
+    ],
+    [
+     "圣克莱尔湖",
+     "聖克萊爾湖"
+    ],
+    [
+     "聖克萊爾湖"
+    ],
+    [
+     "Lago Sainte-Claire",
+     "Lago Sainte Claire",
+     "Lago St. Clair",
+     "Lago Saint Clair"
+    ],
+    [
+     "lac Sainte-Claire",
+     "Lake Saint Clair",
+     "Lake St. Clair",
+     "Lake St Clair",
+     "Lac Sainte-Claire"
+    ],
+    [
+     "セイント・クレア湖",
+     "セントクレア湖"
+    ],
+    [
+     "세인트클레어호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1114,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1114,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Vänern",
+   "names": [
+    "Lake Vänern",
+    "维纳恩湖",
+    "維納恩湖",
+    "Vänern",
+    "Vänern",
+    "ヴェーネルン湖",
+    "베네른호"
+   ],
+   "lon": 13.275,
+   "lat": 58.911,
+   "q": "Q173596",
+   "ne": "Vänern",
+   "shape_km2": 5822.9,
+   "wd": [
+    [
+     "Vänern",
+     "Wener",
+     "Lake Wener"
+    ],
+    [
+     "维纳恩湖"
+    ],
+    [
+     "維納恩湖",
+     "维纳恩湖"
+    ],
+    [
+     "lago Vänern",
+     "Lago Vanern",
+     "Vanern",
+     "Vänern",
+     "Lago Vänern"
+    ],
+    [
+     "Vänern",
+     "Vanern",
+     "Lac Vänern",
+     "Vener",
+     "Lac Väner",
+     "Lac Vanern"
+    ],
+    [
+     "ヴェーネルン湖"
+    ],
+    [
+     "베네른호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5650,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5650,
+   "ratio": 1.03
+  },
+  {
+   "en": "Lake Okeechobee",
+   "names": [
+    "Lake Okeechobee",
+    "奥基乔比湖",
+    "奧基喬比湖",
+    "Okeechobee",
+    "Okeechobee",
+    "オキーチョビー湖",
+    "오키초비호"
+   ],
+   "lon": -80.823,
+   "lat": 26.941,
+   "q": "Q202905",
+   "ne": "Lake Okeechobee",
+   "shape_km2": 1518.7,
+   "wd": [
+    [
+     "Lake Okeechobee",
+     "Florida's Inland Sea"
+    ],
+    [
+     "奥基乔比湖",
+     "奧基喬比湖",
+     "歐基求碧湖"
+    ],
+    [
+     "奧基喬比湖",
+     "歐基求碧湖"
+    ],
+    [
+     "lago Okeechobee",
+     "Lago Okeechobee"
+    ],
+    [
+     "lac Okeechobee",
+     "Lac Okeechobee"
+    ],
+    [
+     "オキーチョビー湖"
+    ],
+    [
+     "오키초비호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1890,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1890,
+   "ratio": 0.8
+  },
+  {
+   "en": "Lake Nicaragua",
+   "names": [
+    "Lake Nicaragua",
+    "尼加拉瓜湖",
+    "尼加拉瓜湖",
+    "Cocibolca",
+    "Nicaragua",
+    "ニカラグア湖",
+    "니카라과호"
+   ],
+   "lon": -85.401,
+   "lat": 11.532,
+   "q": "Q173862",
+   "ne": "Lago de Nicaragua",
+   "shape_km2": 7850.9,
+   "wd": [
+    [
+     "Lake Nicaragua",
+     "Lake Cocibolca"
+    ],
+    [
+     "尼加拉瓜湖",
+     "科西博尔卡湖"
+    ],
+    [
+     "尼加拉瓜湖",
+     "科西博爾卡湖",
+     "科西博尔卡湖"
+    ],
+    [
+     "Lago de Nicaragua",
+     "Lago Cocibolca",
+     "Ayagualo"
+    ],
+    [
+     "lac Nicaragua",
+     "lac Cocibolca",
+     "Lac Nicaragua"
+    ],
+    [
+     "ニカラグア湖",
+     "コシボルカ湖"
+    ],
+    [
+     "니카라과호",
+     "코시볼카호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 8264,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 7766.8,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 8264,
+   "ratio": 0.95
+  },
+  {
+   "en": "Lake Tana",
+   "names": [
+    "Lake Tana",
+    "塔纳湖",
+    "塔納湖",
+    "Tana",
+    "Tana",
+    "タナ湖",
+    "타나호"
+   ],
+   "lon": 37.301,
+   "lat": 12.018,
+   "q": "Q116685",
+   "ne": "Lake Tana",
+   "shape_km2": 3080,
+   "wd": [
+    [
+     "Lake Tana",
+     "Tsana",
+     "Ṭana Ḥäyq",
+     "T’ana Hāyk",
+     "Lake Dembea"
+    ],
+    [
+     "塔纳湖",
+     "塔納湖"
+    ],
+    [
+     "塔納湖"
+    ],
+    [
+     "Lago Tana"
+    ],
+    [
+     "lac Tana",
+     "Lac Tana"
+    ],
+    [
+     "タナ湖",
+     "トゥサナ湖",
+     "デンベア湖"
+    ],
+    [
+     "타나호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2156,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 3600,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2156,
+   "ratio": 1.43
+  },
+  {
+   "en": "Lake Titicaca",
+   "names": [
+    "Lake Titicaca",
+    "的的喀喀湖",
+    "的的喀喀湖",
+    "Titicaca",
+    "Titicaca",
+    "チチカカ湖",
+    "티티카카호"
+   ],
+   "lon": -69.366,
+   "lat": -15.878,
+   "q": "Q35342",
+   "ne": "Lago Titicaca",
+   "shape_km2": 7951.6,
+   "wd": [
+    [
+     "Titicaca",
+     "Lake Titicaca",
+     "Titiqaqa",
+     "Lake Titiqaqa"
+    ],
+    [
+     "的的喀喀湖"
+    ],
+    [
+     "的的喀喀湖"
+    ],
+    [
+     "Titicaca",
+     "Intikjarka",
+     "Lago titicaca",
+     "Lago de Titicaca",
+     "Lago Titicaca"
+    ],
+    [
+     "lac Titicaca",
+     "Lac Titicaca"
+    ],
+    [
+     "チチカカ湖",
+     "ティティカカ湖",
+     "チチカカ",
+     "ティティカカ"
+    ],
+    [
+     "티티카카호",
+     "띠띠까까 호",
+     "티티카카 호수",
+     "띠띠까까호",
+     "띠띠까까",
+     "띠띠까까 호수",
+     "티티카카 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 8562,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 8372,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 8562,
+   "ratio": 0.93
+  },
+  {
+   "en": "Cedar Lake",
+   "names": [
+    "Cedar Lake",
+    "锡达湖",
+    "錫達湖",
+    "Cedar",
+    "Cèdres",
+    "シーダー湖",
+    "시더호"
+   ],
+   "lon": -100.119,
+   "lat": 53.548,
+   "q": "Q1052532",
+   "ne": "Cedar Lake",
+   "shape_km2": 4366.4,
+   "wd": [
+    [
+     "Cedar Lake"
+    ],
+    [
+     "錫達湖"
+    ],
+    [
+     "錫達湖"
+    ],
+    [
+     "Lago Cedar"
+    ],
+    [
+     "lac des Cèdres",
+     "Lac Cedar",
+     "Cedar Lake",
+     "Lac des Cèdres"
+    ],
+    [
+     "シーダー湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1353,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1353,
+   "ratio": 3.23
+  },
+  {
+   "en": "Lake Onega",
+   "names": [
+    "Lake Onega",
+    "奥涅加湖",
+    "奧涅加湖",
+    "Onega",
+    "Onega",
+    "オネガ湖",
+    "오네가호"
+   ],
+   "lon": 35.368,
+   "lat": 61.791,
+   "q": "Q166162",
+   "ne": "Lake Onega",
+   "shape_km2": 10048.1,
+   "wd": [
+    [
+     "Lake Onega",
+     "Lake Onego",
+     "Onega Lake",
+     "Onezhskoye Ozero",
+     "Onego"
+    ],
+    [
+     "奥涅加湖",
+     "奧涅加湖",
+     "阿尼加湖"
+    ],
+    [
+     "奧涅加湖",
+     "奥涅加湖",
+     "阿尼加湖"
+    ],
+    [
+     "Onega",
+     "Onego",
+     "Aaninen",
+     "Äaninen",
+     "Ääninen",
+     "Aäninen",
+     "Lago Onega"
+    ],
+    [
+     "lac Onega",
+     "Lac Onéga",
+     "Ääninen",
+     "Lac Onega"
+    ],
+    [
+     "オネガ湖"
+    ],
+    [
+     "오네가호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 9800,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 9700,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 9800,
+   "ratio": 1.03
+  },
+  {
+   "en": "Great Salt Lake",
+   "names": [
+    "Great Salt Lake",
+    "大盐湖",
+    "大鹽湖",
+    "Gran Salado",
+    "Grand Salé",
+    "グレートソルト湖",
+    "그레이트솔트호"
+   ],
+   "lon": -112.502,
+   "lat": 41.175,
+   "q": "Q178741",
+   "ne": "Great Salt Lake",
+   "shape_km2": 4031.1,
+   "wd": [
+    [
+     "Great Salt Lake"
+    ],
+    [
+     "大盐湖"
+    ],
+    [
+     "大鹽湖",
+     "大盐湖"
+    ],
+    [
+     "Gran Lago Salado"
+    ],
+    [
+     "Grand Lac Salé",
+     "Great Salt Lake",
+     "Grand Lac Sale"
+    ],
+    [
+     "グレートソルト湖",
+     "グレート・ソルト・レイク",
+     "グレートソルトレーク",
+     "グレートソルトレイク"
+    ],
+    [
+     "그레이트솔트호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4400,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4400,
+   "ratio": 0.92
+  },
+  {
+   "en": "Lake Michigan",
+   "names": [
+    "Lake Michigan",
+    "密歇根湖",
+    "密歇根湖",
+    "Míchigan",
+    "Michigan",
+    "ミシガン湖",
+    "미시간호"
+   ],
+   "lon": -86.763,
+   "lat": 44.042,
+   "q": "Q1169",
+   "ne": "Lake Michigan",
+   "shape_km2": 57386,
+   "wd": [
+    [
+     "Lake Michigan",
+     "Michigan"
+    ],
+    [
+     "密歇根湖",
+     "密執安湖"
+    ],
+    [
+     "密歇根湖",
+     "密執安湖"
+    ],
+    [
+     "Lago Míchigan",
+     "Lago Michigan"
+    ],
+    [
+     "lac Michigan",
+     "Lac Michigan"
+    ],
+    [
+     "ミシガン湖"
+    ],
+    [
+     "미시간호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 57750,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 57750,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake Superior",
+   "names": [
+    "Lake Superior",
+    "苏必利尔湖",
+    "蘇必利爾湖",
+    "Superior",
+    "Supérieur",
+    "スペリオル湖",
+    "슈피리어호"
+   ],
+   "lon": -87.777,
+   "lat": 47.546,
+   "q": "Q1066",
+   "ne": "Lake Superior",
+   "shape_km2": 82354.7,
+   "wd": [
+    [
+     "Lake Superior",
+     "Superior"
+    ],
+    [
+     "苏必利尔湖"
+    ],
+    [
+     "苏必利尔湖"
+    ],
+    [
+     "Lago Superior"
+    ],
+    [
+     "lac Supérieur",
+     "Lac Supérieur"
+    ],
+    [
+     "スペリオル湖"
+    ],
+    [
+     "슈피리어호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 82350,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 82350,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Huron",
+   "names": [
+    "Lake Huron",
+    "休伦湖",
+    "休倫湖",
+    "Hurón",
+    "Huron",
+    "ヒューロン湖",
+    "휴런호"
+   ],
+   "lon": -82.282,
+   "lat": 45.029,
+   "q": "Q1383",
+   "ne": "Lake Huron",
+   "shape_km2": 60371.4,
+   "wd": [
+    [
+     "Lake Huron",
+     "Huron"
+    ],
+    [
+     "休伦湖"
+    ],
+    [
+     "休伦湖"
+    ],
+    [
+     "lago Hurón",
+     "lago Huron",
+     "Lago Hurón"
+    ],
+    [
+     "lac Huron",
+     "Lac Huron"
+    ],
+    [
+     "ヒューロン湖"
+    ],
+    [
+     "휴런호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 59600,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 59600,
+   "ratio": 1.01
+  },
+  {
+   "en": "Lake Laguna Madre",
+   "names": [
+    "Lake Laguna Madre",
+    "马德雷湖",
+    "馬德雷湖",
+    "Laguna Madre",
+    "Laguna Madre",
+    "マドレ湖",
+    "라구나 마드레"
+   ],
+   "lon": -97.637,
+   "lat": 24.934,
+   "q": null,
+   "ne": "Lago Madre",
+   "shape_km2": 1658.3
+  },
+  {
+   "en": "Wollaston Lake",
+   "names": [
+    "Wollaston Lake",
+    "伍拉斯顿湖",
+    "伍拉斯頓湖",
+    "Wollaston",
+    "Wollaston",
+    "ウォラストン湖",
+    "월라스턴호"
+   ],
+   "lon": -103.332,
+   "lat": 58.192,
+   "q": "Q1640500",
+   "ne": "Wollaston Lake",
+   "shape_km2": 2610.1,
+   "wd": [
+    [
+     "Wollaston Lake"
+    ],
+    [
+     "伍拉斯顿湖",
+     "窝拉斯顿湖",
+     "窩拉斯頓湖"
+    ],
+    [
+     "伍拉斯頓湖",
+     "伍拉斯顿湖",
+     "窝拉斯顿湖",
+     "窩拉斯頓湖"
+    ],
+    [
+     "Lago Wollaston"
+    ],
+    [
+     "lac Wollaston",
+     "Lac Wollaston"
+    ],
+    [
+     "ウォラストン湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2286,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2286,
+   "ratio": 1.14
+  },
+  {
+   "en": "Lake Athabasca",
+   "names": [
+    "Lake Athabasca",
+    "阿萨巴斯卡湖",
+    "阿薩巴斯卡湖",
+    "Athabasca",
+    "Athabasca",
+    "アサバスカ湖",
+    "애서배스카호"
+   ],
+   "lon": -109.311,
+   "lat": 59.174,
+   "q": "Q272463",
+   "ne": "Lake Athabasca",
+   "shape_km2": 8181.3,
+   "wd": [
+    [
+     "Lake Athabasca",
+     "Athabasca"
+    ],
+    [
+     "阿萨巴斯卡湖",
+     "阿薩巴斯卡湖"
+    ],
+    [
+     "阿薩巴斯卡湖"
+    ],
+    [
+     "Lago Athabasca",
+     "Athabasca"
+    ],
+    [
+     "Lac Athabasca"
+    ],
+    [
+     "アサバスカ湖"
+    ],
+    [
+     "애서배스카호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 7850,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 7850,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Mistassini",
+   "names": [
+    "Lake Mistassini",
+    "米斯塔西尼湖",
+    "米斯塔西尼湖",
+    "Mistassini",
+    "Mistassini",
+    "ミスタシニ湖",
+    "미스타시니호"
+   ],
+   "lon": -73.517,
+   "lat": 50.916,
+   "q": "Q1458051",
+   "ne": "Lake Mistassini",
+   "shape_km2": 2910.1,
+   "wd": [
+    [
+     "Lake Mistassini",
+     "Lac Mistassini"
+    ],
+    [
+     "米斯塔西尼湖"
+    ],
+    [
+     "米斯塔西尼湖"
+    ],
+    [
+     "Lago Mistassini"
+    ],
+    [
+     "lac Mistassini",
+     "Lac Mistassini"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2335,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2335,
+   "ratio": 1.25
+  },
+  {
+   "en": "Lake IJsselmeer",
+   "names": [
+    "Lake IJsselmeer",
+    "艾瑟尔湖",
+    "艾瑟爾湖",
+    "Ĳsselmeer",
+    "IJsselmeer",
+    "アイセル湖",
+    "에이설호"
+   ],
+   "lon": 5.405,
+   "lat": 52.599,
+   "q": "Q4121",
+   "ne": "IJsselmeer",
+   "shape_km2": 2123.7,
+   "wd": [
+    [
+     "IJsselmeer"
+    ],
+    [
+     "艾瑟尔湖",
+     "艾瑟爾湖"
+    ],
+    [
+     "艾瑟爾湖",
+     "艾瑟尔湖"
+    ],
+    [
+     "Ĳsselmeer"
+    ],
+    [
+     "IJsselmeer"
+    ],
+    [
+     "アイセル湖"
+    ],
+    [
+     "에이설호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1100,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1100,
+   "ratio": 1.93
+  },
+  {
+   "en": "Rybinsk Reservoir",
+   "names": [
+    "Rybinsk Reservoir",
+    "雷宾斯克水库",
+    "雷賓斯克水庫",
+    "Rybinsk",
+    "Rybinsk",
+    "ルイビンスク人造湖",
+    "리빈스크 레저보어"
+   ],
+   "lon": 38.195,
+   "lat": 58.57,
+   "q": "Q375029",
+   "ne": "Rybinsk Reservoir",
+   "shape_km2": 5046.5,
+   "wd": [
+    [
+     "Rybinsk Reservoir"
+    ],
+    [
+     "雷賓斯克水庫"
+    ],
+    [
+     "雷賓斯克水庫"
+    ],
+    [
+     "Embalse Rybinsk",
+     "Embalse de Ríbinsk"
+    ],
+    [
+     "réservoir de Rybinsk",
+     "Réservoir de Rybinsk"
+    ],
+    [
+     "ルイビンスク人造湖",
+     "ルイビンスク貯水池",
+     "ルィビンスク貯水湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 4580,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4580,
+   "ratio": 1.1
+  },
+  {
+   "en": "Lake Issyk-Kul",
+   "names": [
+    "Lake Issyk-Kul",
+    "伊塞克湖",
+    "伊塞克湖",
+    "Issyk-Kul",
+    "Yssyk Koul",
+    "イシク・クル",
+    "이식쿨호"
+   ],
+   "lon": 77.272,
+   "lat": 42.443,
+   "q": "Q42191",
+   "ne": "Issyk-Kul",
+   "shape_km2": 6146.6,
+   "wd": [
+    [
+     "Issyk-Kul",
+     "Ysyk Köl",
+     "Issyk-Kol",
+     "Issigh Kul",
+     "Issik-köl",
+     "Temurtu Lake",
+     "Temurtu Nor",
+     "Temu'ertu Nuo'er",
+     "Rihai",
+     "Ri Hai"
+    ],
+    [
+     "伊塞克湖",
+     "热海",
+     "特穆爾圖諾爾"
+    ],
+    [
+     "伊塞克湖",
+     "熱海",
+     "大清池",
+     "热海",
+     "特穆爾圖諾爾"
+    ],
+    [
+     "Lago Issyk-Kul",
+     "Ysyk Köl",
+     "Issyk-Kul",
+     "Issik-Kul",
+     "Issik Kul"
+    ],
+    [
+     "Yssyk Koul",
+     "Ysik Koul",
+     "Yssyk Kul",
+     "Issik Koul",
+     "Yssyk Köl",
+     "Issyk-Koul",
+     "Ysyk Kul",
+     "Yssykköl",
+     "Yssyk-Köl",
+     "Yssik Koul",
+     "Ysyk Koul",
+     "Ysyk-Köl",
+     "Ysyk Köl",
+     "Issygh koul",
+     "Issik-koul"
+    ],
+    [
+     "イシク・クル",
+     "イスィク・クル",
+     "イシククル湖",
+     "イシク湖",
+     "イシク・クル湖"
+    ],
+    [
+     "이식쿨호",
+     "이시크쿨 호",
+     "이스쿨 호",
+     "이스쿨 호수",
+     "이식쿨 호수"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 6236,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 6236,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake of the Woods",
+   "names": [
+    "Lake of the Woods",
+    "伍兹湖",
+    "伍茲湖",
+    "los Bosques",
+    "Bois",
+    "ウッズ湖",
+    "우즈호"
+   ],
+   "lon": -94.696,
+   "lat": 49.292,
+   "q": "Q845876",
+   "ne": "Lake of the Woods",
+   "shape_km2": 4347,
+   "wd": [
+    [
+     "Lake of the Woods",
+     "Big Traverse Bay",
+     "Lac des Bois",
+     "Lake Des Isles",
+     "Lake du Bois",
+     "Lake of the Wood"
+    ],
+    [
+     "伍兹湖",
+     "伍茲湖"
+    ],
+    [
+     "伍茲湖"
+    ],
+    [
+     "Lago de los Bosques"
+    ],
+    [
+     "lac des Bois",
+     "Lake of the Woods",
+     "Lac des Bois"
+    ],
+    [
+     "ウッズ湖"
+    ],
+    [
+     "우즈호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4350,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4350,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Nipigon",
+   "names": [
+    "Lake Nipigon",
+    "尼皮贡湖",
+    "尼皮貢湖",
+    "Nipigon",
+    "Nipigon",
+    "ニピゴン湖",
+    "니피곤호"
+   ],
+   "lon": -88.528,
+   "lat": 49.836,
+   "q": "Q122184",
+   "ne": "Lake Nipigon",
+   "shape_km2": 4442,
+   "wd": [
+    [
+     "Lake Nipigon",
+     "Lac Nipigon"
+    ],
+    [
+     "尼皮贡湖"
+    ],
+    [
+     "尼皮贡湖"
+    ],
+    [
+     "Lago Nipigon"
+    ],
+    [
+     "lac Nipigon",
+     "Lake Nipigon",
+     "Lac Nipigon"
+    ],
+    [
+     "ニピゴン湖"
+    ],
+    [
+     "니피곤호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4848,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4848,
+   "ratio": 0.92
+  },
+  {
+   "en": "Reindeer Lake",
+   "names": [
+    "Reindeer Lake",
+    "驯鹿湖",
+    "馴鹿湖",
+    "Reindeer",
+    "Reindeer",
+    "Reindeer Lake",
+    "레인디어호"
+   ],
+   "lon": -102.377,
+   "lat": 57.288,
+   "q": "Q1134446",
+   "ne": "Reindeer Lake",
+   "shape_km2": 7064.8,
+   "wd": [
+    [
+     "Reindeer Lake"
+    ],
+    [
+     "驯鹿湖",
+     "馴鹿湖",
+     "赖恩迪尔湖"
+    ],
+    [
+     "馴鹿湖",
+     "赖恩迪尔湖"
+    ],
+    [
+     "Lago Reindeer"
+    ],
+    [
+     "lac Reindeer",
+     "Lac Des Rennes",
+     "Lac du Caribou",
+     "Reindeer Lake",
+     "Lac Reindeer"
+    ],
+    [
+     "レインディア湖"
+    ],
+    [
+     "레인디어호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 6500,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 6500,
+   "ratio": 1.09
+  },
+  {
+   "en": "Iliamna Lake",
+   "names": [
+    "Iliamna Lake",
+    "伊利亚姆纳湖",
+    "伊利亞姆納湖",
+    "Iliamna",
+    "Iliamna",
+    "イリアムナ湖",
+    "일리엄나호"
+   ],
+   "lon": -155.065,
+   "lat": 59.559,
+   "q": "Q965436",
+   "ne": "Iliamna Lake",
+   "shape_km2": 2485.3,
+   "wd": [
+    [
+     "Iliamna Lake",
+     "Lake Iliamna"
+    ],
+    [
+     "伊利亞姆納湖"
+    ],
+    [
+     "伊利亞姆納湖"
+    ],
+    [
+     "Lago Iliamna"
+    ],
+    [
+     "lac Iliamna",
+     "Lac Iliamna"
+    ],
+    [],
+    [
+     "일리암나호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2622,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2622,
+   "ratio": 0.95
+  },
+  {
+   "en": "Lake Tahoe",
+   "names": [
+    "Lake Tahoe",
+    "太浩湖",
+    "太浩湖",
+    "Tahoe",
+    "Tahoe",
+    "タホ湖",
+    "타호호"
+   ],
+   "lon": -120.02,
+   "lat": 39.102,
+   "q": "Q169962",
+   "ne": "Lake Tahoe",
+   "shape_km2": 467.3,
+   "wd": [
+    [
+     "Lake Tahoe",
+     "Tahoe",
+     "Bigler Lake",
+     "Bonpland Lake",
+     "Daow aga",
+     "Lago Beergler",
+     "Lake Bigler",
+     "Lake Bompland",
+     "Lake Bonplan",
+     "Lake Bonpland",
+     "Lake Teho",
+     "Lake Tehoe",
+     "Mountain Lake",
+     "Taa-oo",
+     "Tah-oo",
+     "Tula Tulia"
+    ],
+    [
+     "太浩湖",
+     "Lake Tahoe",
+     "太昊湖"
+    ],
+    [
+     "太浩湖",
+     "Lake Tahoe",
+     "太昊湖"
+    ],
+    [
+     "Lago Tahoe",
+     "Tahoe",
+     "Lake Tahoe"
+    ],
+    [
+     "lac Tahoe",
+     "Lake Tahoe",
+     "lac Bigler",
+     "Lac Tahoe"
+    ],
+    [
+     "タホ湖",
+     "レイク・タホ",
+     "タホー湖",
+     "Lake Tahoe"
+    ],
+    [
+     "타호호",
+     "Lake Tahoe"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 502,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 502,
+   "ratio": 0.93
+  },
+  {
+   "en": "Lake Zaysan",
+   "names": [
+    "Lake Zaysan",
+    "斋桑泊",
+    "齋桑泊",
+    "Zaysan",
+    "Zaïssan",
+    "ザイサン湖",
+    "자이산호"
+   ],
+   "lon": 83.771,
+   "lat": 48.409,
+   "q": "Q216621",
+   "ne": "Lake Zaysan",
+   "shape_km2": 9356.2,
+   "wd": [
+    [
+     "Lake Zaysan",
+     "Zaysan",
+     "Zaysan Lake",
+     "Zaisan",
+     "Lake Zaisan",
+     "Zaisan Lake",
+     "Zaissan",
+     "Lake Zaissan",
+     "Zaissan Lake",
+     "Zajsan",
+     "Lake Zajsan",
+     "Zajsan Lake",
+     "Zhaisang",
+     "Lake Zhaisang",
+     "Zhaisang Lake"
+    ],
+    [
+     "斋桑泊",
+     "斋桑",
+     "Zhāisāng pō",
+     "Zhāisāng"
+    ],
+    [
+     "齋桑泊",
+     "斋桑泊",
+     "斋桑",
+     "Zhāisāng pō",
+     "Zhāisāng"
+    ],
+    [
+     "Lago Zaysan"
+    ],
+    [
+     "lac Zaïssan",
+     "Zaïssan",
+     "lac de Zaïssan",
+     "Lac Nor-Zaissan",
+     "Nor-Zaissan",
+     "Lac Zaïssan"
+    ],
+    [
+     "ザイサン湖"
+    ],
+    [
+     "자이산호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1860,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1860,
+   "ratio": 5.03
+  },
+  {
+   "en": "Lake Winnebago",
+   "names": [
+    "Lake Winnebago",
+    "温纳贝戈湖",
+    "溫納貝戈湖",
+    "Winnebago",
+    "Winnebago",
+    "ウィネベーゴ湖",
+    "위네바고호"
+   ],
+   "lon": -88.413,
+   "lat": 44.017,
+   "q": "Q1801110",
+   "ne": "Lake Winnebago",
+   "shape_km2": 477.4,
+   "wd": [
+    [
+     "Lake Winnebago"
+    ],
+    [
+     "溫納貝戈湖"
+    ],
+    [
+     "溫納貝戈湖"
+    ],
+    [
+     "Lago Winnebago"
+    ],
+    [
+     "lac Winnebago",
+     "Lac Winnebago"
+    ],
+    [
+     "ウィネベーゴ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 557,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 557,
+   "ratio": 0.86
+  },
+  {
+   "en": "Nettilling Lake",
+   "names": [
+    "Nettilling Lake",
+    "纳蒂灵湖",
+    "納蒂靈湖",
+    "Nettilling",
+    "Nettilling",
+    "ネチリング湖",
+    "네틸링호"
+   ],
+   "lon": -70.525,
+   "lat": 66.508,
+   "q": "Q1132211",
+   "ne": "Nettilling Lake",
+   "shape_km2": 5403.1,
+   "wd": [
+    [
+     "Nettilling Lake"
+    ],
+    [
+     "纳蒂灵湖",
+     "納蒂靈湖"
+    ],
+    [
+     "納蒂靈湖"
+    ],
+    [
+     "Lago Nettilling"
+    ],
+    [
+     "lac Nettilling",
+     "Nettilling Lake",
+     "Lac Nettilling"
+    ],
+    [
+     "ネチリング湖"
+    ],
+    [
+     "네틸링호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5051,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5051,
+   "ratio": 1.07
+  },
+  {
+   "en": "Lake Turkana",
+   "names": [
+    "Lake Turkana",
+    "图尔卡纳湖",
+    "圖爾卡納湖",
+    "Turkana",
+    "Turkana",
+    "トゥルカナ湖",
+    "투르카나호"
+   ],
+   "lon": 36.182,
+   "lat": 3.569,
+   "q": "Q182719",
+   "ne": "Lake Turkana",
+   "shape_km2": 7552.6,
+   "wd": [
+    [
+     "Lake Turkana",
+     "Lake Rudolf",
+     "Aman Lake",
+     "Anam Lake",
+     "Bas Lake",
+     "Baso Lake",
+     "Basso Narok",
+     "Basso Norok",
+     "Fuchich",
+     "Galanaboy",
+     "Gallop Lake",
+     "Gulanabol",
+     "Gullopp",
+     "Lago Rodolfo",
+     "Rudolph Lake",
+     "Rudolf Bahir",
+     "Rudolf Lake",
+     "Jade Sea"
+    ],
+    [
+     "图尔卡纳湖"
+    ],
+    [
+     "圖爾卡納湖",
+     "图尔卡纳湖"
+    ],
+    [
+     "Lago Turkana",
+     "Lago Rodolfo",
+     "Lago Rudolf",
+     "Mar de Jade"
+    ],
+    [
+     "lac Turkana",
+     "lac Rodolphe",
+     "lac Rudolf",
+     "lac Rudolphe",
+     "Basso narok",
+     "Mer de Jade",
+     "Lac Turkana"
+    ],
+    [
+     "トゥルカナ湖",
+     "ルドルフ湖"
+    ],
+    [
+     "투르카나호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 6405,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 6405,
+   "ratio": 1.18
+  },
+  {
+   "en": "Dubawnt Lake",
+   "names": [
+    "Dubawnt Lake",
+    "杜邦特湖",
+    "杜邦特湖",
+    "Dubawnt",
+    "Dubawnt",
+    "ドゥボーント湖",
+    "두번트호"
+   ],
+   "lon": -101.408,
+   "lat": 63.116,
+   "q": "Q1262967",
+   "ne": "Dubawnt Lake",
+   "shape_km2": 3803.5,
+   "wd": [
+    [
+     "Dubawnt Lake",
+     "Kamilikuak"
+    ],
+    [
+     "杜邦特湖"
+    ],
+    [
+     "杜邦特湖"
+    ],
+    [
+     "Lago Dubawnt"
+    ],
+    [
+     "lac Dubawnt",
+     "Lac Dubawnt"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 3833,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3833,
+   "ratio": 0.99
+  },
+  {
+   "en": "Baker Lake",
+   "names": [
+    "Baker Lake",
+    "贝克湖",
+    "貝克湖",
+    "Baker",
+    "Baker",
+    "ベイカー湖",
+    "베이커호"
+   ],
+   "lon": -95.317,
+   "lat": 64.165,
+   "q": "Q1391737",
+   "ne": "Baker Lake",
+   "shape_km2": 1933.1,
+   "wd": [
+    [
+     "Baker Lake"
+    ],
+    [
+     "貝克湖"
+    ],
+    [
+     "貝克湖"
+    ],
+    [
+     "Lago Baker"
+    ],
+    [
+     "lac Baker",
+     "Lac Baker"
+    ],
+    [
+     "ベイカー湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1887,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1887,
+   "ratio": 1.02
+  },
+  {
+   "en": "Lake Kaliningradskiy Zaliv",
+   "names": [
+    "Lake Kaliningradskiy Zaliv",
+    "维斯图拉潟湖",
+    "維斯圖拉潟湖",
+    "del Vístula",
+    "Lagune de la Vistule",
+    "ヴィスワ潟",
+    "비스툴라 석호"
+   ],
+   "lon": 20.01,
+   "lat": 54.596,
+   "q": "Q5605",
+   "ne": "Kaliningradskiy Zaliv",
+   "shape_km2": 401.8,
+   "wd": [
+    [
+     "Vistula Lagoon",
+     "Kaliningradskiy Zaliv, Gulf of Kaliningrad, Frisches Haff",
+     "Aīstinmari",
+     "Aistmarės"
+    ],
+    [
+     "维斯图拉潟湖"
+    ],
+    [
+     "维斯图拉潟湖"
+    ],
+    [
+     "Laguna del Vístula",
+     "Laguna del Vistula"
+    ],
+    [
+     "lagune de la Vistule",
+     "Lagune de la Vistule"
+    ],
+    [
+     "ヴィスワ潟",
+     "ヴィスワ潟湖",
+     "フリシェス潟",
+     "ヴィストゥラ潟湖",
+     "ヴィスワ・ラグーン"
+    ],
+    [
+     "비스툴라 석호"
+    ]
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Champlain",
+   "names": [
+    "Lake Champlain",
+    "尚普兰湖",
+    "尚普蘭湖",
+    "Champlain",
+    "Champlain",
+    "シャンプレーン湖",
+    "챔플레인 호"
+   ],
+   "lon": -73.315,
+   "lat": 44.593,
+   "q": "Q68467",
+   "ne": "Lake Champlain",
+   "shape_km2": 1369.8,
+   "wd": [
+    [
+     "Lake Champlain",
+     "Champlain"
+    ],
+    [
+     "尚普兰湖",
+     "尚普蘭湖",
+     "恰普蘭湖"
+    ],
+    [
+     "尚普蘭湖",
+     "恰普蘭湖"
+    ],
+    [
+     "Lago Champlain"
+    ],
+    [
+     "lac Champlain",
+     "Lake Champlain",
+     "Lac Champlain"
+    ],
+    [
+     "シャンプレーン湖",
+     "シャンプラン湖",
+     "シャンプレイン湖"
+    ],
+    [
+     "챔플레인 호",
+     "섐플레인호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1269,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1269,
+   "ratio": 1.08
+  },
+  {
+   "en": "Salton Sea",
+   "names": [
+    "Salton Sea",
+    "索尔顿湖",
+    "索爾頓湖",
+    "Saltón",
+    "Salton Sea",
+    "ソルトン湖",
+    "솔턴호"
+   ],
+   "lon": -115.829,
+   "lat": 33.326,
+   "q": "Q503301",
+   "ne": "Salton Sea",
+   "shape_km2": 812.5,
+   "wd": [
+    [
+     "Salton Sea",
+     "Miracle in the Desert"
+    ],
+    [
+     "索尔顿湖",
+     "索爾頓湖",
+     "索爾頓海",
+     "索尔顿海",
+     "沙东海"
+    ],
+    [
+     "索爾頓湖",
+     "索爾頓海",
+     "索尔顿海",
+     "沙东海"
+    ],
+    [
+     "Lago Salton",
+     "Salton Sea",
+     "Mar de Salton",
+     "Mar Salton"
+    ],
+    [
+     "Salton Sea",
+     "Mer de Salton",
+     "Lac Salton",
+     "Salton"
+    ],
+    [
+     "ソルトン湖"
+    ],
+    [
+     "솔턴호",
+     "살턴 해",
+     "솔튼 해",
+     "솔튼 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 888,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 888,
+   "ratio": 0.91
+  },
+  {
+   "en": "Lake Martre",
+   "names": [
+    "Lake Martre",
+    "马特尔湖",
+    "馬特爾湖",
+    "Martre",
+    "Martre",
+    "マルトル湖",
+    "라마르트르"
+   ],
+   "lon": -117.958,
+   "lat": 63.328,
+   "q": "Q1516443",
+   "ne": "Lac la Martre",
+   "shape_km2": 1691.5,
+   "wd": [
+    [
+     "Lac La Martre"
+    ],
+    [
+     "馬特爾湖"
+    ],
+    [
+     "馬特爾湖"
+    ],
+    [
+     "Lago la Martre"
+    ],
+    [
+     "lac La Martre",
+     "Lac La Martre"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1687,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1687,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Llanquihue",
+   "names": [
+    "Lake Llanquihue",
+    "延基韦湖",
+    "延基韋湖",
+    "Llanquihue",
+    "Llanquihue",
+    "ジャンキウェ湖",
+    "라고 랑키후에"
+   ],
+   "lon": -72.821,
+   "lat": -41.136,
+   "q": "Q826464",
+   "ne": "Lago Llanquihue",
+   "shape_km2": 753.4,
+   "wd": [
+    [
+     "Llanquihue Lake",
+     "Lago Llanquihue"
+    ],
+    [
+     "延基韦湖",
+     "蘭奇胡亞湖",
+     "揚基威湖",
+     "兰奇胡亚湖"
+    ],
+    [
+     "延基韋湖",
+     "延基韦湖",
+     "蘭奇胡亞湖",
+     "揚基威湖",
+     "兰奇胡亚湖"
+    ],
+    [
+     "Lago Llanquihue",
+     "Llanquihue"
+    ],
+    [
+     "lac Llanquihue",
+     "Lago Llanquihue",
+     "Lac Llanquihue"
+    ],
+    [
+     "ジャンキウェ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 860,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 860,
+   "ratio": 0.88
+  },
+  {
+   "en": "Lake Hongze Hu",
+   "names": [
+    "Lake Hongze Hu",
+    "洪泽湖",
+    "宏澤湖",
+    "Hongze Hu",
+    "Lac Hongze",
+    "洪沢湖",
+    "홍제 후"
+   ],
+   "lon": 118.477,
+   "lat": 33.238,
+   "q": "Q31845950",
+   "ne": "Hongze Hu",
+   "shape_km2": 2270.7,
+   "wd": [
+    [
+     "Hongze Lake",
+     "Hungtze-Hu",
+     "Hungtze Hu",
+     "Hungtze Lake",
+     "Lake Hungtze",
+     "Lake Hung-tze",
+     "Hung-tze Lake",
+     "Hung-te-hu"
+    ],
+    [
+     "洪泽湖",
+     "洪澤湖"
+    ],
+    [
+     "洪澤湖",
+     "洪泽湖"
+    ],
+    [
+     "Lago Hongze",
+     "Hongze"
+    ],
+    [
+     "lac Hongze",
+     "Lac Hongze"
+    ],
+    [
+     "洪沢湖",
+     "紅沢湖"
+    ],
+    [
+     "훙쩌호",
+     "홍택호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1960,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1960,
+   "ratio": 1.16
+  },
+  {
+   "en": "Lake Khövsgöl Nuur",
+   "names": [
+    "Lake Khövsgöl Nuur",
+    "库苏古尔湖",
+    "庫蘇古爾湖",
+    "Ubsugul",
+    "Khövsgöl",
+    "フブスグル湖",
+    "후브스굴호"
+   ],
+   "lon": 100.48,
+   "lat": 51.084,
+   "q": "Q192215",
+   "ne": "Khövsgöl Nuur",
+   "shape_km2": 2766.1,
+   "wd": [
+    [
+     "Khövsgöl Lake",
+     "Lake Khövsgöl"
+    ],
+    [
+     "库苏古尔湖",
+     "庫蘇古爾湖"
+    ],
+    [
+     "庫蘇古爾湖"
+    ],
+    [
+     "Lago Ubsugul",
+     "Lago Khovsgol",
+     "Lago Khovsgöl",
+     "Lago Khövsgöl"
+    ],
+    [
+     "lac Khövsgöl",
+     "Lac Khovsgol",
+     "Khövsgöl nuur",
+     "Koubsougoul",
+     "Hövsgöl",
+     "Lac Khövsgöl"
+    ],
+    [
+     "フブスグル湖",
+     "フヴスグル・ヌール",
+     "フヴスグル湖"
+    ],
+    [
+     "후브스굴호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2760,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2760,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Uvs Nuur",
+   "names": [
+    "Lake Uvs Nuur",
+    "乌布苏湖",
+    "烏布蘇湖",
+    "Uvs",
+    "Uvs nuur",
+    "ウヴス・ヌール",
+    "우브스 누르"
+   ],
+   "lon": 92.744,
+   "lat": 50.316,
+   "q": "Q81150",
+   "ne": "Uvs Nuur",
+   "shape_km2": 3253.2,
+   "wd": [
+    [
+     "Uvs Lake"
+    ],
+    [
+     "乌布苏湖",
+     "烏布蘇湖",
+     "烏布蘇湖盆地"
+    ],
+    [
+     "烏布蘇湖",
+     "烏布蘇湖盆地"
+    ],
+    [
+     "Uvs",
+     "Uvs-Nuur",
+     "Uvs Nuur",
+     "Cuenca del Uvs Nuur",
+     "Lago Uvs"
+    ],
+    [
+     "Uvs nuur",
+     "Bassin d'Ubs Nuur",
+     "Ubs Nuur",
+     "Oubsou-Nour",
+     "Bassin d’Ubs Nuur"
+    ],
+    [
+     "ウヴス・ヌール",
+     "ウブス湖",
+     "ウヴス湖",
+     "ウヴス・ヌール盆地"
+    ],
+    [
+     "우브스호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3350,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3350,
+   "ratio": 0.97
+  },
+  {
+   "en": "Lake Mweru",
+   "names": [
+    "Lake Mweru",
+    "姆韦鲁湖",
+    "姆韋魯湖",
+    "Moero",
+    "Moero",
+    "ムウェル湖",
+    "므웨루호"
+   ],
+   "lon": 28.706,
+   "lat": -9.008,
+   "q": "Q504433",
+   "ne": "Lac Moeru",
+   "shape_km2": 4852.8,
+   "wd": [
+    [
+     "Lake Mweru",
+     "Lake mweru"
+    ],
+    [
+     "姆韦鲁湖"
+    ],
+    [
+     "姆韋魯湖",
+     "姆韦鲁湖"
+    ],
+    [
+     "Lago Moero",
+     "Lago Mwero",
+     "Lago Mweru"
+    ],
+    [
+     "lac Moero",
+     "Lac Mweru",
+     "Lac Mwero",
+     "Lac Moero"
+    ],
+    [
+     "ムウェル湖"
+    ],
+    [
+     "므웨루호",
+     "음웨루 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4650,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4650,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Khanka",
+   "names": [
+    "Lake Khanka",
+    "兴凯湖",
+    "興凱湖",
+    "Janka",
+    "Khanka",
+    "ハンカ湖",
+    "한카호"
+   ],
+   "lon": 132.39,
+   "lat": 44.986,
+   "q": "Q201843",
+   "ne": "Lake Khanka",
+   "shape_km2": 3909.2,
+   "wd": [
+    [
+     "Khanka",
+     "Khanka Lake",
+     "Lake Khanka",
+     "Khanka L.",
+     "L. Khanka",
+     "Xingkai Lake",
+     "Lake Xingkai",
+     "Xingkai L.",
+     "L. Xingkai",
+     "Xingkai Hu",
+     "Xingkaihu"
+    ],
+    [
+     "兴凯湖",
+     "汗卡湖",
+     "兴凯湖国家地质公园",
+     "興凱湖",
+     "湄沱湖"
+    ],
+    [
+     "興凱湖",
+     "兴凯湖",
+     "汗卡湖",
+     "兴凯湖国家地质公园",
+     "湄沱湖"
+    ],
+    [
+     "Lago Janka",
+     "Lago Xingkai",
+     "Lago Khanka"
+    ],
+    [
+     "lac Khanka",
+     "Lac de Khanka",
+     "Réserve naturelle du lac Xingkai",
+     "Khanka",
+     "Lac Khanka"
+    ],
+    [
+     "ハンカ湖",
+     "興凱湖"
+    ],
+    [
+     "한카호",
+     "싱카이 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4190,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4190,
+   "ratio": 0.93
+  },
+  {
+   "en": "Lake Tonlé Sap",
+   "names": [
+    "Lake Tonlé Sap",
+    "洞里萨湖",
+    "洞里薩湖",
+    "Tonlé Sap",
+    "Tonlé Sap",
+    "トンレサップ",
+    "톤레사프호"
+   ],
+   "lon": 104.08,
+   "lat": 12.881,
+   "q": "Q199938",
+   "ne": "Tonlé Sap",
+   "shape_km2": 2428.8,
+   "wd": [
+    [
+     "Tonle Sap"
+    ],
+    [
+     "洞里萨湖",
+     "洞里裟湖"
+    ],
+    [
+     "洞里薩湖",
+     "洞里萨湖",
+     "洞里裟湖"
+    ],
+    [
+     "Tonlé Sap",
+     "Tonle Sap",
+     "Tônle Sap",
+     "Lago Sap",
+     "Tônlé Sap"
+    ],
+    [
+     "Tonlé Sap",
+     "Tonlé-Sap",
+     "Tonle Sap",
+     "Tonlé"
+    ],
+    [
+     "トンレサップ",
+     "トンレサープ",
+     "トンレサープ湖",
+     "トンレ・サップ湖",
+     "トンレ・サープ湖",
+     "トンレサップ湖"
+    ],
+    [
+     "톤레사프호",
+     "똔레삽 호",
+     "똔레삽 호수",
+     "똔레삽",
+     "톤레삽 호",
+     "톤레삽"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2700,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2700,
+   "ratio": 0.9
+  },
+  {
+   "en": "Lake Qinghai Hu",
+   "names": [
+    "Lake Qinghai Hu",
+    "青海湖",
+    "青海湖",
+    "Qinghai",
+    "Qinghai",
+    "青海湖",
+    "칭하이호"
+   ],
+   "lon": 100.204,
+   "lat": 36.881,
+   "q": "Q201294",
+   "ne": "Qinghai Hu",
+   "shape_km2": 4217.4,
+   "wd": [
+    [
+     "Qinghai Lake",
+     "Qinghai Hu",
+     "Koko Nor",
+     "Ch'ing-hai Lake",
+     "Chinghai Lake",
+     "Lake Qinghai",
+     "Qinghai Sea",
+     "Ch'ing-hai Sea",
+     "Kokonor Sea",
+     "Kokonor Lake",
+     "Lake Kokonor",
+     "Tsongön Lake",
+     "Tsongön L.",
+     "Tsongön",
+     "Lake Tsongön",
+     "L. Tsongön",
+     "L. Kokonor",
+     "Kokonor L.",
+     "Qinghai L.",
+     "L. Qinghai",
+     "Ching-hai Lake",
+     "Lake Ching-hai",
+     "Lake Ch'ing-hai",
+     "L. Ch'ing-hai",
+     "Ch'ing-hai L.",
+     "Ching-hai L.",
+     "L. Ching-hai",
+     "Qinghai"
+    ],
+    [
+     "青海湖",
+     "青海湖风景名胜区",
+     "库库诺尔"
+    ],
+    [
+     "青海湖",
+     "青海湖风景名胜区",
+     "库库诺尔"
+    ],
+    [
+     "Lago Qinghai",
+     "Koko Nor"
+    ],
+    [
+     "lac Qinghai",
+     "Thsing-haï",
+     "Tso Ngonpo",
+     "Lac Qhinghai",
+     "Parc national de Qinghaihu",
+     "Kou-kou-noor",
+     "Koukou-nor",
+     "Koukounor",
+     "Lac Quinghai",
+     "Lac Kokonor",
+     "Khoukhounoor",
+     "Kokonor",
+     "Khou-khou-noor",
+     "Lac Koukounor",
+     "Lac Qinghai"
+    ],
+    [
+     "青海湖"
+    ],
+    [
+     "칭하이호",
+     "청해호",
+     "코코노르 호",
+     "칭하이 호수",
+     "코코노르"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4400,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4400,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Tharthar",
+   "names": [
+    "Lake Tharthar",
+    "塞尔萨尔湖",
+    "塞爾薩爾湖",
+    "Tharthar",
+    "du Thartar",
+    "サルサール湖",
+    "부하이라트 타르타르"
+   ],
+   "lon": 43.262,
+   "lat": 33.963,
+   "q": "Q1640519",
+   "ne": "Lake Tharthar",
+   "shape_km2": 1446.9,
+   "wd": [
+    [
+     "Lake Tharthar"
+    ],
+    [
+     "塞尔萨尔湖"
+    ],
+    [
+     "塞尔萨尔湖"
+    ],
+    [
+     "Lago Tharthar"
+    ],
+    [
+     "lac-réservoir du Thartar",
+     "Lac-reservoir du Thartar",
+     "Lac-réservoir du Thartar"
+    ],
+    [
+     "サルサール湖"
+    ],
+    [
+     "사르사르호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2710,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2710,
+   "ratio": 0.53
+  },
+  {
+   "en": "Razzaza Lake",
+   "names": [
+    "Razzaza Lake",
+    "赖扎宰湖",
+    "賴扎宰湖",
+    "Razzaza",
+    "Lake Milh",
+    "ミル湖",
+    "라자자호"
+   ],
+   "lon": 43.622,
+   "lat": 32.763,
+   "q": "Q2007652",
+   "ne": "Razzaza Lake",
+   "shape_km2": 1398.4,
+   "wd": [
+    [
+     "Lake Milh",
+     "Buḩayrat ar Razāzah",
+     "Lake Razazah",
+     "Lake Razzaza",
+     "Razzaza Lake"
+    ],
+    [
+     "赖扎宰湖"
+    ],
+    [
+     "赖扎宰湖"
+    ],
+    [
+     "Lago Razzaza",
+     "Lago Milh"
+    ],
+    [],
+    [
+     "ミル湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1501,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1501,
+   "ratio": 0.93
+  },
+  {
+   "en": "Dead Sea",
+   "names": [
+    "Dead Sea",
+    "死海",
+    "死海",
+    "mar Muerto",
+    "mer Morte",
+    "死海",
+    "사해"
+   ],
+   "lon": 35.491,
+   "lat": 31.533,
+   "q": "Q23883",
+   "ne": "Dead Sea",
+   "shape_km2": 635,
+   "wd": [
+    [
+     "Dead Sea",
+     "Lake Asphaltitis",
+     "The Dead Sea",
+     "Sea of Lot",
+     "Asphaltic Lake",
+     "Lake Asphaltites",
+     "Sea of Arava",
+     "Sea of Zoar",
+     "Salt Sea",
+     "Asphaltic Pool",
+     "Sea of the Dead",
+     "Sea of the Arabah",
+     "Death sea",
+     "Palus Asphaltites"
+    ],
+    [
+     "死海"
+    ],
+    [
+     "死海"
+    ],
+    [
+     "mar Muerto",
+     "Lago de asfaltites",
+     "Mar Muerto"
+    ],
+    [
+     "mer Morte",
+     "Lac Asphaltite",
+     "Mer Morte"
+    ],
+    [
+     "死海",
+     "塩の海",
+     "アラバの海"
+    ],
+    [
+     "사해"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 605,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 1050,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 605,
+   "ratio": 1.05
+  },
+  {
+   "en": "Lake Pskov",
+   "names": [
+    "Lake Pskov",
+    "普斯科夫湖",
+    "普斯科夫湖",
+    "Pskos",
+    "Pihkva",
+    "プスコフ湖",
+    "프스콥스코예호"
+   ],
+   "lon": 27.866,
+   "lat": 58.04,
+   "q": "Q1144905",
+   "ne": "Lake Pskov",
+   "shape_km2": 765.5,
+   "wd": [
+    [
+     "Lake Pihkva",
+     "Pskovskoe Lake",
+     "Lake Pskov",
+     "Pihkva"
+    ],
+    [
+     "普斯科夫湖",
+     "皮赫克瓦湖"
+    ],
+    [
+     "普斯科夫湖",
+     "皮赫克瓦湖"
+    ],
+    [
+     "lago Pskos",
+     "lago Pihkva"
+    ],
+    [
+     "lac Pihkva",
+     "Lac de Pihkva"
+    ],
+    [
+     "ピヒクバ湖"
+    ],
+    [
+     "프스콥스코예호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 708,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 708,
+   "ratio": 1.08
+  },
+  {
+   "en": "Lake Saint-Jean",
+   "names": [
+    "Lake Saint-Jean",
+    "圣让湖",
+    "聖讓湖",
+    "Saint-Jean",
+    "Saint-Jean",
+    "サンジャン湖",
+    "락 생 쟝"
+   ],
+   "lon": -72.045,
+   "lat": 48.599,
+   "q": "Q979922",
+   "ne": "Lac Saint-Jean",
+   "shape_km2": 976.7,
+   "wd": [
+    [
+     "Lake St. John",
+     "Lac Saint-Jean"
+    ],
+    [
+     "圣让湖"
+    ],
+    [
+     "圣让湖"
+    ],
+    [
+     "Lago Saint-Jean"
+    ],
+    [
+     "lac Saint-Jean",
+     "Piékouakami",
+     "Piékouagami",
+     "Lac Saint-Jean"
+    ],
+    [
+     "サンジャン湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1003,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1003,
+   "ratio": 0.97
+  },
+  {
+   "en": "Kainji Reservoir",
+   "names": [
+    "Kainji Reservoir",
+    "卡因吉大坝",
+    "卡因吉大壩",
+    "Kainji",
+    "Kainji",
+    "カインジ湖",
+    "카인지 레저보어"
+   ],
+   "lon": 4.557,
+   "lat": 10.317,
+   "q": "Q770141",
+   "ne": "Kainji Reservoir",
+   "shape_km2": 1423.8,
+   "wd": [
+    [
+     "Kainji Lake"
+    ],
+    [
+     "卡因吉大坝",
+     "卡因吉大壩",
+     "卡因吉壩"
+    ],
+    [
+     "卡因吉大壩",
+     "卡因吉壩"
+    ],
+    [
+     "Lago Kainji"
+    ],
+    [
+     "lac Kainji",
+     "Barrage du Kainji",
+     "Lac Kainji"
+    ],
+    [
+     "カインジ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1150,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1150,
+   "ratio": 1.24
+  },
+  {
+   "en": "Lake Urmia",
+   "names": [
+    "Lake Urmia",
+    "尔米亚湖",
+    "爾米亞湖",
+    "Urmía",
+    "Ourmia",
+    "オルーミーイェ湖",
+    "우르미아호"
+   ],
+   "lon": 45.431,
+   "lat": 37.694,
+   "q": "Q199551",
+   "ne": "Lake Urmia",
+   "shape_km2": 4239,
+   "wd": [
+    [
+     "Urmia Lake",
+     "Lake Oromeeh",
+     "Lake of Urimiyeh",
+     "Lake Urmia"
+    ],
+    [
+     "乌鲁米耶湖",
+     "乌尔米耶湖",
+     "爾米亞湖",
+     "奥鲁米耶湖"
+    ],
+    [
+     "爾米亞湖",
+     "乌尔米耶湖",
+     "乌鲁米耶湖",
+     "奥鲁米耶湖"
+    ],
+    [
+     "Lago Urmía",
+     "Lago Urmia"
+    ],
+    [
+     "lac d'Ourmia",
+     "Lac d’Orumieh",
+     "Lac d'Orumieh",
+     "Lac Rezaieh",
+     "Lac d'Urmiah",
+     "Lac Urumiyeh",
+     "Lac d'Ourmia"
+    ],
+    [
+     "オルーミーイェ湖",
+     "ウルミア湖",
+     "レザーイエ湖",
+     "ウルーミーエ湖",
+     "ウルミエ湖",
+     "オルミエ湖"
+    ],
+    [
+     "우르미아호",
+     "마티에네 호",
+     "우르미아 호수"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5200,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5200,
+   "ratio": 0.82
+  },
+  {
+   "en": "Cree Lake",
+   "names": [
+    "Cree Lake",
+    "克里湖",
+    "克裏湖",
+    "Cree",
+    "Cree",
+    "クリー湖",
+    "크리호"
+   ],
+   "lon": -106.543,
+   "lat": 57.474,
+   "q": "Q945023",
+   "ne": "Cree Lake",
+   "shape_km2": 1615.3,
+   "wd": [
+    [
+     "Cree Lake"
+    ],
+    [
+     "克里湖"
+    ],
+    [
+     "克里湖"
+    ],
+    [
+     "Lago Cree"
+    ],
+    [
+     "lac Cree",
+     "Lac Cree"
+    ],
+    [
+     "クリー湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1228,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1228,
+   "ratio": 1.32
+  },
+  {
+   "en": "Kasba Lake",
+   "names": [
+    "Kasba Lake",
+    "卡斯巴湖",
+    "卡斯巴湖",
+    "Kasba",
+    "Kasba",
+    "カスバ湖",
+    "카스바호"
+   ],
+   "lon": -102.172,
+   "lat": 60.298,
+   "q": "Q719538",
+   "ne": "Kasba Lake",
+   "shape_km2": 1389.2,
+   "wd": [
+    [
+     "Kasba Lake"
+    ],
+    [
+     "卡斯巴湖"
+    ],
+    [
+     "卡斯巴湖"
+    ],
+    [
+     "Lago Kasba"
+    ],
+    [
+     "lac Kasba",
+     "Lac Kasba"
+    ],
+    [
+     "カスバ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1317,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1317,
+   "ratio": 1.05
+  },
+  {
+   "en": "Lake Sarygamysh Köli",
+   "names": [
+    "Lake Sarygamysh Köli",
+    "萨雷卡梅什湖",
+    "薩雷卡梅什湖",
+    "Sariqamish",
+    "Sary Kamysh",
+    "サリカミシュ湖",
+    "사리가미시 콜리"
+   ],
+   "lon": 57.426,
+   "lat": 41.918,
+   "q": "Q257416",
+   "ne": "Sarygamysh Köli",
+   "shape_km2": 3575.5,
+   "wd": [
+    [
+     "Sarygamysh Lake"
+    ],
+    [
+     "薩雷卡梅什湖"
+    ],
+    [
+     "薩雷卡梅什湖"
+    ],
+    [
+     "Lago Sariqamish"
+    ],
+    [
+     "lac Sary Kamysh",
+     "Lac Sary Kamysh"
+    ],
+    [
+     "サリカミシュ湖"
+    ],
+    [
+     "사리가미시호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3955,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3955,
+   "ratio": 0.9
+  },
+  {
+   "en": "Lake L. Chany",
+   "names": [
+    "Lake L. Chany",
+    "钱尼湖",
+    "錢尼湖",
+    "Chany",
+    "Tchany",
+    "L. Chany",
+    "L. Chany"
+   ],
+   "lon": 77.404,
+   "lat": 54.845,
+   "q": "Q1520895",
+   "ne": "L. Chany",
+   "shape_km2": 1962.4,
+   "wd": [
+    [
+     "Lake Chany"
+    ],
+    [
+     "钱尼湖",
+     "恰内湖",
+     "錢尼湖",
+     "查尼湖",
+     "恰內湖"
+    ],
+    [
+     "錢尼湖",
+     "查尼湖",
+     "恰內湖"
+    ],
+    [
+     "Lago Chany"
+    ],
+    [
+     "lac Tchany",
+     "Lac Chany",
+     "Tchany",
+     "Lac Tchany"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2000,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2000,
+   "ratio": 0.98
+  },
+  {
+   "en": "Lake Alaköl",
+   "names": [
+    "Lake Alaköl",
+    "阿拉湖",
+    "阿拉湖",
+    "Alakol",
+    "Alakol",
+    "アラコル湖",
+    "알라콜"
+   ],
+   "lon": 81.745,
+   "lat": 46.136,
+   "q": "Q310547",
+   "ne": "Alaköl",
+   "shape_km2": 2739,
+   "wd": [
+    [
+     "Lake Alakol"
+    ],
+    [
+     "阿拉科爾湖",
+     "阿拉湖"
+    ],
+    [
+     "阿拉科爾湖",
+     "阿拉湖"
+    ],
+    [
+     "Lago Alakol"
+    ],
+    [
+     "lac Alakol",
+     "Lac Alaköl"
+    ],
+    [
+     "アラコル湖",
+     "アカコル湖"
+    ],
+    [
+     "알라콜호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2650,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2650,
+   "ratio": 1.03
+  },
+  {
+   "en": "Lac-à-l'Eau-Claire",
+   "names": [
+    "Lac-à-l'Eau-Claire",
+    "欧克莱尔湖",
+    "歐克萊爾湖",
+    "Lagos Clearwater",
+    "Wiyâshâkimî",
+    "オークレア湖",
+    "락-에-로-끌레르"
+   ],
+   "lon": -74.431,
+   "lat": 56.15,
+   "q": "Q1699973",
+   "ne": "Lac-à-l'Eau-Claire",
+   "shape_km2": 1250,
+   "wd": [
+    [
+     "Wiyâshâkimî Lake",
+     "lac à l’Eau Claire",
+     "lac Wiyâshâkimî",
+     "Clearwater Lakes",
+     "Wiyashakimi Lake",
+     "lac Wiyashakimi",
+     "Clearwater Lakes (Québec : jezero)",
+     "Clearwater Lake",
+     "Lac Wiyâshâkimî"
+    ],
+    [
+     "歐克萊爾湖",
+     "清水湖"
+    ],
+    [
+     "歐克萊爾湖",
+     "清水湖"
+    ],
+    [
+     "Lagos Clearwater",
+     "lac à l’Eau Claire"
+    ],
+    [
+     "lac Wiyâshâkimî",
+     "lac à l’Eau Claire",
+     "Lac Wiyâshâkimî"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1243,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1243,
+   "ratio": 1.01
+  },
+  {
+   "en": "Lake Nipissing",
+   "names": [
+    "Lake Nipissing",
+    "尼皮辛湖",
+    "尼皮辛湖",
+    "Nipissing",
+    "Nipissing",
+    "ニピシング湖",
+    "니피싱호"
+   ],
+   "lon": -79.819,
+   "lat": 46.266,
+   "q": "Q1356838",
+   "ne": "Lake Nipissing",
+   "shape_km2": 893.9,
+   "wd": [
+    [
+     "Lake Nipissing"
+    ],
+    [
+     "尼皮辛湖"
+    ],
+    [
+     "尼皮辛湖"
+    ],
+    [
+     "Lago Nipissing"
+    ],
+    [
+     "lac Nipissing",
+     "Lac Nipissing"
+    ],
+    [
+     "ニピシング湖",
+     "ニピッシング湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 873.3,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 873.3,
+   "ratio": 1.02
+  },
+  {
+   "en": "Lake Hulun Nuur",
+   "names": [
+    "Lake Hulun Nuur",
+    "呼伦湖",
+    "呼倫湖",
+    "Hulun",
+    "Hulun",
+    "フルン湖",
+    "후룬호"
+   ],
+   "lon": 117.425,
+   "lat": 48.956,
+   "q": "Q537374",
+   "ne": "Hulun Nuur",
+   "shape_km2": 2359.9,
+   "wd": [
+    [
+     "Hulun Lake",
+     "Hulunhu National Natural Reserve"
+    ],
+    [
+     "呼倫湖",
+     "呼伦湖国家级自然保护区"
+    ],
+    [
+     "呼倫湖",
+     "呼伦湖国家级自然保护区"
+    ],
+    [
+     "Lago Hulun"
+    ],
+    [
+     "lac Hulun",
+     "Hulun nuur",
+     "Hulun nur",
+     "Hulun hu",
+     "Lac Hulun"
+    ],
+    [
+     "フルン湖"
+    ],
+    [
+     "후룬호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2399,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2399,
+   "ratio": 0.98
+  },
+  {
+   "en": "Lake Bangweulu",
+   "names": [
+    "Lake Bangweulu",
+    "班韦乌卢湖",
+    "班韋烏盧湖",
+    "Bangweulu",
+    "Bangwelo",
+    "バングウェウル湖",
+    "방웨울루호"
+   ],
+   "lon": 29.778,
+   "lat": -11.156,
+   "q": "Q673169",
+   "ne": "Lake Bangweulu",
+   "shape_km2": 2099.5,
+   "wd": [
+    [
+     "Lake Bangweulu",
+     "Bangweolo",
+     "Bemba"
+    ],
+    [
+     "班韋烏盧湖"
+    ],
+    [
+     "班韋烏盧湖"
+    ],
+    [
+     "Lago Bangweulu"
+    ],
+    [
+     "lac Bangwelo",
+     "Lac Bangwelo"
+    ],
+    [
+     "バングウェウル湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 9840,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 9840,
+   "ratio": 0.21
+  },
+  {
+   "en": "Lake Inarijärvi",
+   "names": [
+    "Lake Inarijärvi",
+    "伊纳里湖",
+    "伊納裏湖",
+    "Inari",
+    "Inari",
+    "イナリ湖",
+    "이나리호"
+   ],
+   "lon": 27.922,
+   "lat": 69.017,
+   "q": "Q203137",
+   "ne": "Inarijärvi",
+   "shape_km2": 1639.1,
+   "wd": [
+    [
+     "Lake Inari",
+     "Inarijärvi",
+     "Inarinjärvi",
+     "Aanaarjävri",
+     "Anárjávri",
+     "Inari",
+     "Anarjavri",
+     "Aanarjäuʹrr"
+    ],
+    [
+     "伊纳里湖",
+     "伊納里湖"
+    ],
+    [
+     "伊納里湖"
+    ],
+    [
+     "Lago Inari"
+    ],
+    [
+     "lac Inari",
+     "Lac Inarijärvi",
+     "Aanaarjävri",
+     "Lac Inarinjärvi",
+     "Anárjávri",
+     "Inarinjärvi",
+     "Inarijärvi",
+     "Lac Inari"
+    ],
+    [
+     "イナリ湖"
+    ],
+    [
+     "이나리호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1081.92,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1081.92,
+   "ratio": 1.51
+  },
+  {
+   "en": "Lake Oulujärvi",
+   "names": [
+    "Lake Oulujärvi",
+    "奥卢湖",
+    "奧盧湖",
+    "Oulu",
+    "Oulu",
+    "オウル湖",
+    "Oulujärvi"
+   ],
+   "lon": 27.324,
+   "lat": 64.321,
+   "q": "Q580019",
+   "ne": "Oulujärvi",
+   "shape_km2": 1249.3,
+   "wd": [
+    [
+     "Oulujärvi"
+    ],
+    [
+     "奧盧湖"
+    ],
+    [
+     "奧盧湖"
+    ],
+    [
+     "Lago Oulu",
+     "Oulujärvi"
+    ],
+    [
+     "lac Oulu",
+     "Lac Oulu"
+    ],
+    [
+     "オウル湖"
+    ],
+    [
+     "오울루호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 887.093,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 887.093,
+   "ratio": 1.41
+  },
+  {
+   "en": "Lake Peipus",
+   "names": [
+    "Lake Peipus",
+    "楚德湖",
+    "楚德湖",
+    "Peipus",
+    "Peïpous",
+    "ペイプシ湖",
+    "페이푸스호"
+   ],
+   "lon": 27.447,
+   "lat": 58.677,
+   "q": "Q19253",
+   "ne": "Lake Peipus",
+   "shape_km2": 2742.1,
+   "wd": [
+    [
+     "Lake Peipus",
+     "Lake Peipus-Pskov",
+     "Lake Peipsi-Pihkva",
+     "Peipus"
+    ],
+    [
+     "佩普西-皮赫克瓦湖",
+     "楚德-普斯科夫湖",
+     "普斯科夫-楚德湖",
+     "佩普西湖",
+     "楚德湖"
+    ],
+    [
+     "佩普西-皮赫克瓦湖",
+     "楚德-普斯科夫湖",
+     "普斯科夫-楚德湖",
+     "佩普西湖",
+     "楚德湖"
+    ],
+    [
+     "Peipus",
+     "Lago Peipus"
+    ],
+    [
+     "lac Peïpous",
+     "Lac des Tchoudes",
+     "Lac Peipsi",
+     "Lac Peipous",
+     "Lac Peipus",
+     "Lac Peïpous"
+    ],
+    [
+     "ペイプシ湖",
+     "ペイプス湖",
+     "チュド湖"
+    ],
+    [
+     "페이푸스호",
+     "추드스코예 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3543,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3543,
+   "ratio": 0.77
+  },
+  {
+   "en": "Lake Kivu",
+   "names": [
+    "Lake Kivu",
+    "基伍湖",
+    "基伏湖",
+    "Kivu",
+    "Kivu",
+    "キブ湖",
+    "키부호"
+   ],
+   "lon": 29.093,
+   "lat": -2.017,
+   "q": "Q125912",
+   "ne": "Lake Kivu",
+   "shape_km2": 2876.7,
+   "wd": [
+    [
+     "Lake Kivu"
+    ],
+    [
+     "基伍湖"
+    ],
+    [
+     "基伏湖",
+     "基伍湖"
+    ],
+    [
+     "Lago Kivu"
+    ],
+    [
+     "lac Kivu",
+     "Lac Kivu"
+    ],
+    [
+     "キブ湖",
+     "キヴ湖",
+     "キヴー湖",
+     "キブー湖"
+    ],
+    [
+     "키부호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2700,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 2370,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2700,
+   "ratio": 1.07
+  },
+  {
+   "en": "Lake Edward",
+   "names": [
+    "Lake Edward",
+    "爱德华湖",
+    "愛德華湖",
+    "Eduardo",
+    "Édouard",
+    "エドワード湖",
+    "에드워드호"
+   ],
+   "lon": 29.597,
+   "lat": -0.354,
+   "q": "Q125211",
+   "ne": "Lake Edward",
+   "shape_km2": 2056.7,
+   "wd": [
+    [
+     "Lake Edward",
+     "Rutanzige",
+     "Edward Nyanza",
+     "Rwicanzige",
+     "Rwitanzigye",
+     "Rweru"
+    ],
+    [
+     "爱德华湖"
+    ],
+    [
+     "愛德華湖",
+     "爱德华湖"
+    ],
+    [
+     "Lago Eduardo",
+     "Lago Edward"
+    ],
+    [
+     "lac Édouard",
+     "Lac Amin",
+     "Lac Edouard",
+     "Lac Edward",
+     "Lac Édouard"
+    ],
+    [
+     "エドワード湖",
+     "イディ・アミン湖",
+     "イディ・アミン・ダダ湖"
+    ],
+    [
+     "에드워드호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2150,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2150,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Tai Hu",
+   "names": [
+    "Lake Tai Hu",
+    "太湖",
+    "太湖",
+    "Taihu",
+    "Tai",
+    "太湖",
+    "타이 호"
+   ],
+   "lon": 120.205,
+   "lat": 31.206,
+   "q": "Q140712",
+   "ne": "Tai Hu",
+   "shape_km2": 2316.6,
+   "wd": [
+    [
+     "Lake Tai",
+     "Lake Taihu",
+     "Tai Lake",
+     "Lake Tae",
+     "Tae Lake",
+     "Taihu",
+     "Taihu Lake",
+     "Lake Tai-hu",
+     "Tai-hu Lake",
+     "the Great Lake",
+     "the Grand Lake",
+     "Tai Hu",
+     "T'ai Hu",
+     "T'ai-hu Lake",
+     "Lake T'ai",
+     "Lake T'ai-hu"
+    ],
+    [
+     "太湖"
+    ],
+    [
+     "太湖"
+    ],
+    [
+     "Lago Taihu",
+     "Lago Tai"
+    ],
+    [
+     "lac Tai",
+     "Parc national de Taihu",
+     "Tai Hu",
+     "Lac Taihu",
+     "Lac Tai"
+    ],
+    [
+     "太湖"
+    ],
+    [
+     "타이 호",
+     "타이 후",
+     "타이후",
+     "태호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2250,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2250,
+   "ratio": 1.03
+  },
+  {
+   "en": "Lake Laguna Mar Chiquita",
+   "names": [
+    "Lake Laguna Mar Chiquita",
+    "马契基塔湖",
+    "馬奇基塔",
+    "Mar Chiquita",
+    "Mar Chiquita",
+    "マール・チキータ",
+    "마르 치키타"
+   ],
+   "lon": -62.582,
+   "lat": -30.71,
+   "q": "Q21837060",
+   "ne": "Laguna Mar Chiquita",
+   "shape_km2": 2017.8,
+   "wd": [
+    [
+     "Mar Chiquita",
+     "Mar Chiquita Lake"
+    ],
+    [
+     "奇基塔湖"
+    ],
+    [
+     "奇基塔湖"
+    ],
+    [
+     "Laguna Mar Chiquita",
+     "Laguna de la Mar Chiquita",
+     "Mar de Ansenuza"
+    ],
+    [
+     "Mar Chiquita",
+     "Laguna Mar Chiquita"
+    ],
+    [
+     "マル・チキータ"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 5770,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5770,
+   "ratio": 0.35
+  },
+  {
+   "en": "Kremenchuk Reservoir",
+   "names": [
+    "Kremenchuk Reservoir",
+    "克列缅丘格水库",
+    "克列緬丘格水庫",
+    "Kremenchuk",
+    "Krementchouk",
+    "クレメンチュク貯水池",
+    "크레멘추크 레저보어"
+   ],
+   "lon": 32.656,
+   "lat": 49.305,
+   "q": "Q1431500",
+   "ne": "Kremenchuk Reservoir",
+   "shape_km2": 1976.3,
+   "wd": [
+    [
+     "Kremenchuk Reservoir"
+    ],
+    [
+     "克列缅丘格水库",
+     "克列緬丘格水庫"
+    ],
+    [
+     "克列緬丘格水庫"
+    ],
+    [
+     "Embalse de Kremenchuk",
+     "Presa y embalse de Kremenchuk",
+     "Lago Kremenchuk",
+     "Embalse de Kremecuj",
+     "Presa de Kremenchuk",
+     "Presa y pantano de Kremenchuk",
+     "Pantano de Kremenchuk"
+    ],
+    [
+     "réservoir de Krementchouk",
+     "Réservoir de Krementchouk"
+    ],
+    [
+     "クレメンチューク貯水池"
+    ],
+    [
+     "크레멘추크호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2250,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2250,
+   "ratio": 0.88
+  },
+  {
+   "en": "Lake Rés. de La Grande 3",
+   "names": [
+    "Lake Rés. de La Grande 3",
+    "格朗德三级水库",
+    "格蘭德水庫 3",
+    "Presa de La Grande 3",
+    "La Grande 3",
+    "レゼルヴォワール・ド・ラグランデ3",
+    "레저보어 드 라 그란데 3"
+   ],
+   "lon": -75.479,
+   "lat": 53.705,
+   "q": "Q2179011",
+   "ne": "Rés. de La Grande 3",
+   "shape_km2": 2377.5,
+   "wd": [
+    [
+     "Réservoir La Grande 3"
+    ],
+    [],
+    [],
+    [],
+    [
+     "réservoir La Grande 3",
+     "Réservoir La Grande 3"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2420,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2420,
+   "ratio": 0.98
+  },
+  {
+   "en": "Lake Rés. de La Grande 2",
+   "names": [
+    "Lake Rés. de La Grande 2",
+    "格朗德二级水库",
+    "格蘭德水庫 2",
+    "Robert-Bourassa",
+    "Robert-Bourassa",
+    "ロバート＝ブラッサ貯水池",
+    "레저보어 드 라 그란데 2"
+   ],
+   "lon": -76.826,
+   "lat": 53.76,
+   "q": "Q1337872",
+   "ne": "Rés. de La Grande 2",
+   "shape_km2": 3416,
+   "wd": [
+    [
+     "Robert-Bourassa Reservoir"
+    ],
+    [],
+    [],
+    [
+     "Embalse Robert-Bourassa",
+     "Lago Robert-Bourassa"
+    ],
+    [
+     "réservoir Robert-Bourassa",
+     "réservoir La Grande-2",
+     "réservoir LG Deux",
+     "réservoir de LG 2",
+     "Réservoir Robert-Bourassa"
+    ],
+    [
+     "ロバート＝ブラッサ貯水池"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2835,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2835,
+   "ratio": 1.2
+  },
+  {
+   "en": "Lake Sakami",
+   "names": [
+    "Lake Sakami",
+    "萨卡米湖",
+    "薩卡米湖",
+    "Lago Sakami",
+    "Sakami",
+    "サカミ湖",
+    "사카미코호"
+   ],
+   "lon": -76.758,
+   "lat": 53.269,
+   "q": "Q1799611",
+   "ne": "Lake Sakami",
+   "shape_km2": 673.3,
+   "wd": [
+    [
+     "Lac Sakami"
+    ],
+    [
+     "薩卡米湖"
+    ],
+    [
+     "薩卡米湖"
+    ],
+    [],
+    [
+     "lac Sakami",
+     "Lac Sakami"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 533,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 533,
+   "ratio": 1.26
+  },
+  {
+   "en": "Lake Argentino",
+   "names": [
+    "Lake Argentino",
+    "阿根廷湖",
+    "阿根廷湖",
+    "Argentino",
+    "Argentino",
+    "アルヘンティーノ湖",
+    "아르헨티노호"
+   ],
+   "lon": -72.732,
+   "lat": -50.259,
+   "q": "Q753898",
+   "ne": "Lago Argentino",
+   "shape_km2": 1642.9,
+   "wd": [
+    [
+     "Argentino Lake",
+     "Lake Argentino"
+    ],
+    [
+     "阿根廷湖"
+    ],
+    [
+     "阿根廷湖"
+    ],
+    [
+     "Lago Argentino",
+     "Argentino"
+    ],
+    [
+     "lac Argentino",
+     "Lago Argentino",
+     "Lac Argentino"
+    ],
+    [
+     "アルヘンティーノ湖"
+    ],
+    [
+     "아르헨티노호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1415,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1415,
+   "ratio": 1.16
+  },
+  {
+   "en": "Lake Nam Co",
+   "names": [
+    "Lake Nam Co",
+    "纳木错",
+    "納木錯",
+    "Nam",
+    "Namtso",
+    "ナムツォ",
+    "남초호"
+   ],
+   "lon": 90.591,
+   "lat": 30.743,
+   "q": "Q651294",
+   "ne": "Nam Co",
+   "shape_km2": 1728.5,
+   "wd": [
+    [
+     "Namtso",
+     "Nam Co Lake",
+     "Namucuo"
+    ],
+    [
+     "纳木错",
+     "纳木措",
+     "納木錯",
+     "納木湖",
+     "納木措湖",
+     "那木错",
+     "腾格里湖",
+     "腾格里海",
+     "纳木错湖",
+     "纳木湖"
+    ],
+    [
+     "納木錯",
+     "纳木错",
+     "纳木措",
+     "納木湖",
+     "納木措湖",
+     "那木错",
+     "腾格里湖",
+     "腾格里海",
+     "纳木错湖",
+     "纳木湖"
+    ],
+    [
+     "Lago Nam",
+     "Namtso",
+     "Nam Co",
+     "Lago Namtso"
+    ],
+    [
+     "lac Namtso",
+     "Namtso",
+     "Lac Man Co",
+     "Lac Namtso ou Lac Man Co",
+     "Lac Nam Tso",
+     "Tengri Nor",
+     "Lac Namtso"
+    ],
+    [
+     "ナムツォ",
+     "ナム湖",
+     "納木錯",
+     "納木湖"
+    ],
+    [
+     "남초호",
+     "남초 호수",
+     "남쵸 호수",
+     "남쵸 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1920,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1920,
+   "ratio": 0.9
+  },
+  {
+   "en": "Lake Tuz",
+   "names": [
+    "Lake Tuz",
+    "图兹湖",
+    "圖茲湖",
+    "Tuz",
+    "Tuz",
+    "トゥズ湖",
+    "투즈호"
+   ],
+   "lon": 33.407,
+   "lat": 38.776,
+   "q": "Q211823",
+   "ne": "Lake Tuz",
+   "shape_km2": 1475.4,
+   "wd": [
+    [
+     "Lake Tuz"
+    ],
+    [
+     "图兹湖",
+     "圖茲湖"
+    ],
+    [
+     "圖茲湖"
+    ],
+    [
+     "Lago Tuz",
+     "Tuz Golu",
+     "Tuz Gölu",
+     "Tuz Gölü",
+     "Lago de Tuz",
+     "Cuenca del Tuz Golü",
+     "Cuenca del Tuz Gölü",
+     "Cuenca del Tuz Gölu",
+     "Cuenca del Tuz Golu",
+     "Tuz Golü"
+    ],
+    [
+     "lac Tuz",
+     "Lac Tuz"
+    ],
+    [
+     "トゥズ湖"
+    ],
+    [
+     "투즈호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2075,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2075,
+   "ratio": 0.71
+  },
+  {
+   "en": "Scott Lake",
+   "names": [
+    "Scott Lake",
+    "斯科特湖",
+    "斯科特湖",
+    "Lago Scott",
+    "Scott",
+    "スコット湖",
+    "스콧호"
+   ],
+   "lon": -106.11,
+   "lat": 60.017,
+   "q": "Q7359166",
+   "ne": "Scott Lake",
+   "shape_km2": 714.2,
+   "wd": [
+    [
+     "Scott Lake"
+    ],
+    [],
+    [],
+    [],
+    [
+     "Scott Lake"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Vygozero",
+   "names": [
+    "Lake Vygozero",
+    "维戈泽罗湖",
+    "維戈澤羅湖",
+    "Vygózero",
+    "Vygozero",
+    "ヴィゴゼロ湖",
+    "비고제로호"
+   ],
+   "lon": 34.741,
+   "lat": 63.543,
+   "q": "Q1315765",
+   "ne": "Lake Vygozero",
+   "shape_km2": 1415.8,
+   "wd": [
+    [
+     "Vygozero",
+     "Lake Vygozero"
+    ],
+    [
+     "维戈泽罗湖"
+    ],
+    [
+     "维戈泽罗湖"
+    ],
+    [
+     "Lago Vygózero",
+     "Lago Vygozero"
+    ],
+    [
+     "lac Vygozero",
+     "Lac Vygozero"
+    ],
+    [
+     "ヴィゴゼロ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1250,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1250,
+   "ratio": 1.13
+  },
+  {
+   "en": "Lake Segozerskoye",
+   "names": [
+    "Lake Segozerskoye",
+    "谢戈泽罗湖",
+    "謝戈澤羅湖",
+    "Segozero",
+    "Segozero",
+    "セゴゼロ湖",
+    "세고제르스코예호"
+   ],
+   "lon": 33.655,
+   "lat": 63.322,
+   "q": "Q1416209",
+   "ne": "Lake Segozerskoye",
+   "shape_km2": 878.3,
+   "wd": [
+    [
+     "Segozero",
+     "Lake Segozero"
+    ],
+    [
+     "谢戈泽罗湖",
+     "謝戈澤羅湖"
+    ],
+    [
+     "謝戈澤羅湖"
+    ],
+    [
+     "Lago Segozero"
+    ],
+    [
+     "lac Segozero",
+     "Segozero",
+     "Lac de Segozero",
+     "Lac de Seg",
+     "Сегозеро",
+     "Lac Segozero"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 906,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 906,
+   "ratio": 0.97
+  },
+  {
+   "en": "Lake Pielinen",
+   "names": [
+    "Lake Pielinen",
+    "皮耶利宁湖",
+    "皮耶利寧湖",
+    "Pielinen",
+    "Pielinen",
+    "ピエリネン湖",
+    "필리넨"
+   ],
+   "lon": 29.64,
+   "lat": 63.23,
+   "q": "Q845891",
+   "ne": "Pielinen",
+   "shape_km2": 1206.7,
+   "wd": [
+    [
+     "Pielinen",
+     "Pielisjärvi"
+    ],
+    [
+     "皮耶利宁湖",
+     "皮利能湖"
+    ],
+    [
+     "皮耶利寧湖",
+     "皮耶利宁湖",
+     "皮利能湖"
+    ],
+    [
+     "Lago Pielinen",
+     "Pielinen"
+    ],
+    [
+     "lac Pielinen",
+     "Pielinen",
+     "Lac Pielinen"
+    ],
+    [
+     "ピエリネン湖",
+     "ピエリネン"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 894.20703,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 894.20703,
+   "ratio": 1.35
+  },
+  {
+   "en": "Lake Pääjärvi",
+   "names": [
+    "Lake Pääjärvi",
+    "皮亚奥泽罗湖",
+    "皮亞奧澤羅湖",
+    "Piaozero",
+    "Piaozero",
+    "ペーヤルヴィ湖",
+    "파야르비"
+   ],
+   "lon": 30.98,
+   "lat": 66.09,
+   "q": "Q1458409",
+   "ne": "Pääjärvi",
+   "shape_km2": 705.4,
+   "wd": [
+    [
+     "Pyaozero",
+     "Pääjärvi",
+     "Ozero Pjaozero",
+     "Lake Pyaozero"
+    ],
+    [
+     "皮亚奥泽罗湖",
+     "皮亞奧澤羅湖"
+    ],
+    [
+     "皮亞奧澤羅湖"
+    ],
+    [
+     "Lago Piaozero",
+     "Lago Pyaozero"
+    ],
+    [
+     "lac Piaozero",
+     "Lac de Pia",
+     "Lac Piaozero"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 659,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 659,
+   "ratio": 1.07
+  },
+  {
+   "en": "Lake Topozero",
+   "names": [
+    "Lake Topozero",
+    "托波泽罗湖",
+    "託波澤羅湖",
+    "Topozero",
+    "Topozero",
+    "トポゼロ湖",
+    "토포제로호"
+   ],
+   "lon": 32.057,
+   "lat": 65.683,
+   "q": "Q709323",
+   "ne": "Lake Topozero",
+   "shape_km2": 1046.2,
+   "wd": [
+    [
+     "Topozero",
+     "Lake Topozero"
+    ],
+    [
+     "托波泽罗湖",
+     "托波澤羅湖"
+    ],
+    [
+     "托波澤羅湖"
+    ],
+    [
+     "Lago Topozero"
+    ],
+    [
+     "lac Topozero",
+     "Topozero",
+     "Lac Topozero"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 986,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 986,
+   "ratio": 1.06
+  },
+  {
+   "en": "Lake Bosten Hu",
+   "names": [
+    "Lake Bosten Hu",
+    "博斯腾湖",
+    "博斯騰湖",
+    "Bosten",
+    "Bosten",
+    "ボステン湖",
+    "보스텅 호수"
+   ],
+   "lon": 87.032,
+   "lat": 41.966,
+   "q": "Q611206",
+   "ne": "Bosten Hu",
+   "shape_km2": 977.8,
+   "wd": [
+    [
+     "Bosten Lake",
+     "Lake Bosten"
+    ],
+    [
+     "博斯腾湖",
+     "博斯腾湖风景名胜区",
+     "巴喀刺赤海"
+    ],
+    [
+     "博斯騰湖",
+     "博斯腾湖",
+     "博斯腾湖风景名胜区",
+     "巴喀刺赤海"
+    ],
+    [
+     "Lago Bosten"
+    ],
+    [
+     "lac Bosten",
+     "Lac Bosteng",
+     "Lac Bosten"
+    ],
+    [
+     "ボステン湖"
+    ],
+    [
+     "보스텅 호수",
+     "보쓰텅호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1010,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1010,
+   "ratio": 0.97
+  },
+  {
+   "en": "Lake Il'Men'",
+   "names": [
+    "Lake Il'Men'",
+    "伊尔门湖",
+    "伊爾門湖",
+    "Ilmen",
+    "Ilmen",
+    "イリメニ湖",
+    "일멘호"
+   ],
+   "lon": 31.309,
+   "lat": 58.286,
+   "q": "Q203462",
+   "ne": "Lake Il'Men'",
+   "shape_km2": 942,
+   "wd": [
+    [
+     "Ilmen",
+     "Lake Ilmen"
+    ],
+    [
+     "伊尔门湖",
+     "伊爾門湖"
+    ],
+    [
+     "伊爾門湖"
+    ],
+    [
+     "Lago Ilmen",
+     "Ilmen"
+    ],
+    [
+     "lac Ilmen",
+     "Lac Ilmen"
+    ],
+    [
+     "イリメニ湖",
+     "イルメン湖"
+    ],
+    [
+     "일멘호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 982,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 982,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Poyang Hu",
+   "names": [
+    "Lake Poyang Hu",
+    "鄱阳湖",
+    "鄱陽湖",
+    "Poyang",
+    "Poyang",
+    "鄱陽湖",
+    "포양호"
+   ],
+   "lon": 116.283,
+   "lat": 29.213,
+   "q": "Q207690",
+   "ne": "Poyang Hu",
+   "shape_km2": 2138.3,
+   "wd": [
+    [
+     "Poyang Lake",
+     "Lake Poyang",
+     "Po-yang Lake",
+     "Lake Po-yang",
+     "P'o-yang Lake",
+     "Lake P'o-yang"
+    ],
+    [
+     "鄱阳湖",
+     "彭蠡",
+     "彭蠡湖",
+     "鄱陽湖",
+     "彭蠡泽"
+    ],
+    [
+     "鄱陽湖",
+     "鄱阳湖",
+     "彭蠡",
+     "彭蠡湖",
+     "彭蠡泽"
+    ],
+    [
+     "Lago Poyang",
+     "Poyang"
+    ],
+    [
+     "lac Poyang",
+     "Lac Payang",
+     "Mer de Poyang",
+     "Lac Poyang"
+    ],
+    [
+     "鄱陽湖",
+     "ポーヤン湖"
+    ],
+    [
+     "포양호",
+     "파양호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5100,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5100,
+   "ratio": 0.42
+  },
+  {
+   "en": "Lake Liangzi Hu",
+   "names": [
+    "Lake Liangzi Hu",
+    "梁子湖",
+    "梁子湖",
+    "Liangzi Hu",
+    "Lac Liangzi",
+    "梁子湖",
+    "량지 후"
+   ],
+   "lon": 114.506,
+   "lat": 30.222,
+   "q": "Q7374197",
+   "ne": "Liangzi Hu",
+   "shape_km2": 443.9,
+   "wd": [
+    [
+     "Liangzi Lake",
+     "Lake Liangzi"
+    ],
+    [
+     "梁子湖"
+    ],
+    [
+     "梁子湖"
+    ],
+    [],
+    [
+     "lac Liangzi",
+     "Lac Liangzi"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 351.8,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 351.8,
+   "ratio": 1.26
+  },
+  {
+   "en": "Lake Siling Co",
+   "names": [
+    "Lake Siling Co",
+    "色林错",
+    "色林錯",
+    "Siling",
+    "Siling",
+    "色林錯",
+    "실링 코"
+   ],
+   "lon": 88.989,
+   "lat": 31.779,
+   "q": "Q1404973",
+   "ne": "Siling Co",
+   "shape_km2": 1452.2,
+   "wd": [
+    [
+     "Siling Lake",
+     "Tso Ziling",
+     "Selincuo",
+     "Siling Co",
+     "Sêrling Co",
+     "Serling tso",
+     "Qilin Hu"
+    ],
+    [
+     "色林错",
+     "奇林湖"
+    ],
+    [
+     "色林错",
+     "奇林湖"
+    ],
+    [
+     "Lago Siling"
+    ],
+    [
+     "lac Siling",
+     "Serling Tso",
+     "Zéling tso"
+    ],
+    [
+     "シリン湖"
+    ],
+    [
+     "씨링호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1640,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1640,
+   "ratio": 0.89
+  },
+  {
+   "en": "Lake Har Us Nuur",
+   "names": [
+    "Lake Har Us Nuur",
+    "哈尔乌苏湖",
+    "哈爾烏蘇湖",
+    "Khar-Us",
+    "Khar-Us",
+    "ハル・ウス・ヌール",
+    "하 우스 누르"
+   ],
+   "lon": 92.336,
+   "lat": 48.078,
+   "q": "Q1323267",
+   "ne": "Har Us Nuur",
+   "shape_km2": 1489.6,
+   "wd": [
+    [
+     "Khar-Us Lake",
+     "Har Us Nuur"
+    ],
+    [
+     "哈尔乌苏湖",
+     "哈爾烏蘇湖",
+     "哈拉烏斯湖",
+     "哈拉乌斯湖",
+     "哈尔乌斯湖"
+    ],
+    [
+     "哈爾烏蘇湖",
+     "哈拉烏斯湖",
+     "哈拉乌斯湖",
+     "哈尔乌斯湖"
+    ],
+    [
+     "Lago Jar-Us",
+     "Khar-Us Nuur",
+     "Har-Us nuur",
+     "Lago Khar-Us"
+    ],
+    [
+     "lac Khar-Us",
+     "Lac Khar-Us"
+    ],
+    [
+     "ハル・ウス・ヌール",
+     "ハル・ウス湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1578,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1578,
+   "ratio": 0.94
+  },
+  {
+   "en": "Lake Taupo",
+   "names": [
+    "Lake Taupo",
+    "陶波湖",
+    "陶波湖",
+    "Taupo",
+    "Taupo",
+    "タウポ湖",
+    "타우포호"
+   ],
+   "lon": 175.902,
+   "lat": -38.795,
+   "q": "Q199903",
+   "ne": "Lake Taupo",
+   "shape_km2": 590.6,
+   "wd": [
+    [
+     "Lake Taupō",
+     "Lake Taupo",
+     "Lake Taupō / Taupōmoana"
+    ],
+    [
+     "陶波湖"
+    ],
+    [
+     "陶波湖"
+    ],
+    [
+     "Lago Taupo"
+    ],
+    [
+     "lac Taupo",
+     "Lac Taupo"
+    ],
+    [
+     "タウポ湖"
+    ],
+    [
+     "타우포호",
+     "타우포 호수"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 616,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 616,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Geneva",
+   "names": [
+    "Lake Geneva",
+    "莱芒湖",
+    "萊芒湖",
+    "Lemán",
+    "Léman",
+    "レマン湖",
+    "레만호"
+   ],
+   "lon": 6.501,
+   "lat": 46.412,
+   "q": "Q6403",
+   "ne": "Lake Geneva",
+   "shape_km2": 608.7,
+   "wd": [
+    [
+     "Lake Geneva",
+     "Lake Léman",
+     "Geneva Lake",
+     "Lake of Geneva",
+     "Lake Leman",
+     "Léman"
+    ],
+    [
+     "莱芒湖",
+     "萊芒湖",
+     "日内瓦湖"
+    ],
+    [
+     "萊芒湖",
+     "日内瓦湖"
+    ],
+    [
+     "Lemán",
+     "Leman",
+     "Lago Lemán"
+    ],
+    [
+     "Léman",
+     "lac Léman",
+     "lac de Genève"
+    ],
+    [
+     "レマン湖"
+    ],
+    [
+     "레만호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 581.3,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 581.3,
+   "ratio": 1.05
+  },
+  {
+   "en": "Lake Vättern",
+   "names": [
+    "Lake Vättern",
+    "韦特恩湖",
+    "韋特恩湖",
+    "Vättern",
+    "Vättern",
+    "ヴェッテルン湖",
+    "베테른호"
+   ],
+   "lon": 14.531,
+   "lat": 58.339,
+   "q": "Q188195",
+   "ne": "Vättern",
+   "shape_km2": 1901,
+   "wd": [
+    [
+     "Vättern",
+     "Wetter",
+     "Lake Wetter"
+    ],
+    [
+     "韦特恩湖",
+     "韋特恩湖"
+    ],
+    [
+     "韋特恩湖"
+    ],
+    [
+     "Lago Vättern",
+     "Vättern",
+     "Vattern"
+    ],
+    [
+     "Vättern",
+     "Vätter",
+     "Vattern",
+     "Vetter",
+     "Lac Vättern",
+     "Lac de Vättern"
+    ],
+    [
+     "ヴェッテルン湖"
+    ],
+    [
+     "베테른호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1893,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1893,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Van",
+   "names": [
+    "Lake Van",
+    "凡湖",
+    "凡湖",
+    "Van",
+    "Van",
+    "ヴァン湖",
+    "반호"
+   ],
+   "lon": 42.961,
+   "lat": 38.647,
+   "q": "Q126307",
+   "ne": "Lake Van",
+   "shape_km2": 3414.7,
+   "wd": [
+    [
+     "Lake Van"
+    ],
+    [
+     "凡湖",
+     "梵湖"
+    ],
+    [
+     "凡湖",
+     "梵湖"
+    ],
+    [
+     "Lago de Van",
+     "Lago Van",
+     "Van",
+     "Van Golü",
+     "Van Gölu",
+     "Van Gölü",
+     "Van Golu"
+    ],
+    [
+     "lac de Van",
+     "Lac Van",
+     "Lac de Van"
+    ],
+    [
+     "ヴァン湖",
+     "ワン湖",
+     "バン湖"
+    ],
+    [
+     "반호",
+     "반 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3755,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3755,
+   "ratio": 0.91
+  },
+  {
+   "en": "Teshekpuk Lake",
+   "names": [
+    "Teshekpuk Lake",
+    "特什普克湖",
+    "特榭普克湖",
+    "Lago Teshekpuk",
+    "Teshekpuk",
+    "テシェクプク湖",
+    "테섹퍽호"
+   ],
+   "lon": -153.621,
+   "lat": 70.605,
+   "q": "Q3518981",
+   "ne": "Teshekpuk Lake",
+   "shape_km2": 786,
+   "wd": [
+    [
+     "Teshekpuk Lake"
+    ],
+    [],
+    [],
+    [],
+    [
+     "lac Teshekpuk",
+     "Lac Teshekpuk"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Flathead Lake",
+   "names": [
+    "Flathead Lake",
+    "弗拉特黑德湖",
+    "弗拉特黑德湖",
+    "Flathead",
+    "Flathead",
+    "フラットヘッド湖",
+    "플랫헤드호"
+   ],
+   "lon": -114.107,
+   "lat": 47.89,
+   "q": "Q1427364",
+   "ne": "Flathead Lake",
+   "shape_km2": 440.5,
+   "wd": [
+    [
+     "Flathead Lake",
+     "Pend D'Oreille Lake",
+     "Selish Lake"
+    ],
+    [
+     "弗拉特黑德湖",
+     "平頭湖"
+    ],
+    [
+     "弗拉特黑德湖",
+     "平頭湖"
+    ],
+    [
+     "Lago Flathead"
+    ],
+    [
+     "lac Flathead",
+     "Flathead Lake",
+     "Lac Flathead"
+    ],
+    [
+     "フラットヘッド湖"
+    ],
+    [
+     "플랫헤드호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 510,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 510,
+   "ratio": 0.86
+  },
+  {
+   "en": "Lake Mead",
+   "names": [
+    "Lake Mead",
+    "米德湖",
+    "米德湖",
+    "Mead",
+    "Mead",
+    "ミード湖",
+    "미드호"
+   ],
+   "lon": -114.313,
+   "lat": 36.123,
+   "q": "Q654515",
+   "ne": "Lake Mead",
+   "shape_km2": 2227.8,
+   "wd": [
+    [
+     "Lake Mead"
+    ],
+    [
+     "米德湖"
+    ],
+    [
+     "米德湖"
+    ],
+    [
+     "Lago Mead",
+     "Lake Mead"
+    ],
+    [
+     "lac Mead",
+     "Lake Mead",
+     "Lac Mead"
+    ],
+    [
+     "ミード湖"
+    ],
+    [
+     "미드호",
+     "레이크미드",
+     "레이크 미드"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 640,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 640,
+   "ratio": 3.48
+  },
+  {
+   "en": "Lake Claire",
+   "names": [
+    "Lake Claire",
+    "克莱尔湖",
+    "克萊爾湖",
+    "Claire",
+    "Claire",
+    "クレア湖",
+    "클레어호"
+   ],
+   "lon": -112.067,
+   "lat": 58.577,
+   "q": "Q1534419",
+   "ne": "Lake Claire",
+   "shape_km2": 1375.5,
+   "wd": [
+    [
+     "Lake Claire"
+    ],
+    [
+     "克萊爾湖"
+    ],
+    [
+     "克萊爾湖"
+    ],
+    [
+     "Lago Claire"
+    ],
+    [
+     "lac Claire",
+     "Lac Claire"
+    ],
+    [
+     "クレア湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1436,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1436,
+   "ratio": 0.96
+  },
+  {
+   "en": "Smallwood Reservoir",
+   "names": [
+    "Smallwood Reservoir",
+    "斯莫尔伍德水库",
+    "斯莫爾伍德水庫",
+    "Smallwood",
+    "Smallwood",
+    "スモールウッド貯水池",
+    "스몰우드 레저보어"
+   ],
+   "lon": -64.959,
+   "lat": 54.179,
+   "q": "Q1539726",
+   "ne": "Smallwood Reservoir",
+   "shape_km2": 6238.5,
+   "wd": [
+    [
+     "Smallwood Reservoir"
+    ],
+    [
+     "斯莫尔伍德水库",
+     "斯莫爾伍德水庫"
+    ],
+    [
+     "斯莫爾伍德水庫"
+    ],
+    [
+     "Embalse de Smallwood"
+    ],
+    [
+     "réservoir Smallwood",
+     "Reservoir Smallwood",
+     "Réservoir Smallwood"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 6527,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 6527,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Taymyr",
+   "names": [
+    "Lake Taymyr",
+    "泰梅尔湖",
+    "泰梅爾湖",
+    "Taimir",
+    "Taïmyr",
+    "タイミル湖",
+    "타이미르호"
+   ],
+   "lon": 102.091,
+   "lat": 74.578,
+   "q": "Q845868",
+   "ne": "Lake Taymyr",
+   "shape_km2": 4931.6,
+   "wd": [
+    [
+     "Taymyr",
+     "Lake Taymyr"
+    ],
+    [
+     "泰梅尔湖",
+     "泰梅爾湖"
+    ],
+    [
+     "泰梅爾湖"
+    ],
+    [
+     "Lago Taimir",
+     "Lago Taimyr"
+    ],
+    [
+     "lac Taïmyr",
+     "Lac de Taïmyr",
+     "Lac Taïmyr"
+    ],
+    [
+     "タイミル湖"
+    ],
+    [
+     "타이미르호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4560,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4560,
+   "ratio": 1.08
+  },
+  {
+   "en": "Lake Izabal",
+   "names": [
+    "Lake Izabal",
+    "伊萨瓦尔湖",
+    "伊薩瓦爾湖",
+    "Izabal",
+    "Izabal",
+    "イサバル湖",
+    "이사발호"
+   ],
+   "lon": -89.142,
+   "lat": 15.529,
+   "q": "Q138637",
+   "ne": "Lago de Izabal",
+   "shape_km2": 719.8,
+   "wd": [
+    [
+     "Lake Izabal"
+    ],
+    [
+     "伊薩瓦爾湖"
+    ],
+    [
+     "伊薩瓦爾湖"
+    ],
+    [
+     "Lago de Izabal"
+    ],
+    [
+     "lac Izabal",
+     "Lac Izabal"
+    ],
+    [
+     "イサバル湖"
+    ],
+    [
+     "이사발호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 589.6,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 589.6,
+   "ratio": 1.22
+  },
+  {
+   "en": "Lake Ayakkum Hu",
+   "names": [
+    "Lake Ayakkum Hu",
+    "阿雅克库木湖",
+    "阿雅克庫木湖",
+    "Ayakum",
+    "Lake Ayakum",
+    "アヤクム湖",
+    "아야쿰 후"
+   ],
+   "lon": 89.401,
+   "lat": 37.561,
+   "q": "Q631714",
+   "ne": "Ayakkum Hu",
+   "shape_km2": 554,
+   "wd": [
+    [
+     "Ayakum Lake",
+     "Lake Ayakkum"
+    ],
+    [
+     "阿雅克库木湖",
+     "阿雅格庫木庫里",
+     "阿牙克库木湖",
+     "阿雅格库木库里",
+     "阿牙克庫木湖"
+    ],
+    [
+     "阿雅克庫木湖",
+     "阿雅克库木湖",
+     "阿雅格庫木庫里",
+     "阿牙克库木湖",
+     "阿雅格库木库里",
+     "阿牙克庫木湖"
+    ],
+    [
+     "Lago Ayakum",
+     "Lago Ayakkum"
+    ],
+    [],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Storsjön",
+   "names": [
+    "Lake Storsjön",
+    "斯图尔湖",
+    "斯圖爾湖",
+    "Storsjön",
+    "Storsjön",
+    "ストゥール湖",
+    "스토르스욘"
+   ],
+   "lon": 14.327,
+   "lat": 63.162,
+   "q": "Q629354",
+   "ne": "Storsjön",
+   "shape_km2": 540,
+   "wd": [
+    [
+     "Storsjön"
+    ],
+    [
+     "斯圖爾湖"
+    ],
+    [
+     "斯圖爾湖"
+    ],
+    [
+     "Storsjön"
+    ],
+    [
+     "Storsjön"
+    ],
+    [
+     "ストゥール湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 456,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 456.266577314,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 456,
+   "ratio": 1.18
+  },
+  {
+   "en": "Lake St. Joseph",
+   "names": [
+    "Lake St. Joseph",
+    "圣约瑟夫湖",
+    "聖約瑟夫湖",
+    "Lago St. Joseph",
+    "Saint-Joseph",
+    "セントジョセフ湖",
+    "세인트 조셉호"
+   ],
+   "lon": -90.883,
+   "lat": 51.048,
+   "q": "Q659225",
+   "ne": "Lake St. Joseph",
+   "shape_km2": 756.8,
+   "wd": [
+    [
+     "Lake St. Joseph"
+    ],
+    [
+     "聖約瑟夫湖"
+    ],
+    [
+     "聖約瑟夫湖"
+    ],
+    [],
+    [
+     "lac Saint-Joseph",
+     "Lake St. Joseph",
+     "Lac Saint-Joseph"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 493,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 493,
+   "ratio": 1.54
+  },
+  {
+   "en": "Lake Rukwa",
+   "names": [
+    "Lake Rukwa",
+    "鲁夸湖",
+    "魯誇湖",
+    "Rukwa",
+    "Rukwa",
+    "ルクワ湖",
+    "루크와호"
+   ],
+   "lon": 32.081,
+   "lat": -7.836,
+   "q": "Q1143935",
+   "ne": "Lake Rukwa",
+   "shape_km2": 1860.9,
+   "wd": [
+    [
+     "Lake Rukwa",
+     "Rukwa Lake"
+    ],
+    [
+     "鲁夸湖",
+     "魯夸湖"
+    ],
+    [
+     "魯誇湖",
+     "魯夸湖",
+     "鲁夸湖"
+    ],
+    [
+     "Lago Rukwa"
+    ],
+    [
+     "lac Rukwa",
+     "Lac Rukwa"
+    ],
+    [
+     "ルクワ湖"
+    ],
+    [
+     "루크와호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2600,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2600,
+   "ratio": 0.72
+  },
+  {
+   "en": "Nam Ngum Reservoir",
+   "names": [
+    "Nam Ngum Reservoir",
+    "塔什干日本滞留者墓地",
+    "塔什幹日本滯留者墓地",
+    "Presa Nam Ngum",
+    "Barrage Nam Ngum",
+    "ナムグムダム",
+    "남응음 댐"
+   ],
+   "lon": 102.66,
+   "lat": 18.588,
+   "q": "Q6132621",
+   "ne": "Nam Ngum Reservoir",
+   "shape_km2": 525.6,
+   "wd": [
+    [
+     "Nam Ngum Dam"
+    ],
+    [
+     "塔什干日本滯留者墓地",
+     "南俄大壩",
+     "南娥水壩"
+    ],
+    [
+     "塔什幹日本滯留者墓地",
+     "南俄大壩",
+     "南娥水壩"
+    ],
+    [],
+    [],
+    [
+     "ナムグムダム",
+     "ナムグム人造湖"
+    ],
+    [
+     "남응음 댐"
+    ]
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Réservoir Gouin",
+   "names": [
+    "Lake Réservoir Gouin",
+    "古安水库",
+    "古安水庫",
+    "Gouin",
+    "Gouin",
+    "レゼヴォワール・グアン",
+    "레저보어 구앵"
+   ],
+   "lon": -74.81,
+   "lat": 48.556,
+   "q": "Q1540136",
+   "ne": "Réservoir Gouin",
+   "shape_km2": 1946.3,
+   "wd": [
+    [
+     "Gouin Reservoir"
+    ],
+    [
+     "古安水庫"
+    ],
+    [
+     "古安水庫"
+    ],
+    [
+     "Embalse Gouin",
+     "Lago Gouin"
+    ],
+    [
+     "réservoir Gouin",
+     "Reservoir Gouin",
+     "Réservoir Gouin"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1789,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1789,
+   "ratio": 1.09
+  },
+  {
+   "en": "Lake Gaoyou Hu",
+   "names": [
+    "Lake Gaoyou Hu",
+    "高邮湖",
+    "高郵湖",
+    "Gaoyou",
+    "Gaoyou Lake",
+    "高郵湖",
+    "가오유 후"
+   ],
+   "lon": 119.245,
+   "lat": 32.92,
+   "q": "Q630331",
+   "ne": "Gaoyou Hu",
+   "shape_km2": 888.9,
+   "wd": [
+    [
+     "Gaoyou Lake",
+     "Kao-yu Lake",
+     "Lake Gaoyou",
+     "Lake Kao-yu",
+     "Gaoyou",
+     "Kao-yu",
+     "Lake Peixe",
+     "Peixe Lake"
+    ],
+    [
+     "高邮湖",
+     "樊良湖",
+     "Fánliánghú",
+     "Fánliáng hú",
+     "高郵湖",
+     "高邮",
+     "樊良",
+     "高郵",
+     "Gāoyóu hú",
+     "Gāoyóuhú"
+    ],
+    [
+     "高郵湖",
+     "高邮湖",
+     "樊良湖",
+     "Fánliánghú",
+     "Fánliáng hú",
+     "高邮",
+     "樊良",
+     "高郵",
+     "Gāoyóu hú",
+     "Gāoyóuhú"
+    ],
+    [
+     "Lago Gaoyou"
+    ],
+    [
+     "lac Gaoyou",
+     "Lac Gaoyou"
+    ],
+    [
+     "高郵湖",
+     "ペイシェ湖"
+    ],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Ozero Pyasino",
+   "names": [
+    "Lake Ozero Pyasino",
+    "皮亚西诺湖",
+    "皮亞西諾湖",
+    "Piasino",
+    "Piassino",
+    "ピャシノ湖",
+    "오제로 피아시노"
+   ],
+   "lon": 87.756,
+   "lat": 69.785,
+   "q": "Q1535541",
+   "ne": "Ozero Pyasino",
+   "shape_km2": 814.1,
+   "wd": [
+    [
+     "Pyasino",
+     "Lake Pyasino",
+     "Pyasino Lake"
+    ],
+    [
+     "皮亚西诺湖",
+     "皮亞西諾湖"
+    ],
+    [
+     "皮亞西諾湖"
+    ],
+    [
+     "Lago Piasino",
+     "Lago Pyasino"
+    ],
+    [
+     "lac Piassino",
+     "Lac Piassino"
+    ],
+    [
+     "ピャシノ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 735,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 735,
+   "ratio": 1.11
+  },
+  {
+   "en": "Lake Hjälmaren",
+   "names": [
+    "Lake Hjälmaren",
+    "耶尔马伦湖",
+    "耶爾馬倫湖",
+    "Hjälmaren",
+    "Hjälmaren",
+    "イェルマレン湖",
+    "옐마렌호"
+   ],
+   "lon": 15.821,
+   "lat": 59.246,
+   "q": "Q211425",
+   "ne": "Hjälmaren",
+   "shape_km2": 514.7,
+   "wd": [
+    [
+     "Hjälmaren",
+     "Lake Hjalmaren",
+     "Lake Hjälmaren"
+    ],
+    [
+     "耶尔马伦湖",
+     "耶爾馬倫湖"
+    ],
+    [
+     "耶爾馬倫湖"
+    ],
+    [
+     "Hjälmaren",
+     "Lago Hjalmaren",
+     "Lago Hjälmaren",
+     "Hjalmaren"
+    ],
+    [
+     "Hjälmaren",
+     "Hjälmar",
+     "Hjalmaren"
+    ],
+    [
+     "イェルマレン湖",
+     "イェルマーレン湖",
+     "イェルマル湖"
+    ],
+    [
+     "옐마렌호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 483,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 483,
+   "ratio": 1.07
+  },
+  {
+   "en": "Lake Bienville",
+   "names": [
+    "Lake Bienville",
+    "比安维尔湖",
+    "比安維爾湖",
+    "Bienville",
+    "Bienville",
+    "ビエンビル湖",
+    "비엔빌호"
+   ],
+   "lon": -72.875,
+   "lat": 55.085,
+   "q": "Q1496993",
+   "ne": "Lake Bienville",
+   "shape_km2": 1357.1,
+   "wd": [
+    [
+     "Lac Bienville",
+     "Lake Bienville"
+    ],
+    [
+     "比安維爾湖"
+    ],
+    [
+     "比安維爾湖"
+    ],
+    [
+     "Lago Bienville"
+    ],
+    [
+     "lac Bienville",
+     "Lac Bienville"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1249,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1249,
+   "ratio": 1.09
+  },
+  {
+   "en": "Lake Beloye",
+   "names": [
+    "Lake Beloye",
+    "白湖",
+    "白湖",
+    "Béloye",
+    "Beloïe",
+    "ベロエ湖",
+    "벨로예호"
+   ],
+   "lon": 37.645,
+   "lat": 60.195,
+   "q": "Q953140",
+   "ne": "Lake Beloye",
+   "shape_km2": 938.2,
+   "wd": [
+    [
+     "Beloye Lake",
+     "Lake Beloye",
+     "Beloye Ozero",
+     "White Lake"
+    ],
+    [
+     "白湖",
+     "别洛耶湖"
+    ],
+    [
+     "白湖",
+     "别洛耶湖"
+    ],
+    [
+     "Lago Béloye",
+     "Lago Beloye"
+    ],
+    [
+     "lac Beloïe",
+     "Lac Beloie",
+     "Lac Beloïe"
+    ],
+    [
+     "ベロエ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1130,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1130,
+   "ratio": 0.83
+  },
+  {
+   "en": "Lake Van Blommestein Meer",
+   "names": [
+    "Lake Van Blommestein Meer",
+    "布罗科蓬多水库",
+    "布羅科蓬多水庫",
+    "Brokopondo",
+    "Brokopondo",
+    "ブロコポンド貯水池",
+    "프로페서 닥터 인제니어 W. J. 반 블로메스테인 미어"
+   ],
+   "lon": -55.077,
+   "lat": 4.731,
+   "q": "Q926100",
+   "ne": "Van Blommestein Meer",
+   "shape_km2": 1909.8,
+   "wd": [
+    [
+     "Brokopondo Reservoir"
+    ],
+    [
+     "布羅科蓬多水庫"
+    ],
+    [
+     "布羅科蓬多水庫"
+    ],
+    [
+     "Embalse de Brokopondo",
+     "Blommesteinmer",
+     "Lago Profesor W. J. van Blommestein",
+     "Profesor WJ van Blommestein",
+     "Dr. Ir. W.J. van Blommesteinmeer",
+     "Blommesteinmeer",
+     "Brokopondostuwmeer",
+     "Prof. Dr. Ir. Willem Johan van Blommesteinmeer",
+     "Represa de Afobakka",
+     "Represa de Afobaka",
+     "W.J. van Blommestein",
+     "Embalse Brokopondo",
+     "Presa y pantano Brokopondo",
+     "Presa Brokopondo",
+     "Pantano Brokopondo",
+     "Presa y embalse Brokopondo",
+     "Presa y pantano de Brokopondo",
+     "Presa y el embalse de Brokopondo",
+     "La presa y el embalse de Brokopondo",
+     "Presa y embalse de Brokopondo"
+    ],
+    [
+     "Brokopondo"
+    ],
+    [
+     "ブロコポンド貯水池"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1560,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 160000,
+     "unit": "Q35852"
+    }
+   ],
+   "wd_km2": 1560,
+   "ratio": 1.22
+  },
+  {
+   "en": "Lake Äbaya",
+   "names": [
+    "Lake Äbaya",
+    "阿拜亚湖",
+    "阿拜亞湖",
+    "Abaya",
+    "Abaya",
+    "アバヤ湖",
+    "아바야호"
+   ],
+   "lon": 37.935,
+   "lat": 6.339,
+   "q": "Q304933",
+   "ne": "Lake Äbaya",
+   "shape_km2": 1049.6,
+   "wd": [
+    [
+     "Lake Abaya",
+     "Lago Margherita",
+     "Lago Abaya",
+     "Abaya Hayek"
+    ],
+    [
+     "阿拜亞湖"
+    ],
+    [
+     "阿拜亞湖"
+    ],
+    [
+     "Lago Abaya"
+    ],
+    [
+     "lac Abaya",
+     "Lac Abaya"
+    ],
+    [
+     "アバヤ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1250,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1250,
+   "ratio": 0.84
+  },
+  {
+   "en": "Lake Balaton",
+   "names": [
+    "Lake Balaton",
+    "巴拉顿湖",
+    "巴拉頓湖",
+    "Balaton",
+    "Balaton",
+    "バラトン湖",
+    "벌러톤호"
+   ],
+   "lon": 17.765,
+   "lat": 46.871,
+   "q": "Q6383",
+   "ne": "Lake Balaton",
+   "shape_km2": 541.4,
+   "wd": [
+    [
+     "Lake Balaton",
+     "Platten-See",
+     "Balaton"
+    ],
+    [
+     "巴拉顿湖"
+    ],
+    [
+     "巴拉顿湖"
+    ],
+    [
+     "Balaton",
+     "Lago Balatón"
+    ],
+    [
+     "lac Balaton",
+     "Lac Balaton"
+    ],
+    [
+     "バラトン湖"
+    ],
+    [
+     "벌러톤호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 592,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 592,
+   "ratio": 0.91
+  },
+  {
+   "en": "Lake Réservoir Baskatong",
+   "names": [
+    "Lake Réservoir Baskatong",
+    "巴斯卡通水库",
+    "巴斯卡通水庫",
+    "Presa Baskatong",
+    "Baskatong",
+    "レゼルヴォワール・バスカトング",
+    "레저보어 바스카통"
+   ],
+   "lon": -75.825,
+   "lat": 46.834,
+   "q": "Q1329423",
+   "ne": "Réservoir Baskatong",
+   "shape_km2": 415.3,
+   "wd": [
+    [
+     "Baskatong Reservoir"
+    ],
+    [],
+    [],
+    [],
+    [
+     "réservoir Baskatong",
+     "Reservoir Baskatong",
+     "Réservoir Baskatong"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 413.5,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 413.5,
+   "ratio": 1
+  },
+  {
+   "en": "Trout Lake",
+   "names": [
+    "Trout Lake",
+    "特劳特湖",
+    "特勞特湖",
+    "Lago Trout",
+    "Lac Trout",
+    "トラウト湖",
+    "트라우트호"
+   ],
+   "lon": -121.286,
+   "lat": 60.565,
+   "q": "Q1638242",
+   "ne": "Trout Lake",
+   "shape_km2": 470.6,
+   "wd": [
+    [
+     "Trout Lake"
+    ],
+    [
+     "特勞特湖"
+    ],
+    [
+     "特勞特湖"
+    ],
+    [],
+    [
+     "Trout Lake"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 368,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 368,
+   "ratio": 1.28
+  },
+  {
+   "en": "Lake Viedma",
+   "names": [
+    "Lake Viedma",
+    "别德马湖",
+    "別德馬湖",
+    "Viedma",
+    "Viedma",
+    "ビエドマ湖",
+    "비에드마호"
+   ],
+   "lon": -72.587,
+   "lat": -49.615,
+   "q": "Q918713",
+   "ne": "Lago Viedma",
+   "shape_km2": 1090,
+   "wd": [
+    [
+     "Viedma Lake"
+    ],
+    [
+     "别德马湖"
+    ],
+    [
+     "別德馬湖",
+     "别德马湖"
+    ],
+    [
+     "Lago Viedma",
+     "Viedma"
+    ],
+    [
+     "lac Viedma",
+     "Lago Viedma",
+     "Lac Viedma"
+    ],
+    [
+     "ビエドマ湖"
+    ],
+    [
+     "비에드마호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1088,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1088,
+   "ratio": 1
+  },
+  {
+   "en": "Lake Tumba",
+   "names": [
+    "Lake Tumba",
+    "通巴湖",
+    "通巴湖",
+    "Tumba",
+    "Tumba",
+    "トゥンバ湖",
+    "툼바호"
+   ],
+   "lon": 18.012,
+   "lat": -0.79,
+   "q": "Q1324212",
+   "ne": "Lac Tumba",
+   "shape_km2": 687.9,
+   "wd": [
+    [
+     "Lake Tumba",
+     "Lac Ntomba"
+    ],
+    [
+     "通巴湖"
+    ],
+    [
+     "通巴湖"
+    ],
+    [
+     "Lago Tumba"
+    ],
+    [
+     "lac Tumba",
+     "Lac Ntomba",
+     "Lac Tumba"
+    ],
+    [
+     "トゥンバ湖"
+    ],
+    [
+     "툼바호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 500,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 500,
+   "ratio": 1.38
+  },
+  {
+   "en": "Lake Buyr Nuur",
+   "names": [
+    "Lake Buyr Nuur",
+    "贝尔湖",
+    "貝爾湖",
+    "Buir",
+    "Buir",
+    "ブイル湖",
+    "부이르호"
+   ],
+   "lon": 117.696,
+   "lat": 47.816,
+   "q": "Q715788",
+   "ne": "Buyr Nuur",
+   "shape_km2": 489.4,
+   "wd": [
+    [
+     "Buir Lake"
+    ],
+    [
+     "贝尔湖",
+     "貝爾湖",
+     "捕鱼儿海",
+     "捕魚兒海",
+     "貝雨爾湖"
+    ],
+    [
+     "貝爾湖",
+     "捕鱼儿海",
+     "捕魚兒海",
+     "貝雨爾湖",
+     "贝尔湖"
+    ],
+    [
+     "Lago Buir",
+     "Buir Nuur"
+    ],
+    [
+     "lac Buir",
+     "Lac Buir"
+    ],
+    [
+     "ブイル湖",
+     "ボイル湖",
+     "ブイル・ノール",
+     "貝爾湖"
+    ],
+    [
+     "부이르호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 610,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 610,
+   "ratio": 0.8
+  },
+  {
+   "en": "Lake Ngangla Ringeo",
+   "names": [
+    "Lake Ngangla Ringeo",
+    "昂拉仁错",
+    "昂拉仁錯",
+    "Ngangla Ringeo",
+    "Ngangla Ringeo",
+    "ンガンラ・リンゲオ",
+    "응강라 링게오"
+   ],
+   "lon": 83.088,
+   "lat": 31.546,
+   "q": "Q4761833",
+   "ne": "Ngangla Ringeo",
+   "shape_km2": 475.2,
+   "wd": [
+    [
+     "Ang Laren Lake",
+     "Ngangla Co",
+     "Ngangla Ringco",
+     "Ngangla Rinco"
+    ],
+    [
+     "昂拉仁错"
+    ],
+    [
+     "昂拉仁错"
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Tangra Yumco",
+   "names": [
+    "Lake Tangra Yumco",
+    "当惹雍错",
+    "當惹雍錯",
+    "Tangra Yumco",
+    "Tangra Yumco",
+    "タンラ・ユムツォ",
+    "탕그라 윰코"
+   ],
+   "lon": 86.598,
+   "lat": 31.091,
+   "q": "Q659377",
+   "ne": "Tangra Yumco",
+   "shape_km2": 765.1,
+   "wd": [
+    [
+     "Tangra Yumco",
+     "Tangra Yum Tso",
+     "Tang Yumco",
+     "Dangrayum",
+     "Tangra tso",
+     "Dangreyongcuo",
+     "Tanggulayoumucuo",
+     "Tanggula Hu",
+     "Tangra Yum"
+    ],
+    [
+     "当惹雍错",
+     "唐古拉攸穆错"
+    ],
+    [
+     "当惹雍错",
+     "唐古拉攸穆错"
+    ],
+    [
+     "Tangra Yumco"
+    ],
+    [
+     "Tangra Yumco"
+    ],
+    [
+     "タンラ・ユムツォ",
+     "当惹雍錯"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 835.8,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 835.8,
+   "ratio": 0.92
+  },
+  {
+   "en": "Lake Ozero Kulundinskoye",
+   "names": [
+    "Lake Ozero Kulundinskoye",
+    "库伦达湖",
+    "庫倫達湖",
+    "Kulunda",
+    "Koulounda",
+    "クルンジスコエ湖",
+    "오제로 쿨룬딘스코예"
+   ],
+   "lon": 79.593,
+   "lat": 52.987,
+   "q": "Q731761",
+   "ne": "Ozero Kulundinskoye",
+   "shape_km2": 679.9,
+   "wd": [
+    [
+     "Lake Kulunda",
+     "Lake Kulundinskoye",
+     "Kulundinskoe"
+    ],
+    [
+     "库伦达湖",
+     "庫倫達湖"
+    ],
+    [
+     "庫倫達湖"
+    ],
+    [
+     "Lago Kulunda"
+    ],
+    [
+     "lac de Koulounda",
+     "Lac Koulounda"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 728,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 728,
+   "ratio": 0.93
+  },
+  {
+   "en": "Lake Siletitengiz Köli",
+   "names": [
+    "Lake Siletitengiz Köli",
+    "谢列特田吉兹湖",
+    "謝列特田吉茲湖",
+    "Lago Seletyteniz",
+    "Siletitengiz Koli",
+    "セレティテニス湖",
+    "실레티텐기즈 클리"
+   ],
+   "lon": 73.232,
+   "lat": 53.276,
+   "q": "Q4244492",
+   "ne": "Siletitengiz Köli",
+   "shape_km2": 656.3,
+   "wd": [
+    [
+     "Siletiteniz",
+     "Seletyteniz",
+     "Seletytengiz",
+     "Selety-tengiz",
+     "Lake Seletyteniz"
+    ],
+    [
+     "谢列特田吉兹湖"
+    ],
+    [
+     "谢列特田吉兹湖"
+    ],
+    [],
+    [
+     "Lac Siletiteniz"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 777,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 777,
+   "ratio": 0.84
+  },
+  {
+   "en": "Lake Kovdozero",
+   "names": [
+    "Lake Kovdozero",
+    "科夫多泽罗湖",
+    "科夫多澤羅湖",
+    "Kovdozero",
+    "Kovdozero",
+    "コフトゼロ湖",
+    "코브도제로호"
+   ],
+   "lon": 32.036,
+   "lat": 66.7,
+   "q": "Q240398",
+   "ne": "Lake Kovdozero",
+   "shape_km2": 691.2,
+   "wd": [
+    [
+     "Kovdozero",
+     "Lake Kovdozero"
+    ],
+    [
+     "科夫多澤羅湖"
+    ],
+    [
+     "科夫多澤羅湖"
+    ],
+    [
+     "embalse de Kovdozero",
+     "lago Kovdozero",
+     "Embalse de Kovdozero"
+    ],
+    [
+     "lac Kovdozero",
+     "Lac Kovdozero"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 608,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 608,
+   "ratio": 1.14
+  },
+  {
+   "en": "Lake Yamzho Yumco",
+   "names": [
+    "Lake Yamzho Yumco",
+    "羊卓雍错",
+    "羊卓雍錯",
+    "Yamdrok",
+    "Yamdrok-Tso",
+    "ヤムドク湖",
+    "암드록쵸 호수"
+   ],
+   "lon": 90.701,
+   "lat": 28.979,
+   "q": "Q939604",
+   "ne": "Yamzho Yumco",
+   "shape_km2": 752.8,
+   "wd": [
+    [
+     "Yamdrok Lake",
+     "Yamzho Yumco"
+    ],
+    [
+     "羊卓雍错",
+     "羊淖雍湖"
+    ],
+    [
+     "羊卓雍錯",
+     "羊卓雍错",
+     "羊淖雍湖"
+    ],
+    [
+     "Lago Yamdrok"
+    ],
+    [
+     "Yamdrok-Tso",
+     "Yamdrok Tso"
+    ],
+    [
+     "ヤムドク湖"
+    ],
+    [
+     "암드록쵸 호수",
+     "암드록쵸 호",
+     "얌드록초호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 640,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 640,
+   "ratio": 1.18
+  },
+  {
+   "en": "Lake Chao Hu",
+   "names": [
+    "Lake Chao Hu",
+    "巢湖",
+    "巢湖",
+    "Chao",
+    "Chao",
+    "巣湖",
+    "차오호"
+   ],
+   "lon": 117.562,
+   "lat": 31.572,
+   "q": "Q1062495",
+   "ne": "Chao Hu",
+   "shape_km2": 779.7,
+   "wd": [
+    [
+     "Chao Lake",
+     "the Chaohu Lake",
+     "Chaohu Lake"
+    ],
+    [
+     "巢湖",
+     "巢湖 (湖泊)",
+     "巢湖风景名胜区"
+    ],
+    [
+     "巢湖",
+     "巢湖 (湖泊)",
+     "巢湖风景名胜区"
+    ],
+    [
+     "Lago Chao",
+     "Lago Chaohu",
+     "Lago Jiao"
+    ],
+    [
+     "lac Chao",
+     "Lac Chao"
+    ],
+    [
+     "巣湖"
+    ],
+    [
+     "차오호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 760,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 760,
+   "ratio": 1.03
+  },
+  {
+   "en": "Lake Sevan",
+   "names": [
+    "Lake Sevan",
+    "塞凡湖",
+    "塞凡湖",
+    "Sevan",
+    "Sevan",
+    "セヴァン湖",
+    "세반호"
+   ],
+   "lon": 45.337,
+   "lat": 40.348,
+   "q": "Q181932",
+   "ne": "Lake Sevan",
+   "shape_km2": 1349.2,
+   "wd": [
+    [
+     "Lake Sevan",
+     "Sevan",
+     "Lake Goycha",
+     "Goycha",
+     "Gokcha"
+    ],
+    [
+     "塞凡湖"
+    ],
+    [
+     "塞凡湖"
+    ],
+    [
+     "Lago Sevan",
+     "Lago Seván",
+     "Gokcha"
+    ],
+    [
+     "lac Sevan",
+     "lac Gegharkuni",
+     "lac de Gegham",
+     "Goktchai",
+     "Lac Sevan"
+    ],
+    [
+     "セヴァン湖",
+     "セバン湖"
+    ],
+    [
+     "세반호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1270.7,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1270.7,
+   "ratio": 1.06
+  },
+  {
+   "en": "Bluenose Lake",
+   "names": [
+    "Bluenose Lake",
+    "布卢诺斯湖",
+    "布盧諾斯湖",
+    "Lago Bluenose",
+    "Bluenose",
+    "ブルーノーズ湖",
+    "블루노즈호"
+   ],
+   "lon": -119.705,
+   "lat": 68.494,
+   "q": "Q886010",
+   "ne": "Bluenose Lake",
+   "shape_km2": 531.1,
+   "wd": [
+    [
+     "Bluenose Lake"
+    ],
+    [
+     "布盧諾斯湖"
+    ],
+    [
+     "布盧諾斯湖"
+    ],
+    [],
+    [
+     "Bluenose Lake"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 391,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 391,
+   "ratio": 1.36
+  },
+  {
+   "en": "Lake Réservoir Pipmuacan",
+   "names": [
+    "Lake Réservoir Pipmuacan",
+    "皮普马康水库",
+    "皮普馬康水庫",
+    "Presa de Pipmuacan",
+    "Pipmuacan",
+    "レゼルヴォワール・ピミャカン",
+    "레저보어 삐무아칸"
+   ],
+   "lon": -70.347,
+   "lat": 49.568,
+   "q": "Q1471254",
+   "ne": "Réservoir Pipmuacan",
+   "shape_km2": 1051.2,
+   "wd": [
+    [
+     "Réservoir Pipmuacan",
+     "Pipmuacan Reservoir",
+     "Reservoir Pipmuacan"
+    ],
+    [
+     "皮普馬康水庫"
+    ],
+    [
+     "皮普馬康水庫"
+    ],
+    [],
+    [
+     "réservoir Pipmuacan",
+     "Réservoir Pipmuacan"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Grand Lake",
+   "names": [
+    "Grand Lake",
+    "格兰德湖",
+    "格蘭德湖",
+    "Lago Grand",
+    "Grand Lake",
+    "グランド湖",
+    "그랜드호"
+   ],
+   "lon": -57.474,
+   "lat": 48.937,
+   "q": "Q1275436",
+   "ne": "Grand Lake",
+   "shape_km2": 700.3,
+   "wd": [
+    [
+     "Grand Lake"
+    ],
+    [
+     "格蘭德湖"
+    ],
+    [
+     "格蘭德湖"
+    ],
+    [],
+    [
+     "Grand Lac"
+    ],
+    [
+     "グランド湖"
+    ],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Hottah Lake",
+   "names": [
+    "Hottah Lake",
+    "霍塔湖",
+    "霍塔湖",
+    "Hottah",
+    "Hottah",
+    "ホッター湖",
+    "호타호"
+   ],
+   "lon": -118.471,
+   "lat": 65.055,
+   "q": "Q1631233",
+   "ne": "Hottah Lake",
+   "shape_km2": 988.9,
+   "wd": [
+    [
+     "Hottah Lake",
+     "Hottah"
+    ],
+    [
+     "霍塔湖"
+    ],
+    [
+     "霍塔湖"
+    ],
+    [
+     "Lago Hottah"
+    ],
+    [
+     "lac Hottah",
+     "Hottah Lake",
+     "Hottah",
+     "Lac Hottah"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 918,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 918,
+   "ratio": 1.08
+  },
+  {
+   "en": "Big Trout Lake",
+   "names": [
+    "Big Trout Lake",
+    "大特劳特湖",
+    "大特勞特湖",
+    "Lago Big Trout",
+    "Big Trout",
+    "ビッグ・トラウト湖",
+    "빅 트라우트호"
+   ],
+   "lon": -90.002,
+   "lat": 53.779,
+   "q": "Q859461",
+   "ne": "Big Trout Lake",
+   "shape_km2": 638.1,
+   "wd": [
+    [
+     "Big Trout Lake"
+    ],
+    [
+     "大特勞特湖"
+    ],
+    [
+     "大特勞特湖"
+    ],
+    [],
+    [
+     "lac Big Trout",
+     "Big Trout Lake",
+     "Lac Big Trout"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 645578374.275,
+     "unit": "Q25343"
+    }
+   ],
+   "wd_km2": 645.578374275,
+   "ratio": 0.99
+  },
+  {
+   "en": "Island Lake",
+   "names": [
+    "Island Lake",
+    "湖心岛",
+    "雷克島",
+    "Island",
+    "Island",
+    "アイランド湖",
+    "아일랜드호"
+   ],
+   "lon": -94.515,
+   "lat": 53.831,
+   "q": "Q179505",
+   "ne": "Island Lake",
+   "shape_km2": 1084,
+   "wd": [
+    [
+     "Island Lake"
+    ],
+    [],
+    [],
+    [
+     "Lago Island"
+    ],
+    [
+     "lac Island"
+    ],
+    [
+     "アイランド湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1043,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1043,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Naococane",
+   "names": [
+    "Lake Naococane",
+    "纳科坎湖",
+    "瑙科坎湖",
+    "Lago Naococane",
+    "Naococane",
+    "ナオコケーン湖",
+    "나오코케인호"
+   ],
+   "lon": -70.652,
+   "lat": 52.873,
+   "q": "Q3215083",
+   "ne": "Lake Naococane",
+   "shape_km2": 747.7,
+   "wd": [
+    [
+     "Lac Naococane",
+     "Lake Naococane"
+    ],
+    [],
+    [],
+    [],
+    [
+     "lac Naococane",
+     "Lac Naococane"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 398,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 398,
+   "ratio": 1.88
+  },
+  {
+   "en": "Lake Ronge",
+   "names": [
+    "Lake Ronge",
+    "拉龙日湖",
+    "拉龍日湖",
+    "Ronge",
+    "Ronge",
+    "ラ・ロンジュ湖",
+    "라크 라 롱주"
+   ],
+   "lon": -104.9,
+   "lat": 55.144,
+   "q": "Q250257",
+   "ne": "Lac la Ronge",
+   "shape_km2": 1463.1,
+   "wd": [
+    [
+     "Lac la Ronge"
+    ],
+    [
+     "拉龍日湖"
+    ],
+    [
+     "拉龍日湖"
+    ],
+    [
+     "Lago La Ronge"
+    ],
+    [
+     "lac la Ronge",
+     "Lac la Ronge"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1413,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1413,
+   "ratio": 1.04
+  },
+  {
+   "en": "Mille Lacs Lake",
+   "names": [
+    "Mille Lacs Lake",
+    "米拉湖",
+    "米拉湖",
+    "Mille Lacs",
+    "Mille Lacs",
+    "ミラックス湖",
+    "밀레 락스호"
+   ],
+   "lon": -93.646,
+   "lat": 46.243,
+   "q": "Q1600016",
+   "ne": "Mille Lacs Lake",
+   "shape_km2": 386.5,
+   "wd": [
+    [
+     "Mille Lacs Lake",
+     "Lake Mille Lacs"
+    ],
+    [
+     "米拉湖"
+    ],
+    [
+     "米拉湖"
+    ],
+    [
+     "Lago Mille Lacs"
+    ],
+    [
+     "lac Mille Lacs",
+     "Lac Mille Lacs"
+    ],
+    [
+     "ミル・ラクス湖",
+     "ミルラクス湖",
+     "ミラックス湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 536,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 536,
+   "ratio": 0.72
+  },
+  {
+   "en": "Lake Simcoe",
+   "names": [
+    "Lake Simcoe",
+    "锡姆科湖",
+    "錫姆科湖",
+    "Simcoe",
+    "Simcoe",
+    "シムコー湖",
+    "심코호"
+   ],
+   "lon": -79.369,
+   "lat": 44.449,
+   "q": "Q366985",
+   "ne": "Lake Simcoe",
+   "shape_km2": 732.7,
+   "wd": [
+    [
+     "Lake Simcoe"
+    ],
+    [
+     "錫姆科湖"
+    ],
+    [
+     "錫姆科湖"
+    ],
+    [
+     "Lago Simcoe"
+    ],
+    [
+     "lac Simcoe",
+     "Lake Simcoe",
+     "Lac Simcoe"
+    ],
+    [
+     "シムコー湖"
+    ],
+    [
+     "심코호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 725,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 725,
+   "ratio": 1.01
+  },
+  {
+   "en": "Gods Lake",
+   "names": [
+    "Gods Lake",
+    "戈兹湖",
+    "戈茲湖",
+    "Gods",
+    "Gods",
+    "ゴッズ湖",
+    "갓즈호"
+   ],
+   "lon": -94.265,
+   "lat": 54.692,
+   "q": "Q1533897",
+   "ne": "Gods Lake",
+   "shape_km2": 1184.5,
+   "wd": [
+    [
+     "Gods Lake"
+    ],
+    [
+     "戈茲湖"
+    ],
+    [
+     "戈茲湖"
+    ],
+    [
+     "Lago Gods"
+    ],
+    [
+     "lac Gods",
+     "Gods Lake",
+     "Lac Gods"
+    ],
+    [
+     "ゴッズ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1061,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1061,
+   "ratio": 1.12
+  },
+  {
+   "en": "Lake Hammar",
+   "names": [
+    "Lake Hammar",
+    "哈马尔湖",
+    "哈馬爾湖",
+    "Hammar",
+    "Al-hammar",
+    "ハンマール湖",
+    "함마르호"
+   ],
+   "lon": 47.131,
+   "lat": 30.779,
+   "q": "Q2668029",
+   "ne": "Lake Hammar",
+   "shape_km2": 1021.8,
+   "wd": [
+    [
+     "Lake Hammar",
+     "Lake Hammer"
+    ],
+    [
+     "哈马尔湖"
+    ],
+    [
+     "哈马尔湖"
+    ],
+    [
+     "Lago Hammar"
+    ],
+    [
+     "Al-hammar"
+    ],
+    [
+     "ハンマール湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1300,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1300,
+   "ratio": 0.79
+  },
+  {
+   "en": "Lake Khyargas Nuur",
+   "names": [
+    "Lake Khyargas Nuur",
+    "吉尔吉斯湖",
+    "吉爾吉斯湖",
+    "Khyargas",
+    "Khyargas",
+    "キヤールガス・ヌール",
+    "캬르가스 누르"
+   ],
+   "lon": 93.32,
+   "lat": 49.172,
+   "q": "Q1125601",
+   "ne": "Khyargas Nuur",
+   "shape_km2": 1245.5,
+   "wd": [
+    [
+     "Khyargas Nuur",
+     "Hirgis Nuur"
+    ],
+    [
+     "吉爾吉斯湖"
+    ],
+    [
+     "吉爾吉斯湖"
+    ],
+    [
+     "Lago Khyargas",
+     "Lago Jiargas"
+    ],
+    [
+     "lac Khyargas",
+     "Lac Khyargas"
+    ],
+    [
+     "ヒャルガス湖",
+     "フヤルガス・ヌール",
+     "キヤールガス・ヌール"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1407,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1407,
+   "ratio": 0.89
+  },
+  {
+   "en": "Rainy Lake",
+   "names": [
+    "Rainy Lake",
+    "雷尼湖",
+    "雷尼湖",
+    "Rainy",
+    "Pluie",
+    "レイニー湖",
+    "레이니호"
+   ],
+   "lon": -93.032,
+   "lat": 48.633,
+   "q": "Q202019",
+   "ne": "Rainy Lake",
+   "shape_km2": 1248.7,
+   "wd": [
+    [
+     "Rainy Lake",
+     "Lac la Pluie",
+     "Lac à la Pluie"
+    ],
+    [
+     "雷尼湖"
+    ],
+    [
+     "雷尼湖"
+    ],
+    [
+     "Lago Rainy"
+    ],
+    [
+     "lac à la Pluie",
+     "Rainy Lake",
+     "Lac à la Pluie"
+    ],
+    [
+     "レイニー湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 932,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 932,
+   "ratio": 1.34
+  },
+  {
+   "en": "Williston Lake",
+   "names": [
+    "Williston Lake",
+    "威利斯顿湖",
+    "威利斯頓湖",
+    "Williston",
+    "Williston",
+    "ウィリストン湖",
+    "윌리스턴호"
+   ],
+   "lon": -123.708,
+   "lat": 56.05,
+   "q": "Q967775",
+   "ne": "Williston Lake",
+   "shape_km2": 2200.8,
+   "wd": [
+    [
+     "Williston Lake",
+     "Williston Lake (Britská Kolumbie : jezero)"
+    ],
+    [],
+    [],
+    [
+     "Lago Williston"
+    ],
+    [
+     "lac Williston",
+     "Williston Lake",
+     "Lac Williston"
+    ],
+    [
+     "ウィリストン湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1761,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1761,
+   "ratio": 1.25
+  },
+  {
+   "en": "Split Lake",
+   "names": [
+    "Split Lake",
+    "斯普利特湖",
+    "斯普利湖",
+    "Lago Split",
+    "Split",
+    "スプリット・レイク",
+    "스플리트호"
+   ],
+   "lon": -96.211,
+   "lat": 56.165,
+   "q": "Q7375301",
+   "ne": "Split Lake",
+   "shape_km2": 421.1,
+   "wd": [
+    [
+     "Split Lake"
+    ],
+    [],
+    [],
+    [
+     "Lago Split"
+    ],
+    [
+     "Split Lake"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Sakakawea",
+   "names": [
+    "Lake Sakakawea",
+    "沙卡卡威亚湖",
+    "沙卡卡威亞湖",
+    "Sakakawea",
+    "Sakakawea",
+    "サカカウェア湖",
+    "사카카웨아호"
+   ],
+   "lon": -102.364,
+   "lat": 47.798,
+   "q": "Q1801077",
+   "ne": "Lake Sakakawea",
+   "shape_km2": 1864,
+   "wd": [
+    [
+     "Lake Sakakawea"
+    ],
+    [
+     "沙卡卡威亞湖",
+     "萨卡加维亚湖"
+    ],
+    [
+     "沙卡卡威亞湖",
+     "萨卡加维亚湖"
+    ],
+    [
+     "Lago Sakakawea"
+    ],
+    [
+     "lac Sakakawea",
+     "Lac Sakakawea"
+    ],
+    [
+     "サカカウェア湖"
+    ],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Teslin Lake",
+   "names": [
+    "Teslin Lake",
+    "特斯林湖",
+    "特斯林湖",
+    "Lago Teslin",
+    "Teslin",
+    "テスリン湖",
+    "테슬린호"
+   ],
+   "lon": -132.609,
+   "lat": 60.068,
+   "q": "Q283793",
+   "ne": "Teslin Lake",
+   "shape_km2": 1206.5,
+   "wd": [
+    [
+     "Teslin Lake"
+    ],
+    [],
+    [],
+    [],
+    [
+     "lac Teslin",
+     "Lac Teslin"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 354,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 354,
+   "ratio": 3.41
+  },
+  {
+   "en": "Black Lake",
+   "names": [
+    "Black Lake",
+    "布莱克湖",
+    "布萊克湖",
+    "Lago Black",
+    "Black",
+    "ブラック湖",
+    "블랙호"
+   ],
+   "lon": -105.37,
+   "lat": 59.154,
+   "q": "Q880358",
+   "ne": "Black Lake",
+   "shape_km2": 505.8,
+   "wd": [
+    [
+     "Black Lake"
+    ],
+    [
+     "布萊克湖"
+    ],
+    [
+     "布萊克湖"
+    ],
+    [],
+    [
+     "Black Lake"
+    ],
+    [
+     "ブラック湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 428,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 428,
+   "ratio": 1.18
+  },
+  {
+   "en": "Lower Red Lake",
+   "names": [
+    "Lower Red Lake",
+    "聆雷德湖",
+    "下紅湖",
+    "Red",
+    "Red",
+    "レッド湖",
+    "로어 레드호"
+   ],
+   "lon": -95.035,
+   "lat": 47.964,
+   "q": "Q1320568",
+   "ne": "Lower Red Lake",
+   "shape_km2": 514.4,
+   "wd": [
+    [
+     "Red Lake"
+    ],
+    [],
+    [],
+    [
+     "Lago Red"
+    ],
+    [
+     "Red Lake"
+    ],
+    [
+     "レッド湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1148,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1148,
+   "ratio": 0.45
+  },
+  {
+   "en": "Yathkyed Lake",
+   "names": [
+    "Yathkyed Lake",
+    "亚斯凯德湖",
+    "亞斯凱德湖",
+    "Yathkyed",
+    "Yathkyed",
+    "ヤスカイエド湖",
+    "야트키드호"
+   ],
+   "lon": -97.881,
+   "lat": 62.68,
+   "q": "Q1888261",
+   "ne": "Yathkyed Lake",
+   "shape_km2": 1447.4,
+   "wd": [
+    [
+     "Yathkyed Lake"
+    ],
+    [
+     "亚斯凯德湖",
+     "亞斯凱德湖"
+    ],
+    [
+     "亞斯凱德湖"
+    ],
+    [
+     "Lago Yathkyed"
+    ],
+    [
+     "Yathkyed Lake"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1334,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1334,
+   "ratio": 1.09
+  },
+  {
+   "en": "Amadjuak Lake",
+   "names": [
+    "Amadjuak Lake",
+    "阿马朱瓦克湖",
+    "阿馬朱瓦克湖",
+    "Amadjuak",
+    "Amadjuak",
+    "アマジュアク湖",
+    "아마주악호"
+   ],
+   "lon": -71.227,
+   "lat": 64.915,
+   "q": "Q452088",
+   "ne": "Amadjuak Lake",
+   "shape_km2": 3103.8,
+   "wd": [
+    [
+     "Amadjuak Lake"
+    ],
+    [
+     "阿馬朱瓦克湖"
+    ],
+    [
+     "阿馬朱瓦克湖"
+    ],
+    [
+     "Lago Amadjuak"
+    ],
+    [
+     "lac Amadjuak",
+     "Lac Amadjuak"
+    ],
+    [
+     "アマジュアク湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 3115,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3115,
+   "ratio": 1
+  },
+  {
+   "en": "Cabonga Reservoir",
+   "names": [
+    "Cabonga Reservoir",
+    "卡邦加水库",
+    "卡邦加水庫",
+    "Presa de Cabonga",
+    "Cabonga",
+    "カボンガ貯水池",
+    "카봉가 레저보어"
+   ],
+   "lon": -76.594,
+   "lat": 47.36,
+   "q": "Q1328792",
+   "ne": "Cabonga Reservoir",
+   "shape_km2": 907.2,
+   "wd": [
+    [
+     "Cabonga Reservoir"
+    ],
+    [
+     "卡邦加水库",
+     "卡邦加水庫"
+    ],
+    [
+     "卡邦加水庫"
+    ],
+    [],
+    [
+     "réservoir Cabonga",
+     "Réservoir Cabonga"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 677,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 677,
+   "ratio": 1.34
+  },
+  {
+   "en": "Lake Chapala",
+   "names": [
+    "Lake Chapala",
+    "查帕拉湖",
+    "查帕拉湖",
+    "Chapala",
+    "Chapala",
+    "チャパラ湖",
+    "라고 데 차팔라"
+   ],
+   "lon": -103.016,
+   "lat": 20.233,
+   "q": "Q318350",
+   "ne": "Lago de Chapala",
+   "shape_km2": 822.1,
+   "wd": [
+    [
+     "Lake Chapala"
+    ],
+    [
+     "查帕拉湖"
+    ],
+    [
+     "查帕拉湖"
+    ],
+    [
+     "Lago de Chapala",
+     "Lala"
+    ],
+    [
+     "lac de Chapala",
+     "Lac de Chapala"
+    ],
+    [
+     "チャパラ湖"
+    ],
+    [
+     "차팔라호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1100,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1100,
+   "ratio": 0.75
+  },
+  {
+   "en": "Lake Managua",
+   "names": [
+    "Lake Managua",
+    "马那瓜湖",
+    "馬那瓜湖",
+    "Xolotlán",
+    "Managua",
+    "マナグア湖",
+    "마나과호"
+   ],
+   "lon": -86.329,
+   "lat": 12.328,
+   "q": "Q272380",
+   "ne": "Lago de Managua",
+   "shape_km2": 956.4,
+   "wd": [
+    [
+     "Lake Managua",
+     "Lake Xolotlán"
+    ],
+    [
+     "马那瓜湖",
+     "索洛特兰湖",
+     "馬那瓜湖",
+     "索洛特蘭湖"
+    ],
+    [
+     "馬那瓜湖",
+     "索洛特蘭湖",
+     "马那瓜湖"
+    ],
+    [
+     "Lago de Managua",
+     "Lago Xolotlán"
+    ],
+    [
+     "lac Managua",
+     "lac Xolotlán",
+     "Lac de Managua"
+    ],
+    [
+     "マナグア湖",
+     "ソロトラン湖"
+    ],
+    [
+     "마나과호",
+     "솔로틀란호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1042,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 1052.9,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 1050.8,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1042,
+   "ratio": 0.92
+  },
+  {
+   "en": "Itaipú Reservoir",
+   "names": [
+    "Itaipú Reservoir",
+    "伊泰普水库",
+    "伊泰普水庫",
+    "Presa de Itapú",
+    "Barrage d'Itaipu",
+    "レプレーザ・イタイプ",
+    "레프레사 이타이푸"
+   ],
+   "lon": -54.418,
+   "lat": -24.883,
+   "q": "Q10315670",
+   "ne": "Itaipú Reservoir",
+   "shape_km2": 2643.3,
+   "wd": [
+    [
+     "Itaipu Reservoir",
+     "Itaipu Lake",
+     "Represa de Itaip"
+    ],
+    [],
+    [],
+    [
+     "Itaipu"
+    ],
+    [
+     "Réservoir d'Itaipu"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1350,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1350,
+   "ratio": 1.96
+  },
+  {
+   "en": "Lake Gatun",
+   "names": [
+    "Lake Gatun",
+    "加通湖",
+    "加通湖",
+    "Gatún",
+    "Gatún",
+    "ガトゥン湖",
+    "라고 가툰"
+   ],
+   "lon": -79.884,
+   "lat": 9.154,
+   "q": "Q313637",
+   "ne": "Lago Gatun",
+   "shape_km2": 502.5,
+   "wd": [
+    [
+     "Gatun Lake",
+     "Lake Gatun",
+     "Lago Gatún",
+     "Lago Gatun"
+    ],
+    [
+     "加通湖"
+    ],
+    [
+     "加通湖"
+    ],
+    [
+     "Lago Gatún",
+     "Lago Gatun"
+    ],
+    [
+     "lac Gatún",
+     "Lac Gatun",
+     "Gatún",
+     "Gatun",
+     "Lac Gatún"
+    ],
+    [
+     "ガトゥン湖"
+    ],
+    [
+     "가툰호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 436,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 436,
+   "ratio": 1.15
+  },
+  {
+   "en": "Lake Kariba",
+   "names": [
+    "Lake Kariba",
+    "卡里巴水库",
+    "卡裏巴水庫",
+    "Kariba",
+    "Kariba",
+    "カリバ湖",
+    "카리바호"
+   ],
+   "lon": 28.021,
+   "lat": -16.99,
+   "q": "Q1047206",
+   "ne": "Lake Kariba",
+   "shape_km2": 4796.3,
+   "wd": [
+    [
+     "Lake Kariba"
+    ],
+    [
+     "卡里巴水库",
+     "卡里巴水庫",
+     "卡里巴水壩",
+     "卡里巴水湖"
+    ],
+    [
+     "卡里巴水庫",
+     "卡里巴水壩",
+     "卡里巴水湖"
+    ],
+    [
+     "Lago Kariba"
+    ],
+    [
+     "lac Kariba",
+     "Lac Kariba"
+    ],
+    [
+     "カリバ湖"
+    ],
+    [
+     "카리바호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 5400,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5400,
+   "ratio": 0.89
+  },
+  {
+   "en": "Lake Kyoga",
+   "names": [
+    "Lake Kyoga",
+    "基奥加湖",
+    "基奧加湖",
+    "Kyoga",
+    "Kyoga",
+    "キオガ湖",
+    "키오가호"
+   ],
+   "lon": 33.006,
+   "lat": 1.472,
+   "q": "Q124978",
+   "ne": "Lake Kyoga",
+   "shape_km2": 1990.3,
+   "wd": [
+    [
+     "Lake Kyoga"
+    ],
+    [
+     "基奥加湖",
+     "基奧加湖"
+    ],
+    [
+     "基奧加湖"
+    ],
+    [
+     "Lago Kyoga"
+    ],
+    [
+     "lac Kyoga",
+     "Lac Kyoga"
+    ],
+    [
+     "キオガ湖",
+     "キョガ湖",
+     "チョガ湖",
+     "キョーガ湖"
+    ],
+    [
+     "키오가호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1720,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1720,
+   "ratio": 1.16
+  },
+  {
+   "en": "Lake Ozero Kubenskoye",
+   "names": [
+    "Lake Ozero Kubenskoye",
+    "库边斯科耶湖",
+    "庫邊斯科耶湖",
+    "Kubenskoye",
+    "Koubenskoïe",
+    "クベンスコエ湖",
+    "오제로 쿠벤스코예"
+   ],
+   "lon": 39.469,
+   "lat": 59.657,
+   "q": "Q1463552",
+   "ne": "Ozero Kubenskoye",
+   "shape_km2": 461.6,
+   "wd": [
+    [
+     "Kubenskoe",
+     "Lake Kubenskoye"
+    ],
+    [
+     "库边斯科耶湖",
+     "庫邊斯科耶湖"
+    ],
+    [
+     "庫邊斯科耶湖"
+    ],
+    [
+     "Lago Kubenskoye"
+    ],
+    [
+     "lac Koubenskoïe",
+     "Lac Koubenskoïe"
+    ],
+    [
+     "クベンスコエ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 407,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 407,
+   "ratio": 1.13
+  },
+  {
+   "en": "Lake Bodensee",
+   "names": [
+    "Lake Bodensee",
+    "博登湖",
+    "博登湖",
+    "Constanza",
+    "Constance",
+    "ボーデン湖",
+    "보덴호"
+   ],
+   "lon": 9.4,
+   "lat": 47.612,
+   "q": "Q4127",
+   "ne": "Bodensee",
+   "shape_km2": 483.5,
+   "wd": [
+    [
+     "Lake Constance",
+     "Lac de Constance",
+     "Lake Boden"
+    ],
+    [
+     "博登湖"
+    ],
+    [
+     "博登湖"
+    ],
+    [
+     "lago de Constanza",
+     "Constanza",
+     "Lago de Constanza"
+    ],
+    [
+     "lac de Constance",
+     "Lac de Constance"
+    ],
+    [
+     "ボーデン湖"
+    ],
+    [
+     "보덴호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 536,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 536,
+   "ratio": 0.9
+  },
+  {
+   "en": "Lake Argyle",
+   "names": [
+    "Lake Argyle",
+    "阿盖尔湖",
+    "亞蓋爾湖",
+    "Lago Argyle",
+    "Argyle",
+    "アーガイル湖",
+    "아가일호"
+   ],
+   "lon": 128.755,
+   "lat": -16.389,
+   "q": "Q1757739",
+   "ne": "Lake Argyle",
+   "shape_km2": 1906.4,
+   "wd": [
+    [
+     "Lake Argyle"
+    ],
+    [
+     "阿盖尔湖"
+    ],
+    [
+     "阿盖尔湖"
+    ],
+    [],
+    [
+     "lac Argyle",
+     "Lake Argyle",
+     "Lac Argyle"
+    ],
+    [
+     "アーガイル湖",
+     "レイクアーガイル"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 703,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 703,
+   "ratio": 2.71
+  },
+  {
+   "en": "Lake Ngoring Hu",
+   "names": [
+    "Lake Ngoring Hu",
+    "鄂陵湖",
+    "鄂陵湖",
+    "Eling",
+    "Lac Ngoring",
+    "ゴレン湖",
+    "응고링 후"
+   ],
+   "lon": 97.707,
+   "lat": 34.917,
+   "q": "Q847864",
+   "ne": "Ngoring Hu",
+   "shape_km2": 543.6,
+   "wd": [
+    [
+     "Ngoring Lake",
+     "Eling Lake"
+    ],
+    [
+     "鄂陵湖",
+     "柏海"
+    ],
+    [
+     "鄂陵湖",
+     "柏海"
+    ],
+    [
+     "Lago Eling"
+    ],
+    [
+     "lac Ngoring",
+     "Lac Ngoring"
+    ],
+    [
+     "鄂陵湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 610.7,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 610.7,
+   "ratio": 0.89
+  },
+  {
+   "en": "Lake Gyaring Hu",
+   "names": [
+    "Lake Gyaring Hu",
+    "扎陵湖",
+    "扎陵湖",
+    "Zaling",
+    "Gyaring",
+    "ギャリン湖",
+    "갸링 후"
+   ],
+   "lon": 97.254,
+   "lat": 34.938,
+   "q": "Q4128895",
+   "ne": "Gyaring Hu",
+   "shape_km2": 540.7,
+   "wd": [
+    [
+     "Gyaring Lake"
+    ],
+    [
+     "扎陵湖",
+     "札陵湖"
+    ],
+    [
+     "扎陵湖",
+     "札陵湖"
+    ],
+    [
+     "Lago Zaling"
+    ],
+    [
+     "lac Gyaring",
+     "lac Zhaling",
+     "Zhaling",
+     "Gyaring",
+     "Lac Gyaring"
+    ],
+    [
+     "ギャリン湖"
+    ],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Lake Toktogul Res",
+   "names": [
+    "Lake Toktogul Res",
+    "托克托古尔水库",
+    "託克託古水庫",
+    "Toktogul",
+    "Toktogoul",
+    "トクトグル貯水ダム",
+    "톡토굴 수 삭타기치"
+   ],
+   "lon": 72.899,
+   "lat": 41.8,
+   "q": "Q16508570",
+   "ne": "Toktogul Res.",
+   "shape_km2": 659.5,
+   "wd": [
+    [
+     "Toktogul Reservoir"
+    ],
+    [],
+    [],
+    [
+     "Embalse de Toktogul"
+    ],
+    [
+     "lac de Toktogoul",
+     "Lac de Toktogoul"
+    ],
+    [
+     "トクトグル貯水池",
+     "トクトグル・ダム湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 284,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 284,
+   "ratio": 2.32
+  },
+  {
+   "en": "Lake Volta",
+   "names": [
+    "Lake Volta",
+    "沃尔特水库",
+    "沃爾特水庫",
+    "Volta",
+    "Volta",
+    "ヴォルタ湖",
+    "볼타호"
+   ],
+   "lon": -0.189,
+   "lat": 7.519,
+   "q": "Q201679",
+   "ne": "Lake Volta",
+   "shape_km2": 17524.5,
+   "wd": [
+    [
+     "Lake Volta",
+     "Volta Lake"
+    ],
+    [
+     "沃尔特水库",
+     "伏爾塔水庫"
+    ],
+    [
+     "沃爾特水庫",
+     "沃尔特水库",
+     "伏爾塔水庫"
+    ],
+    [
+     "Lago Volta",
+     "Volta"
+    ],
+    [
+     "lac Volta",
+     "Lac Volta"
+    ],
+    [
+     "ヴォルタ湖",
+     "ボルタ湖"
+    ],
+    [
+     "볼타호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 8502,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 8502,
+   "ratio": 2.06
+  },
+  {
+   "en": "South Aral Sea",
+   "names": [
+    "South Aral Sea",
+    "南咸海",
+    "南鹹海",
+    "Mar de Aral Sur",
+    "Grande Aral",
+    "南アラル海",
+    "사우스 아랄 씨"
+   ],
+   "lon": 58.558,
+   "lat": 45.153,
+   "q": "Q276776",
+   "ne": "South Aral Sea",
+   "shape_km2": 3223.3,
+   "wd": [
+    [
+     "South Aral Sea"
+    ],
+    [
+     "南咸海",
+     "南鹹海"
+    ],
+    [
+     "南鹹海",
+     "南咸海"
+    ],
+    [
+     "Mar de Aral Sur",
+     "Mar de Aral del Sur"
+    ],
+    [
+     "Grande Aral"
+    ],
+    [
+     "南アラル海"
+    ],
+    [
+     "남아랄해",
+     "남 아랄해",
+     "남부아랄해",
+     "남부 아랄해"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3500,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 7300,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 10780,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3500,
+   "ratio": 0.92
+  },
+  {
+   "en": "North Aral Sea",
+   "names": [
+    "North Aral Sea",
+    "北咸海",
+    "北鹹海",
+    "Mar de Aral Norte",
+    "Petite mer d'Aral",
+    "北アラル海",
+    "노스 아랄 씨"
+   ],
+   "lon": 60.711,
+   "lat": 46.447,
+   "q": "Q3358037",
+   "ne": "North Aral Sea",
+   "shape_km2": 3421,
+   "wd": [
+    [
+     "North Aral Sea"
+    ],
+    [
+     "北咸海",
+     "小鹹海"
+    ],
+    [
+     "北咸海",
+     "小鹹海"
+    ],
+    [
+     "Mar de Aral Norte",
+     "Mar de Aral del Norte"
+    ],
+    [
+     "Petite mer d'Aral"
+    ],
+    [
+     "北アラル海"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 3300,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 2550,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 3105,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3300,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Balkhash",
+   "names": [
+    "Lake Balkhash",
+    "巴尔喀什湖",
+    "巴爾喀什湖",
+    "Baljash",
+    "Balkhach",
+    "バルハシ湖",
+    "발하시호"
+   ],
+   "lon": 75.615,
+   "lat": 46.544,
+   "q": "Q134485",
+   "ne": "Lake Balkhash",
+   "shape_km2": 17440,
+   "wd": [
+    [
+     "Lake Balkhash",
+     "Lake Balkash",
+     "Balkhash",
+     "Balkash",
+     "Balkhash Lake",
+     "Balkash Lake"
+    ],
+    [
+     "巴尔喀什湖",
+     "巴爾喀什湖"
+    ],
+    [
+     "巴爾喀什湖",
+     "巴尔喀什湖"
+    ],
+    [
+     "Lago Baljash",
+     "Balhash",
+     "Lago Balkhash",
+     "Balkash",
+     "Balkhash"
+    ],
+    [
+     "lac Balkhach",
+     "Balkhach",
+     "Lac Balkash",
+     "Lac Balkhach"
+    ],
+    [
+     "バルハシ湖",
+     "巴爾喀什湖"
+    ],
+    [
+     "발하시호",
+     "발카슈 호수",
+     "발카슈 호",
+     "발하슈 호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 18200,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 18740,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 18200,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lake Tanganyika",
+   "names": [
+    "Lake Tanganyika",
+    "坦干依喀湖",
+    "坦幹依喀湖",
+    "Tanganica",
+    "Tanganyika",
+    "タンガニーカ湖",
+    "탕가니카호"
+   ],
+   "lon": 29.753,
+   "lat": -6.338,
+   "q": "Q5511",
+   "ne": "Lake Tanganyika",
+   "shape_km2": 32733,
+   "wd": [
+    [
+     "Lake Tanganyika",
+     "Tanganyika"
+    ],
+    [
+     "坦噶尼喀湖",
+     "坦干依喀湖"
+    ],
+    [
+     "坦干依喀湖"
+    ],
+    [
+     "lago Tanganica",
+     "Lago Tanganica"
+    ],
+    [
+     "lac Tanganyika",
+     "Tanganyika",
+     "Lac Tanganyika"
+    ],
+    [
+     "タンガニーカ湖"
+    ],
+    [
+     "탕가니카호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 32900,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 32900,
+   "ratio": 0.99
+  },
+  {
+   "en": "Lake Mirim Lagoon",
+   "names": [
+    "Lake Mirim Lagoon",
+    "密林湖",
+    "密林湖",
+    "Merín",
+    "Lagoa Mirim",
+    "メリン湖",
+    "미링호"
+   ],
+   "lon": -53.082,
+   "lat": -32.81,
+   "q": "Q876280",
+   "ne": "Lagoa Mirim",
+   "shape_km2": 3767.2,
+   "wd": [
+    [
+     "Lagoa Mirim",
+     "Logoon Mirim",
+     "Lake Merin",
+     "Lagoon Mirim"
+    ],
+    [
+     "米林潟湖",
+     "米林湖"
+    ],
+    [
+     "米林潟湖",
+     "米林湖"
+    ],
+    [
+     "Laguna Merín",
+     "Merín",
+     "Merin",
+     "Mirim",
+     "Laguna Merin"
+    ],
+    [
+     "Lagoa Mirim",
+     "Lagune Merín",
+     "Lagune Mirim"
+    ],
+    [
+     "メリン湖",
+     "ミリン湖"
+    ],
+    [
+     "미링호",
+     "메린 호",
+     "미림 호",
+     "메림 호",
+     "미림 석호",
+     "미링 석호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 3994,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 3994,
+   "ratio": 0.94
+  },
+  {
+   "en": "Lake Manitoba",
+   "names": [
+    "Lake Manitoba",
+    "缅尼托巴湖",
+    "曼尼託巴湖",
+    "Manitoba",
+    "Manitoba",
+    "マニトバ湖",
+    "매니토바호"
+   ],
+   "lon": -98.63,
+   "lat": 50.873,
+   "q": "Q645901",
+   "ne": "Lake Manitoba",
+   "shape_km2": 4735.3,
+   "wd": [
+    [
+     "Lake Manitoba"
+    ],
+    [
+     "缅尼托巴湖",
+     "馬尼托巴湖"
+    ],
+    [
+     "曼尼托巴湖",
+     "馬尼托巴湖"
+    ],
+    [
+     "Lago Manitoba",
+     "Manitoba"
+    ],
+    [
+     "lac Manitoba",
+     "Lac Manitoba"
+    ],
+    [
+     "マニトバ湖"
+    ],
+    [
+     "매니토바호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4624,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4624,
+   "ratio": 1.02
+  },
+  {
+   "en": "Lake Winnipegosis",
+   "names": [
+    "Lake Winnipegosis",
+    "温尼伯戈西斯湖",
+    "溫尼伯戈西斯湖",
+    "Winnipegosis",
+    "Winnipegosis",
+    "ウィニペゴシス湖",
+    "위니페고시스호"
+   ],
+   "lon": -100.25,
+   "lat": 52.657,
+   "q": "Q934638",
+   "ne": "Lake Winnipegosis",
+   "shape_km2": 5426.5,
+   "wd": [
+    [
+     "Lake Winnipegosis"
+    ],
+    [
+     "温尼伯戈西斯湖",
+     "溫尼伯戈西斯湖"
+    ],
+    [
+     "溫尼伯戈西斯湖"
+    ],
+    [
+     "Lago Winnipegosis"
+    ],
+    [
+     "lac Winnipegosis",
+     "Lac Winnipegosis"
+    ],
+    [
+     "ウィニペゴシス湖",
+     "ウィニピジス湖",
+     "ウィニピグース湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 5164,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5164,
+   "ratio": 1.05
+  },
+  {
+   "en": "Lake Réservoir Manicouagan",
+   "names": [
+    "Lake Réservoir Manicouagan",
+    "曼尼古根陨石坑",
+    "曼尼古根隕石坑",
+    "Manicouagan",
+    "Manicouagan",
+    "マニクアガン湖",
+    "레저보어 매니쿠아간"
+   ],
+   "lon": -68.565,
+   "lat": 51.445,
+   "q": "Q756106",
+   "ne": "Réservoir Manicouagan",
+   "shape_km2": 2431.4,
+   "wd": [
+    [
+     "Manicouagan Reservoir",
+     "Lake Manicouagan",
+     "Eye of Quebec"
+    ],
+    [
+     "马尼夸根陨石坑"
+    ],
+    [
+     "馬尼夸根隕石坑",
+     "马尼夸根陨石坑"
+    ],
+    [
+     "Lago Manicouagan",
+     "Embalse de Manicouagan",
+     "Embalse Manicouagan",
+     "Presa de Manicouagan",
+     "Presa Manicouagan"
+    ],
+    [
+     "réservoir Manicouagan",
+     "Manicouagan",
+     "Réservoir Manicouagan"
+    ],
+    [
+     "マニクアガン湖",
+     "マニコーガン湖",
+     "マニクアガン貯水湖",
+     "マニコーガン貯水湖",
+     "マニクアガン貯水池",
+     "マニコーガン貯水池"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1942,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1942,
+   "ratio": 1.25
+  },
+  {
+   "en": "Lake Syvash",
+   "names": [
+    "Lake Syvash",
+    "锡瓦什湖",
+    "錫瓦什湖",
+    "Mar de Syvach",
+    "Syvach",
+    "腐海",
+    "시바시"
+   ],
+   "lon": 34.524,
+   "lat": 45.913,
+   "q": "Q1130771",
+   "ne": "Syvash",
+   "shape_km2": 2375.2,
+   "wd": [
+    [
+     "Syvash Bay",
+     "Sivash",
+     "Syvash"
+    ],
+    [
+     "锡瓦什湖",
+     "锡瓦什湾"
+    ],
+    [
+     "錫瓦什湖",
+     "锡瓦什湖",
+     "锡瓦什湾"
+    ],
+    [
+     "Mar de Syvach",
+     "Sivash",
+     "Mar de Sivash"
+    ],
+    [
+     "Syvach",
+     "Mer Putride",
+     "Sivach",
+     "Mer de Syvach"
+    ],
+    [
+     "腐海",
+     "スィヴァーシュ",
+     "シヴァーシュ"
+    ],
+    [
+     "시바시"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2560,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2560,
+   "ratio": 0.93
+  },
+  {
+   "en": "Lake Saimaa",
+   "names": [
+    "Lake Saimaa",
+    "塞马湖",
+    "塞馬湖",
+    "Saimaa",
+    "Saimaa",
+    "サイマー湖",
+    "사이마호"
+   ],
+   "lon": 28.44,
+   "lat": 62.074,
+   "q": "Q192770",
+   "ne": "Lake Saimaa",
+   "shape_km2": 9319.1,
+   "wd": [
+    [
+     "Saimaa",
+     "Suur-Saimaa",
+     "Saimen",
+     "Lake Saimaa"
+    ],
+    [
+     "塞马湖",
+     "Saimaa",
+     "塞馬湖"
+    ],
+    [
+     "塞馬湖",
+     "Saimaa"
+    ],
+    [
+     "lago Saimaa",
+     "Saimaa",
+     "Lago Saimaa"
+    ],
+    [
+     "Saimaa",
+     "Saimen",
+     "Suur-Saimaa",
+     "Lac Saimaa"
+    ],
+    [
+     "サイマー湖",
+     "Saimaa"
+    ],
+    [
+     "사이마호",
+     "Saimaa"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 4400,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4400,
+   "ratio": 2.12
+  },
+  {
+   "en": "Churchill Lake",
+   "names": [
+    "Churchill Lake",
+    "丘吉尔湖",
+    "丘吉爾湖",
+    "Lago Churchill",
+    "Churchill",
+    "チャーチル湖",
+    "처칠호"
+   ],
+   "lon": -108.427,
+   "lat": 56.088,
+   "q": "Q1089891",
+   "ne": "Churchill Lake",
+   "shape_km2": 2509,
+   "wd": [
+    [
+     "Churchill Lake",
+     "Churchill"
+    ],
+    [
+     "丘吉爾湖"
+    ],
+    [
+     "丘吉爾湖"
+    ],
+    [],
+    [
+     "lac Churchill",
+     "Churchill Lake",
+     "Churchill",
+     "Lac Churchill"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 559,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 559,
+   "ratio": 4.49
+  },
+  {
+   "en": "Lake General Carrera/Buenos Aires",
+   "names": [
+    "Lake General Carrera/Buenos Aires",
+    "布宜诺斯艾利斯湖",
+    "布宜諾斯艾利斯湖",
+    "Buenos Aires/General Carrera",
+    "Buenos Aires/General Carrera",
+    "ヘネラル・カレーラ湖",
+    "헤네랄카레라호"
+   ],
+   "lon": -71.992,
+   "lat": -46.511,
+   "q": "Q503842",
+   "ne": "Lago Buenos Aires",
+   "shape_km2": 1891.2,
+   "wd": [
+    [
+     "Lake General Carrera/Buenos Aires",
+     "General Carrera Lake",
+     "Lake General Carrera",
+     "Lake Buenos Aires",
+     "Buenos Aires Lake",
+     "Chelenko Lake"
+    ],
+    [
+     "布宜诺斯艾利斯湖",
+     "Lago General Carrera",
+     "卡雷拉将军湖",
+     "卡雷拉將軍湖",
+     "Lago Buenos Aires",
+     "布宜诺斯艾利斯湖/卡雷拉將軍湖"
+    ],
+    [
+     "布宜諾斯艾利斯湖",
+     "布宜诺斯艾利斯湖",
+     "Lago General Carrera",
+     "卡雷拉将军湖",
+     "卡雷拉將軍湖",
+     "Lago Buenos Aires",
+     "布宜诺斯艾利斯湖/卡雷拉將軍湖"
+    ],
+    [
+     "Lago Buenos Aires/General Carrera",
+     "Lago General Carrera",
+     "Lago Buenos Aires General Carrera",
+     "Lago Buenos Aires y General Carrera",
+     "Lago Buenos Aires",
+     "Lago Chelenko"
+    ],
+    [
+     "lac Buenos Aires/General Carrera",
+     "Lac Buenos Aires",
+     "Lac General Carrera",
+     "Lac Buenos Aires/General Carrera"
+    ],
+    [
+     "ヘネラル・カレーラ湖",
+     "ヘネラルカレーラ湖",
+     "ヘネラル・カレラ湖",
+     "ブエノス・アイレス湖",
+     "ブエノスアイレス湖",
+     "ヘネラルカレラ湖"
+    ],
+    [
+     "헤네랄카레라호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1850,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1850,
+   "ratio": 1.02
+  },
+  {
+   "en": "Lake Päijänne",
+   "names": [
+    "Lake Päijänne",
+    "派延奈湖",
+    "派延奈湖",
+    "Päijänne",
+    "Päijänne",
+    "パイエンネ湖",
+    "파이옌느"
+   ],
+   "lon": 25.947,
+   "lat": 62.188,
+   "q": "Q213769",
+   "ne": "Päijänne",
+   "shape_km2": 4536.2,
+   "wd": [
+    [
+     "Päijänne"
+    ],
+    [
+     "派延奈湖"
+    ],
+    [
+     "派延奈湖"
+    ],
+    [
+     "Lago Päijänne",
+     "Päijänne",
+     "Paijanne",
+     "Paijänne"
+    ],
+    [
+     "Päijänne",
+     "Paijanne",
+     "Lac Paijanne",
+     "Lac Päijänne"
+    ],
+    [
+     "パイエンネ湖",
+     "パイヤンネ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 1082.8851,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1082.8851,
+   "ratio": 4.19
+  },
+  {
+   "en": "Lake Srednye Kuyto",
+   "names": [
+    "Lake Srednye Kuyto",
+    "中库伊托湖",
+    "中庫伊託湖",
+    "Lago Srednye Kuyto",
+    "Lake Srednye Kuyto",
+    "スレドニ・カイト湖",
+    "스레드니예 쿠이토호"
+   ],
+   "lon": 31.158,
+   "lat": 65.079,
+   "q": "Q1894057",
+   "ne": "Lake Srednye Kuyto",
+   "shape_km2": 644.5,
+   "wd": [
+    [
+     "Sredneye Kuyto",
+     "Lake Sredneye Kuyto",
+     "Srednee Kuyto"
+    ],
+    [
+     "中库伊托湖",
+     "中庫伊托湖",
+     "中奎托湖"
+    ],
+    [
+     "中庫伊托湖",
+     "中奎托湖"
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 257,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 257,
+   "ratio": 2.51
+  },
+  {
+   "en": "Kakhovka Reservoir",
+   "names": [
+    "Kakhovka Reservoir",
+    "卡霍夫卡水库",
+    "卡霍夫卡水庫",
+    "Kajovka",
+    "Kakhovka",
+    "カホフカ貯水池",
+    "카호브카 저수지"
+   ],
+   "lon": 34.465,
+   "lat": 47.51,
+   "q": "Q1540436",
+   "ne": "Kakhovka Reservoir",
+   "shape_km2": 2394.6,
+   "wd": [
+    [
+     "Kakhovka Reservoir"
+    ],
+    [
+     "卡霍夫卡水库",
+     "卡霍夫卡水庫"
+    ],
+    [
+     "卡霍夫卡水庫"
+    ],
+    [
+     "Embalse de Kajovka",
+     "Presa de Kajovka",
+     "Pantano de Kajovka",
+     "Presa y embalse de Kajovka",
+     "Presa y pantano de Kajovka"
+    ],
+    [
+     "réservoir de Kakhovka",
+     "Lac artificiel de Khakovka",
+     "Lac artificiel de Kakhovka",
+     "Réservoir de Kakhovka"
+    ],
+    [
+     "カホフカ貯水池"
+    ],
+    [
+     "카호우카호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 2155,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2155,
+   "ratio": 1.11
+  },
+  {
+   "en": "Samara Reservoir",
+   "names": [
+    "Samara Reservoir",
+    "古比雪夫水库",
+    "古比雪夫水庫",
+    "Kúibyshev",
+    "Kouïbychev",
+    "クイビシェフ湖",
+    "사마라 레저보어"
+   ],
+   "lon": 49.001,
+   "lat": 54.743,
+   "q": "Q745937",
+   "ne": "Samara Reservoir",
+   "shape_km2": 6679.4,
+   "wd": [
+    [
+     "Kuybyshev Reservoir"
+    ],
+    [
+     "古比雪夫水库",
+     "古比雪夫水庫"
+    ],
+    [
+     "古比雪夫水庫"
+    ],
+    [
+     "Embalse de Kúibyshev",
+     "Presa de Kuibishev",
+     "Embalse de Kuibyshev"
+    ],
+    [
+     "réservoir de Kouïbychev",
+     "Réservoir Kouïbychev",
+     "Réservoir Kuybyshev",
+     "Reservoir de Kouibychev",
+     "Réservoir de Kouïbychev"
+    ],
+    [
+     "クイビシェフ湖",
+     "クイビシェフ・ダム湖",
+     "クイビシェフ貯水池"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 6450,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 6450,
+   "ratio": 1.04
+  },
+  {
+   "en": "Lake Powell",
+   "names": [
+    "Lake Powell",
+    "鲍威尔湖",
+    "鮑威爾湖",
+    "Powell",
+    "Powell",
+    "パウエル湖",
+    "파월호"
+   ],
+   "lon": -110.919,
+   "lat": 37.215,
+   "q": "Q667507",
+   "ne": "Lake Powell",
+   "shape_km2": 1066,
+   "wd": [
+    [
+     "Lake Powell",
+     "Escalante Lake",
+     "Glen Canyon Reservoir"
+    ],
+    [
+     "鲍威尔湖"
+    ],
+    [
+     "鲍威尔湖"
+    ],
+    [
+     "Lago Powell"
+    ],
+    [
+     "lac Powell",
+     "Lac Powell"
+    ],
+    [
+     "パウエル湖",
+     "レイクパウエル"
+    ],
+    [
+     "파월호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 658,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 658,
+   "ratio": 1.62
+  },
+  {
+   "en": "Southern Indian Lake",
+   "names": [
+    "Southern Indian Lake",
+    "南印第安湖",
+    "南印第安湖",
+    "Southern Indian",
+    "Southern Indian",
+    "サザンインディアン湖",
+    "사우던 인디언호"
+   ],
+   "lon": -98.714,
+   "lat": 57.097,
+   "q": "Q1888211",
+   "ne": "Southern Indian Lake",
+   "shape_km2": 2490,
+   "wd": [
+    [
+     "Southern Indian Lake"
+    ],
+    [
+     "南印第安湖"
+    ],
+    [
+     "南印第安湖"
+    ],
+    [
+     "Lago Southern Indian"
+    ],
+    [
+     "lac Southern Indian",
+     "Southern Indian Lake",
+     "Lac Southern Indian"
+    ],
+    [
+     "サザンインディアン湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2200,
+     "unit": "Q712226"
+    },
+    {
+     "amount": 2015,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2200,
+   "ratio": 1.13
+  },
+  {
+   "en": "Lake Represa de Sobradinho",
+   "names": [
+    "Lake Represa de Sobradinho",
+    "索布拉迪纽水库",
+    "索布拉迪紐水庫",
+    "Sobradinho",
+    "Sobradinho",
+    "ソブラジーニョ湖",
+    "레프레사 데 소브라지뉴"
+   ],
+   "lon": -42.129,
+   "lat": -10.116,
+   "q": "Q3234165",
+   "ne": "Represa de Sobradinho",
+   "shape_km2": 9295.4,
+   "wd": [
+    [
+     "Sobradinho Reservoir",
+     "Represa de Sobradinho"
+    ],
+    [
+     "索布拉迪紐水庫"
+    ],
+    [
+     "索布拉迪紐水庫"
+    ],
+    [
+     "Embalse de Sobradinho"
+    ],
+    [
+     "lac de Sobradinho",
+     "Lac de Sobradinho"
+    ],
+    [
+     "ソブラジーニョ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 4220,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4220,
+   "ratio": 2.2
+  },
+  {
+   "en": "Fort Peck Lake",
+   "names": [
+    "Fort Peck Lake",
+    "佩克堡湖",
+    "派克堡湖",
+    "Lago Fort Peck",
+    "Fort Peck",
+    "フォート・ペック湖",
+    "포트 펙호"
+   ],
+   "lon": -106.959,
+   "lat": 47.709,
+   "q": "Q4492006",
+   "ne": "Ft. Peck Lake",
+   "shape_km2": 2641.9,
+   "wd": [
+    [
+     "Fort Peck Lake"
+    ],
+    [],
+    [],
+    [],
+    [
+     "lac Fort Peck",
+     "Lac de Fort Peck"
+    ],
+    [
+     "フォート・ペック湖"
+    ],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Bratsk Reservoir",
+   "names": [
+    "Bratsk Reservoir",
+    "布拉茨克水库",
+    "布拉茨克水庫",
+    "Bratsk",
+    "Bratsk",
+    "ブラーツクダム",
+    "브라츠크 레저보어"
+   ],
+   "lon": 102.385,
+   "lat": 55.296,
+   "q": "Q899803",
+   "ne": "Bratsk Reservoir",
+   "shape_km2": 5645.7,
+   "wd": [
+    [
+     "Bratsk Reservoir"
+    ],
+    [
+     "布拉茨克水庫"
+    ],
+    [
+     "布拉茨克水庫"
+    ],
+    [
+     "Embalse Bratsk",
+     "Embalse de Bratsk"
+    ],
+    [
+     "réservoir de Bratsk",
+     "Réservoir Bratsk",
+     "Réservoir de bratsk",
+     "Reservoir de Bratsk",
+     "Lac de Bratsk",
+     "Réservoir de Bratsk"
+    ],
+    [
+     "ブラーツクダム"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 5470,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5470,
+   "ratio": 1.03
+  },
+  {
+   "en": "Falcon Lake",
+   "names": [
+    "Falcon Lake",
+    "猎鹰湖",
+    "法爾康湖",
+    "Falcón",
+    "Falcon International",
+    "ファルコン湖",
+    "팔콘호"
+   ],
+   "lon": -99.268,
+   "lat": 26.8,
+   "q": "Q4967120",
+   "ne": "Falcon Lake",
+   "shape_km2": 617.1,
+   "wd": [
+    [
+     "Falcon International Reservoir"
+    ],
+    [
+     "福尔肯国际水库"
+    ],
+    [
+     "福尔肯国际水库"
+    ],
+    [
+     "Lago Falcón",
+     "Lago Falcon"
+    ],
+    [
+     "Falcon International Reservoir"
+    ],
+    [
+     "ファルコン湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 87400,
+     "unit": "Q81292"
+    }
+   ],
+   "wd_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Wheeler Lake",
+   "names": [
+    "Wheeler Lake",
+    "韦勒湖",
+    "韋勒湖",
+    "Wheeler",
+    "Wheeler",
+    "ウィーラー湖",
+    "휠러호"
+   ],
+   "lon": -87.277,
+   "lat": 34.743,
+   "q": "Q3561541",
+   "ne": "Wheeler Lake",
+   "shape_km2": 529.1,
+   "wd": [
+    [
+     "Wheeler Lake"
+    ],
+    [
+     "韋勒湖"
+    ],
+    [
+     "韋勒湖"
+    ],
+    [
+     "Lago Wheeler"
+    ],
+    [
+     "lac Wheeler",
+     "Lac Wheeler"
+    ],
+    [
+     "ウィーラー湖",
+     "ホイーラー湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 272,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 272,
+   "ratio": 1.95
+  },
+  {
+   "en": "Lake Disappointment",
+   "names": [
+    "Lake Disappointment",
+    "失望湖",
+    "失望湖",
+    "Disappointment",
+    "Disappointment",
+    "ディサポイントメント湖",
+    "디서포인트먼트호"
+   ],
+   "lon": 122.799,
+   "lat": -23.457,
+   "q": "Q1638191",
+   "ne": "Lake Disappointment",
+   "shape_km2": 1186.2,
+   "wd": [
+    [
+     "Kumpupintil Lake",
+     "Lake Disappointment"
+    ],
+    [
+     "失望湖"
+    ],
+    [
+     "失望湖"
+    ],
+    [
+     "Lago Disappointment",
+     "Lago Kumpupintil"
+    ],
+    [
+     "lac Disappointment",
+     "Lac Disappointment"
+    ],
+    [
+     "ディサポイントメント湖",
+     "クンプピンティル湖"
+    ],
+    [
+     "디서포인트먼트호"
+    ]
+   ],
+   "wd_area": [
+    {
+     "amount": 1500,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 1500,
+   "ratio": 0.79
+  },
+  {
+   "en": "Lake Mackay",
+   "names": [
+    "Lake Mackay",
+    "麦凯湖",
+    "馬開湖",
+    "Mackay",
+    "Mackay",
+    "マッカイ湖",
+    "맥케이호"
+   ],
+   "lon": 128.807,
+   "lat": -22.394,
+   "q": "Q1074063",
+   "ne": "Lake Mackay",
+   "shape_km2": 3774,
+   "wd": [
+    [
+     "Lake Mackay",
+     "Wilkinkarra",
+     "Wilkin Karra"
+    ],
+    [
+     "麦凯湖"
+    ],
+    [
+     "麦凯湖"
+    ],
+    [
+     "Lago Mackay"
+    ],
+    [
+     "lac Mackay",
+     "Lac Mackay"
+    ],
+    [
+     "マッカイ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 4737,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4737,
+   "ratio": 0.8
+  },
+  {
+   "en": "Lake Gairdner",
+   "names": [
+    "Lake Gairdner",
+    "盖尔德纳湖",
+    "蓋爾德納湖",
+    "Gairdner",
+    "Gairdner",
+    "ゲアドナー湖",
+    "가어드너호"
+   ],
+   "lon": 135.948,
+   "lat": -31.639,
+   "q": "Q965973",
+   "ne": "Lake Gairdner",
+   "shape_km2": 4588.9,
+   "wd": [
+    [
+     "Lake Gairdner"
+    ],
+    [
+     "盖尔德纳湖"
+    ],
+    [
+     "盖尔德纳湖"
+    ],
+    [
+     "Lago Gairdner"
+    ],
+    [
+     "lac Gairdner",
+     "Lac Gairdner"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 4350,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 4350,
+   "ratio": 1.05
+  },
+  {
+   "en": "Lake Torrens",
+   "names": [
+    "Lake Torrens",
+    "托伦斯湖",
+    "託倫斯湖",
+    "Torrens",
+    "Torrens",
+    "トレンズ湖",
+    "토렌스호"
+   ],
+   "lon": 137.766,
+   "lat": -31.037,
+   "q": "Q163855",
+   "ne": "Lake Torrens",
+   "shape_km2": 5408,
+   "wd": [
+    [
+     "Lake Torrens",
+     "Ngarndamukia"
+    ],
+    [
+     "托伦斯湖"
+    ],
+    [
+     "托伦斯湖"
+    ],
+    [
+     "Lago Torrens"
+    ],
+    [
+     "lac Torrens",
+     "Lac Torrens"
+    ],
+    [
+     "トレンズ湖"
+    ],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 5700,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 5700,
+   "ratio": 0.95
+  },
+  {
+   "en": "Lake Frome",
+   "names": [
+    "Lake Frome",
+    "弗罗姆湖",
+    "夫倫湖",
+    "Frome",
+    "Frome",
+    "フローム湖",
+    "프롬호"
+   ],
+   "lon": 139.806,
+   "lat": -30.753,
+   "q": "Q626907",
+   "ne": "Lake Frome",
+   "shape_km2": 2628.8,
+   "wd": [
+    [
+     "Lake Frome"
+    ],
+    [],
+    [],
+    [
+     "Lago Frome"
+    ],
+    [
+     "Lake Frome"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [
+    {
+     "amount": 2596.15,
+     "unit": "Q712226"
+    }
+   ],
+   "wd_km2": 2596.15,
+   "ratio": 1.01
+  },
+  {
+   "en": "Lake Eyre North",
+   "names": [
+    "Lake Eyre North",
+    "北艾尔湖",
+    "北艾爾湖",
+    "Lago Eyre del norte",
+    "Eyre North",
+    "エア湖北",
+    "에어 노스호"
+   ],
+   "lon": 137.326,
+   "lat": -28.509,
+   "q": "Q21890573",
+   "ne": "Lake Eyre North",
+   "shape_km2": 9197.2,
+   "wd": [
+    [
+     "Lake Eyre North",
+     "Eyre North"
+    ],
+    [],
+    [],
+    [],
+    [
+     "Lake Eyre North"
+    ],
+    [],
+    []
+   ],
+   "wd_area": [],
+   "wd_km2": null,
+   "ratio": null
+  }
+ ]
+}
