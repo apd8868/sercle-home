@@ -24,8 +24,11 @@ def kana(s):
         elif n in SV:r=r[:-1]+SV[n];i+=2
         else:i+=1
         o+=r
-    o=re.sub('ou(?![aeiou])','ō',o);o=re.sub('oo(?![aeiou])','ō',o);o=re.sub('uu(?!n)','ū',o)
+    o=re.sub('ooo','oō',o);o=re.sub('o(?:o|u(?!n(?![aeiouy])))','ō',o);o=re.sub('uu(?!n(?![aeiouy]))','ū',o)  # u before syllabic n starts a new syllable (Hakuun); ooo = o + oo (Suzunoōtani)
     return o
+# GSI rows whose name has a character outside Shift_JIS (CSV shows '?'): 萊 U+840A, 屛 U+5C5B, 朳 U+6733 (the encodable
+# variants 莱 and 屏 would have survived); identity checked on Wikidata at the same point (README).
+RESTORE={'207':'薬萊山','214':'蔵王山＜屛風岳＞','242':'朳差岳','701':'屛風山'}
 SUF=[('岳',('だけ','たけ')),('嶽',('だけ','たけ')),('山',('さん','ざん','やま','せん','ぜん')),('峰',('みね','ほう','ぽう','ぼう')),('森',('もり',)),('岳',('がく',))]
 def seg(name,yomi):
     y=yomi.replace('ー','')
@@ -33,26 +36,39 @@ def seg(name,yomi):
     for k,ys in SUF:
         if name.endswith(k):
             for s in ys:
-                if y.endswith(s) and len(y)>len(s):return (kana(y[:-len(s)]).capitalize()+'-'+kana(s))
+                if y.endswith(s) and len(y)>len(s) and not y[:-len(s)].endswith('っ'):return (kana(y[:-len(s)]).capitalize()+'-'+kana(s))
     return kana(y).capitalize()
 def roman(name,yomi):
     DL=r'([（）＜＞・ 　\[\]])'
     ns=re.split(DL,name);ys=re.split(DL,yomi);out=''
+    ns=[x for x in ns if x];ys=[x for x in ys if x]
     al=len(ns)==len(ys)
+    nm=list(ns) if al else None
+    if not al and '（' in yomi and '（' not in name:
+        nm=[];j=0;depth=0;last=''
+        for y in ys:
+            if y=='（':depth+=1;nm.append('');continue
+            if y=='）':depth-=1;nm.append('');continue
+            if depth:nm.append(last);continue
+            nm.append(ns[j] if j<len(ns) else '');last=nm[-1];j+=1
+        if j!=len(ns):nm=None
     M={'[':'[',']':']','（':' (','）':')','＜':' – ','＞':'','・':' ',' ':' ','　':' '}
     for i,y in enumerate(ys):
         if y in M:out+=M[y];continue
         if not y:continue
-        out+=seg(ns[i] if al else '',y)
+        out+=seg(nm[i] if nm else '',y)
     return re.sub(r'\s+',' ',out).strip()
 p=sys.argv[2];S=json.load(open(p,encoding='utf-8'));old=list(S['summits'])
 def km(a,b,c,d):D=math.pi/180;return 6371*math.acos(min(1,math.sin(a*D)*math.sin(c*D)+math.cos(a*D)*math.cos(c*D)*math.cos((b-d)*D)))
 add=[];skip=[]
 for r in rows:
     seq,idx,name,yomi,h,kind,pref,lat,lon=r[:9];lat=float(lat);lon=float(lon);h=int(h)
+    restored=''
+    if '?' in name:
+        name=RESTORE[seq];restored='; kanji not encodable in the Shift_JIS CSV restored'
     near=[o for o in old if km(lat,lon,o[1],o[2])<0.1]
     if near:skip.append((name,near[0][0],h,near[0][3]));continue
-    add.append([name+' ('+roman(name,yomi)+')',lat,lon,h,'Geospatial Information Authority of Japan (GSI), 1,003-mountain list 2026-03-31, row %s (%s, metre)'%(seq,K[kind])])
+    add.append([name+' ('+roman(name,yomi)+')',lat,lon,h,'Geospatial Information Authority of Japan (GSI), 1,003-mountain list 2026-03-31, row %s (%s, metre%s)'%(seq,K[kind],restored)])
 S['summits']=old+add
 S['source']=S['source'].split(' Japanese list:')[0]+' Japanese list: all %d rows of the GSI 1,003-mountain list (1003zan20260331.csv, read 2026-12-29; GSI content terms, source: Geospatial Information Authority of Japan), name with a Hepburn romanisation of the GSI reading; %d rows already listed above are kept as curated.'%(len(rows),len(skip))
 json.dump(S,open(p,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

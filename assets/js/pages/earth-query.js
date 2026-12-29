@@ -134,7 +134,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    // An island group (hull over sea) is shown only on land, where nothing more specific than a sea matched.
    // On land a sea or ocean is not the feature of the click (review earth-056: coarse marine polygons cover coastal cities).
    if(onLand&&(!f||f.cls==='sea'||f.cls==='ocean'))f=F&&F.group||null;if(f&&f.cls==='group'&&!onLand)f=null;if(f)row(dl,t('qFeature'),f.name,(f.kind?t('qLand'+f.kind):t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1)))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'+(f.wd?' · Wikidata':'')));}
-  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
+  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],Math.min(3,(String(sm[3]).split('.')[1]||'').length))+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   {const dp=nearDeep(state.lat,state.lon);if(dp)row(dl,t('qDeep'),fmt(dp[3])+' ± '+fmt(dp[4])+' m',dp[0]+' · '+dp[5]+' · '+t('qDeepNote'));}
   if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){

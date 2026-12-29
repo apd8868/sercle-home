@@ -39,3 +39,21 @@ from 3,044.5 m at the point to 2,978-3,010 m 40-60 m west; the ridge 40-60 m eas
 So the -23.5 m is the list coordinate on a slope of about 1 m/m, not a wrong height: the nearby ridge is 4.7 m below
 the spot height (a map spot height in whole metres vs a later lidar DEM). Height and coordinate are kept as published
 (no coordinate is moved to improve agreement); the panel shows the survey value beside the DEM value.
+
+## Fix 3 (2026-12-29, model review earth-076)
+The VM review (worker claude, reviewer codex, 41 checks, 10 defect checks) found real romanisation faults; all reproduced
+locally and fixed in `build_gsi_summits.py`; summits.json rebuilt from the 12 curated entries (old builder chain reproduces
+the previous file exactly; the new chain changes 16 distinct names, no height or coordinate):
+- sokuon before a suffix was dropped: 月山 Ga-san -> Gassan, 別山 Be-san -> Bessan (stem ending in っ is not split);
+- long vowels: Oōsu -> Ōusu (大有珠), Ooe-yama -> Ōe-yama, Ooasahi -> Ōasahi, Sanpouiwa -> Sanpōiwa, Juunishin -> Jūnishin,
+  Ooamami, Ooetaka; u before syllabic n still starts a new syllable (白雲岳 Hakuun), ooo = o + ō (鈴ノ大谷山 Suzunoōtani);
+- name and reading split differently (蔵王山 rows 212-215): Zaōzan (Zaōsan) – Kumanodake -> Zaō-zan (Zaō-san) – Kumano-dake;
+- 4 names showed '?': the GSI CSV is Shift_JIS and cannot hold 萊 U+840A, 屛 U+5C5B, 朳 U+6733 (the encodable variants 莱
+  and 屏 would have survived). Restored to 薬萊山, 蔵王山＜屛風岳＞, 朳差岳, 屛風山; identity checked on Wikidata at the same
+  point (薬莱山 Q24865304 0 km, 屏風岳 Q11465722 0.01 km, 朳差岳 Q11261089 0.01 km; 屛風山 row 701 not on Wikidata, same
+  lost character and reading びょうぶ). The authority text of these rows says the kanji was restored;
+- curated Mount Fuji entry now cites row 396 (measured point) like the other curated GSI entries.
+Panel (apply_review076.py, branch + V20 + V23 copies): heights keep their published decimals (Ben Nevis 1,344.527 m, was
+1,344.53); the survey notes say the grid "usually" reads lower / shallower (GSI DEM +5.5 m at Kiyosumi, GMRT 8,387 m at
+Brownson Deep vs 8,378 m). Headless local simulation (production page, routed): Ben Nevis 1,344.527 m, 月山 (Gassan), Challenger
+Deep row, notes with "usually" (qaudit-review076.txt in ../deeps).

@@ -1,0 +1,113 @@
+== Ben Nevis: 37 lines, 27 flagged
+   EN Location details
+   EN 3.8 m/s · 13.6 km/h · From SW 235° · To NE ↗GFS Forecast · 2026-12-29 21:00 UTC
+   EN Ground elevation
+   EN 1,128 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -190 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -190 m
+   EN Surveyed summit height
+   EN 1,344.527 mBen Nevis · Ordnance Survey, 2016 · official survey, not the DEM grid value (a grid cell averages the summit and usually reads lower)
+   EN Ben Nevis · Ordnance Survey, 2016 · official survey, not the DEM grid value (a grid cell averages the summit and usually reads lower)
+   EN Quick reading (terrain tiles)
+   EN 1,318 mTerrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Terrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 1,182.9 mEGM96 N = 54.9 m (1° grid, ±2 m typical)
+   EN EGM96 N = 54.9 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN 1.8 °C · 98 % RHNOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 57.0°, -5.0°
+   EN NOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 57.0°, -5.0°
+   EN Sea-level pressure · rain rate
+   EN 994.8 hPa · 1.3 mm/hNOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 57.0°, -5.0°
+   EN NOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 57.0°, -5.0°
+   EN Observed precipitation
+   EN 0.65 mm/h · rainNASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN Airport observation
+   EN No reporting airport within 60 kmNOAA AWC METAR
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+== Gassan: 37 lines, 27 flagged
+   EN Location details
+   EN 7.5 m/s · 27.1 km/h · From WNW 302° · To ESE ↘GFS Forecast · 2026-12-29 21:00 UTC
+   EN Ground elevation
+   EN 1,943 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Surveyed summit height
+   EN 1,984 m月山 (Gassan) · Geospatial Information Authority of Japan (GSI), 1,003-mountain list 2026-03-31, row 232 (spot height, metre) · official survey, not the DE
+   EN 月山 (Gassan) · Geospatial Information Authority of Japan (GSI), 1,003-mountain list 2026-03-31, row 232 (spot height, metre) · official survey, not the DEM grid 
+   EN Quick reading (terrain tiles)
+   EN 1,971 mTerrain Tiles (open data) · 7 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Terrain Tiles (open data) · 7 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 1,983.1 mEGM96 N = 40.3 m (1° grid, ±2 m typical)
+   EN EGM96 N = 40.3 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -6.9 °C · 94 % RHNOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 38.5°, 140.0°
+   EN NOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 38.5°, 140.0°
+   EN Sea-level pressure · rain rate
+   EN 1,023.6 hPa · 0.9 mm/hNOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 38.5°, 140.0°
+   EN NOAA GFS · model forecast · 2026-12-29 20:29 UTC (linear between 18:00 and 21:00 UTC) · grid 38.5°, 140.0°
+   EN Observed precipitation
+   EN 2.2 mm/h · snowNASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN Airport observation
+   EN No reporting airport within 60 kmNOAA AWC METAR
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+== Challenger Deep: 55 lines, 45 flagged
+   EN Location details
+   EN 6.4 m/s · 22.9 km/h · From ENE 65° · To WSW ↙GFS Forecast · 2026-12-29 21:00 UTC
+   EN Water depth
+   EN 10,530 mSea-floor elevation -10,530 m · NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Sea-floor elevation -10,530 m · NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Depth (multibeam synthesis)
+   EN 10,924 mGMRT (LDEO) · ship multibeam surveys where they exist, otherwise the GEBCO grid · CC BY 4.0
+   EN GMRT (LDEO) · ship multibeam surveys where they exist, otherwise the GEBCO grid · CC BY 4.0
+   EN Nearby named feature
+   EN Mariana Trenchundersea feature · 3.3 km from the mapped feature · IHO-IOC GEBCO
+   EN undersea feature · 3.3 km from the mapped feature · IHO-IOC GEBCO
+   EN Measured deepest point depth
+   EN 10,924 ± 15 mChallenger Deep, Mariana Trench (Pacific Ocean) · Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj
+   EN Challenger Deep, Mariana Trench (Pacific Ocean) · Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 
+   EN Quick reading (terrain tiles)
+   EN 10,363 mSea-floor elevation -10,363 m · Terrain Tiles (open data) · 1,852 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and o
+   EN Sea-floor elevation -10,363 m · Terrain Tiles (open data) · 1,852 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 42.5 mEGM96 N = 42.5 m (1° grid, ±2 m typical)
+   EN EGM96 N = 42.5 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN 27.1 °C · 78 % RHNOAA GFS · model forecast · 2026-12-29 20:30 UTC (linear between 18:00 and 21:00 UTC) · grid 11.5°, 142.5°
+   EN NOAA GFS · model forecast · 2026-12-29 20:30 UTC (linear between 18:00 and 21:00 UTC) · grid 11.5°, 142.5°
+   EN Sea-level pressure · rain rate
+   EN 1,014.1 hPa · 0.0 mm/hNOAA GFS · model forecast · 2026-12-29 20:30 UTC (linear between 18:00 and 21:00 UTC) · grid 11.5°, 142.5°
+   EN NOAA GFS · model forecast · 2026-12-29 20:30 UTC (linear between 18:00 and 21:00 UTC) · grid 11.5°, 142.5°
+   EN Observed precipitation
+   EN None detected (below 0.1 mm/h)NASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-29 14:30 UTC
+   EN Surface current
+   EN 0.15 m/s · toward SW (221°)NOAA AOML geostrophic (satellite altimetry) · daily analysis 2026-12-28 UTC · 1° grid
+   EN NOAA AOML geostrophic (satellite altimetry) · daily analysis 2026-12-28 UTC · 1° grid
+   EN Airport observation
+   EN No reporting airport within 60 kmNOAA AWC METAR
+   EN Depth source
+   EN measured · multibeam echo-sounder (TID 11)GEBCO_2026 TID · 15″ cell
+   EN GEBCO_2026 TID · 15″ cell
+   EN Waves (height · period)
+   EN 2.1 m · 10.4 s · from NE (34°)NOAA WaveWatch III · 2026-12-29 20:00 UTC model forecast · model cell 11.5°, 142.5°
+   EN NOAA WaveWatch III · 2026-12-29 20:00 UTC model forecast · model cell 11.5°, 142.5°
+   EN Sea surface temperature
+   EN 28.4 °CNASA JPL MUR GHRSST L4 · 2026-12-28 daily analysis · ±0.1 °C colour-band resolution
+   EN NASA JPL MUR GHRSST L4 · 2026-12-28 daily analysis · ±0.1 °C colour-band resolution
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+node:fs:2480
+      path = getValidatedPath(path);
+             ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined
+    at Object.writeFileSync (node:fs:2480:14)
+    at file:///C:/GitHub/worktrees/earth-ae-tasks/integration-v20/query-audit/qaudit.mjs:49:4 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.19.0
