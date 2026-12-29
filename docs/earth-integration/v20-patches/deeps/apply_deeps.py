@@ -10,7 +10,7 @@ a=one(Q,"let summits=[];fetch('assets/data/earth/summits.json',{credentials:'omi
 Q=Q.replace(a,a+"\n// Measured deepest points (assets/data/earth/deeps.json): multibeam survey depths of the deepest places, shown within\n// 1.5 km beside the grid depth, which averages a narrow trench floor and reads shallower.\nlet deeps=[];fetch('assets/data/earth/deeps.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.deeps))deeps=j.deeps;}).catch(()=>{});\nfunction nearDeep(lat,lon){const D=Math.PI/180;let best=null,bd=1.5;for(const s of deeps){const d=6371*Math.acos(Math.min(1,Math.sin(lat*D)*Math.sin(s[1]*D)+Math.cos(lat*D)*Math.cos(s[1]*D)*Math.cos((lon-s[2])*D)));if(d<=bd){bd=d;best=s;}}return best;}")
 a=one(Q,"  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],sm[3]%1?2:0)+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}")
 Q=Q.replace(a,a+"\n  {const dp=nearDeep(state.lat,state.lon);if(dp)row(dl,t('qDeep'),fmt(dp[3])+' ± '+fmt(dp[4])+' m',dp[0]+' · '+dp[5]+' · '+t('qDeepNote'));}")
-open(q,'w',encoding='utf-8').write(Q)
+open(q,'w',encoding='utf-8',newline='\n').write(Q)
 L=open(l,encoding='utf-8').read()
 a=one(L," qSurveyed qSurveyedNote ");L=L.replace(a," qSurveyed qSurveyedNote qDeep qDeepNote ")
 T={'en':('Measured deepest point depth','multibeam survey of the deepest point (EM 124, CTD-calibrated), not the grid value (a grid cell averages the trench floor and reads shallower)'),
@@ -27,5 +27,5 @@ N={'en':'official survey, not the DEM grid value (a grid cell averages the summi
 for k,(a1,a2) in T.items():
     anc='    "'+N[k]+'",\n';one(L,anc)
     L=L.replace(anc,anc+'    "'+a1+'",\n    "'+a2+'",\n')
-open(l,'w',encoding='utf-8').write(L)
+open(l,'w',encoding='utf-8',newline='\n').write(L)
 print('ok')

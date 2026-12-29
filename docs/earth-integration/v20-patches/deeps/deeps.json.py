@@ -8,4 +8,4 @@ R=[('Molloy Hole (Arctic Ocean)',79.194,2.706,5551,14),('Brownson Deep, Puerto R
  ('Horizon Deep, Tonga Trench',-23.270,-174.740,10816,16),('Unnamed deep, South Sandwich Trench (Southern Ocean)',-60.479,-25.542,7432,13)]
 o={'source':'Measured deepest places of each ocean (Five Deeps Expedition 2018-2019): '+A+'. Depth = calibrated Kongsberg EM 124 multibeam depth with its stated uncertainty (m); coordinates as printed (0.001 deg). Shown within 1.5 km beside the grid depth, never instead of it.',
  'fields':['name','lat','lon','depthM','uncertaintyM','authority'],'deeps':[[n,la,lo,d,u,A] for n,la,lo,d,u in R]}
-json.dump(o,open(sys.argv[1],'w',encoding='utf-8'),ensure_ascii=False,indent=0);print(len(R))
+json.dump(o,open(sys.argv[1],'w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=0);print(len(R))
