@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -90,3 +90,11 @@ Wikidata check after the changes: 262 inside (was 260), 24 within 10 km, 4 near,
 | Channel Islands of California zh/ja/ko = British Channel Islands names | article titles with the qualifier: 海峡群岛（加利福尼亚州）, チャンネル諸島（カリフォルニア州）, 채널 제도 (캘리포니아주); fr "Channel Islands de Californie" is the fr-wiki title, kept |
 | Ralik Chain es "Ralik Cadena" | es-wiki title "Cadena Ralik" |
 | Male, Nassau, Hamilton get no feature row on land | not changed: their groups have no full labels (Maldive Islands, Bahama Islands items: English only) and Bermuda has no outline; no row is shown rather than a sea |
+
+## Nested island groups (`apply_nest.py`, 2026-12-28)
+
+Headless panel check (local simulation): the page's Honolulu pick landed on the shore at 21.2925 N, outside the
+simplified Oahu outline but inside the Hawaiian Islands hull, and the panel said "Hawaiian Islands". Now a smaller
+group whose label point lies inside the chosen hull and which is within 2 km wins over the hull. Neighbouring groups
+that are not nested keep the old rule. Grid 16,800 points: no change. Rings 0.3-1.7 km off 6 nested groups: 772 points
+change, all from the archipelago to the island (Oahu 138, Maui 120, Hawaii 183, Kauai 81, Okinawa 132, Amami 118).

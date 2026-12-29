@@ -167,8 +167,12 @@ async function nearest(lat,lon,code){
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
  if(best&&best.cls==='undersea')best.land=bestL;
  // Island groups (group-shapes.json): hulls over sea, so only offered for the panel to use on land (result.group).
- let grp=null,ga=Infinity,gk=Infinity;if(S.group)for(const f of S.group.values()){if(far(f,lat,lon,3))continue;if(f[9]&&shapeKm(lat,lon,f.ml||(f.ml=['',0,0,'a',f[9],[]]),true).km===0)continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;
-  if(m.km<gk||(m.km===gk&&m.area<ga)){gk=m.km;ga=m.area;grp={cls:'group',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]};}}
+ let grp=null,ga=Infinity,gk=Infinity,gf=null,gn=null;const gc2=[];if(S.group)for(const f of S.group.values()){if(far(f,lat,lon,3))continue;if(f[9]&&shapeKm(lat,lon,f.ml||(f.ml=['',0,0,'a',f[9],[]]),true).km===0)continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;
+  gc2.push([f,m]);if(m.km<gk||(m.km===gk&&m.area<ga)){gk=m.km;ga=m.area;gf=f;}}
+ // A smaller group nested in the chosen hull (its label point inside it) and within 2 km wins over the hull.
+ if(gf&&gk===0){for(const [f,m] of gc2){if(f===gf||m.km===0)continue;const hf=gf.ha||(gf.ha=shapeKm(gf[2],gf[1],gf,true).area),hn=f.ha||(f.ha=shapeKm(f[2],f[1],f,true).area);
+  if(hn<hf&&shapeKm(f[2],f[1],gf,true).km===0&&(!gn||m.km<gn[1].km))gn=[f,m];}if(gn){gf=gn[0];gk=gn[1].km;}}
+ if(gf)grp={cls:'group',km:gk,ref:'shape',name:(gf[7]&&gf[7][Math.max(0,langIndex(code))])||gf[0],en:gf[0]};
  if(grp){if(!best)return grp;if(best.cls==='sea'||best.cls==='ocean'||best.cls==='undersea')best.group=grp;}
  return best;
 }
