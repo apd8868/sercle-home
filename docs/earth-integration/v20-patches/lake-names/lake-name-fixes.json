@@ -146,6 +146,22 @@
    "after": "Lac Winnipeg"
   },
   {
+   "q": "Q5539",
+   "lon": -113.761,
+   "lat": 61.773,
+   "lang": "es",
+   "before": "Gran Esclavo",
+   "after": "Gran Lago del Esclavo"
+  },
+  {
+   "q": "Q5539",
+   "lon": -113.761,
+   "lat": 61.773,
+   "lang": "fr",
+   "before": "Grand Esclaves",
+   "after": "Grand Lac des Esclaves"
+  },
+  {
    "q": "Q1062",
    "lon": -77.731,
    "lat": 43.682,
@@ -160,6 +176,22 @@
    "lang": "fr",
    "before": "Ontario",
    "after": "Lac Ontario"
+  },
+  {
+   "q": "Q5525",
+   "lon": -120.928,
+   "lat": 66.015,
+   "lang": "es",
+   "before": "Gran Oso",
+   "after": "Gran Lago del Oso"
+  },
+  {
+   "q": "Q5525",
+   "lon": -120.928,
+   "lat": 66.015,
+   "lang": "fr",
+   "before": "grand l'Ours",
+   "after": "Grand Lac de l'Ours"
   },
   {
    "q": "Q736707",
@@ -288,6 +320,22 @@
    "lang": "fr",
    "before": "Onega",
    "after": "Lac Onega"
+  },
+  {
+   "q": "Q178741",
+   "lon": -112.502,
+   "lat": 41.175,
+   "lang": "es",
+   "before": "Gran Salado",
+   "after": "Gran Lago Salado"
+  },
+  {
+   "q": "Q178741",
+   "lon": -112.502,
+   "lat": 41.175,
+   "lang": "fr",
+   "before": "Grand Salé",
+   "after": "Grand Lac Salé"
   },
   {
    "q": "Q1169",
@@ -856,14 +904,6 @@
    "lang": "es",
    "before": "Urmía",
    "after": "Lago Urmía"
-  },
-  {
-   "q": "Q199551",
-   "lon": 45.431,
-   "lat": 37.694,
-   "lang": "fr",
-   "before": "Ourmia",
-   "after": "Lac d'Ourmia"
   },
   {
    "q": "Q945023",

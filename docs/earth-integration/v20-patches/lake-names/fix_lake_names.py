@@ -2,7 +2,8 @@
 # Wikidata labels/aliases/Wikipedia titles read 2026-12-29). Only these patterns, each from the Wikidata label:
 #  en: "Lake " was prefixed to a name that already holds a generic lake word (Hu, Nuur, Köli, Co, Ozero, Réservoir, Rés.,
 #      Res, Laguna, Represa, Zaliv, Meer, Lagoon, L., Ringeo) -> Wikidata en label ("Lake Hongze Hu" -> "Hongze Lake");
-#  es/fr: names without a lake word whose Wikidata label holds one ("Gran Esclavo" -> "Gran Lago del Esclavo", "Mälar");
+#  es/fr: names without a lake word whose Wikidata label holds one and all their words ("Gran Esclavo" ->
+#      "Gran Lago del Esclavo", "Kariba" -> "Lago Kariba");
 #  ko: transliterated foreign generic words (라고, 레저보어, 씨, 누르, 콜리, 후, 코) -> Wikidata ko label ending in 호/해/저수지;
 #  ja: a name without Japanese script -> Wikidata ja label.
 # The en name is also the key of lake-shapes.json (and field 10 of lake islands): all are renamed together.
@@ -11,6 +12,7 @@ import json,sys,re
 D=json.load(open('lake-check.json',encoding='utf-8'))['out'];NF=json.load(open(sys.argv[1],encoding='utf-8'));LS=json.load(open(sys.argv[2],encoding='utf-8'));IS=json.load(open(sys.argv[3],encoding='utf-8'))
 GEN=re.compile(r"(^|\s)(Hu|Nuur|Köli|Co|Ozero|Réservoir|Rés\.|Res|Laguna|Represa|Zaliv|Meer|Lagoon|L\.|Ringeo)(\s|$)")
 LW={'es':re.compile(r'\b(lago|laguna|embalse|presa|represa|mar)\b',re.I),'fr':re.compile(r'\b(lac|lagune|réservoir|barrage|mer)\b',re.I)}
+words=lambda t:re.findall(r"[\w']+",t.lower().replace('é','e').replace('è','e'))
 KO=re.compile(r'(라고 |레저보어|씨$| 누르$| 콜리$| 후$| 코$)')
 fx=[];ren={}
 for o in D:
@@ -20,7 +22,7 @@ for o in D:
     new=list(n)
     if n[0].startswith('Lake ') and GEN.search(n[0][5:]) and lab(0) and lab(0)!=n[0]:new[0]=lab(0)
     for k,c in ((3,'es'),(4,'fr')):
-        L=[x for x in w[k] if LW[c].search(x) and n[k].lower().replace('é','e') in x.lower().replace('é','e')] if w[k] else []
+        L=[x for x in w[k] if LW[c].search(x) and set(words(n[k]))<=set(words(x))] if w[k] else []
         if not LW[c].search(n[k]) and L:new[k]=L[0][0].upper()+L[0][1:]
     if KO.search(n[6]):
         L=[x for x in (w[6] or []) if re.search(r'(호|해|저수지)$',x)]
