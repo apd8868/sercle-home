@@ -1,0 +1,77 @@
+{
+"source": "Measured deepest places of each ocean (Five Deeps Expedition 2018-2019): Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0). Depth = calibrated Kongsberg EM 124 multibeam depth with its stated uncertainty (m); coordinates as printed (0.001 deg). Shown within 1.5 km beside the grid depth, never instead of it.",
+"fields": [
+"name",
+"lat",
+"lon",
+"depthM",
+"uncertaintyM",
+"authority"
+],
+"deeps": [
+[
+"Molloy Hole (Arctic Ocean)",
+79.194,
+2.706,
+5551,
+14,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Brownson Deep, Puerto Rico Trench (Atlantic Ocean)",
+19.712,
+-67.311,
+8378,
+5,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Meteor Deep, South Sandwich Trench",
+-55.23,
+-26.173,
+8265,
+13,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Unnamed deep, Java Trench (Indian Ocean)",
+-11.129,
+114.942,
+7187,
+13,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Dordrecht Deep, Diamantina Fracture Zone",
+-33.631,
+101.356,
+7019,
+17,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Challenger Deep, Mariana Trench (Pacific Ocean)",
+11.369,
+142.587,
+10924,
+15,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Horizon Deep, Tonga Trench",
+-23.27,
+-174.74,
+10816,
+16,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+],
+[
+"Unnamed deep, South Sandwich Trench (Southern Ocean)",
+-60.479,
+-25.542,
+7432,
+13,
+"Bongiovanni, Stewart & Jamieson 2022, Geoscience Data Journal 9:108-123, Table 1, doi 10.1002/gdj3.122 (CC BY 4.0)"
+]
+]
+}

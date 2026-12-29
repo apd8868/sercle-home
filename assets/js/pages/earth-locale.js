@@ -1,7 +1,7 @@
 /* Explorer-only language preference; local UI and data provenance remain explicit. */
 (function(){
 'use strict';
-const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange qLandTundra qLandPlain qLandBasin qLandCape qLandDesert qLandPlateau qLandIsthmus qLandPeninsula qLandFoothills qLandDelta qLandWetlands qLandLowland qFeatRiver qFeatCoast qFeatIsland qFeatGroup'.split(' ');
+const keys='explore living desc atmos cloud archival wind illustrative storm stormNote rain rainNote snow geo quake quakeNote volcano volcanoNote geography labels labelsNote disclaimer attribution credits globe map hint openMap go streets placeLabel placePlaceholder home globeAria zoomIn zoomOut reset auto mapTitle language connectingQuake connectingEvents connectingRain quakeCount stale unavailableQuake eventCount unavailableEvents unavailableRain latitude longitude pano satellite panoNote engineLoading engineReady engineFallback precipLegend mapNames mapFallback windIllustration windUnavailable surface buildings buildingsNote roads roadsNote altitude stageSpace stageEarth stageCountry stageCity stageStreet stageBuilding seafloor seafloorNote qTitle qElevation qDepth qSeabed qBelowSea qEllipsoid qCamera qSource qGrid qDatum qUnavailable qLoading qClose qOcean qLand qLocalPreview qAuthoritative qUtc qSolar qWeather qCursor qWind qPressure qTempHum cloudLive waterClarity stormLastReport windLevel windLevel10 windLevel850 windLevel500 windLevel250 qPrecipObs qRain qSnow qPrecipNone qPrecipPolar ocean oceanNote qSst qSeaIce qColourBand daynight daynightNote windLevel700 windLevel300 windLevel200 currents currentsNote qCurrent qToward waves wavesNote qWaves qFrom qForecast qModelCell depthSource depthSourceNote qDepthSource qMeasured qPredicted tides tidesNote qTideObs qTidePred qResidual qTideNext qHigh qLow qPrediction qObserved weatherMap weatherMapNote weatherMapField wmTemperature wmPressure wmHumidity snowCover snowCoverNote disclaimerV2 qSnowFraction qSnowNone qSourcesDiffer qTileSpacing qAnalysis qSoundingConstrained qStationWx qStationWind qVisibility qSensorLimit qGust metar metarNote qMetar qMetarNone qDewPoint qRhComputed qSlp qPresentWx qRawReport wxNone wx_thunder wx_freezing wx_fog wx_snow wx_rain wx_haze qSeaLevelGauge qSla qAgo lightning lightningNote qLightning qLightningNone qLightningOutside qFlashes qLatest qSurveyed qSurveyedNote qDeep qDeepNote snowStatus snowUnavailable stMetarOff stMetarLoad stGlmOff stGlmLoad stCurrentsOff stTidesOff stUpperOff stWavesOff stWxMapOff stCurrents stWaves stWind10 stMetar stGlm stGlmMiss qLinearBetween qGridNote qCell qTypical qOpenData engineContextLost qMultibeam qMultibeamNote qLightningSeen stLi stLiOff stCovLi stCovGlm stGlmLi stClouds stCloudGeo stCloudDeep stCloudGeoOff stCloudMsg stCloudMsgOff stCloudIodc stCloudIodcOff stCloudModis stCloudModisOff stCloudsOff stTides stTidesU stTidesUOff stWxMap stWxT stWxP stWxH stImerg stAgo stFeed stFeedOff stEonetStorms stEonetLand stSky stWaxing stWaning stLatN stLatS stLonE stLonW stOcean stOceanOff stDepthSrc stLv10 stWindUp stAnalysis stFcRun stWindLast stUpperShow stWindLoad qTid10 qTid11 qTid17 qTid40 qTid41 qTid44 qTidMeasuredOther qTidNotMeasured qGeostrophic qFeature qFeatUndersea qFeatPeak qFeatCanyon qFeatLake qFeatAway qFeatInside qFeatFromShape qFeatSea qFeatOcean qLakeBed qLakeDatum qLakeLevel qMhwDatum qInlandWater qInlandNote qInlandH qInlandMultibeam qLagoonLevel qFeatRange qLandTundra qLandPlain qLandBasin qLandCape qLandDesert qLandPlateau qLandIsthmus qLandPeninsula qLandFoothills qLandDelta qLandWetlands qLandLowland qFeatRiver qFeatCoast qFeatIsland qFeatGroup'.split(' ');
 const values={
   "en": [
     "Explore Earth",
@@ -200,6 +200,8 @@ const values={
     "latest",
     "Surveyed summit height",
     "official survey, not the DEM grid value (a grid cell averages the summit and reads lower)",
+    "Measured deepest point depth",
+    "multibeam survey of the deepest point (EM 124, CTD-calibrated), not the grid value (a grid cell averages the trench floor and reads shallower)",
     "Snow cover: NOAA-20 and NOAA-21 VIIRS satellites (observed) · newest clear daytime view of {0} to {1} UTC · brighter = more snow",
     "Snow cover unavailable",
     "Airport weather (METAR) unavailable",
@@ -515,6 +517,8 @@ const values={
     "最近一次",
     "官方测量峰顶高度",
     "官方实测值，非数字高程网格值（网格单元会平均峰顶，读数偏低）",
+    "实测最深点深度",
+    "最深点多波束实测值（EM 124，经CTD校准），非网格值（网格单元会平均海沟底部，读数偏浅）",
     "积雪：NOAA-20 与 NOAA-21 VIIRS 卫星（实测）· {0} 至 {1} UTC 最新的晴空白天观测 · 越亮积雪越多",
     "积雪数据不可用",
     "机场天气（METAR）不可用",
@@ -830,6 +834,8 @@ const values={
     "最近一次",
     "官方測量峰頂高度",
     "官方實測值，非數值高程網格值（網格單元會平均峰頂，讀數偏低）",
+    "實測最深點深度",
+    "最深點多波束實測值（EM 124，經CTD校準），非網格值（網格單元會平均海溝底部，讀數偏淺）",
     "積雪：NOAA-20 與 NOAA-21 VIIRS 衛星（實測）· {0} 至 {1} UTC 最新的晴空白天觀測 · 越亮積雪越多",
     "積雪資料無法取得",
     "機場天氣（METAR）無法取得",
@@ -1145,6 +1151,8 @@ const values={
     "último",
     "Altura medida de la cumbre",
     "medición oficial, no el valor de la malla DEM (la celda promedia la cumbre y da menos)",
+    "Profundidad medida del punto más profundo",
+    "levantamiento multihaz del punto más profundo (EM 124, calibrado con CTD), no el valor de la malla (la celda promedia el fondo de la fosa y da menos)",
     "Nieve: satélites NOAA-20 y NOAA-21 VIIRS (observada) · vista diurna despejada más reciente del {0} al {1} UTC · más brillante = más nieve",
     "Cobertura de nieve no disponible",
     "Tiempo en aeropuertos (METAR) no disponible",
@@ -1460,6 +1468,8 @@ const values={
     "dernier",
     "Altitude mesurée du sommet",
     "relevé officiel, pas la valeur de grille du MNT (la cellule moyenne le sommet et donne moins)",
+    "Profondeur mesurée du point le plus profond",
+    "relevé multifaisceau du point le plus profond (EM 124, étalonné par CTD), pas la valeur de grille (la cellule moyenne le fond de la fosse et donne moins)",
     "Neige : satellites NOAA-20 et NOAA-21 VIIRS (observée) · vue de jour dégagée la plus récente du {0} au {1} UTC · plus clair = plus de neige",
     "Couverture neigeuse indisponible",
     "Météo des aéroports (METAR) indisponible",
@@ -1775,6 +1785,8 @@ const values={
     "最新",
     "公式測量による山頂標高",
     "公式測量値。DEM格子値ではありません（格子は山頂を平均するため低く出ます）",
+    "最深点の実測水深",
+    "最深点のマルチビーム実測値（EM 124、CTDで較正）。格子値ではありません（格子は海溝底を平均するため浅く出ます）",
     "積雪：NOAA-20・NOAA-21 VIIRS 衛星（観測）· {0}～{1} UTC の最新の晴天日中観測 · 明るいほど積雪が多い",
     "積雪データを利用できません",
     "空港の天気（METAR）を利用できません",
@@ -2090,6 +2102,8 @@ const values={
     "최근",
     "공식 측량 정상 고도",
     "공식 측량값이며 DEM 격자값이 아닙니다(격자는 정상을 평균하여 낮게 나옵니다)",
+    "최심점 실측 수심",
+    "최심점 멀티빔 실측값(EM 124, CTD 보정)이며 격자값이 아닙니다(격자는 해구 바닥을 평균하여 얕게 나옵니다)",
     "적설: NOAA-20 및 NOAA-21 VIIRS 위성(관측) · {0}~{1} UTC 최신 맑은 주간 관측 · 밝을수록 눈이 많음",
     "적설 데이터를 사용할 수 없음",
     "공항 날씨(METAR)를 사용할 수 없음",

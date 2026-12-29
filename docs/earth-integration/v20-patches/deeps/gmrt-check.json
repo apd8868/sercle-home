@@ -1,0 +1,61 @@
+{
+ "read": "2026-12-29T18:51:00.519Z",
+ "out": [
+  {
+   "name": "Molloy Hole (Arctic Ocean)",
+   "paper": 5551,
+   "unc": 14,
+   "gmrt": -5529,
+   "diff": -22
+  },
+  {
+   "name": "Brownson Deep, Puerto Rico Trench (Atlantic Ocean)",
+   "paper": 8378,
+   "unc": 5,
+   "gmrt": -8387,
+   "diff": 9
+  },
+  {
+   "name": "Meteor Deep, South Sandwich Trench",
+   "paper": 8265,
+   "unc": 13,
+   "gmrt": -8259,
+   "diff": -6
+  },
+  {
+   "name": "Unnamed deep, Java Trench (Indian Ocean)",
+   "paper": 7187,
+   "unc": 13,
+   "gmrt": -7186,
+   "diff": -1
+  },
+  {
+   "name": "Dordrecht Deep, Diamantina Fracture Zone",
+   "paper": 7019,
+   "unc": 17,
+   "gmrt": -7011,
+   "diff": -8
+  },
+  {
+   "name": "Challenger Deep, Mariana Trench (Pacific Ocean)",
+   "paper": 10924,
+   "unc": 15,
+   "gmrt": -10924,
+   "diff": 0
+  },
+  {
+   "name": "Horizon Deep, Tonga Trench",
+   "paper": 10816,
+   "unc": 16,
+   "gmrt": -10764,
+   "diff": -52
+  },
+  {
+   "name": "Unnamed deep, South Sandwich Trench (Southern Ocean)",
+   "paper": 7432,
+   "unc": 13,
+   "gmrt": -7424,
+   "diff": -8
+  }
+ ]
+}
