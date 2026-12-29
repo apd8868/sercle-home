@@ -17,7 +17,7 @@ minus survey median -0.4 m, range -23.5 to +5.5 m.
 Headless (local simulation, production page with routed branch files): Rausu-dake row 1,660 m, GSI row 5, en and ja,
 0 page errors. These heights are survey values, never used to change DEM values.
 
-## Rausu-dake 2.3 km pick offset (reproduced 2026-12-29 10:20-10:30; local simulation, headless Chromium, RTX host GPU)
+## Rausu-dake 2.3 km pick offset (reproduced 2026-12-29 10:16-10:23; local simulation, headless Chromium, RTX host GPU)
 `pickprobe.mjs` (results `pickprobe-heights.json`, `pickprobe-boundary.json`): production page, branch data routed.
 - Canvas and query host share one rect (0,0,1045,608), devicePixelRatio 1, drawing buffer = CSS size: no offset in
   the product mapping from click to canvas.
@@ -31,3 +31,11 @@ window position and record pickErrKm/kmPerPx, failing when the error exceeds 1 p
 After the fix, same view and original target: picked 44.07592 N, error 0 km, Rausu-dake 1,660 m row shown.
 Note (product, not changed): at a 2,500 km view a user's click has about +/-1.4 km uncertainty, comparable to the
 1.5 km summit radius; a pick-resolution hint in the panel is a possible follow-up.
+
+## The -23.5 m sample (Arakawa-dake Mae-dake, GSI row 616, spot height 3,068 m) (2026-12-29 10:25)
+`ring-check.mjs` / `ring-check.json`: GSI elevation API (1 m lidar DEM) on a 7x7 grid, about 20 m spacing, around the
+list point. The point lies on the edge of a steep west-facing scarp (Arakawa-dake's large collapse face): the DEM falls
+from 3,044.5 m at the point to 2,978-3,010 m 40-60 m west; the ridge 40-60 m east-south-east reaches 3,063.3 m.
+So the -23.5 m is the list coordinate on a slope of about 1 m/m, not a wrong height: the nearby ridge is 4.7 m below
+the spot height (a map spot height in whole metres vs a later lidar DEM). Height and coordinate are kept as published
+(no coordinate is moved to improve agreement); the panel shows the survey value beside the DEM value.
