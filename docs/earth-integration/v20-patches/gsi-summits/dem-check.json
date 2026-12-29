@@ -1,0 +1,215 @@
+{
+ "read": "2026-12-29T17:54:25.701Z",
+ "out": [
+  {
+   "name": "荒川岳＜前岳＞ (Arakawa-dake – Mae-dake)",
+   "survey": 3068,
+   "dem": 3044.5,
+   "hsrc": "1m（レーザ）",
+   "diff": -23.5
+  },
+  {
+   "name": "鎌ヶ峰 (Kamaga-mine)",
+   "survey": 2121,
+   "dem": 2122.1,
+   "hsrc": "1m（レーザ）",
+   "diff": 1.1
+  },
+  {
+   "name": "くじゅう連山＜大船山＞ (Kujūren-zan – Taisen-zan)",
+   "survey": 1786,
+   "dem": 1785.8,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.2
+  },
+  {
+   "name": "堀坂山 (Hossaka-san)",
+   "survey": 757,
+   "dem": 757.1,
+   "hsrc": "1m（レーザ）",
+   "diff": 0.1
+  },
+  {
+   "name": "六甲山 (Rokkō-san)",
+   "survey": 931,
+   "dem": 931,
+   "hsrc": "1m（レーザ）",
+   "diff": 0
+  },
+  {
+   "name": "天香久山 (Amanokagu-yama)",
+   "survey": 152,
+   "dem": 149.1,
+   "hsrc": "5m（レーザ）",
+   "diff": -2.9
+  },
+  {
+   "name": "小秀山 (Kohide-yama)",
+   "survey": 1982,
+   "dem": 1981.5,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.5
+  },
+  {
+   "name": "徳仙丈山 (Tokusenjō-yama)",
+   "survey": 711,
+   "dem": 710.3,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.7
+  },
+  {
+   "name": "上ホロカメットク山 (Kamihorokamettoku-yama)",
+   "survey": 1920,
+   "dem": 1915.8,
+   "hsrc": "1m（レーザ）",
+   "diff": -4.2
+  },
+  {
+   "name": "温海岳 (Atsumi-dake)",
+   "survey": 735,
+   "dem": 735.3,
+   "hsrc": "1m（レーザ）",
+   "diff": 0.3
+  },
+  {
+   "name": "矢筈岳 (Yahazu-dake)",
+   "survey": 1257,
+   "dem": 1253,
+   "hsrc": "10m",
+   "diff": -4
+  },
+  {
+   "name": "恩納岳 (Onna-dake)",
+   "survey": 363,
+   "dem": 362.8,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.2
+  },
+  {
+   "name": "白鬚岳 (Shirahige-dake)",
+   "survey": 1378,
+   "dem": 1377.8,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.2
+  },
+  {
+   "name": "御池岳 (Oike-dake)",
+   "survey": 1247,
+   "dem": 1243.2,
+   "hsrc": "1m（レーザ）",
+   "diff": -3.8
+  },
+  {
+   "name": "清澄山＜妙見山＞ (Kiyosumi-yama – Myōken-yama)",
+   "survey": 377,
+   "dem": 382.5,
+   "hsrc": "1m（レーザ）",
+   "diff": 5.5
+  },
+  {
+   "name": "男鹿岳 (Oga-take)",
+   "survey": 1777,
+   "dem": 1777,
+   "hsrc": "1m（レーザ）",
+   "diff": 0
+  },
+  {
+   "name": "ニセコアンヌプリ (Nisekoannupuri)",
+   "survey": 1308,
+   "dem": 1307.6,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.4
+  },
+  {
+   "name": "犬ヶ岳 (Inuga-take)",
+   "survey": 1131,
+   "dem": 1130.3,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.7
+  },
+  {
+   "name": "眉山 (Bi-zan)",
+   "survey": 290,
+   "dem": 289.9,
+   "hsrc": "5m（レーザ）",
+   "diff": -0.1
+  },
+  {
+   "name": "五剣山（八栗山） (Goken-zan (Yakuri-yama))",
+   "survey": 375,
+   "dem": 375.1,
+   "hsrc": "1m（レーザ）",
+   "diff": 0.1
+  },
+  {
+   "name": "爺ヶ岳 (Jiiga-take)",
+   "survey": 2670,
+   "dem": 2669.7,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.3
+  },
+  {
+   "name": "平ヶ岳 (Hiraga-take)",
+   "survey": 2141,
+   "dem": 2139.4,
+   "hsrc": "5m（レーザ）",
+   "diff": -1.6
+  },
+  {
+   "name": "飯野山（讃岐富士） (Iino-yama (Sanukifuji))",
+   "survey": 422,
+   "dem": 421.6,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.4
+  },
+  {
+   "name": "オプタテシケ山 (Oputateshike-yama)",
+   "survey": 2012,
+   "dem": 2011.7,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.3
+  },
+  {
+   "name": "鉢伏山 (Hachibuse-yama)",
+   "survey": 1222,
+   "dem": 1221.2,
+   "hsrc": "5m（レーザ）",
+   "diff": -0.8
+  },
+  {
+   "name": "霧島山＜韓国岳＞ (Kirishima-yama – Karakuni-dake)",
+   "survey": 1700,
+   "dem": 1700,
+   "hsrc": "1m（レーザ）",
+   "diff": 0
+  },
+  {
+   "name": "白木山 (Shiraki-yama)",
+   "survey": 889,
+   "dem": 888.6,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.4
+  },
+  {
+   "name": "遊楽部岳（見市岳） (Yūrappu-dake (Ken'ichi-dake))",
+   "survey": 1277,
+   "dem": 1274.2,
+   "hsrc": "1m（レーザ）",
+   "diff": -2.8
+  },
+  {
+   "name": "金峰山 (Kinpu-san)",
+   "survey": 2599,
+   "dem": 2594.8,
+   "hsrc": "1m（レーザ）",
+   "diff": -4.2
+  },
+  {
+   "name": "大日ヶ岳 (Dainichiga-take)",
+   "survey": 1709,
+   "dem": 1708.3,
+   "hsrc": "1m（レーザ）",
+   "diff": -0.7
+  }
+ ]
+}
