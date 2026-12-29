@@ -1,7 +1,7 @@
 # Adds swisstopo swissNAMES3D 2026 summits (swissnames3d_2026_2056.csv.zip, data.geo.admin.ch, read 2026-12-29; swisstopo
 # OGD terms: free use, source "swisstopo") to summits.json: OBJEKTART 'Alpiner Gipfel' and 'Hauptgipfel', official name.
 # Height = HOEHE (metres, LN02 = Swiss levelling network, equal to Z for every row). LV95 -> WGS84 with swisstopo's
-# approximate formulas (about 1 m). Other-language names of the same name group are appended after " / ".
+# approximate formulas (about 1 m). All official names first (e.g. Piz Cotschen / Rötlspitz), then other-language names of the same name group are appended after " / ".
 # Grouped by name group and position. Entries within 100 m of an existing summits.json entry are skipped. argv: swissNAMES3D_PKT.csv summits.json
 import csv,json,math,sys,collections
 rows=list(csv.DictReader(open(sys.argv[1],encoding='utf-8-sig'),delimiter=';'))
@@ -27,7 +27,7 @@ for k,rs in grp.items():
     seen.add((E,N))
     lat,lon=wgs(E,N)
     if any(km(lat,lon,s[1],s[2])<0.1 for s in old+add):skip+=1;continue
-    names=[o['NAME']]+[r['NAME'] for r in rs if r['NAME'] not in [o['NAME']] and r['STATUS']!='offiziell']
+    names=[r['NAME'] for r in off]+[r['NAME'] for r in rs if r['STATUS']!='offiziell']  # every official name (border peaks have two), then the others
     names=list(dict.fromkeys(names))
     add.append([' / '.join(names),round(lat,6),round(lon,6),int(H) if H==int(H) else H,'swisstopo swissNAMES3D 2026 (%s, LN02, metre)'%CL[o['OBJEKTART']]])
 add.sort(key=lambda s:-s[3])
