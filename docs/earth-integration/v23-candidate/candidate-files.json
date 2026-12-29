@@ -4,16 +4,16 @@
   "sha256": "214238f88a5229c5"
  },
  "site-b/earth-natural.js": {
-  "bytes": 16747,
-  "sha256": "ef93d7a8e0936760"
+  "bytes": 16789,
+  "sha256": "b5e25543da58aa2b"
  },
  "site-a/earth-query.js": {
   "bytes": 26961,
   "sha256": "fb35f3cf0aa19a24"
  },
  "site-b/earth-query.js": {
-  "bytes": 27437,
-  "sha256": "95948f92b318c9f5"
+  "bytes": 27462,
+  "sha256": "24117d351dc7c212"
  },
  "site-a/earth-locale.js": {
   "bytes": 109600,
