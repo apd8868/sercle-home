@@ -8,20 +8,20 @@
   "sha256": "64ff860bd0c9b34e"
  },
  "site-a/earth-query.js": {
-  "bytes": 26961,
-  "sha256": "fb35f3cf0aa19a24"
+  "bytes": 28040,
+  "sha256": "a53f972ba031b4ba"
  },
  "site-b/earth-query.js": {
-  "bytes": 27462,
-  "sha256": "24117d351dc7c212"
+  "bytes": 28544,
+  "sha256": "045c80f6a024e6be"
  },
  "site-a/earth-locale.js": {
-  "bytes": 109600,
-  "sha256": "3966e489586eeeba"
+  "bytes": 113242,
+  "sha256": "1bab8f26c8c1ac18"
  },
  "site-b/earth-locale.js": {
-  "bytes": 109824,
-  "sha256": "0e2a2515cd0887e6"
+  "bytes": 113480,
+  "sha256": "778a217e08bf5d94"
  },
  "site-b/island-shapes.json": {
   "bytes": 495902,
@@ -42,5 +42,9 @@
  "site-b/summits.json": {
   "bytes": 485721,
   "sha256": "5666b6c2869ad980"
+ },
+ "site-b/deeps.json": {
+  "bytes": 2094,
+  "sha256": "a9423196d8d87bf1"
  }
 }
