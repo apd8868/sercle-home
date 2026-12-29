@@ -25,20 +25,23 @@
  function gc(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)));}
  function shapeKm(lat,lon,f,insideOnly){
   // Ray casting at exactly +-90 would run along a cap's polar edge: hold the test latitude just inside.
-@@ -136,7 +140,7 @@
+@@ -136,7 +140,9 @@
  }
  async function nearest(lat,lon,code){
   lon=((lon+180)%360+360)%360-180;// [-180,180): +180 and -180 are the same meridian
 - await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity;
 + await load();const S={};await Promise.all(Object.keys(SHAPES).map(c=>loadShapes(c).then(m=>{S[c]=m;},()=>{})));const R=Math.PI/180;let best=null,score=Infinity,size=Infinity,bestL=null,scoreL=Infinity,sizeL=Infinity;
++ // Lake island holding the click (island-shapes.json field 9 'lake'): its own lake is skipped below.
++ let LI=null;if(S.island)for(const f of S.island.values())if(f[9]==='lake'&&!far(f,lat,lon,0)&&shapeKm(lat,lon,f,false).km===0){LI=f[4][0];break;}
   for(const l of data.labels){const r=NEAR[l[0]];if(r===undefined)continue;let km,ref='label',rr=r,area=Infinity;
    // Undersea and lake labels use their outline; the label-point radius is used only when the outline file cannot be
    // read or has no entry for that label (all 727 undersea and 199 lake labels shipped have one).
-@@ -144,13 +148,32 @@
+@@ -144,13 +150,33 @@
    // An outline whose latitude band is farther than its radius cannot match (great-circle >= latitude difference).
    // Sea and ocean (radius 0) count only by outline: without one they never match.
    if(!f&&!r)continue;
 -  if(f){ref='shape';rr=SHAPE_R[l[0]];const g=(rr+1)/111.19;if(lat<f.band[0]-g||lat>f.band[1]+g)km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
++  if(LI&&f&&l[0]==='lake'&&(f[5]||[]).some(h=>h.length===LI.length&&h[0]===LI[0]&&h[1]===LI[1]&&h[2]===LI[2]))continue;
 +  if(f){ref='shape';rr=SHAPE_R[l[0]];if(far(f,lat,lon,rr+1))km=Infinity;else{const m=shapeKm(lat,lon,f,rr===0);km=m.km;area=m.area;}}
    else km=6371*Math.acos(Math.min(1,Math.sin(lat*R)*Math.sin(l[2]*R)+Math.cos(lat*R)*Math.cos(l[2]*R)*Math.cos((lon-l[1])*R)));
    // Equal scores (nested areas are all 0 km inside) go to the smaller area: the feature, not its enclosing basin.
@@ -55,7 +58,7 @@
 +  if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
 +  if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
 + // Islands (island-shapes.json, Natural Earth 1:10m Island regions) are query-only like coasts: inside or within 2 km.
-+ if(S.island)for(const f of S.island.values()){if(far(f,lat,lon,3))continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;const sc=f[9]==='lake'&&m.km===0?0:TIER.island+m.km/1000;
++ if(S.island)for(const f of S.island.values()){if(far(f,lat,lon,3))continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;const sc=f[9]==='lake'&&m.km===0?TIER.valley-0.005:TIER.island+m.km/1000;
 +  const c=()=>Object.assign({cls:'island',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]},f[9]==='lake'?{wd:1}:{});
 +  if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
 +  if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
