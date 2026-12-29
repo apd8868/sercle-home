@@ -1,0 +1,6436 @@
+{
+ "read": "2026-12-29T13:53:22.214Z",
+ "source": "Wikidata wbgetentities P625, P2046 (non-deprecated; units km2, ha, mi2, m2, acre converted; first convertible value used)",
+ "rule": "see fix_islands.py header",
+ "records": [
+  {
+   "en": "Pentecost Island",
+   "q": "Q960808",
+   "kind": "island",
+   "ring_km2": 434.63,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 490,
+   "wikidata_area_values": [
+    {
+     "amount": 490,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 490
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Aneityum",
+   "q": "Q528884",
+   "kind": "island",
+   "ring_km2": 124.54,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": 159.2,
+   "wikidata_area_values": [
+    {
+     "amount": 159.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 159.2
+    }
+   ],
+   "ratio": 0.78,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Gaua",
+   "q": "Q583383",
+   "kind": "island",
+   "ring_km2": 287.44,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 328.2,
+   "wikidata_area_values": [
+    {
+     "amount": 328.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 328.2
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vanikoro",
+   "q": "Q1536424",
+   "kind": "island",
+   "ring_km2": 127.72,
+   "vertices": [
+    11
+   ],
+   "wikidata_km2": 173,
+   "wikidata_area_values": [
+    {
+     "amount": 173,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 173
+    }
+   ],
+   "ratio": 0.74,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Adak Island",
+   "q": "Q176381",
+   "kind": "island",
+   "ring_km2": 653.98,
+   "vertices": [
+    25
+   ],
+   "wikidata_km2": 711.18,
+   "wikidata_area_values": [
+    {
+     "amount": 711.18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 711.18
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Unimak Island",
+   "q": "Q375615",
+   "kind": "island",
+   "ring_km2": 3950.96,
+   "vertices": [
+    37
+   ],
+   "wikidata_km2": 4119,
+   "wikidata_area_values": [
+    {
+     "amount": 4119,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4119
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Lanzarote",
+   "q": "Q182432",
+   "kind": "island",
+   "ring_km2": 775.67,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 791,
+   "wikidata_area_values": [
+    {
+     "amount": 791,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 791
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Pemba Island",
+   "q": "Q208664",
+   "kind": "island",
+   "ring_km2": 817.64,
+   "vertices": [
+    69
+   ],
+   "wikidata_km2": 890,
+   "wikidata_area_values": [
+    {
+     "amount": 890,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 890
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mahé",
+   "q": "Q219642",
+   "kind": "island",
+   "ring_km2": 153.88,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 157.3,
+   "wikidata_area_values": [
+    {
+     "amount": 157.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 157.3
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "kind": "island",
+   "ring_km2": 163.48,
+   "vertices": [
+    7
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mayotte",
+   "q": "Q17063",
+   "kind": "island",
+   "ring_km2": 354.42,
+   "vertices": [
+    29
+   ],
+   "wikidata_km2": 374,
+   "wikidata_area_values": [
+    {
+     "amount": 374,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 374
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Anjouan",
+   "q": "Q231324",
+   "kind": "island",
+   "ring_km2": 403.39,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 424,
+   "wikidata_area_values": [
+    {
+     "amount": 424,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 424
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mafia Island",
+   "q": "Q713391",
+   "kind": "island",
+   "ring_km2": 358.04,
+   "vertices": [
+    21
+   ],
+   "wikidata_km2": 435,
+   "wikidata_area_values": [
+    {
+     "amount": 435,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 435
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Flores",
+   "q": null,
+   "kind": "island",
+   "ring_km2": 162.57,
+   "vertices": [
+    9
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": null,
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Pico Island",
+   "q": "Q210811",
+   "kind": "island",
+   "ring_km2": 419.61,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 447,
+   "wikidata_area_values": [
+    {
+     "amount": 447,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 447
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Terceira Island",
+   "q": "Q215074",
+   "kind": "island",
+   "ring_km2": 415.69,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 400.28,
+   "wikidata_area_values": [
+    {
+     "amount": 400.28,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 400.28
+    }
+   ],
+   "ratio": 1.04,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Santa Maria Island",
+   "q": "Q217262",
+   "kind": "island",
+   "ring_km2": 99.02,
+   "vertices": [
+    8
+   ],
+   "wikidata_km2": 97.18,
+   "wikidata_area_values": [
+    {
+     "amount": 97.18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 97.18
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Fogo",
+   "q": "Q426555",
+   "kind": "island",
+   "ring_km2": 409.6,
+   "vertices": [
+    9
+   ],
+   "wikidata_km2": 476,
+   "wikidata_area_values": [
+    {
+     "amount": 476,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 476
+    }
+   ],
+   "ratio": 0.86,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "São Nicolau",
+   "q": "Q492509",
+   "kind": "island",
+   "ring_km2": 284.51,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 343,
+   "wikidata_area_values": [
+    {
+     "amount": 343,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 343
+    }
+   ],
+   "ratio": 0.83,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Santo Antão",
+   "q": "Q112232",
+   "kind": "island",
+   "ring_km2": 690.54,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 779,
+   "wikidata_area_values": [
+    {
+     "amount": 779,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 779
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sal",
+   "q": "Q111989",
+   "kind": "island",
+   "ring_km2": 168.66,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 215,
+   "wikidata_area_values": [
+    {
+     "amount": 215,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 215
+    }
+   ],
+   "ratio": 0.78,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Boa Vista",
+   "q": "Q110440",
+   "kind": "island",
+   "ring_km2": 577.12,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 620,
+   "wikidata_area_values": [
+    {
+     "amount": 620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 620
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Fuerteventura",
+   "q": "Q192534",
+   "kind": "island",
+   "ring_km2": 1557.47,
+   "vertices": [
+    25
+   ],
+   "wikidata_km2": 1633,
+   "wikidata_area_values": [
+    {
+     "amount": 1633,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1633
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Réunion",
+   "q": "Q17070",
+   "kind": "island",
+   "ring_km2": 2504.99,
+   "vertices": [
+    29
+   ],
+   "wikidata_km2": 2512,
+   "wikidata_area_values": [
+    {
+     "amount": 2512,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2512
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "El Hierro",
+   "q": "Q1036287",
+   "kind": "island",
+   "ring_km2": 250.76,
+   "vertices": [
+    11
+   ],
+   "wikidata_km2": 269,
+   "wikidata_area_values": [
+    {
+     "amount": 269,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 269
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "La Palma",
+   "q": "Q201689",
+   "kind": "island",
+   "ring_km2": 644.85,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 708.3,
+   "wikidata_area_values": [
+    {
+     "amount": 708.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 708.3
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "St. Matthew Island",
+   "q": "Q1655937",
+   "kind": "island",
+   "ring_km2": 345.63,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 375,
+   "wikidata_area_values": [
+    {
+     "amount": 375,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 375
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Atka Island",
+   "q": "Q756016",
+   "kind": "island",
+   "ring_km2": 952.53,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 1061,
+   "wikidata_area_values": [
+    {
+     "amount": 1061,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1061
+    },
+    {
+     "amount": 404.93,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 1048.76384084
+    }
+   ],
+   "ratio": 0.9,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Pribilof Islands",
+   "q": "Q1144173",
+   "kind": "island",
+   "ring_km2": 144.86,
+   "vertices": [
+    6,
+    6
+   ],
+   "wikidata_km2": 194.436,
+   "wikidata_area_values": [
+    {
+     "amount": 194.436,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 194.436
+    }
+   ],
+   "ratio": 0.75,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Prince Patrick Island",
+   "q": "Q213146",
+   "kind": "island",
+   "ring_km2": 14884.27,
+   "vertices": [
+    123
+   ],
+   "wikidata_km2": 15848,
+   "wikidata_area_values": [
+    {
+     "amount": 15848,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 15848
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bathurst Island",
+   "q": "Q217369",
+   "kind": "island",
+   "ring_km2": 15341.29,
+   "vertices": [
+    147,
+    5
+   ],
+   "wikidata_km2": 16042,
+   "wikidata_area_values": [
+    {
+     "amount": 16042,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 16042
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mansel Island",
+   "q": "Q1322393",
+   "kind": "island",
+   "ring_km2": 3138.36,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 3180,
+   "wikidata_area_values": [
+    {
+     "amount": 3180,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3180
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Coats Island",
+   "q": "Q338670",
+   "kind": "island",
+   "ring_km2": 5382.8,
+   "vertices": [
+    30
+   ],
+   "wikidata_km2": 5498,
+   "wikidata_area_values": [
+    {
+     "amount": 5498,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5498
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "King William Island",
+   "q": "Q143246",
+   "kind": "island",
+   "ring_km2": 12547.69,
+   "vertices": [
+    71
+   ],
+   "wikidata_km2": 13111,
+   "wikidata_area_values": [
+    {
+     "amount": 13111,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13111
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Cornwallis Island",
+   "q": "Q674504",
+   "kind": "island",
+   "ring_km2": 6650.73,
+   "vertices": [
+    40
+   ],
+   "wikidata_km2": 6995,
+   "wikidata_area_values": [
+    {
+     "amount": 6995,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6995
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Somerset Island",
+   "q": "Q212219",
+   "kind": "island",
+   "ring_km2": 23729.43,
+   "vertices": [
+    78
+   ],
+   "wikidata_km2": 24786,
+   "wikidata_area_values": [
+    {
+     "amount": 24786,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 24786
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bylot Island",
+   "q": "Q645180",
+   "kind": "island",
+   "ring_km2": 10595.73,
+   "vertices": [
+    44
+   ],
+   "wikidata_km2": 11067,
+   "wikidata_area_values": [
+    {
+     "amount": 11067,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11067
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Akimiski Island",
+   "q": "Q418485",
+   "kind": "island",
+   "ring_km2": 2653.82,
+   "vertices": [
+    13
+   ],
+   "wikidata_km2": 3001,
+   "wikidata_area_values": [
+    {
+     "amount": 3001,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3001
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Andros",
+   "q": "Q514070",
+   "kind": "island",
+   "ring_km2": 5048.7,
+   "vertices": [
+    21,
+    32
+   ],
+   "wikidata_km2": 3439,
+   "wikidata_area_values": [
+    {
+     "amount": 3439,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3439
+    },
+    {
+     "amount": 1448,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1448
+    }
+   ],
+   "ratio": 1.47,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tarawa",
+   "q": "Q2486",
+   "kind": "island",
+   "ring_km2": 26.69,
+   "vertices": [
+    5
+   ],
+   "wikidata_km2": 31.02,
+   "wikidata_area_values": [
+    {
+     "amount": 31.02,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 31.02
+    }
+   ],
+   "ratio": 0.86,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Banaba Island",
+   "q": "Q271901",
+   "kind": "island",
+   "ring_km2": 6.94,
+   "vertices": [
+    5
+   ],
+   "wikidata_km2": 6,
+   "wikidata_area_values": [
+    {
+     "amount": 6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6
+    }
+   ],
+   "ratio": 1.16,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Atafu",
+   "q": "Q642787",
+   "kind": "island",
+   "ring_km2": 1.83,
+   "vertices": [
+    3
+   ],
+   "wikidata_km2": 3.5,
+   "wikidata_area_values": [
+    {
+     "amount": 3.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3.5
+    },
+    {
+     "amount": 3.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3.6
+    }
+   ],
+   "ratio": 0.52,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Futuna",
+   "q": "Q664321",
+   "kind": "island",
+   "ring_km2": 52.51,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": 46.3,
+   "wikidata_area_values": [
+    {
+     "amount": 46.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 46.3
+    }
+   ],
+   "ratio": 1.13,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Starbuck Island",
+   "q": "Q911028",
+   "kind": "island",
+   "ring_km2": 13.29,
+   "vertices": [
+    5
+   ],
+   "wikidata_km2": 16.2,
+   "wikidata_area_values": [
+    {
+     "amount": 16.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 16.2
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Anatahan",
+   "q": null,
+   "kind": "island",
+   "ring_km2": 36.47,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": null,
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Nukufetau",
+   "q": "Q745924",
+   "kind": "island",
+   "ring_km2": 3.27,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 2.99,
+   "wikidata_area_values": [
+    {
+     "amount": 2.99,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.99
+    }
+   ],
+   "ratio": 1.09,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Butaritari",
+   "q": "Q867325",
+   "kind": "island",
+   "ring_km2": 24.69,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": 13.49,
+   "wikidata_area_values": [
+    {
+     "amount": 13.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13.49
+    }
+   ],
+   "ratio": 1.83,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Mussau Island",
+   "q": "Q1589522",
+   "kind": "island",
+   "ring_km2": 375.92,
+   "vertices": [
+    13
+   ],
+   "wikidata_km2": 414,
+   "wikidata_area_values": [
+    {
+     "amount": 414,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 414
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Karkar",
+   "q": "Q720720",
+   "kind": "island",
+   "ring_km2": 314.84,
+   "vertices": [
+    9
+   ],
+   "wikidata_km2": 362,
+   "wikidata_area_values": [
+    {
+     "amount": 362,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 362
+    }
+   ],
+   "ratio": 0.87,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Nendo Island",
+   "q": "Q1267157",
+   "kind": "island",
+   "ring_km2": 448.11,
+   "vertices": [
+    22
+   ],
+   "wikidata_km2": 506,
+   "wikidata_area_values": [
+    {
+     "amount": 506,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 506
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Rennell Island",
+   "q": "Q59580",
+   "kind": "island",
+   "ring_km2": 592.37,
+   "vertices": [
+    26
+   ],
+   "wikidata_km2": 660,
+   "wikidata_area_values": [
+    {
+     "amount": 660,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 660
+    }
+   ],
+   "ratio": 0.9,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Isle of Pines",
+   "q": "Q292500",
+   "kind": "island",
+   "ring_km2": 95.0,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 130,
+   "wikidata_area_values": [
+    {
+     "amount": 130,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 130
+    }
+   ],
+   "ratio": 0.73,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ambrym",
+   "q": "Q459948",
+   "kind": "island",
+   "ring_km2": 613.09,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 678,
+   "wikidata_area_values": [
+    {
+     "amount": 678,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 678
+    }
+   ],
+   "ratio": 0.9,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Erromango",
+   "q": "Q859646",
+   "kind": "island",
+   "ring_km2": 832.22,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 888,
+   "wikidata_area_values": [
+    {
+     "amount": 888,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 888
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vanua Lava",
+   "q": "Q1509208",
+   "kind": "island",
+   "ring_km2": 253.49,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 314,
+   "wikidata_area_values": [
+    {
+     "amount": 314,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 314
+    }
+   ],
+   "ratio": 0.81,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Guadalupe Island",
+   "q": "Q853909",
+   "kind": "island",
+   "ring_km2": 247.23,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 244,
+   "wikidata_area_values": [
+    {
+     "amount": 244,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 244
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Fatu Hiva",
+   "q": "Q632061",
+   "kind": "island",
+   "ring_km2": 51.86,
+   "vertices": [
+    8
+   ],
+   "wikidata_km2": 84,
+   "wikidata_area_values": [
+    {
+     "amount": 84,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 84
+    }
+   ],
+   "ratio": 0.62,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Simushir",
+   "q": "Q1423489",
+   "kind": "island",
+   "ring_km2": 281.64,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 344.86,
+   "wikidata_area_values": [
+    {
+     "amount": 344.86,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 344.86
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kunashir Island",
+   "q": "Q847285",
+   "kind": "island",
+   "ring_km2": 1476.54,
+   "vertices": [
+    48
+   ],
+   "wikidata_km2": 1489.27,
+   "wikidata_area_values": [
+    {
+     "amount": 1489.27,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1489.27
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Onekotan",
+   "q": "Q1043134",
+   "kind": "island",
+   "ring_km2": 413.29,
+   "vertices": [
+    20
+   ],
+   "wikidata_km2": 315,
+   "wikidata_area_values": [
+    {
+     "amount": 315,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 315
+    }
+   ],
+   "ratio": 1.31,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bering Island",
+   "q": "Q193962",
+   "kind": "island",
+   "ring_km2": 1091.2,
+   "vertices": [
+    35
+   ],
+   "wikidata_km2": 1667,
+   "wikidata_area_values": [
+    {
+     "amount": 1667,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1667
+    }
+   ],
+   "ratio": 0.65,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Phuket",
+   "q": "Q1777775",
+   "kind": "island",
+   "ring_km2": 502.83,
+   "vertices": [
+    11
+   ],
+   "wikidata_km2": 536,
+   "wikidata_area_values": [
+    {
+     "amount": 536,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 536
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Wellington Island",
+   "q": "Q1048284",
+   "kind": "island",
+   "ring_km2": 5969.29,
+   "vertices": [
+    65
+   ],
+   "wikidata_km2": 5556,
+   "wikidata_area_values": [
+    {
+     "amount": 5556,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5556
+    },
+    {
+     "amount": 6321.62,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6321.62
+    }
+   ],
+   "ratio": 1.07,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Darien Gap",
+   "q": "Q917276",
+   "kind": "island",
+   "ring_km2": 8429.73,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Santiago",
+   "q": "Q108448",
+   "kind": "island",
+   "ring_km2": 915.22,
+   "vertices": [
+    24
+   ],
+   "wikidata_km2": 992,
+   "wikidata_area_values": [
+    {
+     "amount": 992,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 992
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "São Miguel Island",
+   "q": "Q209036",
+   "kind": "island",
+   "ring_km2": 682.01,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 744.55,
+   "wikidata_area_values": [
+    {
+     "amount": 744.55,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 744.55
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Grande Comore",
+   "q": "Q244978",
+   "kind": "island",
+   "ring_km2": 944.68,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 1017,
+   "wikidata_area_values": [
+    {
+     "amount": 1017,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1017
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mauritius Island",
+   "q": "Q2656389",
+   "kind": "island",
+   "ring_km2": 1839.37,
+   "vertices": [
+    26
+   ],
+   "wikidata_km2": 1874,
+   "wikidata_area_values": [
+    {
+     "amount": 1874,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1874
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Nunivak Island",
+   "q": "Q530454",
+   "kind": "island",
+   "ring_km2": 3723.33,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 4209,
+   "wikidata_area_values": [
+    {
+     "amount": 4209,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4209
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "St. Lawrence Island",
+   "q": "Q638407",
+   "kind": "island",
+   "ring_km2": 4196.38,
+   "vertices": [
+    45
+   ],
+   "wikidata_km2": 5135,
+   "wikidata_area_values": [
+    {
+     "amount": 5135,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5135
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Prince Charles Island",
+   "q": "Q837267",
+   "kind": "island",
+   "ring_km2": 8996.47,
+   "vertices": [
+    25
+   ],
+   "wikidata_km2": 9521,
+   "wikidata_area_values": [
+    {
+     "amount": 9521,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9521
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Anticosti Island",
+   "q": "Q575033",
+   "kind": "island",
+   "ring_km2": 7665.76,
+   "vertices": [
+    28
+   ],
+   "wikidata_km2": 7941,
+   "wikidata_area_values": [
+    {
+     "amount": 7941,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7941
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Manus Island",
+   "q": "Q602106",
+   "kind": "island",
+   "ring_km2": 1768.02,
+   "vertices": [
+    58
+   ],
+   "wikidata_km2": 1940,
+   "wikidata_area_values": [
+    {
+     "amount": 1940,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1940
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Malaita",
+   "q": "Q641568",
+   "kind": "island",
+   "ring_km2": 3721.85,
+   "vertices": [
+    69
+   ],
+   "wikidata_km2": 4307,
+   "wikidata_area_values": [
+    {
+     "amount": 4307,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4307
+    }
+   ],
+   "ratio": 0.86,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Choiseul Island",
+   "q": "Q867864",
+   "kind": "island",
+   "ring_km2": 2727.1,
+   "vertices": [
+    49
+   ],
+   "wikidata_km2": 2971,
+   "wikidata_area_values": [
+    {
+     "amount": 2971,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2971
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Efate",
+   "q": "Q266594",
+   "kind": "island",
+   "ring_km2": 820.17,
+   "vertices": [
+    28
+   ],
+   "wikidata_km2": 900,
+   "wikidata_area_values": [
+    {
+     "amount": 900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 900
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tanna",
+   "q": "Q378281",
+   "kind": "island",
+   "ring_km2": 519.4,
+   "vertices": [
+    13
+   ],
+   "wikidata_km2": 555,
+   "wikidata_area_values": [
+    {
+     "amount": 555,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 555
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Pohnpei",
+   "q": "Q319836",
+   "kind": "island",
+   "ring_km2": 311.22,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 372,
+   "wikidata_area_values": [
+    {
+     "amount": 372,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 372
+    }
+   ],
+   "ratio": 0.84,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kadavu Island",
+   "q": "Q1048944",
+   "kind": "island",
+   "ring_km2": 413.77,
+   "vertices": [
+    45
+   ],
+   "wikidata_km2": 411,
+   "wikidata_area_values": [
+    {
+     "amount": 411,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 411
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Saipan",
+   "q": "Q51679",
+   "kind": "island",
+   "ring_km2": 106.89,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 115.3839654,
+   "wikidata_area_values": [
+    {
+     "amount": 44.55,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 115.3839654
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Rota",
+   "q": "Q949090",
+   "kind": "island",
+   "ring_km2": 64.36,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": 85.38,
+   "wikidata_area_values": [
+    {
+     "amount": 85.38,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 85.38
+    }
+   ],
+   "ratio": 0.75,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Molokaʻi",
+   "q": "Q193253",
+   "kind": "island",
+   "ring_km2": 595.23,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 673.39688,
+   "wikidata_area_values": [
+    {
+     "amount": 260,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 673.39688
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Moorea",
+   "q": "Q673400",
+   "kind": "island",
+   "ring_km2": 89.55,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 133.5,
+   "wikidata_area_values": [
+    {
+     "amount": 133.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 133.5
+    }
+   ],
+   "ratio": 0.67,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ua Pu",
+   "q": "Q614645",
+   "kind": "island",
+   "ring_km2": 84.45,
+   "vertices": [
+    7
+   ],
+   "wikidata_km2": 105,
+   "wikidata_area_values": [
+    {
+     "amount": 105,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 105
+    }
+   ],
+   "ratio": 0.8,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Lanai",
+   "q": "Q187063",
+   "kind": "island",
+   "ring_km2": 306.17,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 363.97,
+   "wikidata_area_values": [
+    {
+     "amount": 363.97,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 363.97
+    }
+   ],
+   "ratio": 0.84,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Niʻihau",
+   "q": "Q239743",
+   "kind": "island",
+   "ring_km2": 175.37,
+   "vertices": [
+    11
+   ],
+   "wikidata_km2": 179.9,
+   "wikidata_area_values": [
+    {
+     "amount": 179.9,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 179.9
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Upolu",
+   "q": "Q274569",
+   "kind": "island",
+   "ring_km2": 1061.39,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 1125,
+   "wikidata_area_values": [
+    {
+     "amount": 1125,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1125
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tutuila",
+   "q": "Q269205",
+   "kind": "island",
+   "ring_km2": 107.47,
+   "vertices": [
+    8
+   ],
+   "wikidata_km2": 140.3,
+   "wikidata_area_values": [
+    {
+     "amount": 140.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 140.3
+    }
+   ],
+   "ratio": 0.77,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Taveuni",
+   "q": null,
+   "kind": "island",
+   "ring_km2": 293.31,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": null,
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tongatapu",
+   "q": "Q620452",
+   "kind": "island",
+   "ring_km2": 205.31,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 260.48,
+   "wikidata_area_values": [
+    {
+     "amount": 260.48,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 260.48
+    }
+   ],
+   "ratio": 0.79,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Niue",
+   "q": "Q34020",
+   "kind": "island",
+   "ring_km2": 187.72,
+   "vertices": [
+    7
+   ],
+   "wikidata_km2": 260,
+   "wikidata_area_values": [
+    {
+     "amount": 260,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 260
+    }
+   ],
+   "ratio": 0.72,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Marajó",
+   "q": "Q193264",
+   "kind": "island",
+   "ring_km2": 37571.31,
+   "vertices": [
+    65
+   ],
+   "wikidata_km2": 40100,
+   "wikidata_area_values": [
+    {
+     "amount": 40100,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40100
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "kind": "island",
+   "ring_km2": 275.7,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 288,
+   "wikidata_area_values": [
+    {
+     "amount": 288,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 288
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ushakov Island",
+   "q": "Q1320517",
+   "kind": "island",
+   "ring_km2": 322.79,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 324,
+   "wikidata_area_values": [
+    {
+     "amount": 324,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 324
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Bely Island",
+   "q": "Q548594",
+   "kind": "island",
+   "ring_km2": 1976.47,
+   "vertices": [
+    22
+   ],
+   "wikidata_km2": 1810,
+   "wikidata_area_values": [
+    {
+     "amount": 1810,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1810
+    }
+   ],
+   "ratio": 1.09,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Jeju Island",
+   "q": "Q29151",
+   "kind": "island",
+   "ring_km2": 1783.49,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 1848,
+   "wikidata_area_values": [
+    {
+     "amount": 1848,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1848
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "West Falkland",
+   "q": "Q733338",
+   "kind": "island",
+   "ring_km2": 4456.26,
+   "vertices": [
+    57
+   ],
+   "wikidata_km2": 4531,
+   "wikidata_area_values": [
+    {
+     "amount": 4531,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4531
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "East Falkland",
+   "q": "Q642226",
+   "kind": "island",
+   "ring_km2": 6446.11,
+   "vertices": [
+    55,
+    7
+   ],
+   "wikidata_km2": 6605,
+   "wikidata_area_values": [
+    {
+     "amount": 6605,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6605
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Groote Eylandt",
+   "q": "Q21891506",
+   "kind": "island",
+   "ring_km2": 2154.67,
+   "vertices": [
+    76
+   ],
+   "wikidata_km2": 2285,
+   "wikidata_area_values": [
+    {
+     "amount": 2285,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2285
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mornington Island",
+   "q": "Q1586110",
+   "kind": "island",
+   "ring_km2": 970.79,
+   "vertices": [
+    34
+   ],
+   "wikidata_km2": 1001.3892,
+   "wikidata_area_values": [
+    {
+     "amount": 100138.92,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1001.3892
+    },
+    {
+     "amount": 648,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 648
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "kind": "island",
+   "ring_km2": 1861.84,
+   "vertices": [
+    36
+   ],
+   "wikidata_km2": 2404,
+   "wikidata_area_values": [
+    {
+     "amount": 2404,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2404
+    }
+   ],
+   "ratio": 0.77,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Wrangel Island",
+   "q": "Q106594",
+   "kind": "island",
+   "ring_km2": 7041.48,
+   "vertices": [
+    31,
+    14
+   ],
+   "wikidata_km2": 7600,
+   "wikidata_area_values": [
+    {
+     "amount": 7600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7600
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ayon Island",
+   "q": "Q1166036",
+   "kind": "island",
+   "ring_km2": 1973.44,
+   "vertices": [
+    27
+   ],
+   "wikidata_km2": 2000,
+   "wikidata_area_values": [
+    {
+     "amount": 2000,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2000
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "New Siberia",
+   "q": "Q860726",
+   "kind": "island",
+   "ring_km2": 6014.94,
+   "vertices": [
+    84
+   ],
+   "wikidata_km2": 6201,
+   "wikidata_area_values": [
+    {
+     "amount": 6201,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6201
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kotelny",
+   "q": "Q648391",
+   "kind": "island",
+   "ring_km2": 22238.21,
+   "vertices": [
+    234
+   ],
+   "wikidata_km2": 23200,
+   "wikidata_area_values": [
+    {
+     "amount": 23200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23200
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "King Island",
+   "q": "Q794502",
+   "kind": "island",
+   "ring_km2": 1058.95,
+   "vertices": [
+    21
+   ],
+   "wikidata_km2": 1098,
+   "wikidata_area_values": [
+    {
+     "amount": 1098,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1098
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "kind": "island",
+   "ring_km2": 1280.26,
+   "vertices": [
+    35
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kangaroo Island",
+   "q": "Q210371",
+   "kind": "island",
+   "ring_km2": 4272.34,
+   "vertices": [
+    60
+   ],
+   "wikidata_km2": 4374,
+   "wikidata_area_values": [
+    {
+     "amount": 4374,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4374
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Fraser Island",
+   "q": "Q134905",
+   "kind": "island",
+   "ring_km2": 1560.4,
+   "vertices": [
+    30
+   ],
+   "wikidata_km2": 1840,
+   "wikidata_area_values": [
+    {
+     "amount": 1840,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1840
+    },
+    {
+     "amount": 181838.35475682,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1818.3835475682
+    },
+    {
+     "amount": 184000,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1840
+    }
+   ],
+   "ratio": 0.85,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Melville Island",
+   "q": "Q504763",
+   "kind": "island",
+   "ring_km2": 5551.14,
+   "vertices": [
+    65
+   ],
+   "wikidata_km2": 5765,
+   "wikidata_area_values": [
+    {
+     "amount": 5765,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5765
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Biak",
+   "q": "Q855314",
+   "kind": "island",
+   "ring_km2": 2471.32,
+   "vertices": [
+    38
+   ],
+   "wikidata_km2": 1904,
+   "wikidata_area_values": [
+    {
+     "amount": 1904,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1904
+    },
+    {
+     "amount": 10896.1123,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10896.1123
+    }
+   ],
+   "ratio": 1.3,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kolepom",
+   "q": "Q329452",
+   "kind": "island",
+   "ring_km2": 10903.02,
+   "vertices": [
+    3,
+    28
+   ],
+   "wikidata_km2": 11742,
+   "wikidata_area_values": [
+    {
+     "amount": 11742,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11742
+    },
+    {
+     "amount": 10652.494,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10652.494
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Buru",
+   "q": "Q271030",
+   "kind": "island",
+   "ring_km2": 8171.66,
+   "vertices": [
+    45
+   ],
+   "wikidata_km2": 8473,
+   "wikidata_area_values": [
+    {
+     "amount": 8473,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8473
+    },
+    {
+     "amount": 80516.0709,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 80516.0709
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "kind": "island",
+   "ring_km2": 2823.2,
+   "vertices": [
+    45
+   ],
+   "wikidata_km2": 2913,
+   "wikidata_area_values": [
+    {
+     "amount": 2913,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2913
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Morotai",
+   "q": "Q19146",
+   "kind": "island",
+   "ring_km2": 2197.5,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 20270.0163,
+   "wikidata_area_values": [
+    {
+     "amount": 20270.0163,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20270.0163
+    },
+    {
+     "amount": 2336.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2336.6
+    }
+   ],
+   "ratio": 0.11,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Alor",
+   "q": "Q1130641",
+   "kind": "island",
+   "ring_km2": 1987.06,
+   "vertices": [
+    30
+   ],
+   "wikidata_km2": 2120,
+   "wikidata_area_values": [
+    {
+     "amount": 2120,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2120
+    },
+    {
+     "amount": 20112.4902,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20112.4902
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Wetar",
+   "q": "Q615657",
+   "kind": "island",
+   "ring_km2": 2455.15,
+   "vertices": [
+    39
+   ],
+   "wikidata_km2": 2600,
+   "wikidata_area_values": [
+    {
+     "amount": 2600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2600
+    },
+    {
+     "amount": 20609.693,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20609.693
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Flores",
+   "q": "Q148440",
+   "kind": "island",
+   "ring_km2": 13845.39,
+   "vertices": [
+    148
+   ],
+   "wikidata_km2": 13540,
+   "wikidata_area_values": [
+    {
+     "amount": 13540,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13540
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sumba",
+   "q": "Q206368",
+   "kind": "island",
+   "ring_km2": 10633.72,
+   "vertices": [
+    73
+   ],
+   "wikidata_km2": 10711,
+   "wikidata_area_values": [
+    {
+     "amount": 10711,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10711
+    },
+    {
+     "amount": 891.932,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 891.932
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sumbawa",
+   "q": "Q186367",
+   "kind": "island",
+   "ring_km2": 13755.48,
+   "vertices": [
+    153
+   ],
+   "wikidata_km2": 14386,
+   "wikidata_area_values": [
+    {
+     "amount": 14386,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14386
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Lombok",
+   "q": "Q7564",
+   "kind": "island",
+   "ring_km2": 4467.81,
+   "vertices": [
+    62
+   ],
+   "wikidata_km2": 5435,
+   "wikidata_area_values": [
+    {
+     "amount": 5435,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5435
+    },
+    {
+     "amount": 4514.11,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4514.11
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bali",
+   "q": "Q4648",
+   "kind": "island",
+   "ring_km2": 5239.21,
+   "vertices": [
+    52
+   ],
+   "wikidata_km2": 5632.86,
+   "wikidata_area_values": [
+    {
+     "amount": 5632.86,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5632.86
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Madura Island",
+   "q": "Q208134",
+   "kind": "island",
+   "ring_km2": 4216.94,
+   "vertices": [
+    38
+   ],
+   "wikidata_km2": 4429,
+   "wikidata_area_values": [
+    {
+     "amount": 4429,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4429
+    },
+    {
+     "amount": 40471.1777,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40471.1777
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Billiton",
+   "q": "Q334771",
+   "kind": "island",
+   "ring_km2": 4307.11,
+   "vertices": [
+    44
+   ],
+   "wikidata_km2": 4478,
+   "wikidata_area_values": [
+    {
+     "amount": 4478,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4478
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bangka Island",
+   "q": "Q188428",
+   "kind": "island",
+   "ring_km2": 11334.68,
+   "vertices": [
+    90
+   ],
+   "wikidata_km2": 11413,
+   "wikidata_area_values": [
+    {
+     "amount": 11413,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11413
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Natuna Besar",
+   "q": "Q267725",
+   "kind": "island",
+   "ring_km2": 1566.36,
+   "vertices": [
+    30
+   ],
+   "wikidata_km2": 1605,
+   "wikidata_area_values": [
+    {
+     "amount": 1605,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1605
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Enggano Island",
+   "q": "Q1342338",
+   "kind": "island",
+   "ring_km2": 368.58,
+   "vertices": [
+    14
+   ],
+   "wikidata_km2": 397,
+   "wikidata_area_values": [
+    {
+     "amount": 397,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 397
+    },
+    {
+     "amount": 395.3617,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 395.3617
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "South Pagai",
+   "q": "Q1578047",
+   "kind": "island",
+   "ring_km2": 831.42,
+   "vertices": [
+    25
+   ],
+   "wikidata_km2": 900,
+   "wikidata_area_values": [
+    {
+     "amount": 900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 900
+    },
+    {
+     "amount": 856.2953,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 856.2953
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Siberut",
+   "q": "Q826041",
+   "kind": "island",
+   "ring_km2": 3706.38,
+   "vertices": [
+    43
+   ],
+   "wikidata_km2": 3829,
+   "wikidata_area_values": [
+    {
+     "amount": 3829,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3829
+    },
+    {
+     "amount": 30812.1039,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30812.1039
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Nias",
+   "q": "Q505707",
+   "kind": "island",
+   "ring_km2": 4020.1,
+   "vertices": [
+    39
+   ],
+   "wikidata_km2": 5125,
+   "wikidata_area_values": [
+    {
+     "amount": 5125,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5125
+    }
+   ],
+   "ratio": 0.78,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Simeulue",
+   "q": "Q3809449",
+   "kind": "island",
+   "ring_km2": 1559.62,
+   "vertices": [
+    58
+   ],
+   "wikidata_km2": 1754,
+   "wikidata_area_values": [
+    {
+     "amount": 1754,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1754
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Saaremaa",
+   "q": "Q951302",
+   "kind": "island",
+   "ring_km2": 2656.6,
+   "vertices": [
+    96
+   ],
+   "wikidata_km2": 2672,
+   "wikidata_area_values": [
+    {
+     "amount": 2672,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2672
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Fasta Åland",
+   "q": "Q23038",
+   "kind": "island",
+   "ring_km2": 535.11,
+   "vertices": [
+    87
+   ],
+   "wikidata_km2": 685,
+   "wikidata_area_values": [
+    {
+     "amount": 685,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 685
+    }
+   ],
+   "ratio": 0.78,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Gotland",
+   "q": "Q1027830",
+   "kind": "island",
+   "ring_km2": 2777.31,
+   "vertices": [
+    86
+   ],
+   "wikidata_km2": 2967.77,
+   "wikidata_area_values": [
+    {
+     "amount": 2967.77,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2967.77
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Zealand",
+   "q": "Q25535",
+   "kind": "island",
+   "ring_km2": 6656.6,
+   "vertices": [
+    158
+   ],
+   "wikidata_km2": 7031.3,
+   "wikidata_area_values": [
+    {
+     "amount": 7031.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7031.3
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Lofoten",
+   "q": "Q186822",
+   "kind": "island",
+   "ring_km2": 1239.8,
+   "vertices": [
+    13,
+    24,
+    9
+   ],
+   "wikidata_km2": 1227,
+   "wikidata_area_values": [
+    {
+     "amount": 1227,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1227
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vesterålen",
+   "q": "Q935795",
+   "kind": "island",
+   "ring_km2": 3740.81,
+   "vertices": [
+    57,
+    27
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Peloponnese",
+   "q": "Q78967",
+   "kind": "island",
+   "ring_km2": 20825.29,
+   "vertices": [
+    214
+   ],
+   "wikidata_km2": 22200,
+   "wikidata_area_values": [
+    {
+     "amount": 22200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 22200
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Rhodes",
+   "q": "Q43048",
+   "kind": "island",
+   "ring_km2": 1362.99,
+   "vertices": [
+    34
+   ],
+   "wikidata_km2": 1400.459,
+   "wikidata_area_values": [
+    {
+     "amount": 1400.459,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1400.459
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Crete",
+   "q": "Q34374",
+   "kind": "island",
+   "ring_km2": 8009.0,
+   "vertices": [
+    130
+   ],
+   "wikidata_km2": 8335.88,
+   "wikidata_area_values": [
+    {
+     "amount": 8335.88,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8335.88
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Graham Bell Island",
+   "q": "Q1465918",
+   "kind": "island",
+   "ring_km2": 1552.97,
+   "vertices": [
+    33
+   ],
+   "wikidata_km2": 1557,
+   "wikidata_area_values": [
+    {
+     "amount": 1557,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1557
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Zemlya Georga",
+   "q": "Q540373",
+   "kind": "island",
+   "ring_km2": 2599.55,
+   "vertices": [
+    167
+   ],
+   "wikidata_km2": 2821,
+   "wikidata_area_values": [
+    {
+     "amount": 2821,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2821
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kvitøya",
+   "q": "Q851568",
+   "kind": "island",
+   "ring_km2": 211.6,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 682,
+   "wikidata_area_values": [
+    {
+     "amount": 682,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 682
+    }
+   ],
+   "ratio": 0.31,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Malta",
+   "q": "Q193896",
+   "kind": "island",
+   "ring_km2": 273.33,
+   "vertices": [
+    7,
+    7
+   ],
+   "wikidata_km2": 246,
+   "wikidata_area_values": [
+    {
+     "amount": 246,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 246
+    }
+   ],
+   "ratio": 1.11,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Menorca",
+   "q": "Q52636",
+   "kind": "island",
+   "ring_km2": 610.48,
+   "vertices": [
+    21
+   ],
+   "wikidata_km2": 692,
+   "wikidata_area_values": [
+    {
+     "amount": 692,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 692
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mallorca",
+   "q": "Q8828",
+   "kind": "island",
+   "ring_km2": 3578.43,
+   "vertices": [
+    56
+   ],
+   "wikidata_km2": 3620,
+   "wikidata_area_values": [
+    {
+     "amount": 3620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3620
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ibiza",
+   "q": "Q52631",
+   "kind": "island",
+   "ring_km2": 563.48,
+   "vertices": [
+    23
+   ],
+   "wikidata_km2": 577,
+   "wikidata_area_values": [
+    {
+     "amount": 577,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 577
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bear Island",
+   "q": "Q194364",
+   "kind": "island",
+   "ring_km2": 171.15,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 178,
+   "wikidata_area_values": [
+    {
+     "amount": 178,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 178
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Lesbos",
+   "q": "Q128087",
+   "kind": "island",
+   "ring_km2": 1538.56,
+   "vertices": [
+    47
+   ],
+   "wikidata_km2": 1641,
+   "wikidata_area_values": [
+    {
+     "amount": 1641,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1641
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Edgeøya",
+   "q": "Q695120",
+   "kind": "island",
+   "ring_km2": 5284.32,
+   "vertices": [
+    88
+   ],
+   "wikidata_km2": 5073,
+   "wikidata_area_values": [
+    {
+     "amount": 5073,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5073
+    }
+   ],
+   "ratio": 1.04,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Spitsbergen",
+   "q": "Q21162",
+   "kind": "island",
+   "ring_km2": 36680.86,
+   "vertices": [
+    683
+   ],
+   "wikidata_km2": 39044,
+   "wikidata_area_values": [
+    {
+     "amount": 39044,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 39044
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Nordaustlandet",
+   "q": "Q207374",
+   "kind": "island",
+   "ring_km2": 13846.68,
+   "vertices": [
+    340
+   ],
+   "wikidata_km2": 14467,
+   "wikidata_area_values": [
+    {
+     "amount": 14467,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14467
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vaygach Island",
+   "q": "Q207677",
+   "kind": "island",
+   "ring_km2": 3178.28,
+   "vertices": [
+    80
+   ],
+   "wikidata_km2": 3329,
+   "wikidata_area_values": [
+    {
+     "amount": 3329,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3329
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kolguyev Island",
+   "q": "Q216161",
+   "kind": "island",
+   "ring_km2": 4666.25,
+   "vertices": [
+    40
+   ],
+   "wikidata_km2": 3497,
+   "wikidata_area_values": [
+    {
+     "amount": 3497,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3497
+    },
+    {
+     "amount": 5200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5200
+    }
+   ],
+   "ratio": 1.33,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Jan Mayen",
+   "q": "Q14056",
+   "kind": "island",
+   "ring_km2": 409.56,
+   "vertices": [
+    26
+   ],
+   "wikidata_km2": 377,
+   "wikidata_area_values": [
+    {
+     "amount": 377,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 377
+    }
+   ],
+   "ratio": 1.09,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "São Tomé Island",
+   "q": "Q233124",
+   "kind": "island",
+   "ring_km2": 829.61,
+   "vertices": [
+    16
+   ],
+   "wikidata_km2": 855,
+   "wikidata_area_values": [
+    {
+     "amount": 855,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 855
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Príncipe",
+   "q": "Q210636",
+   "kind": "island",
+   "ring_km2": 133.36,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 136,
+   "wikidata_area_values": [
+    {
+     "amount": 136,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 136
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Zanzibar Archipelago",
+   "q": "Q706541",
+   "kind": "island",
+   "ring_km2": 1451.42,
+   "vertices": [
+    39
+   ],
+   "wikidata_km2": 2654,
+   "wikidata_area_values": [
+    {
+     "amount": 2654,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2654
+    },
+    {
+     "amount": 2460,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2460
+    }
+   ],
+   "ratio": 0.55,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Socotra",
+   "q": "Q82859",
+   "kind": "island",
+   "ring_km2": 3457.9,
+   "vertices": [
+    27
+   ],
+   "wikidata_km2": 3796,
+   "wikidata_area_values": [
+    {
+     "amount": 3796,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3796
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bioko",
+   "q": "Q205022",
+   "kind": "island",
+   "ring_km2": 1899.68,
+   "vertices": [
+    28
+   ],
+   "wikidata_km2": 1935,
+   "wikidata_area_values": [
+    {
+     "amount": 1935,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1935
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tenerife",
+   "q": "Q40846",
+   "kind": "island",
+   "ring_km2": 1974.76,
+   "vertices": [
+    22
+   ],
+   "wikidata_km2": 2034,
+   "wikidata_area_values": [
+    {
+     "amount": 2034,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2034
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Gran Canaria",
+   "q": "Q178925",
+   "kind": "island",
+   "ring_km2": 1460.18,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 1560,
+   "wikidata_area_values": [
+    {
+     "amount": 1560,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1560
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Madeira Island",
+   "q": "Q30188",
+   "kind": "island",
+   "ring_km2": 692.93,
+   "vertices": [
+    12
+   ],
+   "wikidata_km2": 741,
+   "wikidata_area_values": [
+    {
+     "amount": 741,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 741
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Long Island",
+   "q": "Q18438",
+   "kind": "island",
+   "ring_km2": 3351.33,
+   "vertices": [
+    41
+   ],
+   "wikidata_km2": 3566,
+   "wikidata_area_values": [
+    {
+     "amount": 3566,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3566
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Grand Bahama",
+   "q": "Q866345",
+   "kind": "island",
+   "ring_km2": 811.85,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 1096,
+   "wikidata_area_values": [
+    {
+     "amount": 1096,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1096
+    }
+   ],
+   "ratio": 0.74,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Disko Island",
+   "q": "Q1228827",
+   "kind": "island",
+   "ring_km2": 8072.44,
+   "vertices": [
+    42
+   ],
+   "wikidata_km2": 8612,
+   "wikidata_area_values": [
+    {
+     "amount": 8612,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8612
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Melville Island",
+   "q": "Q134116",
+   "kind": "island",
+   "ring_km2": 40104.41,
+   "vertices": [
+    262
+   ],
+   "wikidata_km2": 42149,
+   "wikidata_area_values": [
+    {
+     "amount": 42149,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 42149
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Southampton Island",
+   "q": "Q207751",
+   "kind": "island",
+   "ring_km2": 41972.52,
+   "vertices": [
+    120
+   ],
+   "wikidata_km2": 41214,
+   "wikidata_area_values": [
+    {
+     "amount": 41214,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 41214
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Prince of Wales Island",
+   "q": "Q207925",
+   "kind": "island",
+   "ring_km2": 30920.12,
+   "vertices": [
+    171
+   ],
+   "wikidata_km2": 33339,
+   "wikidata_area_values": [
+    {
+     "amount": 33339,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33339
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Axel Heiberg Island",
+   "q": "Q207666",
+   "kind": "island",
+   "ring_km2": 41044.31,
+   "vertices": [
+    259
+   ],
+   "wikidata_km2": 43178,
+   "wikidata_area_values": [
+    {
+     "amount": 43178,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43178
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Devon Island",
+   "q": "Q186841",
+   "kind": "island",
+   "ring_km2": 54183.28,
+   "vertices": [
+    306
+   ],
+   "wikidata_km2": 55247,
+   "wikidata_area_values": [
+    {
+     "amount": 55247,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 55247
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kodiak Island",
+   "q": "Q204387",
+   "kind": "island",
+   "ring_km2": 8670.19,
+   "vertices": [
+    111,
+    9,
+    4
+   ],
+   "wikidata_km2": 9310,
+   "wikidata_area_values": [
+    {
+     "amount": 9310,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9310
+    },
+    {
+     "amount": 3595.09,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 9311.23995892
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Hainan Island",
+   "q": "Q1081204",
+   "kind": "island",
+   "ring_km2": 33860.8,
+   "vertices": [
+    70
+   ],
+   "wikidata_km2": 33210,
+   "wikidata_area_values": [
+    {
+     "amount": 33210,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33210
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Komsomolets Island",
+   "q": "Q248654",
+   "kind": "island",
+   "ring_km2": 9498.51,
+   "vertices": [
+    3,
+    3,
+    62
+   ],
+   "wikidata_km2": 9006,
+   "wikidata_area_values": [
+    {
+     "amount": 9006,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9006
+    }
+   ],
+   "ratio": 1.05,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bolshevik Island",
+   "q": "Q650720",
+   "kind": "island",
+   "ring_km2": 10982.11,
+   "vertices": [
+    90
+   ],
+   "wikidata_km2": 11206,
+   "wikidata_area_values": [
+    {
+     "amount": 11206,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11206
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "October Revolution Island",
+   "q": "Q217372",
+   "kind": "island",
+   "ring_km2": 14222.15,
+   "vertices": [
+    98,
+    7
+   ],
+   "wikidata_km2": 14204,
+   "wikidata_area_values": [
+    {
+     "amount": 14204,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14204
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Arkticheskiy Institut Islands",
+   "q": "Q779867",
+   "kind": "island",
+   "ring_km2": 312.21,
+   "vertices": [
+    20
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Schmidt Island",
+   "q": "Q944346",
+   "kind": "island",
+   "ring_km2": 335.51,
+   "vertices": [
+    8
+   ],
+   "wikidata_km2": 467,
+   "wikidata_area_values": [
+    {
+     "amount": 467,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 467
+    }
+   ],
+   "ratio": 0.72,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Chiloé Island",
+   "q": "Q504449",
+   "kind": "island",
+   "ring_km2": 8355.39,
+   "vertices": [
+    47
+   ],
+   "wikidata_km2": 8394,
+   "wikidata_area_values": [
+    {
+     "amount": 8394,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8394
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Seram Island",
+   "q": "Q185532",
+   "kind": "island",
+   "ring_km2": 16950.08,
+   "vertices": [
+    118
+   ],
+   "wikidata_km2": 70369.6,
+   "wikidata_area_values": [
+    {
+     "amount": 70369.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 70369.6
+    }
+   ],
+   "ratio": 0.24,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Halmahera Island",
+   "q": "Q201398",
+   "kind": "island",
+   "ring_km2": 17605.91,
+   "vertices": [
+    163
+   ],
+   "wikidata_km2": 17780,
+   "wikidata_area_values": [
+    {
+     "amount": 17780,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 17780
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Timor",
+   "q": "Q83067",
+   "kind": "island",
+   "ring_km2": 28024.01,
+   "vertices": [
+    115
+   ],
+   "wikidata_km2": 30777,
+   "wikidata_area_values": [
+    {
+     "amount": 30777,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30777
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Palawan Island",
+   "q": "Q1061269",
+   "kind": "island",
+   "ring_km2": 10697.28,
+   "vertices": [
+    168,
+    3
+   ],
+   "wikidata_km2": 12189,
+   "wikidata_area_values": [
+    {
+     "amount": 12189,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 12189
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bohol",
+   "q": "Q6497558",
+   "kind": "island",
+   "ring_km2": 3582.4,
+   "vertices": [
+    41
+   ],
+   "wikidata_km2": 3820.7,
+   "wikidata_area_values": [
+    {
+     "amount": 3820.7,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3820.7
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Negros",
+   "q": "Q212777",
+   "kind": "island",
+   "ring_km2": 12689.46,
+   "vertices": [
+    88
+   ],
+   "wikidata_km2": 13075,
+   "wikidata_area_values": [
+    {
+     "amount": 13075,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13075
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Leyte",
+   "q": "Q211377",
+   "kind": "island",
+   "ring_km2": 6640.35,
+   "vertices": [
+    72
+   ],
+   "wikidata_km2": 7368,
+   "wikidata_area_values": [
+    {
+     "amount": 7368,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7368
+    }
+   ],
+   "ratio": 0.9,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Samar",
+   "q": "Q219737",
+   "kind": "island",
+   "ring_km2": 12189.16,
+   "vertices": [
+    131
+   ],
+   "wikidata_km2": 13428.8,
+   "wikidata_area_values": [
+    {
+     "amount": 13428.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13428.8
+    }
+   ],
+   "ratio": 0.91,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Panay",
+   "q": "Q332359",
+   "kind": "island",
+   "ring_km2": 11248.08,
+   "vertices": [
+    74
+   ],
+   "wikidata_km2": 12011,
+   "wikidata_area_values": [
+    {
+     "amount": 12011,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 12011
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mindoro",
+   "q": "Q211800",
+   "kind": "island",
+   "ring_km2": 9688.85,
+   "vertices": [
+    90
+   ],
+   "wikidata_km2": 10572,
+   "wikidata_area_values": [
+    {
+     "amount": 10572,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10572
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Cyprus",
+   "q": "Q644636",
+   "kind": "island",
+   "ring_km2": 8967.38,
+   "vertices": [
+    72
+   ],
+   "wikidata_km2": 9234,
+   "wikidata_area_values": [
+    {
+     "amount": 9234,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9234
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Banks Island",
+   "q": "Q200226",
+   "kind": "island",
+   "ring_km2": 70014.21,
+   "vertices": [
+    144
+   ],
+   "wikidata_km2": 70028,
+   "wikidata_area_values": [
+    {
+     "amount": 70028,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 70028
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Jamaica",
+   "q": "Q27508031",
+   "kind": "island",
+   "ring_km2": 10481.01,
+   "vertices": [
+    40
+   ],
+   "wikidata_km2": 11190,
+   "wikidata_area_values": [
+    {
+     "amount": 11190,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11190
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Puerto Rico",
+   "q": "Q2076337",
+   "kind": "island",
+   "ring_km2": 8556.54,
+   "vertices": [
+    29
+   ],
+   "wikidata_km2": 9100,
+   "wikidata_area_values": [
+    {
+     "amount": 9100,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9100
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Trinidad",
+   "q": "Q128323",
+   "kind": "island",
+   "ring_km2": 4231.1,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 4768,
+   "wikidata_area_values": [
+    {
+     "amount": 4768,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4768
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Prince Edward Island",
+   "q": "Q15120268",
+   "kind": "island",
+   "ring_km2": 5362.03,
+   "vertices": [
+    69
+   ],
+   "wikidata_km2": 5620,
+   "wikidata_area_values": [
+    {
+     "amount": 5620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5620
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Cape Breton Island",
+   "q": "Q188489",
+   "kind": "island",
+   "ring_km2": 9912.34,
+   "vertices": [
+    70,
+    6
+   ],
+   "wikidata_km2": 10311,
+   "wikidata_area_values": [
+    {
+     "amount": 10311,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10311
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Hispaniola",
+   "q": "Q25277",
+   "kind": "island",
+   "ring_km2": 72671.82,
+   "vertices": [
+    136
+   ],
+   "wikidata_km2": 77900,
+   "wikidata_area_values": [
+    {
+     "amount": 77900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77900
+    },
+    {
+     "amount": 76420,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 76420
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Cuba",
+   "q": "Q586657",
+   "kind": "island",
+   "ring_km2": 103529.75,
+   "vertices": [
+    192
+   ],
+   "wikidata_km2": 105806,
+   "wikidata_area_values": [
+    {
+     "amount": 105806,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 105806
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bolshoy Begichev Island",
+   "q": "Q891593",
+   "kind": "island",
+   "ring_km2": 1690.3,
+   "vertices": [
+    25
+   ],
+   "wikidata_km2": 1764,
+   "wikidata_area_values": [
+    {
+     "amount": 1764,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1764
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Great Nicobar Island",
+   "q": "Q219774",
+   "kind": "island",
+   "ring_km2": 1098.91,
+   "vertices": [
+    5,
+    9
+   ],
+   "wikidata_km2": 921,
+   "wikidata_area_values": [
+    {
+     "amount": 921,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 921
+    }
+   ],
+   "ratio": 1.19,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "South Andaman Island",
+   "q": "Q1473243",
+   "kind": "island",
+   "ring_km2": 1326.02,
+   "vertices": [
+    20
+   ],
+   "wikidata_km2": 1246.49,
+   "wikidata_area_values": [
+    {
+     "amount": 1246.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1246.49
+    }
+   ],
+   "ratio": 1.06,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Middle Andaman",
+   "q": "Q222853",
+   "kind": "island",
+   "ring_km2": 1663.87,
+   "vertices": [
+    22
+   ],
+   "wikidata_km2": 1535.5,
+   "wikidata_area_values": [
+    {
+     "amount": 1535.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1535.5
+    },
+    {
+     "amount": 1488.1,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1488.1
+    }
+   ],
+   "ratio": 1.08,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "North Andaman Island",
+   "q": "Q2000510",
+   "kind": "island",
+   "ring_km2": 1153.29,
+   "vertices": [
+    20
+   ],
+   "wikidata_km2": 1375.99,
+   "wikidata_area_values": [
+    {
+     "amount": 1375.99,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1375.99
+    },
+    {
+     "amount": 1308.68,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1308.68
+    }
+   ],
+   "ratio": 0.84,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tierra del Fuego",
+   "q": "Q82601",
+   "kind": "island",
+   "ring_km2": 57783.53,
+   "vertices": [
+    177,
+    9,
+    28,
+    22,
+    24,
+    61,
+    15
+   ],
+   "wikidata_km2": 73753,
+   "wikidata_area_values": [
+    {
+     "amount": 73753,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 73753
+    }
+   ],
+   "ratio": 0.78,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Vancouver Island",
+   "q": "Q170479",
+   "kind": "island",
+   "ring_km2": 30423.55,
+   "vertices": [
+    142
+   ],
+   "wikidata_km2": 32134,
+   "wikidata_area_values": [
+    {
+     "amount": 32134,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 32134
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Victoria Island",
+   "q": "Q158129",
+   "kind": "island",
+   "ring_km2": 218096.13,
+   "vertices": [
+    419
+   ],
+   "wikidata_km2": 217291,
+   "wikidata_area_values": [
+    {
+     "amount": 217291,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 217291
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ellesmere Island",
+   "q": "Q146841",
+   "kind": "island",
+   "ring_km2": 194094.79,
+   "vertices": [
+    727
+   ],
+   "wikidata_km2": 196235,
+   "wikidata_area_values": [
+    {
+     "amount": 196235,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 196235
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Baffin Island",
+   "q": "Q81178",
+   "kind": "island",
+   "ring_km2": 505272.88,
+   "vertices": [
+    1243,
+    9,
+    11
+   ],
+   "wikidata_km2": 507451,
+   "wikidata_area_values": [
+    {
+     "amount": 507451,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 507451
+    }
+   ],
+   "ratio": 1.0,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Newfoundland",
+   "q": "Q48335",
+   "kind": "island",
+   "ring_km2": 105035.3,
+   "vertices": [
+    362
+   ],
+   "wikidata_km2": 108860,
+   "wikidata_area_values": [
+    {
+     "amount": 108860,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 108860
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sulawesi",
+   "q": "Q3812",
+   "kind": "island",
+   "ring_km2": 167077.78,
+   "vertices": [
+    670
+   ],
+   "wikidata_km2": 174600,
+   "wikidata_area_values": [
+    {
+     "amount": 174600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 174600
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Java",
+   "q": "Q3757",
+   "kind": "island",
+   "ring_km2": 124412.03,
+   "vertices": [
+    316
+   ],
+   "wikidata_km2": 128297,
+   "wikidata_area_values": [
+    {
+     "amount": 128297,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 128297
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mindanao",
+   "q": "Q124873",
+   "kind": "island",
+   "ring_km2": 92389.65,
+   "vertices": [
+    367
+   ],
+   "wikidata_km2": 97530,
+   "wikidata_area_values": [
+    {
+     "amount": 97530,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 97530
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Luzon",
+   "q": "Q125384",
+   "kind": "island",
+   "ring_km2": 103281.02,
+   "vertices": [
+    507
+   ],
+   "wikidata_km2": 109965,
+   "wikidata_area_values": [
+    {
+     "amount": 109965,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 109965
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Taiwan",
+   "q": "Q22502",
+   "kind": "island",
+   "ring_km2": 35563.7,
+   "vertices": [
+    128
+   ],
+   "wikidata_km2": 35883,
+   "wikidata_area_values": [
+    {
+     "amount": 35883,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 35883
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Kyushu",
+   "q": "Q13987",
+   "kind": "island",
+   "ring_km2": 35423.28,
+   "vertices": [
+    317
+   ],
+   "wikidata_km2": 36782.11,
+   "wikidata_area_values": [
+    {
+     "amount": 36782.11,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 36782.11
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Shikoku",
+   "q": "Q13991",
+   "kind": "island",
+   "ring_km2": 18131.29,
+   "vertices": [
+    158
+   ],
+   "wikidata_km2": 18297.32,
+   "wikidata_area_values": [
+    {
+     "amount": 18297.32,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18297.32
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Hokkaidō",
+   "q": "Q35581",
+   "kind": "island",
+   "ring_km2": 76986.42,
+   "vertices": [
+    267
+   ],
+   "wikidata_km2": 77984.49,
+   "wikidata_area_values": [
+    {
+     "amount": 77984.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77984.49
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sakhalin",
+   "q": "Q7792",
+   "kind": "island",
+   "ring_km2": 74230.38,
+   "vertices": [
+    442
+   ],
+   "wikidata_km2": 72492,
+   "wikidata_area_values": [
+    {
+     "amount": 72492,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 72492
+    },
+    {
+     "amount": 74718.26,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 74718.26
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sardinia",
+   "q": "Q1462",
+   "kind": "island",
+   "ring_km2": 23768.88,
+   "vertices": [
+    74,
+    7,
+    6
+   ],
+   "wikidata_km2": 23949,
+   "wikidata_area_values": [
+    {
+     "amount": 23949,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23949
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Corsica",
+   "q": "Q14112",
+   "kind": "island",
+   "ring_km2": 8624.97,
+   "vertices": [
+    55
+   ],
+   "wikidata_km2": 8680,
+   "wikidata_area_values": [
+    {
+     "amount": 8680,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8680
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sicily",
+   "q": "Q4951156",
+   "kind": "island",
+   "ring_km2": 25301.15,
+   "vertices": [
+    132
+   ],
+   "wikidata_km2": 25662,
+   "wikidata_area_values": [
+    {
+     "amount": 25662,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 25662
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sri Lanka",
+   "q": "Q4526612",
+   "kind": "island",
+   "ring_km2": 66033.75,
+   "vertices": [
+    70,
+    5,
+    7
+   ],
+   "wikidata_km2": 67655,
+   "wikidata_area_values": [
+    {
+     "amount": 67655,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 67655
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Tasmania",
+   "q": "Q3593416",
+   "kind": "island",
+   "ring_km2": 63129.88,
+   "vertices": [
+    398
+   ],
+   "wikidata_km2": 65022,
+   "wikidata_area_values": [
+    {
+     "amount": 65022,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 65022
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "New Guinea",
+   "q": "Q40285",
+   "kind": "island",
+   "ring_km2": 778241.43,
+   "vertices": [
+    1277,
+    3,
+    4,
+    3
+   ],
+   "wikidata_km2": 785753,
+   "wikidata_area_values": [
+    {
+     "amount": 785753,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 785753
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Borneo",
+   "q": "Q36117",
+   "kind": "island",
+   "ring_km2": 728128.53,
+   "vertices": [
+    911
+   ],
+   "wikidata_km2": 748168,
+   "wikidata_area_values": [
+    {
+     "amount": 748168,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 748168
+    }
+   ],
+   "ratio": 0.97,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Sumatra",
+   "q": "Q3492",
+   "kind": "island",
+   "ring_km2": 425770.68,
+   "vertices": [
+    575
+   ],
+   "wikidata_km2": 473481,
+   "wikidata_area_values": [
+    {
+     "amount": 473481,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 473481
+    }
+   ],
+   "ratio": 0.9,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Honshu",
+   "q": "Q13989",
+   "kind": "island",
+   "ring_km2": 224968.48,
+   "vertices": [
+    784
+   ],
+   "wikidata_km2": 227939.66,
+   "wikidata_area_values": [
+    {
+     "amount": 227939.66,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 227939.66
+    },
+    {
+     "amount": 88968,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 230426.052384
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ireland",
+   "q": "Q22890",
+   "kind": "island",
+   "ring_km2": 81292.58,
+   "vertices": [
+    759
+   ],
+   "wikidata_km2": 84421,
+   "wikidata_area_values": [
+    {
+     "amount": 84421,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 84421
+    }
+   ],
+   "ratio": 0.96,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Great Britain",
+   "q": "Q23666",
+   "kind": "island",
+   "ring_km2": 212977.95,
+   "vertices": [
+    1308,
+    3,
+    4,
+    3
+   ],
+   "wikidata_km2": 209331,
+   "wikidata_area_values": [
+    {
+     "amount": 209331,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 209331
+    },
+    {
+     "amount": 228938,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 228938
+    }
+   ],
+   "ratio": 1.02,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Iceland",
+   "q": "Q3740828",
+   "kind": "island",
+   "ring_km2": 101167.78,
+   "vertices": [
+    447
+   ],
+   "wikidata_km2": 102775,
+   "wikidata_area_values": [
+    {
+     "amount": 102775,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 102775
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Greenland",
+   "q": "Q223",
+   "kind": "island",
+   "ring_km2": 2154787.06,
+   "vertices": [
+    1918,
+    10,
+    15,
+    8,
+    9,
+    11,
+    10,
+    39,
+    7,
+    14,
+    10,
+    22,
+    15,
+    10,
+    52,
+    18,
+    11
+   ],
+   "wikidata_km2": 2166086,
+   "wikidata_area_values": [
+    {
+     "amount": 2166086,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2166086
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Madagascar",
+   "q": "Q7463928",
+   "kind": "island",
+   "ring_km2": 591044.83,
+   "vertices": [
+    226,
+    6
+   ],
+   "wikidata_km2": 587713,
+   "wikidata_area_values": [
+    {
+     "amount": 587713,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 587713
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ross Island",
+   "q": "Q209899",
+   "kind": "island",
+   "ring_km2": 2474.64,
+   "vertices": [
+    27
+   ],
+   "wikidata_km2": 2460,
+   "wikidata_area_values": [
+    {
+     "amount": 2460,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2460
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Mill Island",
+   "q": "Q2705728",
+   "kind": "island",
+   "ring_km2": 1100.65,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 1258,
+   "wikidata_area_values": [
+    {
+     "amount": 1258,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1258
+    }
+   ],
+   "ratio": 0.87,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Berkner Island",
+   "q": "Q741243",
+   "kind": "island",
+   "ring_km2": 43194.89,
+   "vertices": [
+    69
+   ],
+   "wikidata_km2": 43873,
+   "wikidata_area_values": [
+    {
+     "amount": 43873,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43873
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Hearst Island",
+   "q": "Q3105373",
+   "kind": "island",
+   "ring_km2": 875.65,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 871,
+   "wikidata_area_values": [
+    {
+     "amount": 871,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 871
+    }
+   ],
+   "ratio": 1.01,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "James Ross Island",
+   "q": "Q1022143",
+   "kind": "island",
+   "ring_km2": 1868.4,
+   "vertices": [
+    39
+   ],
+   "wikidata_km2": 2598,
+   "wikidata_area_values": [
+    {
+     "amount": 2598,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2598
+    }
+   ],
+   "ratio": 0.72,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Joinville Island",
+   "q": "Q887590",
+   "kind": "island",
+   "ring_km2": 1195.38,
+   "vertices": [
+    21
+   ],
+   "wikidata_km2": 1607,
+   "wikidata_area_values": [
+    {
+     "amount": 1607,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1607
+    }
+   ],
+   "ratio": 0.74,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Elephant Island",
+   "q": "Q988689",
+   "kind": "island",
+   "ring_km2": 356.3,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 558,
+   "wikidata_area_values": [
+    {
+     "amount": 558,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 558
+    }
+   ],
+   "ratio": 0.64,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "King George Island",
+   "q": "Q859440",
+   "kind": "island",
+   "ring_km2": 1285.22,
+   "vertices": [
+    28,
+    8
+   ],
+   "wikidata_km2": 1150,
+   "wikidata_area_values": [
+    {
+     "amount": 1150,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1150
+    }
+   ],
+   "ratio": 1.12,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Livingston Island",
+   "q": "Q856906",
+   "kind": "island",
+   "ring_km2": 672.7,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 974,
+   "wikidata_area_values": [
+    {
+     "amount": 974,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 974
+    }
+   ],
+   "ratio": 0.69,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Brabant Island",
+   "q": "Q896462",
+   "kind": "island",
+   "ring_km2": 863.8,
+   "vertices": [
+    18
+   ],
+   "wikidata_km2": 977,
+   "wikidata_area_values": [
+    {
+     "amount": 977,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 977
+    }
+   ],
+   "ratio": 0.88,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Anvers Island",
+   "q": "Q612965",
+   "kind": "island",
+   "ring_km2": 1974.88,
+   "vertices": [
+    33
+   ],
+   "wikidata_km2": 2432,
+   "wikidata_area_values": [
+    {
+     "amount": 2432,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2432
+    }
+   ],
+   "ratio": 0.81,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "kind": "island",
+   "ring_km2": 3578.3,
+   "vertices": [
+    33
+   ],
+   "wikidata_km2": 4463,
+   "wikidata_area_values": [
+    {
+     "amount": 4463,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4463
+    }
+   ],
+   "ratio": 0.8,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Charcot Island",
+   "q": "Q1063104",
+   "kind": "island",
+   "ring_km2": 1682.77,
+   "vertices": [
+    19
+   ],
+   "wikidata_km2": 1500,
+   "wikidata_area_values": [
+    {
+     "amount": 1500,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1500
+    }
+   ],
+   "ratio": 1.12,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "kind": "island",
+   "ring_km2": 45654.84,
+   "vertices": [
+    161
+   ],
+   "wikidata_km2": 49070,
+   "wikidata_area_values": [
+    {
+     "amount": 49070,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 49070
+    }
+   ],
+   "ratio": 0.93,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Latady Island",
+   "q": "Q1292073",
+   "kind": "island",
+   "ring_km2": 3218.62,
+   "vertices": [
+    31
+   ],
+   "wikidata_km2": 3300,
+   "wikidata_area_values": [
+    {
+     "amount": 3300,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3300
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Spaatz Island",
+   "q": "Q1470057",
+   "kind": "island",
+   "ring_km2": 2991.03,
+   "vertices": [
+    34
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Thurston Island",
+   "q": "Q583990",
+   "kind": "island",
+   "ring_km2": 11287.75,
+   "vertices": [
+    70
+   ],
+   "wikidata_km2": 15700,
+   "wikidata_area_values": [
+    {
+     "amount": 15700,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 15700
+    }
+   ],
+   "ratio": 0.72,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Siple Island",
+   "q": "Q1130726",
+   "kind": "island",
+   "ring_km2": 5137.79,
+   "vertices": [
+    66
+   ],
+   "wikidata_km2": 6390,
+   "wikidata_area_values": [
+    {
+     "amount": 6390,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6390
+    }
+   ],
+   "ratio": 0.8,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "kind": "island",
+   "ring_km2": 4673.8,
+   "vertices": [
+    29
+   ],
+   "wikidata_km2": 8500,
+   "wikidata_area_values": [
+    {
+     "amount": 8500,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8500
+    }
+   ],
+   "ratio": 0.55,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Roosevelt Island",
+   "q": "Q501337",
+   "kind": "island",
+   "ring_km2": 7430.27,
+   "vertices": [
+    31
+   ],
+   "wikidata_km2": 7910,
+   "wikidata_area_values": [
+    {
+     "amount": 7910,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7910
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Heard Island",
+   "q": "Q1592377",
+   "kind": "island",
+   "ring_km2": 406.82,
+   "vertices": [
+    15
+   ],
+   "wikidata_km2": 368,
+   "wikidata_area_values": [
+    {
+     "amount": 368,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 368
+    }
+   ],
+   "ratio": 1.11,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "South Georgia",
+   "q": "Q1137202",
+   "kind": "island",
+   "ring_km2": 3500.84,
+   "vertices": [
+    50
+   ],
+   "wikidata_km2": 3718,
+   "wikidata_area_values": [
+    {
+     "amount": 3718,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3718
+    },
+    {
+     "amount": 3756,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3756
+    }
+   ],
+   "ratio": 0.94,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Burke Island",
+   "q": "Q4998950",
+   "kind": "island",
+   "ring_km2": 287.26,
+   "vertices": [
+    9
+   ],
+   "wikidata_km2": 334.43,
+   "wikidata_area_values": [
+    {
+     "amount": 334.43,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 334.43
+    }
+   ],
+   "ratio": 0.86,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "kind": "island",
+   "ring_km2": 1320.04,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Stewart Island / Rakiura",
+   "q": "Q41684",
+   "kind": "island",
+   "ring_km2": 1509.99,
+   "vertices": [
+    64
+   ],
+   "wikidata_km2": 1746,
+   "wikidata_area_values": [
+    {
+     "amount": 1746,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1746
+    }
+   ],
+   "ratio": 0.86,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "South Island",
+   "q": "Q120755",
+   "kind": "island",
+   "ring_km2": 146894.97,
+   "vertices": [
+    806,
+    3
+   ],
+   "wikidata_km2": 150437,
+   "wikidata_area_values": [
+    {
+     "amount": 150437,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 150437
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "North Island",
+   "q": "Q118863",
+   "kind": "island",
+   "ring_km2": 111360.74,
+   "vertices": [
+    759,
+    3
+   ],
+   "wikidata_km2": 113729,
+   "wikidata_area_values": [
+    {
+     "amount": 113729,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 113729
+    }
+   ],
+   "ratio": 0.98,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "kind": "island",
+   "ring_km2": 56.67,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 69,
+   "wikidata_area_values": [
+    {
+     "amount": 69,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 69
+    }
+   ],
+   "ratio": 0.82,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "kind": "island",
+   "ring_km2": 76.69,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 0.024,
+   "wikidata_area_values": [
+    {
+     "amount": 0.024,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.024
+    }
+   ],
+   "ratio": 3195.46,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Manihiki",
+   "q": "Q967796",
+   "kind": "island",
+   "ring_km2": 82.53,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 4,
+   "wikidata_area_values": [
+    {
+     "amount": 4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4
+    }
+   ],
+   "ratio": 20.63,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Tubuai",
+   "q": "Q514626",
+   "kind": "island",
+   "ring_km2": 77.02,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 45,
+   "wikidata_area_values": [
+    {
+     "amount": 45,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 45
+    }
+   ],
+   "ratio": 1.71,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Niau",
+   "q": "Q1984650",
+   "kind": "island",
+   "ring_km2": 81.29,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 33,
+   "wikidata_area_values": [
+    {
+     "amount": 33,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33
+    },
+    {
+     "amount": 20,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20
+    }
+   ],
+   "ratio": 2.46,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Pitcairn Island",
+   "q": "Q1779748",
+   "kind": "island",
+   "ring_km2": 76.66,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 4.5,
+   "wikidata_area_values": [
+    {
+     "amount": 4.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4.5
+    }
+   ],
+   "ratio": 17.03,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Clarion Island",
+   "q": "Q1095657",
+   "kind": "island",
+   "ring_km2": 79.64,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 19.667,
+   "wikidata_area_values": [
+    {
+     "amount": 19.667,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 19.667
+    },
+    {
+     "amount": 161345.875,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1613.45875
+    }
+   ],
+   "ratio": 4.05,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Nihoa",
+   "q": "Q843411",
+   "kind": "island",
+   "ring_km2": 77.21,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 0.7,
+   "wikidata_area_values": [
+    {
+     "amount": 0.7,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.7
+    }
+   ],
+   "ratio": 110.3,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Lisianski Island",
+   "q": "Q661708",
+   "kind": "island",
+   "ring_km2": 76.02,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 1.556,
+   "wikidata_area_values": [
+    {
+     "amount": 1.556,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1.556
+    }
+   ],
+   "ratio": 48.86,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Johnston Atoll",
+   "q": "Q131008",
+   "kind": "island",
+   "ring_km2": 80.34,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 2.67,
+   "wikidata_area_values": [
+    {
+     "amount": 2.67,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.67
+    }
+   ],
+   "ratio": 30.09,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Niuafoʻou",
+   "q": "Q966941",
+   "kind": "island",
+   "ring_km2": 81.52,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 52,
+   "wikidata_area_values": [
+    {
+     "amount": 52,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 52
+    }
+   ],
+   "ratio": 1.57,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Baker Island",
+   "q": "Q46879",
+   "kind": "island",
+   "ring_km2": 84.63,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 2.15,
+   "wikidata_area_values": [
+    {
+     "amount": 2.15,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.15
+    }
+   ],
+   "ratio": 39.36,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Suwarrow",
+   "q": "Q180547",
+   "kind": "island",
+   "ring_km2": 82.32,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 150,
+   "wikidata_area_values": [
+    {
+     "amount": 150,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 150
+    }
+   ],
+   "ratio": 0.55,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Pukapuka",
+   "q": "Q1130629",
+   "kind": "island",
+   "ring_km2": 82.4,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 5,
+   "wikidata_area_values": [
+    {
+     "amount": 5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5
+    }
+   ],
+   "ratio": 16.48,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Penrhyn",
+   "q": "Q950725",
+   "kind": "island",
+   "ring_km2": 83.59,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 9.8,
+   "wikidata_area_values": [
+    {
+     "amount": 9.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9.8
+    }
+   ],
+   "ratio": 8.53,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Mangaia",
+   "q": "Q1359323",
+   "kind": "island",
+   "ring_km2": 78.52,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 51.8,
+   "wikidata_area_values": [
+    {
+     "amount": 51.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 51.8
+    }
+   ],
+   "ratio": 1.52,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Aitutaki",
+   "q": "Q223379",
+   "kind": "island",
+   "ring_km2": 79.4,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 18.05,
+   "wikidata_area_values": [
+    {
+     "amount": 18.05,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18.05
+    }
+   ],
+   "ratio": 4.4,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Palmerston Island",
+   "q": "Q2048265",
+   "kind": "island",
+   "ring_km2": 80.45,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 2.1,
+   "wikidata_area_values": [
+    {
+     "amount": 2.1,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.1
+    }
+   ],
+   "ratio": 38.31,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "kind": "island",
+   "ring_km2": 78.64,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 61,
+   "wikidata_area_values": [
+    {
+     "amount": 61,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 61
+    }
+   ],
+   "ratio": 1.29,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Isla Salas y Gómez",
+   "q": "Q118821",
+   "kind": "island",
+   "ring_km2": 75.12,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 0.15,
+   "wikidata_area_values": [
+    {
+     "amount": 0.15,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.15
+    }
+   ],
+   "ratio": 500.78,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "San Félix Island",
+   "q": "Q1891390",
+   "kind": "island",
+   "ring_km2": 75.89,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 1.4,
+   "wikidata_area_values": [
+    {
+     "amount": 1.4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1.4
+    }
+   ],
+   "ratio": 54.2,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "kind": "island",
+   "ring_km2": 80.05,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 90,
+   "wikidata_area_values": [
+    {
+     "amount": 90,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 90
+    }
+   ],
+   "ratio": 0.89,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Tatakoto",
+   "q": "Q953358",
+   "kind": "island",
+   "ring_km2": 80.78,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 20,
+   "wikidata_area_values": [
+    {
+     "amount": 20,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20
+    }
+   ],
+   "ratio": 4.04,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Vostok Island",
+   "q": "Q976570",
+   "kind": "island",
+   "ring_km2": 82.61,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 0.24,
+   "wikidata_area_values": [
+    {
+     "amount": 0.24,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.24
+    }
+   ],
+   "ratio": 344.19,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Iwo Jima",
+   "q": "Q201633",
+   "kind": "island",
+   "ring_km2": 76.84,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 23.73,
+   "wikidata_area_values": [
+    {
+     "amount": 23.73,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23.73
+    }
+   ],
+   "ratio": 3.24,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Nukuoro",
+   "q": "Q187864",
+   "kind": "island",
+   "ring_km2": 84.44,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 40,
+   "wikidata_area_values": [
+    {
+     "amount": 40,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40
+    }
+   ],
+   "ratio": 2.11,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "kind": "island",
+   "ring_km2": 83.88,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 0.13,
+   "wikidata_area_values": [
+    {
+     "amount": 0.13,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.13
+    }
+   ],
+   "ratio": 645.22,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "kind": "island",
+   "ring_km2": 83.0,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 2.43,
+   "wikidata_area_values": [
+    {
+     "amount": 2.43,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.43
+    }
+   ],
+   "ratio": 34.16,
+   "p625_outside": true,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Enewetak",
+   "q": "Q649190",
+   "kind": "island",
+   "ring_km2": 82.93,
+   "vertices": [
+    4
+   ],
+   "wikidata_km2": 5.85,
+   "wikidata_area_values": [
+    {
+     "amount": 5.85,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5.85
+    }
+   ],
+   "ratio": 14.18,
+   "p625_outside": false,
+   "action": "circle (4-corner marker)"
+  },
+  {
+   "en": "Huahine",
+   "q": "Q521020",
+   "kind": "island",
+   "ring_km2": 27.75,
+   "vertices": [
+    9
+   ],
+   "wikidata_km2": 77.6,
+   "wikidata_area_values": [
+    {
+     "amount": 77.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77.6
+    }
+   ],
+   "ratio": 0.36,
+   "p625_outside": true,
+   "action": "circle (coarse, outside 0.5-2x, P625 outside)"
+  },
+  {
+   "en": "Eiao",
+   "q": "Q1301066",
+   "kind": "island",
+   "ring_km2": 40.16,
+   "vertices": [
+    8
+   ],
+   "wikidata_km2": 43.8,
+   "wikidata_area_values": [
+    {
+     "amount": 43.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43.8
+    }
+   ],
+   "ratio": 0.92,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "kind": "island",
+   "ring_km2": 124.24,
+   "vertices": [
+    17
+   ],
+   "wikidata_km2": 155.4,
+   "wikidata_area_values": [
+    {
+     "amount": 155.4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 155.4
+    },
+    {
+     "amount": 35000,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 350
+    }
+   ],
+   "ratio": 0.8,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Bora Bora",
+   "q": "Q183113",
+   "kind": "island",
+   "ring_km2": 15.23,
+   "vertices": [
+    6
+   ],
+   "wikidata_km2": 30.55,
+   "wikidata_area_values": [
+    {
+     "amount": 30.55,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30.55
+    }
+   ],
+   "ratio": 0.5,
+   "p625_outside": true,
+   "action": "kept"
+  },
+  {
+   "en": "Rowley Shoals",
+   "q": "Q1240906",
+   "kind": "island",
+   "ring_km2": 3003.1,
+   "vertices": [
+    20
+   ],
+   "wikidata_km2": null,
+   "wikidata_area_values": [],
+   "ratio": null,
+   "p625_outside": false,
+   "action": "kept"
+  },
+  {
+   "en": "Chizumulu Island",
+   "q": "Q182414",
+   "kind": "lake",
+   "ring_km2": 82.43,
+   "vertices": [
+    7
+   ],
+   "wikidata_km2": 3,
+   "wikidata_area_values": [
+    {
+     "amount": 3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3
+    }
+   ],
+   "ratio": 27.48,
+   "p625_outside": false,
+   "action": "circle; hole removed from Lake Malawi"
+  },
+  {
+   "en": "Likoma Island",
+   "q": "Q9135742",
+   "kind": "lake",
+   "ring_km2": 94.67,
+   "vertices": [
+    7
+   ],
+   "wikidata_km2": 18,
+   "wikidata_area_values": [
+    {
+     "amount": 18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18
+    }
+   ],
+   "ratio": 5.26,
+   "p625_outside": false,
+   "action": "circle; hole removed from Lake Malawi"
+  },
+  {
+   "en": "Ukerewe Island",
+   "q": "Q373323",
+   "kind": "lake",
+   "ring_km2": 620.41,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 530,
+   "wikidata_area_values": [
+    {
+     "amount": 530,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 530
+    }
+   ],
+   "ratio": 1.17,
+   "p625_outside": false,
+   "action": "kept (ring = hole of Lake Victoria)"
+  },
+  {
+   "en": "Olkhon Island",
+   "q": "Q756774",
+   "kind": "lake",
+   "ring_km2": 690.83,
+   "vertices": [
+    10
+   ],
+   "wikidata_km2": 730,
+   "wikidata_area_values": [
+    {
+     "amount": 730,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 730
+    }
+   ],
+   "ratio": 0.95,
+   "p625_outside": false,
+   "action": "kept (ring = hole of Lake Baikal)"
+  },
+  {
+   "en": "Manitoulin Island",
+   "q": "Q654405",
+   "kind": "lake",
+   "ring_km2": 2741.72,
+   "vertices": [
+    61
+   ],
+   "wikidata_km2": 2766,
+   "wikidata_area_values": [
+    {
+     "amount": 2766,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2766
+    }
+   ],
+   "ratio": 0.99,
+   "p625_outside": false,
+   "action": "kept (ring = hole of Lake Huron)"
+  }
+ ]
+}

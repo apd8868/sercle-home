@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`, then `python apply_lakescore.py <folder>`, then `python apply_approx.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`, then `python apply_lakescore.py <folder>`, then `python apply_approx.py <folder>`, then `python apply_lakename.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -161,3 +161,23 @@ Wikidata coordinate with the Wikidata area (radius ≥ 0.1 km), label point = th
 - Low ratios (Seram 0.24, Kvitøya 0.31, Huahine 0.36) are not changed: Seram's 1:10m ring (16,950 km²) matches the
   usual 17,100 km²; the Wikidata value looks like an administrative area.
 - Grid 4,240 points: no change.
+
+## Review earth-067 (2026-12-29): 6 findings; data rebuilt by `fix_islands.py`
+
+`fix_islands.py` rebuilds island-shapes.json and lake-shapes.json from the 47abe81 data with Wikidata P625 and P2046
+for every record (`wd-facts.mjs`, units recorded and converted: km², ha, mi², m², acre; read 2026-12-29). Per-record
+evidence with units and the action taken: `area-evidence.json`. It replaces the fba2181 drop and the 2c0ab46 rule.
+1. **Fixed**: every Natural Earth 4-corner marker is a circle now (29, not only the 22 above 2x; Tubuai, Niuafoʻou,
+   Mangaia, Tematangi, Anaa, Suwarrow, Nukufetau added). Suwarrow and Anaa at their Wikidata point: before Pacific
+   Ocean, now the island.
+2. **Fixed**: the inflated Likoma and Chizumulu holes are removed from Lake Malawi; open water there is inside the lake
+   again (5 km W of Chizumulu: before "2.5 km from" Lake Malawi, now inside).
+3. **Fixed**: Likoma and Chizumulu are kept as approximate circles (Wikidata coordinate and area) with field 10 = Lake
+   Malawi; `apply_lakename.py` skips a lake island's own lake by that name (hole equality kept as a fallback).
+4. **Fixed** (evidence): units of every P2046 value recorded. Morotai (20,270 vs 2,198 km²) and Seram (70,370 vs
+   16,950 km²) Wikidata areas look administrative; their detailed outlines are unchanged.
+5. **Fixed**: Huahine (10-vertex ring covering part of the island, 0.36x, Wikidata point ~4 km outside) is a circle:
+   rule "every ring <= 10 vertices, area outside 0.5-2x and the Wikidata point outside it".
+6. Nit, documented above: circles name the island to radius + 2 km; atoll lagoons beyond that are not named; at 5 of
+   them an undersea outline remains the primary result (island in result.land), unchanged.
+Totals: 30 approximate sea islands, 5 lake islands (3 holes, 2 circles), 298 records. Grid 4,240 points: no change.

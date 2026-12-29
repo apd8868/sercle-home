@@ -1,0 +1,4184 @@
+{
+ "read": "2026-12-29T13:53:22.214Z",
+ "source": "Wikidata wbgetentities P625, P2046 (non-deprecated; units km2, ha, mi2, m2, acre converted; first convertible value used)",
+ "items": {
+  "Q960808": {
+   "lon": 168.18333333333,
+   "lat": -15.75,
+   "area_km2": 490,
+   "area_values": [
+    {
+     "amount": 490,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 490
+    }
+   ]
+  },
+  "Q528884": {
+   "lon": 169.81666666667,
+   "lat": -20.2,
+   "area_km2": 159.2,
+   "area_values": [
+    {
+     "amount": 159.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 159.2
+    }
+   ]
+  },
+  "Q583383": {
+   "lon": 167.52,
+   "lat": -14.265,
+   "area_km2": 328.2,
+   "area_values": [
+    {
+     "amount": 328.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 328.2
+    }
+   ]
+  },
+  "Q1536424": {
+   "lon": 166.96666666667,
+   "lat": -11.616666666667,
+   "area_km2": 173,
+   "area_values": [
+    {
+     "amount": 173,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 173
+    }
+   ]
+  },
+  "Q176381": {
+   "lon": -176.6402778,
+   "lat": 51.7844444,
+   "area_km2": 711.18,
+   "area_values": [
+    {
+     "amount": 711.18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 711.18
+    }
+   ]
+  },
+  "Q375615": {
+   "lon": -164.1866667,
+   "lat": 54.7683333,
+   "area_km2": 4119,
+   "area_values": [
+    {
+     "amount": 4119,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4119
+    }
+   ]
+  },
+  "Q182432": {
+   "lon": -13.635,
+   "lat": 29.035,
+   "area_km2": 791,
+   "area_values": [
+    {
+     "amount": 791,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 791
+    }
+   ]
+  },
+  "Q208664": {
+   "lon": 39.733333333333,
+   "lat": -5.2166666666667,
+   "area_km2": 890,
+   "area_values": [
+    {
+     "amount": 890,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 890
+    }
+   ]
+  },
+  "Q219642": {
+   "lon": 55.48,
+   "lat": -4.68,
+   "area_km2": 157.3,
+   "area_values": [
+    {
+     "amount": 157.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 157.3
+    }
+   ]
+  },
+  "Q27222296": {
+   "lon": 43.72662,
+   "lat": -12.32122,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q17063": {
+   "lon": 45.138333333333,
+   "lat": -12.843055555556,
+   "area_km2": 374,
+   "area_values": [
+    {
+     "amount": 374,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 374
+    }
+   ]
+  },
+  "Q231324": {
+   "lon": 44.425,
+   "lat": -12.215,
+   "area_km2": 424,
+   "area_values": [
+    {
+     "amount": 424,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 424
+    }
+   ]
+  },
+  "Q713391": {
+   "lon": 39.783333333333,
+   "lat": -7.85,
+   "area_km2": 435,
+   "area_values": [
+    {
+     "amount": 435,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 435
+    }
+   ]
+  },
+  "Q210811": {
+   "lon": -28.366666666667,
+   "lat": 38.483333333333,
+   "area_km2": 447,
+   "area_values": [
+    {
+     "amount": 447,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 447
+    }
+   ]
+  },
+  "Q215074": {
+   "lon": -27.316666666667,
+   "lat": 38.733333333333,
+   "area_km2": 400.28,
+   "area_values": [
+    {
+     "amount": 400.28,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 400.28
+    }
+   ]
+  },
+  "Q217262": {
+   "lon": -25.0945,
+   "lat": 36.9732,
+   "area_km2": 97.18,
+   "area_values": [
+    {
+     "amount": 97.18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 97.18
+    }
+   ]
+  },
+  "Q426555": {
+   "lon": -24.35,
+   "lat": 14.95,
+   "area_km2": 476,
+   "area_values": [
+    {
+     "amount": 476,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 476
+    }
+   ]
+  },
+  "Q492509": {
+   "lon": -24.271111111111,
+   "lat": 16.615277777778,
+   "area_km2": 343,
+   "area_values": [
+    {
+     "amount": 343,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 343
+    }
+   ]
+  },
+  "Q112232": {
+   "lon": -25.171111111111,
+   "lat": 17.069722222222,
+   "area_km2": 779,
+   "area_values": [
+    {
+     "amount": 779,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 779
+    }
+   ]
+  },
+  "Q111989": {
+   "lon": -22.936111111111,
+   "lat": 16.737222222222,
+   "area_km2": 215,
+   "area_values": [
+    {
+     "amount": 215,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 215
+    }
+   ]
+  },
+  "Q110440": {
+   "lon": -22.803611111111,
+   "lat": 16.103333333333,
+   "area_km2": 620,
+   "area_values": [
+    {
+     "amount": 620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 620
+    }
+   ]
+  },
+  "Q192534": {
+   "lon": -14,
+   "lat": 28.4,
+   "area_km2": 1633,
+   "area_values": [
+    {
+     "amount": 1633,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1633
+    }
+   ]
+  },
+  "Q17070": {
+   "lon": 55.5325,
+   "lat": -21.114444444444,
+   "area_km2": 2512,
+   "area_values": [
+    {
+     "amount": 2512,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2512
+    }
+   ]
+  },
+  "Q1036287": {
+   "lon": -18,
+   "lat": 27.75,
+   "area_km2": 269,
+   "area_values": [
+    {
+     "amount": 269,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 269
+    }
+   ]
+  },
+  "Q201689": {
+   "lon": -17.86,
+   "lat": 28.66,
+   "area_km2": 708.3,
+   "area_values": [
+    {
+     "amount": 708.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 708.3
+    }
+   ]
+  },
+  "Q1655937": {
+   "lon": -172.72,
+   "lat": 60.423611111111,
+   "area_km2": 375,
+   "area_values": [
+    {
+     "amount": 375,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 375
+    }
+   ]
+  },
+  "Q756016": {
+   "lon": -174.4452778,
+   "lat": 52.1380556,
+   "area_km2": 1061,
+   "area_values": [
+    {
+     "amount": 1061,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1061
+    },
+    {
+     "amount": 404.93,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 1048.76384084
+    }
+   ]
+  },
+  "Q1144173": {
+   "lon": -170.2337063,
+   "lat": 57.1801515,
+   "area_km2": 194.436,
+   "area_values": [
+    {
+     "amount": 194.436,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 194.436
+    }
+   ]
+  },
+  "Q213146": {
+   "lon": -119.503421,
+   "lat": 76.7506738,
+   "area_km2": 15848,
+   "area_values": [
+    {
+     "amount": 15848,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 15848
+    }
+   ]
+  },
+  "Q217369": {
+   "lon": -100,
+   "lat": 75.75,
+   "area_km2": 16042,
+   "area_values": [
+    {
+     "amount": 16042,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 16042
+    }
+   ]
+  },
+  "Q1322393": {
+   "lon": -79.833333,
+   "lat": 61.991667,
+   "area_km2": 3180,
+   "area_values": [
+    {
+     "amount": 3180,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3180
+    }
+   ]
+  },
+  "Q338670": {
+   "lon": -83,
+   "lat": 62.5,
+   "area_km2": 5498,
+   "area_values": [
+    {
+     "amount": 5498,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5498
+    }
+   ]
+  },
+  "Q143246": {
+   "lon": -97.416667,
+   "lat": 69.166667,
+   "area_km2": 13111,
+   "area_values": [
+    {
+     "amount": 13111,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13111
+    }
+   ]
+  },
+  "Q674504": {
+   "lon": -95,
+   "lat": 75.133333,
+   "area_km2": 6995,
+   "area_values": [
+    {
+     "amount": 6995,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6995
+    }
+   ]
+  },
+  "Q212219": {
+   "lon": -93.5,
+   "lat": 73.25,
+   "area_km2": 24786,
+   "area_values": [
+    {
+     "amount": 24786,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 24786
+    }
+   ]
+  },
+  "Q645180": {
+   "lon": -78.566667,
+   "lat": 73.216667,
+   "area_km2": 11067,
+   "area_values": [
+    {
+     "amount": 11067,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11067
+    }
+   ]
+  },
+  "Q418485": {
+   "lon": -81.275,
+   "lat": 53.008333,
+   "area_km2": 3001,
+   "area_values": [
+    {
+     "amount": 3001,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3001
+    }
+   ]
+  },
+  "Q514070": {
+   "lon": -77.9,
+   "lat": 24.45,
+   "area_km2": 3439,
+   "area_values": [
+    {
+     "amount": 3439,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3439
+    },
+    {
+     "amount": 1448,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1448
+    }
+   ]
+  },
+  "Q2486": {
+   "lon": 173,
+   "lat": 1.4333333333333,
+   "area_km2": 31.02,
+   "area_values": [
+    {
+     "amount": 31.02,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 31.02
+    }
+   ]
+  },
+  "Q271901": {
+   "lon": 169.53694444444,
+   "lat": -0.85944444444444,
+   "area_km2": 6,
+   "area_values": [
+    {
+     "amount": 6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6
+    }
+   ]
+  },
+  "Q642787": {
+   "lon": -172.497,
+   "lat": -8.558,
+   "area_km2": 3.5,
+   "area_values": [
+    {
+     "amount": 3.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3.5
+    },
+    {
+     "amount": 3.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3.6
+    }
+   ]
+  },
+  "Q664321": {
+   "lon": -178.14,
+   "lat": -14.2775,
+   "area_km2": 46.3,
+   "area_values": [
+    {
+     "amount": 46.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 46.3
+    }
+   ]
+  },
+  "Q911028": {
+   "lon": -155.87777777778,
+   "lat": -5.6416666666667,
+   "area_km2": 16.2,
+   "area_values": [
+    {
+     "amount": 16.2,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 16.2
+    }
+   ]
+  },
+  "Q745924": {
+   "lon": 178.5,
+   "lat": -8,
+   "area_km2": 2.99,
+   "area_values": [
+    {
+     "amount": 2.99,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.99
+    }
+   ]
+  },
+  "Q867325": {
+   "lon": 172.82583333333,
+   "lat": 3.1677777777778,
+   "area_km2": 13.49,
+   "area_values": [
+    {
+     "amount": 13.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13.49
+    }
+   ]
+  },
+  "Q1589522": {
+   "lon": 149.633,
+   "lat": -1.417,
+   "area_km2": 414,
+   "area_values": [
+    {
+     "amount": 414,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 414
+    }
+   ]
+  },
+  "Q720720": {
+   "lon": 145.966667,
+   "lat": -4.633333,
+   "area_km2": 362,
+   "area_values": [
+    {
+     "amount": 362,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 362
+    }
+   ]
+  },
+  "Q1267157": {
+   "lon": 165.81666666667,
+   "lat": -10.7,
+   "area_km2": 506,
+   "area_values": [
+    {
+     "amount": 506,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 506
+    }
+   ]
+  },
+  "Q59580": {
+   "lon": 160.16666666667,
+   "lat": -11.666666666667,
+   "area_km2": 660,
+   "area_values": [
+    {
+     "amount": 660,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 660
+    }
+   ]
+  },
+  "Q292500": {
+   "lon": 167.46666666667,
+   "lat": -22.616666666667,
+   "area_km2": 130,
+   "area_values": [
+    {
+     "amount": 130,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 130
+    }
+   ]
+  },
+  "Q459948": {
+   "lon": 168.33333333333,
+   "lat": -16.333333333333,
+   "area_km2": 678,
+   "area_values": [
+    {
+     "amount": 678,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 678
+    }
+   ]
+  },
+  "Q859646": {
+   "lon": 169.06666666667,
+   "lat": -18.8,
+   "area_km2": 888,
+   "area_values": [
+    {
+     "amount": 888,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 888
+    }
+   ]
+  },
+  "Q1509208": {
+   "lon": 167.46666666667,
+   "lat": -13.8,
+   "area_km2": 314,
+   "area_values": [
+    {
+     "amount": 314,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 314
+    }
+   ]
+  },
+  "Q853909": {
+   "lon": -118.27754,
+   "lat": 29.04521,
+   "area_km2": 244,
+   "area_values": [
+    {
+     "amount": 244,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 244
+    }
+   ]
+  },
+  "Q632061": {
+   "lon": -138.65,
+   "lat": -10.485555555556,
+   "area_km2": 84,
+   "area_values": [
+    {
+     "amount": 84,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 84
+    }
+   ]
+  },
+  "Q1423489": {
+   "lon": 152,
+   "lat": 46.966666666667,
+   "area_km2": 344.86,
+   "area_values": [
+    {
+     "amount": 344.86,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 344.86
+    }
+   ]
+  },
+  "Q847285": {
+   "lon": 145.77,
+   "lat": 44.07,
+   "area_km2": 1489.27,
+   "area_values": [
+    {
+     "amount": 1489.27,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1489.27
+    }
+   ]
+  },
+  "Q1043134": {
+   "lon": 154.76666666667,
+   "lat": 49.45,
+   "area_km2": 315,
+   "area_values": [
+    {
+     "amount": 315,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 315
+    }
+   ]
+  },
+  "Q193962": {
+   "lon": 166.25,
+   "lat": 55,
+   "area_km2": 1667,
+   "area_values": [
+    {
+     "amount": 1667,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1667
+    }
+   ]
+  },
+  "Q1777775": {
+   "lon": 98.34388888888888,
+   "lat": 7.993611111111111,
+   "area_km2": 536,
+   "area_values": [
+    {
+     "amount": 536,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 536
+    }
+   ]
+  },
+  "Q1048284": {
+   "lon": -74.916666666667,
+   "lat": -49.366666666667,
+   "area_km2": 5556,
+   "area_values": [
+    {
+     "amount": 5556,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5556
+    },
+    {
+     "amount": 6321.62,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6321.62
+    }
+   ]
+  },
+  "Q917276": {
+   "lon": -77.46,
+   "lat": 7.9,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q108448": {
+   "lon": -23.624722222222,
+   "lat": 15.077777777778,
+   "area_km2": 992,
+   "area_values": [
+    {
+     "amount": 992,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 992
+    }
+   ]
+  },
+  "Q209036": {
+   "lon": -25.5,
+   "lat": 37.8,
+   "area_km2": 744.55,
+   "area_values": [
+    {
+     "amount": 744.55,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 744.55
+    }
+   ]
+  },
+  "Q244978": {
+   "lon": 43.333333333333,
+   "lat": -11.583333333333,
+   "area_km2": 1017,
+   "area_values": [
+    {
+     "amount": 1017,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1017
+    }
+   ]
+  },
+  "Q2656389": {
+   "lon": 57.583333333333,
+   "lat": -20.3,
+   "area_km2": 1874,
+   "area_values": [
+    {
+     "amount": 1874,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1874
+    }
+   ]
+  },
+  "Q530454": {
+   "lon": -166.2111111,
+   "lat": 60.095,
+   "area_km2": 4209,
+   "area_values": [
+    {
+     "amount": 4209,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4209
+    }
+   ]
+  },
+  "Q638407": {
+   "lon": -170.4469444,
+   "lat": 63.5027778,
+   "area_km2": 5135,
+   "area_values": [
+    {
+     "amount": 5135,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5135
+    }
+   ]
+  },
+  "Q837267": {
+   "lon": -76.2,
+   "lat": 67.783333,
+   "area_km2": 9521,
+   "area_values": [
+    {
+     "amount": 9521,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9521
+    }
+   ]
+  },
+  "Q575033": {
+   "lon": -63,
+   "lat": 49.5,
+   "area_km2": 7941,
+   "area_values": [
+    {
+     "amount": 7941,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7941
+    }
+   ]
+  },
+  "Q602106": {
+   "lon": 146.9,
+   "lat": -2.1,
+   "area_km2": 1940,
+   "area_values": [
+    {
+     "amount": 1940,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1940
+    }
+   ]
+  },
+  "Q641568": {
+   "lon": 161,
+   "lat": -9,
+   "area_km2": 4307,
+   "area_values": [
+    {
+     "amount": 4307,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4307
+    }
+   ]
+  },
+  "Q867864": {
+   "lon": 156.96666666667,
+   "lat": -7,
+   "area_km2": 2971,
+   "area_values": [
+    {
+     "amount": 2971,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2971
+    }
+   ]
+  },
+  "Q266594": {
+   "lon": 168.41666666667,
+   "lat": -17.666666666667,
+   "area_km2": 900,
+   "area_values": [
+    {
+     "amount": 900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 900
+    }
+   ]
+  },
+  "Q378281": {
+   "lon": 169.33333333333,
+   "lat": -19.5,
+   "area_km2": 555,
+   "area_values": [
+    {
+     "amount": 555,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 555
+    }
+   ]
+  },
+  "Q319836": {
+   "lon": 158.225,
+   "lat": 6.9,
+   "area_km2": 372,
+   "area_values": [
+    {
+     "amount": 372,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 372
+    }
+   ]
+  },
+  "Q1048944": {
+   "lon": 178.25,
+   "lat": -19.05,
+   "area_km2": 411,
+   "area_values": [
+    {
+     "amount": 411,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 411
+    }
+   ]
+  },
+  "Q51679": {
+   "lon": 145.75,
+   "lat": 15.183333333333,
+   "area_km2": 115.3839654,
+   "area_values": [
+    {
+     "amount": 44.55,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 115.3839654
+    }
+   ]
+  },
+  "Q949090": {
+   "lon": 145.2,
+   "lat": 14.15,
+   "area_km2": 85.38,
+   "area_values": [
+    {
+     "amount": 85.38,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 85.38
+    }
+   ]
+  },
+  "Q193253": {
+   "lon": -157.01,
+   "lat": 21.135,
+   "area_km2": 673.39688,
+   "area_values": [
+    {
+     "amount": 260,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 673.39688
+    }
+   ]
+  },
+  "Q673400": {
+   "lon": -149.835,
+   "lat": -17.535,
+   "area_km2": 133.5,
+   "area_values": [
+    {
+     "amount": 133.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 133.5
+    }
+   ]
+  },
+  "Q614645": {
+   "lon": -140.06666666667,
+   "lat": -9.4,
+   "area_km2": 105,
+   "area_values": [
+    {
+     "amount": 105,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 105
+    }
+   ]
+  },
+  "Q187063": {
+   "lon": -156.92,
+   "lat": 20.825,
+   "area_km2": 363.97,
+   "area_values": [
+    {
+     "amount": 363.97,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 363.97
+    }
+   ]
+  },
+  "Q239743": {
+   "lon": -160.16666666667,
+   "lat": 21.9,
+   "area_km2": 179.9,
+   "area_values": [
+    {
+     "amount": 179.9,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 179.9
+    }
+   ]
+  },
+  "Q274569": {
+   "lon": -171.75,
+   "lat": -13.916666666667,
+   "area_km2": 1125,
+   "area_values": [
+    {
+     "amount": 1125,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1125
+    }
+   ]
+  },
+  "Q269205": {
+   "lon": -170.7225,
+   "lat": -14.2997222,
+   "area_km2": 140.3,
+   "area_values": [
+    {
+     "amount": 140.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 140.3
+    }
+   ]
+  },
+  "Q620452": {
+   "lon": -175.15305555556,
+   "lat": -21.211388888889,
+   "area_km2": 260.48,
+   "area_values": [
+    {
+     "amount": 260.48,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 260.48
+    }
+   ]
+  },
+  "Q34020": {
+   "lon": -169.91666666667,
+   "lat": -19.05,
+   "area_km2": 260,
+   "area_values": [
+    {
+     "amount": 260,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 260
+    }
+   ]
+  },
+  "Q193264": {
+   "lon": -49.581667,
+   "lat": -0.978611,
+   "area_km2": 40100,
+   "area_values": [
+    {
+     "amount": 40100,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40100
+    }
+   ]
+  },
+  "Q387757": {
+   "lon": 76.9,
+   "lat": 79.5,
+   "area_km2": 288,
+   "area_values": [
+    {
+     "amount": 288,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 288
+    }
+   ]
+  },
+  "Q1320517": {
+   "lon": 79.483333333333,
+   "lat": 80.8,
+   "area_km2": 324,
+   "area_values": [
+    {
+     "amount": 324,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 324
+    }
+   ]
+  },
+  "Q548594": {
+   "lon": 70.833333333333,
+   "lat": 73.25,
+   "area_km2": 1810,
+   "area_values": [
+    {
+     "amount": 1810,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1810
+    }
+   ]
+  },
+  "Q29151": {
+   "lon": 126.55,
+   "lat": 33.38,
+   "area_km2": 1848,
+   "area_values": [
+    {
+     "amount": 1848,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1848
+    }
+   ]
+  },
+  "Q733338": {
+   "lon": -60.131944444444,
+   "lat": -51.7975,
+   "area_km2": 4531,
+   "area_values": [
+    {
+     "amount": 4531,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4531
+    }
+   ]
+  },
+  "Q642226": {
+   "lon": -58.787222222222,
+   "lat": -51.806111111111,
+   "area_km2": 6605,
+   "area_values": [
+    {
+     "amount": 6605,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6605
+    }
+   ]
+  },
+  "Q21891506": {
+   "lon": 136.6,
+   "lat": -13.9333,
+   "area_km2": 2285,
+   "area_values": [
+    {
+     "amount": 2285,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2285
+    }
+   ]
+  },
+  "Q1586110": {
+   "lon": 139.5,
+   "lat": -16.5,
+   "area_km2": 1001.3892,
+   "area_values": [
+    {
+     "amount": 100138.92,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1001.3892
+    },
+    {
+     "amount": 648,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 648
+    }
+   ]
+  },
+  "Q1146381": {
+   "lon": 164.06666666667,
+   "lat": 58.883333333333,
+   "area_km2": 2404,
+   "area_values": [
+    {
+     "amount": 2404,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2404
+    }
+   ]
+  },
+  "Q106594": {
+   "lon": -179.4,
+   "lat": 71.233333333333,
+   "area_km2": 7600,
+   "area_values": [
+    {
+     "amount": 7600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7600
+    }
+   ]
+  },
+  "Q1166036": {
+   "lon": 168.65083333333,
+   "lat": 69.79,
+   "area_km2": 2000,
+   "area_values": [
+    {
+     "amount": 2000,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2000
+    }
+   ]
+  },
+  "Q860726": {
+   "lon": 148.45833333333,
+   "lat": 75.087222222222,
+   "area_km2": 6201,
+   "area_values": [
+    {
+     "amount": 6201,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6201
+    }
+   ]
+  },
+  "Q648391": {
+   "lon": 138.82666666667,
+   "lat": 75.438888888889,
+   "area_km2": 23200,
+   "area_values": [
+    {
+     "amount": 23200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23200
+    }
+   ]
+  },
+  "Q794502": {
+   "lon": 143.98555555556,
+   "lat": -39.8725,
+   "area_km2": 1098,
+   "area_values": [
+    {
+     "amount": 1098,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1098
+    }
+   ]
+  },
+  "Q21943427": {
+   "lon": 147.91,
+   "lat": -39.86,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q210371": {
+   "lon": 137.3,
+   "lat": -35.8,
+   "area_km2": 4374,
+   "area_values": [
+    {
+     "amount": 4374,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4374
+    }
+   ]
+  },
+  "Q134905": {
+   "lon": 153.15,
+   "lat": -25.24,
+   "area_km2": 1840,
+   "area_values": [
+    {
+     "amount": 1840,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1840
+    },
+    {
+     "amount": 181838.35475682,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1818.3835475682
+    },
+    {
+     "amount": 184000,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1840
+    }
+   ]
+  },
+  "Q504763": {
+   "lon": 130.93333333333,
+   "lat": -11.5,
+   "area_km2": 5765,
+   "area_values": [
+    {
+     "amount": 5765,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5765
+    }
+   ]
+  },
+  "Q855314": {
+   "lon": 135.936142,
+   "lat": -0.945033,
+   "area_km2": 1904,
+   "area_values": [
+    {
+     "amount": 1904,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1904
+    },
+    {
+     "amount": 10896.1123,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10896.1123
+    }
+   ]
+  },
+  "Q329452": {
+   "lon": 138.364167,
+   "lat": -7.895831,
+   "area_km2": 11742,
+   "area_values": [
+    {
+     "amount": 11742,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11742
+    },
+    {
+     "amount": 10652.494,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10652.494
+    }
+   ]
+  },
+  "Q271030": {
+   "lon": 126.632219444444,
+   "lat": -3.44583055555556,
+   "area_km2": 8473,
+   "area_values": [
+    {
+     "amount": 8473,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8473
+    },
+    {
+     "amount": 80516.0709,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 80516.0709
+    }
+   ]
+  },
+  "Q27868248": {
+   "lon": 124.83333333333333,
+   "lat": -1.8333333333333335,
+   "area_km2": 2913,
+   "area_values": [
+    {
+     "amount": 2913,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2913
+    }
+   ]
+  },
+  "Q19146": {
+   "lon": 128.46666666666667,
+   "lat": 2.319166666666667,
+   "area_km2": 20270.0163,
+   "area_values": [
+    {
+     "amount": 20270.0163,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20270.0163
+    },
+    {
+     "amount": 2336.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2336.6
+    }
+   ]
+  },
+  "Q1130641": {
+   "lon": 124.739442,
+   "lat": -8.276667,
+   "area_km2": 2120,
+   "area_values": [
+    {
+     "amount": 2120,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2120
+    },
+    {
+     "amount": 20112.4902,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20112.4902
+    }
+   ]
+  },
+  "Q615657": {
+   "lon": 126.266111,
+   "lat": -7.805278,
+   "area_km2": 2600,
+   "area_values": [
+    {
+     "amount": 2600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2600
+    },
+    {
+     "amount": 20609.693,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20609.693
+    }
+   ]
+  },
+  "Q148440": {
+   "lon": 121.495555555556,
+   "lat": -8.715,
+   "area_km2": 13540,
+   "area_values": [
+    {
+     "amount": 13540,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13540
+    }
+   ]
+  },
+  "Q206368": {
+   "lon": 120.00111111111111,
+   "lat": -9.728333333333333,
+   "area_km2": 10711,
+   "area_values": [
+    {
+     "amount": 10711,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10711
+    },
+    {
+     "amount": 891.932,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 891.932
+    }
+   ]
+  },
+  "Q186367": {
+   "lon": 117.95138888888889,
+   "lat": -8.816944444444445,
+   "area_km2": 14386,
+   "area_values": [
+    {
+     "amount": 14386,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14386
+    }
+   ]
+  },
+  "Q7564": {
+   "lon": 116.3175,
+   "lat": -8.63111111111111,
+   "area_km2": 5435,
+   "area_values": [
+    {
+     "amount": 5435,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5435
+    },
+    {
+     "amount": 4514.11,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4514.11
+    }
+   ]
+  },
+  "Q4648": {
+   "lon": 115.07194444444444,
+   "lat": -8.356388888888889,
+   "area_km2": 5632.86,
+   "area_values": [
+    {
+     "amount": 5632.86,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5632.86
+    }
+   ]
+  },
+  "Q208134": {
+   "lon": 113.2979,
+   "lat": -7.04265555555556,
+   "area_km2": 4429,
+   "area_values": [
+    {
+     "amount": 4429,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4429
+    },
+    {
+     "amount": 40471.1777,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40471.1777
+    }
+   ]
+  },
+  "Q334771": {
+   "lon": 107.916388888889,
+   "lat": -2.85611111111111,
+   "area_km2": 4478,
+   "area_values": [
+    {
+     "amount": 4478,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4478
+    }
+   ]
+  },
+  "Q188428": {
+   "lon": 106,
+   "lat": -2.25,
+   "area_km2": 11413,
+   "area_values": [
+    {
+     "amount": 11413,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11413
+    }
+   ]
+  },
+  "Q267725": {
+   "lon": 108.2425,
+   "lat": 3.911389,
+   "area_km2": 1605,
+   "area_values": [
+    {
+     "amount": 1605,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1605
+    }
+   ]
+  },
+  "Q1342338": {
+   "lon": 102.25,
+   "lat": -5.4,
+   "area_km2": 397,
+   "area_values": [
+    {
+     "amount": 397,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 397
+    },
+    {
+     "amount": 395.3617,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 395.3617
+    }
+   ]
+  },
+  "Q1578047": {
+   "lon": 100.331111,
+   "lat": -3.001389,
+   "area_km2": 900,
+   "area_values": [
+    {
+     "amount": 900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 900
+    },
+    {
+     "amount": 856.2953,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 856.2953
+    }
+   ]
+  },
+  "Q826041": {
+   "lon": 98.916389,
+   "lat": -1.340556,
+   "area_km2": 3829,
+   "area_values": [
+    {
+     "amount": 3829,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3829
+    },
+    {
+     "amount": 30812.1039,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30812.1039
+    }
+   ]
+  },
+  "Q505707": {
+   "lon": 97.6009305555555,
+   "lat": 1.06793055555556,
+   "area_km2": 5125,
+   "area_values": [
+    {
+     "amount": 5125,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5125
+    }
+   ]
+  },
+  "Q3809449": {
+   "lon": 96.095831,
+   "lat": 2.611667,
+   "area_km2": 1754,
+   "area_values": [
+    {
+     "amount": 1754,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1754
+    }
+   ]
+  },
+  "Q951302": {
+   "lon": 22.5,
+   "lat": 58.416666666667,
+   "area_km2": 2672,
+   "area_values": [
+    {
+     "amount": 2672,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2672
+    }
+   ]
+  },
+  "Q23038": {
+   "lon": 19.788333333333,
+   "lat": 60.148055555556,
+   "area_km2": 685,
+   "area_values": [
+    {
+     "amount": 685,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 685
+    }
+   ]
+  },
+  "Q1027830": {
+   "lon": 18.55,
+   "lat": 57.5,
+   "area_km2": 2967.77,
+   "area_values": [
+    {
+     "amount": 2967.77,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2967.77
+    }
+   ]
+  },
+  "Q25535": {
+   "lon": 11.89,
+   "lat": 55.57,
+   "area_km2": 7031.3,
+   "area_values": [
+    {
+     "amount": 7031.3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7031.3
+    }
+   ]
+  },
+  "Q186822": {
+   "lon": 14.66638888888889,
+   "lat": 68.33305555555556,
+   "area_km2": 1227,
+   "area_values": [
+    {
+     "amount": 1227,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1227
+    }
+   ]
+  },
+  "Q935795": {
+   "lon": 15.413055555556,
+   "lat": 68.695833333333,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q78967": {
+   "lon": 22.3,
+   "lat": 37.4,
+   "area_km2": 22200,
+   "area_values": [
+    {
+     "amount": 22200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 22200
+    }
+   ]
+  },
+  "Q43048": {
+   "lon": 27.92,
+   "lat": 36.17,
+   "area_km2": 1400.459,
+   "area_values": [
+    {
+     "amount": 1400.459,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1400.459
+    }
+   ]
+  },
+  "Q34374": {
+   "lon": 24.893333333333,
+   "lat": 35.309722222222,
+   "area_km2": 8335.88,
+   "area_values": [
+    {
+     "amount": 8335.88,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8335.88
+    }
+   ]
+  },
+  "Q1465918": {
+   "lon": 64.289166666667,
+   "lat": 80.866388888889,
+   "area_km2": 1557,
+   "area_values": [
+    {
+     "amount": 1557,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1557
+    }
+   ]
+  },
+  "Q540373": {
+   "lon": 49.328611111111,
+   "lat": 80.486944444444,
+   "area_km2": 2821,
+   "area_values": [
+    {
+     "amount": 2821,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2821
+    }
+   ]
+  },
+  "Q851568": {
+   "lon": 32.593611111111,
+   "lat": 80.151388888889,
+   "area_km2": 682,
+   "area_values": [
+    {
+     "amount": 682,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 682
+    }
+   ]
+  },
+  "Q193896": {
+   "lon": 14.45,
+   "lat": 35.9,
+   "area_km2": 246,
+   "area_values": [
+    {
+     "amount": 246,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 246
+    }
+   ]
+  },
+  "Q52636": {
+   "lon": 4.0833333333333,
+   "lat": 39.966666666667,
+   "area_km2": 692,
+   "area_values": [
+    {
+     "amount": 692,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 692
+    }
+   ]
+  },
+  "Q8828": {
+   "lon": 2.9833333333333,
+   "lat": 39.616666666667,
+   "area_km2": 3620,
+   "area_values": [
+    {
+     "amount": 3620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3620
+    }
+   ]
+  },
+  "Q52631": {
+   "lon": 1.43,
+   "lat": 38.98,
+   "area_km2": 577,
+   "area_values": [
+    {
+     "amount": 577,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 577
+    }
+   ]
+  },
+  "Q194364": {
+   "lon": 19.0475,
+   "lat": 74.44,
+   "area_km2": 178,
+   "area_values": [
+    {
+     "amount": 178,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 178
+    }
+   ]
+  },
+  "Q128087": {
+   "lon": 26.28,
+   "lat": 39.21,
+   "area_km2": 1641,
+   "area_values": [
+    {
+     "amount": 1641,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1641
+    }
+   ]
+  },
+  "Q695120": {
+   "lon": 22.5,
+   "lat": 77.666666666667,
+   "area_km2": 5073,
+   "area_values": [
+    {
+     "amount": 5073,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5073
+    }
+   ]
+  },
+  "Q21162": {
+   "lon": 16,
+   "lat": 78.75,
+   "area_km2": 39044,
+   "area_values": [
+    {
+     "amount": 39044,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 39044
+    }
+   ]
+  },
+  "Q207374": {
+   "lon": 22.4,
+   "lat": 79.8,
+   "area_km2": 14467,
+   "area_values": [
+    {
+     "amount": 14467,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14467
+    }
+   ]
+  },
+  "Q207677": {
+   "lon": 59.55,
+   "lat": 70.016666666667,
+   "area_km2": 3329,
+   "area_values": [
+    {
+     "amount": 3329,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3329
+    }
+   ]
+  },
+  "Q216161": {
+   "lon": 49,
+   "lat": 69,
+   "area_km2": 3497,
+   "area_values": [
+    {
+     "amount": 3497,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3497
+    },
+    {
+     "amount": 5200,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5200
+    }
+   ]
+  },
+  "Q14056": {
+   "lon": -8.5336,
+   "lat": 70.983,
+   "area_km2": 377,
+   "area_values": [
+    {
+     "amount": 377,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 377
+    }
+   ]
+  },
+  "Q233124": {
+   "lon": 6.61,
+   "lat": 0.22,
+   "area_km2": 855,
+   "area_values": [
+    {
+     "amount": 855,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 855
+    }
+   ]
+  },
+  "Q210636": {
+   "lon": 7.4,
+   "lat": 1.6166666666667,
+   "area_km2": 136,
+   "area_values": [
+    {
+     "amount": 136,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 136
+    }
+   ]
+  },
+  "Q706541": {
+   "lon": 39.54529,
+   "lat": -5.64332,
+   "area_km2": 2654,
+   "area_values": [
+    {
+     "amount": 2654,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2654
+    },
+    {
+     "amount": 2460,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2460
+    }
+   ]
+  },
+  "Q82859": {
+   "lon": 53.92,
+   "lat": 12.51,
+   "area_km2": 3796,
+   "area_values": [
+    {
+     "amount": 3796,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3796
+    }
+   ]
+  },
+  "Q205022": {
+   "lon": 8.7,
+   "lat": 3.5,
+   "area_km2": 1935,
+   "area_values": [
+    {
+     "amount": 1935,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1935
+    }
+   ]
+  },
+  "Q40846": {
+   "lon": -16.605555555556,
+   "lat": 28.268611111111,
+   "area_km2": 2034,
+   "area_values": [
+    {
+     "amount": 2034,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2034
+    }
+   ]
+  },
+  "Q178925": {
+   "lon": -15.5925,
+   "lat": 27.958611111111,
+   "area_km2": 1560,
+   "area_values": [
+    {
+     "amount": 1560,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1560
+    }
+   ]
+  },
+  "Q30188": {
+   "lon": -16.98,
+   "lat": 32.75,
+   "area_km2": 741,
+   "area_values": [
+    {
+     "amount": 741,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 741
+    }
+   ]
+  },
+  "Q18438": {
+   "lon": -73.23349,
+   "lat": 40.78886,
+   "area_km2": 3566,
+   "area_values": [
+    {
+     "amount": 3566,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3566
+    }
+   ]
+  },
+  "Q866345": {
+   "lon": -78.316666666667,
+   "lat": 26.65,
+   "area_km2": 1096,
+   "area_values": [
+    {
+     "amount": 1096,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1096
+    }
+   ]
+  },
+  "Q1228827": {
+   "lon": -53.5,
+   "lat": 69.75,
+   "area_km2": 8612,
+   "area_values": [
+    {
+     "amount": 8612,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8612
+    }
+   ]
+  },
+  "Q134116": {
+   "lon": -113.50515,
+   "lat": 75.50135,
+   "area_km2": 42149,
+   "area_values": [
+    {
+     "amount": 42149,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 42149
+    }
+   ]
+  },
+  "Q207751": {
+   "lon": -84.666667,
+   "lat": 64.333333,
+   "area_km2": 41214,
+   "area_values": [
+    {
+     "amount": 41214,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 41214
+    }
+   ]
+  },
+  "Q207925": {
+   "lon": -99,
+   "lat": 72.666667,
+   "area_km2": 33339,
+   "area_values": [
+    {
+     "amount": 33339,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33339
+    }
+   ]
+  },
+  "Q207666": {
+   "lon": -91,
+   "lat": 79.75,
+   "area_km2": 43178,
+   "area_values": [
+    {
+     "amount": 43178,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43178
+    }
+   ]
+  },
+  "Q186841": {
+   "lon": -87,
+   "lat": 75,
+   "area_km2": 55247,
+   "area_values": [
+    {
+     "amount": 55247,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 55247
+    }
+   ]
+  },
+  "Q204387": {
+   "lon": -153.43333333333,
+   "lat": 57.466666666667,
+   "area_km2": 9310,
+   "area_values": [
+    {
+     "amount": 9310,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9310
+    },
+    {
+     "amount": 3595.09,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 9311.23995892
+    }
+   ]
+  },
+  "Q1081204": {
+   "lon": 109.6666667,
+   "lat": 19.25,
+   "area_km2": 33210,
+   "area_values": [
+    {
+     "amount": 33210,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33210
+    }
+   ]
+  },
+  "Q248654": {
+   "lon": 94.996388888889,
+   "lat": 80.484166666667,
+   "area_km2": 9006,
+   "area_values": [
+    {
+     "amount": 9006,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9006
+    }
+   ]
+  },
+  "Q650720": {
+   "lon": 102.92805555556,
+   "lat": 78.609166666667,
+   "area_km2": 11206,
+   "area_values": [
+    {
+     "amount": 11206,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11206
+    }
+   ]
+  },
+  "Q217372": {
+   "lon": 96.833333333333,
+   "lat": 79.483333333333,
+   "area_km2": 14204,
+   "area_values": [
+    {
+     "amount": 14204,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 14204
+    }
+   ]
+  },
+  "Q779867": {
+   "lon": 82.083333333333,
+   "lat": 75.533333333333,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q944346": {
+   "lon": 90.928055555556,
+   "lat": 81.125555555556,
+   "area_km2": 467,
+   "area_values": [
+    {
+     "amount": 467,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 467
+    }
+   ]
+  },
+  "Q504449": {
+   "lon": -73.993333333333,
+   "lat": -42.676666666667,
+   "area_km2": 8394,
+   "area_values": [
+    {
+     "amount": 8394,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8394
+    }
+   ]
+  },
+  "Q185532": {
+   "lon": 129,
+   "lat": -3,
+   "area_km2": 70369.6,
+   "area_values": [
+    {
+     "amount": 70369.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 70369.6
+    }
+   ]
+  },
+  "Q201398": {
+   "lon": 127.841111111111,
+   "lat": 0.698055555555556,
+   "area_km2": 17780,
+   "area_values": [
+    {
+     "amount": 17780,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 17780
+    }
+   ]
+  },
+  "Q83067": {
+   "lon": 125.08333333333333,
+   "lat": -9.083333333333334,
+   "area_km2": 30777,
+   "area_values": [
+    {
+     "amount": 30777,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30777
+    }
+   ]
+  },
+  "Q1061269": {
+   "lon": 118.5,
+   "lat": 9.5,
+   "area_km2": 12189,
+   "area_values": [
+    {
+     "amount": 12189,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 12189
+    }
+   ]
+  },
+  "Q6497558": {
+   "lon": 124.16666667,
+   "lat": 9.83333333,
+   "area_km2": 3820.7,
+   "area_values": [
+    {
+     "amount": 3820.7,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3820.7
+    }
+   ]
+  },
+  "Q212777": {
+   "lon": 123,
+   "lat": 10,
+   "area_km2": 13075,
+   "area_values": [
+    {
+     "amount": 13075,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13075
+    }
+   ]
+  },
+  "Q211377": {
+   "lon": 124.9,
+   "lat": 10.8,
+   "area_km2": 7368,
+   "area_values": [
+    {
+     "amount": 7368,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7368
+    }
+   ]
+  },
+  "Q219737": {
+   "lon": 125.11666666667,
+   "lat": 12.05,
+   "area_km2": 13428.8,
+   "area_values": [
+    {
+     "amount": 13428.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 13428.8
+    }
+   ]
+  },
+  "Q332359": {
+   "lon": 122.48333333333,
+   "lat": 11.15,
+   "area_km2": 12011,
+   "area_values": [
+    {
+     "amount": 12011,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 12011
+    }
+   ]
+  },
+  "Q211800": {
+   "lon": 121.09,
+   "lat": 12.93,
+   "area_km2": 10572,
+   "area_values": [
+    {
+     "amount": 10572,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10572
+    }
+   ]
+  },
+  "Q644636": {
+   "lon": 33,
+   "lat": 35,
+   "area_km2": 9234,
+   "area_values": [
+    {
+     "amount": 9234,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9234
+    }
+   ]
+  },
+  "Q200226": {
+   "lon": -121.502844,
+   "lat": 72.7504802,
+   "area_km2": 70028,
+   "area_values": [
+    {
+     "amount": 70028,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 70028
+    }
+   ]
+  },
+  "Q27508031": {
+   "lon": -77.5,
+   "lat": 18.25,
+   "area_km2": 11190,
+   "area_values": [
+    {
+     "amount": 11190,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 11190
+    }
+   ]
+  },
+  "Q2076337": {
+   "lon": -66.4,
+   "lat": 18.2,
+   "area_km2": 9100,
+   "area_values": [
+    {
+     "amount": 9100,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9100
+    }
+   ]
+  },
+  "Q128323": {
+   "lon": -61.248611111111,
+   "lat": 10.460555555556,
+   "area_km2": 4768,
+   "area_values": [
+    {
+     "amount": 4768,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4768
+    }
+   ]
+  },
+  "Q15120268": {
+   "lon": -63.36666667,
+   "lat": 46.33333333,
+   "area_km2": 5620,
+   "area_values": [
+    {
+     "amount": 5620,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5620
+    }
+   ]
+  },
+  "Q188489": {
+   "lon": -60.770781,
+   "lat": 46.186732,
+   "area_km2": 10311,
+   "area_values": [
+    {
+     "amount": 10311,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 10311
+    }
+   ]
+  },
+  "Q25277": {
+   "lon": -71,
+   "lat": 19,
+   "area_km2": 77900,
+   "area_values": [
+    {
+     "amount": 77900,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77900
+    },
+    {
+     "amount": 76420,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 76420
+    }
+   ]
+  },
+  "Q586657": {
+   "lon": -79,
+   "lat": 22,
+   "area_km2": 105806,
+   "area_values": [
+    {
+     "amount": 105806,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 105806
+    }
+   ]
+  },
+  "Q891593": {
+   "lon": 112.7,
+   "lat": 74.333333333333,
+   "area_km2": 1764,
+   "area_values": [
+    {
+     "amount": 1764,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1764
+    }
+   ]
+  },
+  "Q219774": {
+   "lon": 93.833333333333,
+   "lat": 7,
+   "area_km2": 921,
+   "area_values": [
+    {
+     "amount": 921,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 921
+    }
+   ]
+  },
+  "Q1473243": {
+   "lon": 92.65,
+   "lat": 11.783333333333,
+   "area_km2": 1246.49,
+   "area_values": [
+    {
+     "amount": 1246.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1246.49
+    }
+   ]
+  },
+  "Q222853": {
+   "lon": 92.833333333333,
+   "lat": 12.5,
+   "area_km2": 1535.5,
+   "area_values": [
+    {
+     "amount": 1535.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1535.5
+    },
+    {
+     "amount": 1488.1,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1488.1
+    }
+   ]
+  },
+  "Q2000510": {
+   "lon": 92.933333333333,
+   "lat": 13.233333333333,
+   "area_km2": 1375.99,
+   "area_values": [
+    {
+     "amount": 1375.99,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1375.99
+    },
+    {
+     "amount": 1308.68,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1308.68
+    }
+   ]
+  },
+  "Q82601": {
+   "lon": -70,
+   "lat": -54,
+   "area_km2": 73753,
+   "area_values": [
+    {
+     "amount": 73753,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 73753
+    }
+   ]
+  },
+  "Q170479": {
+   "lon": -125.7,
+   "lat": 49.633333,
+   "area_km2": 32134,
+   "area_values": [
+    {
+     "amount": 32134,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 32134
+    }
+   ]
+  },
+  "Q158129": {
+   "lon": -113.7541,
+   "lat": 71.451,
+   "area_km2": 217291,
+   "area_values": [
+    {
+     "amount": 217291,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 217291
+    }
+   ]
+  },
+  "Q146841": {
+   "lon": -76.5,
+   "lat": 79.5,
+   "area_km2": 196235,
+   "area_values": [
+    {
+     "amount": 196235,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 196235
+    }
+   ]
+  },
+  "Q81178": {
+   "lon": -73,
+   "lat": 69,
+   "area_km2": 507451,
+   "area_values": [
+    {
+     "amount": 507451,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 507451
+    }
+   ]
+  },
+  "Q48335": {
+   "lon": -56.1249997,
+   "lat": 48.5416666,
+   "area_km2": 108860,
+   "area_values": [
+    {
+     "amount": 108860,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 108860
+    }
+   ]
+  },
+  "Q3812": {
+   "lon": 121,
+   "lat": -2,
+   "area_km2": 174600,
+   "area_values": [
+    {
+     "amount": 174600,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 174600
+    }
+   ]
+  },
+  "Q3757": {
+   "lon": 109.41833333333334,
+   "lat": -7.3116666666666665,
+   "area_km2": 128297,
+   "area_values": [
+    {
+     "amount": 128297,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 128297
+    }
+   ]
+  },
+  "Q124873": {
+   "lon": 125,
+   "lat": 7.5,
+   "area_km2": 97530,
+   "area_values": [
+    {
+     "amount": 97530,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 97530
+    }
+   ]
+  },
+  "Q125384": {
+   "lon": 121,
+   "lat": 16,
+   "area_km2": 109965,
+   "area_values": [
+    {
+     "amount": 109965,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 109965
+    }
+   ]
+  },
+  "Q22502": {
+   "lon": 121,
+   "lat": 23.766666666667,
+   "area_km2": 35883,
+   "area_values": [
+    {
+     "amount": 35883,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 35883
+    }
+   ]
+  },
+  "Q13987": {
+   "lon": 131,
+   "lat": 33,
+   "area_km2": 36782.11,
+   "area_values": [
+    {
+     "amount": 36782.11,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 36782.11
+    }
+   ]
+  },
+  "Q13991": {
+   "lon": 133.5,
+   "lat": 33.75,
+   "area_km2": 18297.32,
+   "area_values": [
+    {
+     "amount": 18297.32,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18297.32
+    }
+   ]
+  },
+  "Q35581": {
+   "lon": 142,
+   "lat": 43,
+   "area_km2": 77984.49,
+   "area_values": [
+    {
+     "amount": 77984.49,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77984.49
+    }
+   ]
+  },
+  "Q7792": {
+   "lon": 143,
+   "lat": 50.5,
+   "area_km2": 72492,
+   "area_values": [
+    {
+     "amount": 72492,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 72492
+    },
+    {
+     "amount": 74718.26,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 74718.26
+    }
+   ]
+  },
+  "Q1462": {
+   "lon": 9,
+   "lat": 40,
+   "area_km2": 23949,
+   "area_values": [
+    {
+     "amount": 23949,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23949
+    }
+   ]
+  },
+  "Q14112": {
+   "lon": 9.0833333333333,
+   "lat": 42.15,
+   "area_km2": 8680,
+   "area_values": [
+    {
+     "amount": 8680,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8680
+    }
+   ]
+  },
+  "Q4951156": {
+   "lon": 14.266666666667,
+   "lat": 37.566666666667,
+   "area_km2": 25662,
+   "area_values": [
+    {
+     "amount": 25662,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 25662
+    }
+   ]
+  },
+  "Q4526612": {
+   "lon": 80.75,
+   "lat": 7.5,
+   "area_km2": 67655,
+   "area_values": [
+    {
+     "amount": 67655,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 67655
+    }
+   ]
+  },
+  "Q3593416": {
+   "lon": 147,
+   "lat": -42,
+   "area_km2": 65022,
+   "area_values": [
+    {
+     "amount": 65022,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 65022
+    }
+   ]
+  },
+  "Q40285": {
+   "lon": 140,
+   "lat": -5,
+   "area_km2": 785753,
+   "area_values": [
+    {
+     "amount": 785753,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 785753
+    }
+   ]
+  },
+  "Q36117": {
+   "lon": 114,
+   "lat": -1,
+   "area_km2": 748168,
+   "area_values": [
+    {
+     "amount": 748168,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 748168
+    }
+   ]
+  },
+  "Q3492": {
+   "lon": 101.270830555556,
+   "lat": -0.298888888888889,
+   "area_km2": 473481,
+   "area_values": [
+    {
+     "amount": 473481,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 473481
+    }
+   ]
+  },
+  "Q13989": {
+   "lon": 138,
+   "lat": 36,
+   "area_km2": 227939.66,
+   "area_values": [
+    {
+     "amount": 227939.66,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 227939.66
+    },
+    {
+     "amount": 88968,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 230426.052384
+    }
+   ]
+  },
+  "Q22890": {
+   "lon": -7.921,
+   "lat": 53.351,
+   "area_km2": 84421,
+   "area_values": [
+    {
+     "amount": 84421,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 84421
+    }
+   ]
+  },
+  "Q23666": {
+   "lon": -2.4166666666667,
+   "lat": 53.833333333333,
+   "area_km2": 209331,
+   "area_values": [
+    {
+     "amount": 209331,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 209331
+    },
+    {
+     "amount": 228938,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 228938
+    }
+   ]
+  },
+  "Q3740828": {
+   "lon": -18,
+   "lat": 65,
+   "area_km2": 102775,
+   "area_values": [
+    {
+     "amount": 102775,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 102775
+    }
+   ]
+  },
+  "Q223": {
+   "lon": -40,
+   "lat": 72,
+   "area_km2": 2166086,
+   "area_values": [
+    {
+     "amount": 2166086,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2166086
+    }
+   ]
+  },
+  "Q7463928": {
+   "lon": 47.066666666667,
+   "lat": -19.333333333333,
+   "area_km2": 587713,
+   "area_values": [
+    {
+     "amount": 587713,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 587713
+    }
+   ]
+  },
+  "Q209899": {
+   "lon": 168,
+   "lat": -77.5,
+   "area_km2": 2460,
+   "area_values": [
+    {
+     "amount": 2460,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2460
+    }
+   ]
+  },
+  "Q2705728": {
+   "lon": 100.66666666667,
+   "lat": -65.5,
+   "area_km2": 1258,
+   "area_values": [
+    {
+     "amount": 1258,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1258
+    }
+   ]
+  },
+  "Q741243": {
+   "lon": -46.333333333333,
+   "lat": -79.666666666667,
+   "area_km2": 43873,
+   "area_values": [
+    {
+     "amount": 43873,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43873
+    }
+   ]
+  },
+  "Q3105373": {
+   "lon": -62.166666666667,
+   "lat": -69.416666666667,
+   "area_km2": 871,
+   "area_values": [
+    {
+     "amount": 871,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 871
+    }
+   ]
+  },
+  "Q1022143": {
+   "lon": -57.75,
+   "lat": -64.166666666667,
+   "area_km2": 2598,
+   "area_values": [
+    {
+     "amount": 2598,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2598
+    }
+   ]
+  },
+  "Q887590": {
+   "lon": -55.75,
+   "lat": -63.25,
+   "area_km2": 1607,
+   "area_values": [
+    {
+     "amount": 1607,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1607
+    }
+   ]
+  },
+  "Q988689": {
+   "lon": -55.12,
+   "lat": -61.14,
+   "area_km2": 558,
+   "area_values": [
+    {
+     "amount": 558,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 558
+    }
+   ]
+  },
+  "Q859440": {
+   "lon": -58.35,
+   "lat": -62.033333333333,
+   "area_km2": 1150,
+   "area_values": [
+    {
+     "amount": 1150,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1150
+    }
+   ]
+  },
+  "Q856906": {
+   "lon": -60.5,
+   "lat": -62.6,
+   "area_km2": 974,
+   "area_values": [
+    {
+     "amount": 974,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 974
+    }
+   ]
+  },
+  "Q896462": {
+   "lon": -62.333333333333,
+   "lat": -64.25,
+   "area_km2": 977,
+   "area_values": [
+    {
+     "amount": 977,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 977
+    }
+   ]
+  },
+  "Q612965": {
+   "lon": -63.5,
+   "lat": -64.6,
+   "area_km2": 2432,
+   "area_values": [
+    {
+     "amount": 2432,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2432
+    }
+   ]
+  },
+  "Q353920": {
+   "lon": -68.5,
+   "lat": -67.25,
+   "area_km2": 4463,
+   "area_values": [
+    {
+     "amount": 4463,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4463
+    }
+   ]
+  },
+  "Q1063104": {
+   "lon": -75.25,
+   "lat": -69.75,
+   "area_km2": 1500,
+   "area_values": [
+    {
+     "amount": 1500,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1500
+    }
+   ]
+  },
+  "Q200223": {
+   "lon": -70,
+   "lat": -71,
+   "area_km2": 49070,
+   "area_values": [
+    {
+     "amount": 49070,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 49070
+    }
+   ]
+  },
+  "Q1292073": {
+   "lon": -74.583333333333,
+   "lat": -70.75,
+   "area_km2": 3300,
+   "area_values": [
+    {
+     "amount": 3300,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3300
+    }
+   ]
+  },
+  "Q1470057": {
+   "lon": -75,
+   "lat": -73.2,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q583990": {
+   "lon": -98.615277777778,
+   "lat": -72.23,
+   "area_km2": 15700,
+   "area_values": [
+    {
+     "amount": 15700,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 15700
+    }
+   ]
+  },
+  "Q1130726": {
+   "lon": -125.2,
+   "lat": -73.65,
+   "area_km2": 6390,
+   "area_values": [
+    {
+     "amount": 6390,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 6390
+    }
+   ]
+  },
+  "Q1044030": {
+   "lon": -121,
+   "lat": -73.95,
+   "area_km2": 8500,
+   "area_values": [
+    {
+     "amount": 8500,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 8500
+    }
+   ]
+  },
+  "Q501337": {
+   "lon": -162,
+   "lat": -79.333333333333,
+   "area_km2": 7910,
+   "area_values": [
+    {
+     "amount": 7910,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 7910
+    }
+   ]
+  },
+  "Q1592377": {
+   "lon": 73.5,
+   "lat": -53.1,
+   "area_km2": 368,
+   "area_values": [
+    {
+     "amount": 368,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 368
+    }
+   ]
+  },
+  "Q1137202": {
+   "lon": -36.65,
+   "lat": -54.316666666667,
+   "area_km2": 3718,
+   "area_values": [
+    {
+     "amount": 3718,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3718
+    },
+    {
+     "amount": 3756,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3756
+    }
+   ]
+  },
+  "Q4998950": {
+   "lon": -105.1,
+   "lat": -73.13,
+   "area_km2": 334.43,
+   "area_values": [
+    {
+     "amount": 334.43,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 334.43
+    }
+   ]
+  },
+  "Q5436548": {
+   "lon": -91.0833,
+   "lat": -72.85,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q41684": {
+   "lon": 167.9,
+   "lat": -47,
+   "area_km2": 1746,
+   "area_values": [
+    {
+     "amount": 1746,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1746
+    }
+   ]
+  },
+  "Q120755": {
+   "lon": 170.4,
+   "lat": -43.6,
+   "area_km2": 150437,
+   "area_values": [
+    {
+     "amount": 150437,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 150437
+    }
+   ]
+  },
+  "Q118863": {
+   "lon": 176,
+   "lat": -39,
+   "area_km2": 113729,
+   "area_values": [
+    {
+     "amount": 113729,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 113729
+    }
+   ]
+  },
+  "Q2081472": {
+   "lon": 166.48333333333,
+   "lat": -11.25,
+   "area_km2": 69,
+   "area_values": [
+    {
+     "amount": 69,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 69
+    }
+   ]
+  },
+  "Q1494164": {
+   "lon": -167.9166667,
+   "lat": 25.0002778,
+   "area_km2": 0.024,
+   "area_values": [
+    {
+     "amount": 0.024,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.024
+    }
+   ]
+  },
+  "Q967796": {
+   "lon": -160.990278,
+   "lat": -10.427222,
+   "area_km2": 4,
+   "area_values": [
+    {
+     "amount": 4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4
+    }
+   ]
+  },
+  "Q514626": {
+   "lon": -149.48,
+   "lat": -23.37,
+   "area_km2": 45,
+   "area_values": [
+    {
+     "amount": 45,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 45
+    }
+   ]
+  },
+  "Q1984650": {
+   "lon": -146.36666666667,
+   "lat": -16.183333333333,
+   "area_km2": 33,
+   "area_values": [
+    {
+     "amount": 33,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 33
+    },
+    {
+     "amount": 20,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20
+    }
+   ]
+  },
+  "Q1779748": {
+   "lon": -130.104444,
+   "lat": -25.070556,
+   "area_km2": 4.5,
+   "area_values": [
+    {
+     "amount": 4.5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 4.5
+    }
+   ]
+  },
+  "Q1095657": {
+   "lon": -114.721944,
+   "lat": 18.358889,
+   "area_km2": 19.667,
+   "area_values": [
+    {
+     "amount": 19.667,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 19.667
+    },
+    {
+     "amount": 161345.875,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 1613.45875
+    }
+   ]
+  },
+  "Q843411": {
+   "lon": -161.92194444444,
+   "lat": 23.060555555556,
+   "area_km2": 0.7,
+   "area_values": [
+    {
+     "amount": 0.7,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.7
+    }
+   ]
+  },
+  "Q661708": {
+   "lon": -173.96555555556,
+   "lat": 26.064166666667,
+   "area_km2": 1.556,
+   "area_values": [
+    {
+     "amount": 1.556,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1.556
+    }
+   ]
+  },
+  "Q131008": {
+   "lon": -169.51666666667,
+   "lat": 16.75,
+   "area_km2": 2.67,
+   "area_values": [
+    {
+     "amount": 2.67,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.67
+    }
+   ]
+  },
+  "Q966941": {
+   "lon": -175.63930555555555,
+   "lat": -15.604194444444444,
+   "area_km2": 52,
+   "area_values": [
+    {
+     "amount": 52,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 52
+    }
+   ]
+  },
+  "Q46879": {
+   "lon": -176.479444,
+   "lat": 0.194722,
+   "area_km2": 2.15,
+   "area_values": [
+    {
+     "amount": 2.15,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.15
+    }
+   ]
+  },
+  "Q180547": {
+   "lon": -163.08333333333,
+   "lat": -13.25,
+   "area_km2": 150,
+   "area_values": [
+    {
+     "amount": 150,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 150
+    }
+   ]
+  },
+  "Q1130629": {
+   "lon": -165.85,
+   "lat": -10.883333333333,
+   "area_km2": 5,
+   "area_values": [
+    {
+     "amount": 5,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5
+    }
+   ]
+  },
+  "Q950725": {
+   "lon": -157.96944444444,
+   "lat": -9.0055555555556,
+   "area_km2": 9.8,
+   "area_values": [
+    {
+     "amount": 9.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 9.8
+    }
+   ]
+  },
+  "Q1359323": {
+   "lon": -157.92305555556,
+   "lat": -21.921388888889,
+   "area_km2": 51.8,
+   "area_values": [
+    {
+     "amount": 51.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 51.8
+    }
+   ]
+  },
+  "Q223379": {
+   "lon": -159.79,
+   "lat": -18.85,
+   "area_km2": 18.05,
+   "area_values": [
+    {
+     "amount": 18.05,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18.05
+    }
+   ]
+  },
+  "Q2048265": {
+   "lon": -163.16666666667,
+   "lat": -18.066666666667,
+   "area_km2": 2.1,
+   "area_values": [
+    {
+     "amount": 2.1,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.1
+    }
+   ]
+  },
+  "Q1531438": {
+   "lon": -140.61666666667,
+   "lat": -21.666666666667,
+   "area_km2": 61,
+   "area_values": [
+    {
+     "amount": 61,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 61
+    }
+   ]
+  },
+  "Q118821": {
+   "lon": -105.36257,
+   "lat": -26.4721,
+   "area_km2": 0.15,
+   "area_values": [
+    {
+     "amount": 0.15,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.15
+    }
+   ]
+  },
+  "Q1891390": {
+   "lon": -80.0833,
+   "lat": -26.2986,
+   "area_km2": 1.4,
+   "area_values": [
+    {
+     "amount": 1.4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 1.4
+    }
+   ]
+  },
+  "Q483126": {
+   "lon": -145.5,
+   "lat": -17.3833,
+   "area_km2": 90,
+   "area_values": [
+    {
+     "amount": 90,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 90
+    }
+   ]
+  },
+  "Q953358": {
+   "lon": -138.4,
+   "lat": -17.333333333333,
+   "area_km2": 20,
+   "area_values": [
+    {
+     "amount": 20,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 20
+    }
+   ]
+  },
+  "Q976570": {
+   "lon": -152.38333333333,
+   "lat": -10.1,
+   "area_km2": 0.24,
+   "area_values": [
+    {
+     "amount": 0.24,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.24
+    }
+   ]
+  },
+  "Q201633": {
+   "lon": 141.32,
+   "lat": 24.78,
+   "area_km2": 23.73,
+   "area_values": [
+    {
+     "amount": 23.73,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 23.73
+    }
+   ]
+  },
+  "Q187864": {
+   "lon": 154.94083333333,
+   "lat": 3.8483333333333,
+   "area_km2": 40,
+   "area_values": [
+    {
+     "amount": 40,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 40
+    }
+   ]
+  },
+  "Q1521653": {
+   "lon": 155.16666666667,
+   "lat": 7.6333333333333,
+   "area_km2": 0.13,
+   "area_values": [
+    {
+     "amount": 0.13,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 0.13
+    }
+   ]
+  },
+  "Q700015": {
+   "lon": 169.78426111111,
+   "lat": 11.267305555556,
+   "area_km2": 2.43,
+   "area_values": [
+    {
+     "amount": 2.43,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2.43
+    }
+   ]
+  },
+  "Q649190": {
+   "lon": 162.33333333333,
+   "lat": 11.5,
+   "area_km2": 5.85,
+   "area_values": [
+    {
+     "amount": 5.85,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 5.85
+    }
+   ]
+  },
+  "Q521020": {
+   "lon": -151.03333333333,
+   "lat": -16.733333333333,
+   "area_km2": 77.6,
+   "area_values": [
+    {
+     "amount": 77.6,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 77.6
+    }
+   ]
+  },
+  "Q1301066": {
+   "lon": -140.67944444444,
+   "lat": -8.0011111111111,
+   "area_km2": 43.8,
+   "area_values": [
+    {
+     "amount": 43.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 43.8
+    }
+   ]
+  },
+  "Q272768": {
+   "lon": 46.416388888889,
+   "lat": -9.4163888888889,
+   "area_km2": 155.4,
+   "area_values": [
+    {
+     "amount": 155.4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 155.4
+    },
+    {
+     "amount": 35000,
+     "unit": "Q35852",
+     "unit_name": "ha",
+     "km2": 350
+    }
+   ]
+  },
+  "Q183113": {
+   "lon": -151.736,
+   "lat": -16.498,
+   "area_km2": 30.55,
+   "area_values": [
+    {
+     "amount": 30.55,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 30.55
+    }
+   ]
+  },
+  "Q1240906": {
+   "lon": 119.36645555556,
+   "lat": -17.350638888889,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q182414": {
+   "lon": 34.6225,
+   "lat": -12.0225,
+   "area_km2": 3,
+   "area_values": [
+    {
+     "amount": 3,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 3
+    }
+   ]
+  },
+  "Q9135742": {
+   "lon": 34.733333333333,
+   "lat": -12.066666666667,
+   "area_km2": 18,
+   "area_values": [
+    {
+     "amount": 18,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 18
+    }
+   ]
+  },
+  "Q373323": {
+   "lon": 33.0075,
+   "lat": -2.0325,
+   "area_km2": 530,
+   "area_values": [
+    {
+     "amount": 530,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 530
+    }
+   ]
+  },
+  "Q756774": {
+   "lon": 107.4,
+   "lat": 53.15,
+   "area_km2": 730,
+   "area_values": [
+    {
+     "amount": 730,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 730
+    }
+   ]
+  },
+  "Q654405": {
+   "lon": -82.2529357,
+   "lat": 45.790575,
+   "area_km2": 2766,
+   "area_values": [
+    {
+     "amount": 2766,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2766
+    }
+   ]
+  },
+  "Q942395": {
+   "lon": -78.959166666667,
+   "lat": 43.011944444444,
+   "area_km2": 86.22070052,
+   "area_values": [
+    {
+     "amount": 33.29,
+     "unit": "Q232291",
+     "unit_name": "mi2",
+     "km2": 86.22070052
+    }
+   ]
+  },
+  "Q22509227": {
+   "lon": -82.65611111111112,
+   "lat": 41.778333333333336,
+   "area_km2": 41.79,
+   "area_values": [
+    {
+     "amount": 41.79,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 41.79
+    }
+   ]
+  },
+  "Q941273": {
+   "lon": 32.243888888889,
+   "lat": -0.32027777777778,
+   "area_km2": 275,
+   "area_values": [
+    {
+     "amount": 275,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 275
+    }
+   ]
+  },
+  "Q3544326": {
+   "lon": -98.000278,
+   "lat": 52.416667,
+   "area_km2": 136.8,
+   "area_values": [
+    {
+     "amount": 136.8,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 136.8
+    }
+   ]
+  },
+  "Q470618": {
+   "lon": -76.727909,
+   "lat": 44.131922,
+   "area_km2": 70,
+   "area_values": [
+    {
+     "amount": 70,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 70
+    }
+   ]
+  },
+  "Q680569": {
+   "lon": -76.4080556,
+   "lat": 44.1702778,
+   "area_km2": 124,
+   "area_values": [
+    {
+     "amount": 124,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 124
+    }
+   ]
+  },
+  "Q8272605": {
+   "lon": -112.21,
+   "lat": 40.95,
+   "area_km2": 109,
+   "area_values": [
+    {
+     "amount": 109,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 109
+    }
+   ]
+  },
+  "Q813485": {
+   "lon": -85.533333333333,
+   "lat": 45.666666666667,
+   "area_km2": 144.45,
+   "area_values": [
+    {
+     "amount": 144.45,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 144.45
+    }
+   ]
+  },
+  "Q2550456": {
+   "lon": -86.8964,
+   "lat": 45.377,
+   "area_km2": 60.89,
+   "area_values": [
+    {
+     "amount": 60.89,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 60.89
+    }
+   ]
+  },
+  "Q3593127": {
+   "lon": -90.6890719,
+   "lat": 46.8163241,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q2318827": {
+   "lon": -87.923439,
+   "lat": 48.805656,
+   "area_km2": 274,
+   "area_values": [
+    {
+     "amount": 274,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 274
+    }
+   ]
+  },
+  "Q163503": {
+   "lon": -88.916666666667,
+   "lat": 48,
+   "area_km2": 541,
+   "area_values": [
+    {
+     "amount": 541,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 541
+    }
+   ]
+  },
+  "Q1474508": {
+   "lon": -85.7824418,
+   "lat": 47.752682,
+   "area_km2": 184,
+   "area_values": [
+    {
+     "amount": 184,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 184
+    }
+   ]
+  },
+  "Q6638058": {
+   "lon": -83.9586254,
+   "lat": 46.2075086,
+   "area_km2": 365,
+   "area_values": [
+    {
+     "amount": 365,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 365
+    }
+   ]
+  },
+  "Q7634848": {
+   "lon": -84.2167,
+   "lat": 46.4333,
+   "area_km2": null,
+   "area_values": []
+  },
+  "Q891060": {
+   "lon": -84.4789,
+   "lat": 45.775,
+   "area_km2": 91.4,
+   "area_values": [
+    {
+     "amount": 91.4,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 91.4
+    }
+   ]
+  },
+  "Q1263027": {
+   "lon": -68.6917,
+   "lat": 51.3972,
+   "area_km2": 2020,
+   "area_values": [
+    {
+     "amount": 2020,
+     "unit": "Q712226",
+     "unit_name": "km2",
+     "km2": 2020
+    }
+   ]
+  }
+ }
+}
