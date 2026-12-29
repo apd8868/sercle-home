@@ -1,0 +1,61 @@
+{
+ "read": "2026-12-29T11:52:36.585Z",
+ "source": "Wikidata P2046 (area) via wbgetentities; ring = island hole of Natural Earth 1:50m lake-shapes.json, spherical area",
+ "out": [
+  {
+   "en": "Chizumulu Island",
+   "q": "Q182414",
+   "vertices": 8,
+   "ring_km2": 82.4,
+   "wikidata_km2": 3,
+   "ratio": 27.48,
+   "units": [
+    "Q712226"
+   ]
+  },
+  {
+   "en": "Likoma Island",
+   "q": "Q9135742",
+   "vertices": 8,
+   "ring_km2": 94.7,
+   "wikidata_km2": 18,
+   "ratio": 5.26,
+   "units": [
+    "Q712226"
+   ]
+  },
+  {
+   "en": "Ukerewe Island",
+   "q": "Q373323",
+   "vertices": 11,
+   "ring_km2": 620.4,
+   "wikidata_km2": 530,
+   "ratio": 1.17,
+   "units": [
+    "Q712226"
+   ]
+  },
+  {
+   "en": "Olkhon Island",
+   "q": "Q756774",
+   "vertices": 11,
+   "ring_km2": 690.8,
+   "wikidata_km2": 730,
+   "ratio": 0.95,
+   "units": [
+    "Q712226"
+   ]
+  },
+  {
+   "en": "Manitoulin Island",
+   "q": "Q654405",
+   "vertices": 62,
+   "ring_km2": 2741.7,
+   "wikidata_km2": 2766,
+   "ratio": 0.99,
+   "units": [
+    "Q712226"
+   ]
+  }
+ ]
+}

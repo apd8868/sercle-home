@@ -135,3 +135,12 @@ Island-group results and lake-island results now carry `wd:1`, and the panel not
    converted forms that ship, with `names.zh_label` the label used and `src` "label zh, converted with zhconv".
 4. **Fixed** (evidence only): "not dominant" reasons name both items with their QIDs ("(no en label)" instead of
    `undefined`); `pick.mjs` writes them that way. Shipped island-shapes.json rebuilt from the new evidence: identical.
+
+## Lake-island area check (2026-12-29 03:52)
+
+`area-check.mjs` compares each lake-island ring (an island hole of the 1:50m lake outline) with the island area in
+Wikidata (P2046), read 2026-12-29: Manitoulin 2,742 vs 2,766 km² (0.99), Olkhon 691 vs 730 (0.95), Ukerewe 620 vs 530
+(1.17), Likoma 95 vs 18 (5.3), Chizumulu 82 vs 3 (27). The 8-vertex holes of the two small Lake Malawi islands are
+blobs several km wider than the islands, so a click on open water could be named as the island. `add_lake_islands.py`
+now keeps a ring only within 0.5–2× the recorded area: 3 lake islands remain (296 records); Likoma and Chizumulu again
+name Lake Malawi (1.8 / 1.6 km). Grid 4,240 points: no change.
