@@ -162,7 +162,7 @@ async function nearest(lat,lon,code){
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
  // Islands (island-shapes.json, Natural Earth 1:10m Island regions) are query-only like coasts: inside or within 2 km.
  if(S.island)for(const f of S.island.values()){if(far(f,lat,lon,3))continue;const m=shapeKm(lat,lon,f,false);if(m.km>2)continue;const sc=f[9]==='lake'&&m.km===0?0:TIER.island+m.km/1000;
-  const c=()=>({cls:'island',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]});
+  const c=()=>Object.assign({cls:'island',km:m.km,ref:'shape',name:(f[7]&&f[7][Math.max(0,langIndex(code))])||f[0],en:f[0]},f[9]==='lake'?{wd:1}:{});
   if(sc<score||(sc===score&&m.area<size)){score=sc;size=m.area;best=c();}
   if(sc<scoreL||(sc===scoreL&&m.area<sizeL)){scoreL=sc;sizeL=m.area;bestL=c();}}
  if(best&&best.cls==='undersea')best.land=bestL;
@@ -172,7 +172,7 @@ async function nearest(lat,lon,code){
  // A smaller group nested in the chosen hull (its label point inside it) and within 2 km wins over the hull.
  if(gf&&gk===0){for(const [f,m] of gc2){if(f===gf||m.km===0)continue;const hf=gf.ha||(gf.ha=shapeKm(gf[2],gf[1],gf,true).area),hn=f.ha||(f.ha=shapeKm(f[2],f[1],f,true).area);
   if(hn<hf&&shapeKm(f[2],f[1],gf,true).km===0&&(!gn||m.km<gn[1].km))gn=[f,m];}if(gn){gf=gn[0];gk=gn[1].km;}}
- if(gf)grp={cls:'group',km:gk,ref:'shape',name:(gf[7]&&gf[7][Math.max(0,langIndex(code))])||gf[0],en:gf[0]};
+ if(gf)grp={cls:'group',wd:1,km:gk,ref:'shape',name:(gf[7]&&gf[7][Math.max(0,langIndex(code))])||gf[0],en:gf[0]};
  if(grp){if(!best)return grp;if(best.cls==='sea'||best.cls==='ocean'||best.cls==='undersea')best.group=grp;}
  return best;
 }

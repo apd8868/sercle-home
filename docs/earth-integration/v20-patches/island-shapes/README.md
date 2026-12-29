@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -115,3 +115,9 @@ A click on an island in a lake named the lake (Olkhon → Lake Baikal at the dis
   names Lake Huron); Ometepe has no hole in Lake Nicaragua at this scale.
 - Grid 16,800 points: no change (the holes are small); targeted points: Khuzhir, central Manitoulin, Nansio, Likoma,
   Chizumulu → island (en, zh-CN; central Manitoulin was the land region Central Lowlands, the others the lake at 1.3-1.8 km); Baikal and Huron water → lake.
+
+## Name attribution (`apply_attr.py`, 2026-12-29)
+
+The 00:55 headless check showed the source note "Natural Earth" for Olkhon Island, whose name comes from Wikidata.
+Island-group results and lake-island results now carry `wd:1`, and the panel note reads "Natural Earth · Wikidata"
+(outline · names). Grid 4,240 points: no change except the new field (116 results).
