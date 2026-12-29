@@ -1,0 +1,226 @@
+{
+ "read": "2026-12-29T12:23:07.263Z",
+ "source": "Wikidata P625 + P2046 via wbgetentities",
+ "out": [
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "wd_km2": 0.024,
+   "lon": -167.9166667,
+   "lat": 25.0002778,
+   "inRing": false,
+   "kmToLabel": 8.3,
+   "verts": 5
+  },
+  {
+   "en": "Manihiki",
+   "q": "Q967796",
+   "wd_km2": 4,
+   "lon": -160.990278,
+   "lat": -10.427222,
+   "inRing": true,
+   "kmToLabel": 3.9,
+   "verts": 5
+  },
+  {
+   "en": "Niau",
+   "q": "Q1984650",
+   "wd_km2": 33,
+   "lon": -146.36666666667,
+   "lat": -16.183333333333,
+   "inRing": true,
+   "kmToLabel": 5.1,
+   "verts": 5
+  },
+  {
+   "en": "Pitcairn Island",
+   "q": "Q1779748",
+   "wd_km2": 4.5,
+   "lon": -130.104444,
+   "lat": -25.070556,
+   "inRing": true,
+   "kmToLabel": 1.1,
+   "verts": 5
+  },
+  {
+   "en": "Clarion Island",
+   "q": "Q1095657",
+   "wd_km2": 19.667,
+   "lon": -114.721944,
+   "lat": 18.358889,
+   "inRing": false,
+   "kmToLabel": 3.7,
+   "verts": 5
+  },
+  {
+   "en": "Nihoa",
+   "q": "Q843411",
+   "wd_km2": 0.7,
+   "lon": -161.92194444444,
+   "lat": 23.060555555556,
+   "inRing": true,
+   "kmToLabel": 3.8,
+   "verts": 5
+  },
+  {
+   "en": "Lisianski Island",
+   "q": "Q661708",
+   "wd_km2": 1.556,
+   "lon": -173.96555555556,
+   "lat": 26.064166666667,
+   "inRing": true,
+   "kmToLabel": 1.5,
+   "verts": 5
+  },
+  {
+   "en": "Johnston Atoll",
+   "q": "Q131008",
+   "wd_km2": 2.67,
+   "lon": -169.51666666667,
+   "lat": 16.75,
+   "inRing": true,
+   "kmToLabel": 1.6,
+   "verts": 5
+  },
+  {
+   "en": "Baker Island",
+   "q": "Q46879",
+   "wd_km2": 2.15,
+   "lon": -176.479444,
+   "lat": 0.194722,
+   "inRing": true,
+   "kmToLabel": 1.1,
+   "verts": 5
+  },
+  {
+   "en": "Pukapuka",
+   "q": "Q1130629",
+   "wd_km2": 5,
+   "lon": -165.85,
+   "lat": -10.883333333333,
+   "inRing": true,
+   "kmToLabel": 3.9,
+   "verts": 5
+  },
+  {
+   "en": "Penrhyn",
+   "q": "Q950725",
+   "wd_km2": 9.8,
+   "lon": -157.96944444444,
+   "lat": -9.0055555555556,
+   "inRing": true,
+   "kmToLabel": 3.2,
+   "verts": 5
+  },
+  {
+   "en": "Aitutaki",
+   "q": "Q223379",
+   "wd_km2": 18.05,
+   "lon": -159.79,
+   "lat": -18.85,
+   "inRing": true,
+   "kmToLabel": 2.4,
+   "verts": 5
+  },
+  {
+   "en": "Palmerston Island",
+   "q": "Q2048265",
+   "wd_km2": 2.1,
+   "lon": -163.16666666667,
+   "lat": -18.066666666667,
+   "inRing": true,
+   "kmToLabel": 1.8,
+   "verts": 5
+  },
+  {
+   "en": "Isla Salas y Gómez",
+   "q": "Q118821",
+   "wd_km2": 0.15,
+   "lon": -105.36257,
+   "lat": -26.4721,
+   "inRing": false,
+   "kmToLabel": 9.4,
+   "verts": 5
+  },
+  {
+   "en": "San Félix Island",
+   "q": "Q1891390",
+   "wd_km2": 1.4,
+   "lon": -80.0833,
+   "lat": -26.2986,
+   "inRing": true,
+   "kmToLabel": 3.2,
+   "verts": 5
+  },
+  {
+   "en": "Tatakoto",
+   "q": "Q953358",
+   "wd_km2": 20,
+   "lon": -138.4,
+   "lat": -17.333333333333,
+   "inRing": true,
+   "kmToLabel": 3.5,
+   "verts": 5
+  },
+  {
+   "en": "Vostok Island",
+   "q": "Q976570",
+   "wd_km2": 0.24,
+   "lon": -152.38333333333,
+   "lat": -10.1,
+   "inRing": true,
+   "kmToLabel": 1.1,
+   "verts": 5
+  },
+  {
+   "en": "Iwo Jima",
+   "q": "Q201633",
+   "wd_km2": 23.73,
+   "lon": 141.32,
+   "lat": 24.78,
+   "inRing": true,
+   "kmToLabel": 1.3,
+   "verts": 5
+  },
+  {
+   "en": "Nukuoro",
+   "q": "Q187864",
+   "wd_km2": 40,
+   "lon": 154.94083333333,
+   "lat": 3.8483333333333,
+   "inRing": true,
+   "kmToLabel": 1.5,
+   "verts": 5
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "wd_km2": 0.13,
+   "lon": 155.16666666667,
+   "lat": 7.6333333333333,
+   "inRing": true,
+   "kmToLabel": 1.5,
+   "verts": 5
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "wd_km2": 2.43,
+   "lon": 169.78426111111,
+   "lat": 11.267305555556,
+   "inRing": false,
+   "kmToLabel": 9,
+   "verts": 5
+  },
+  {
+   "en": "Enewetak",
+   "q": "Q649190",
+   "wd_km2": 5.85,
+   "lon": 162.33333333333,
+   "lat": 11.5,
+   "inRing": true,
+   "kmToLabel": 0.5,
+   "verts": 5
+  }
+ ]
+}

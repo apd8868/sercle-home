@@ -2,7 +2,7 @@
 
 Panorae page: `/earth-runtime/`, location query panel ("Nearby named feature" row, new class "island" / 岛屿).
 Left toolbar unchanged; no globe label added (the globe is unchanged). Applies after the undersea-land group:
-`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`, then `python apply_lakescore.py <folder>`; serve `assets/data/earth/island-shapes.json`.
+`python apply_is.py <folder>` then `python apply_bbox.py <folder>`, then `python apply_grp.py <folder>`, then `python apply_rv56.py <folder>`, then `python apply_rv58.py <folder>`, then `python apply_nest.py <folder>`, then `python apply_lakeisl.py <folder>`, then `python apply_attr.py <folder>`, then `python apply_lakescore.py <folder>`, then `python apply_approx.py <folder>`; serve `assets/data/earth/island-shapes.json`.
 
 ## Data
 
@@ -144,3 +144,20 @@ Wikidata (P2046), read 2026-12-29: Manitoulin 2,742 vs 2,766 km² (0.99), Olkhon
 blobs several km wider than the islands, so a click on open water could be named as the island. `add_lake_islands.py`
 now keeps a ring only within 0.5–2× the recorded area: 3 lake islands remain (296 records); Likoma and Chizumulu again
 name Lake Malawi (1.8 / 1.6 km). Grid 4,240 points: no change.
+
+## Island area check and approximate outlines (2026-12-29 04:22)
+
+`area-check-all.mjs`: 290 Natural Earth island records vs Wikidata P2046, read 2026-12-29: 282 with an area, median
+ratio 0.96. 22 records are 4-corner squares of 75-85 km² for islands of 0.02-40 km² (Gardner Pinnacles 0.024, Vostok
+0.24, Pitcairn 4.5, Enewetak 5.85): markers, not outlines, so open ocean up to ~6 km away was named as the island, and
+4 islands (Gardner Pinnacles 8.3 km, Salas y Gómez 9.4 km, Utirik 9 km, Clarion 3.7 km) lie outside their own square
+(Wikidata P625, `placeholder-coords.mjs`). `approx_islands.py` replaces each with a 16-vertex circle around the
+Wikidata coordinate with the Wikidata area (radius ≥ 0.1 km), label point = that coordinate, field 9 `approx`;
+`apply_approx.py` credits Wikidata for them. The usual 2 km shore tolerance still applies.
+- Near-corner probes of the 29 square records: 24 named the island before, 11 now (7 squares within 0.5-2x kept).
+- Salas y Gómez at its Wikidata position: before "Pacific Ocean", now the island. Gardner Pinnacles stays the
+  undersea Hawaiian Ridge (undersea outline wins, unchanged).
+- Atolls (Penrhyn, Manihiki, Enewetak, ...): Wikidata area is land only, so most of a lagoon is no longer named.
+- Low ratios (Seram 0.24, Kvitøya 0.31, Huahine 0.36) are not changed: Seram's 1:10m ring (16,950 km²) matches the
+  usual 17,100 km²; the Wikidata value looks like an administrative area.
+- Grid 4,240 points: no change.

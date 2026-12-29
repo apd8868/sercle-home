@@ -1,0 +1,2036 @@
+{
+ "read": "2026-12-29T12:22:42.925Z",
+ "source": "Wikidata P2046 via wbgetentities; rings = Natural Earth 1:10m Island regions in island-shapes.json, spherical area",
+ "out": [
+  {
+   "en": "Pentecost Island",
+   "q": "Q960808",
+   "ring_km2": 434.6,
+   "wikidata_km2": 490,
+   "ratio": 0.89
+  },
+  {
+   "en": "Aneityum",
+   "q": "Q528884",
+   "ring_km2": 124.5,
+   "wikidata_km2": 159.2,
+   "ratio": 0.78
+  },
+  {
+   "en": "Gaua",
+   "q": "Q583383",
+   "ring_km2": 287.4,
+   "wikidata_km2": 328.2,
+   "ratio": 0.88
+  },
+  {
+   "en": "Vanikoro",
+   "q": "Q1536424",
+   "ring_km2": 127.7,
+   "wikidata_km2": 173,
+   "ratio": 0.74
+  },
+  {
+   "en": "Adak Island",
+   "q": "Q176381",
+   "ring_km2": 654,
+   "wikidata_km2": 711.18,
+   "ratio": 0.92
+  },
+  {
+   "en": "Unimak Island",
+   "q": "Q375615",
+   "ring_km2": 3951,
+   "wikidata_km2": 4119,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lanzarote",
+   "q": "Q182432",
+   "ring_km2": 775.7,
+   "wikidata_km2": 791,
+   "ratio": 0.98
+  },
+  {
+   "en": "Pemba Island",
+   "q": "Q208664",
+   "ring_km2": 817.6,
+   "wikidata_km2": 890,
+   "ratio": 0.92
+  },
+  {
+   "en": "Mahé",
+   "q": "Q219642",
+   "ring_km2": 153.9,
+   "wikidata_km2": 157.3,
+   "ratio": 0.98
+  },
+  {
+   "en": "Mohéli",
+   "q": "Q27222296",
+   "ring_km2": 163.5,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Mayotte",
+   "q": "Q17063",
+   "ring_km2": 354.4,
+   "wikidata_km2": 374,
+   "ratio": 0.95
+  },
+  {
+   "en": "Anjouan",
+   "q": "Q231324",
+   "ring_km2": 403.4,
+   "wikidata_km2": 424,
+   "ratio": 0.95
+  },
+  {
+   "en": "Mafia Island",
+   "q": "Q713391",
+   "ring_km2": 358,
+   "wikidata_km2": 435,
+   "ratio": 0.82
+  },
+  {
+   "en": "Pico Island",
+   "q": "Q210811",
+   "ring_km2": 419.6,
+   "wikidata_km2": 447,
+   "ratio": 0.94
+  },
+  {
+   "en": "Terceira Island",
+   "q": "Q215074",
+   "ring_km2": 415.7,
+   "wikidata_km2": 396.75,
+   "ratio": 1.05
+  },
+  {
+   "en": "Santa Maria Island",
+   "q": "Q217262",
+   "ring_km2": 99,
+   "wikidata_km2": 97.18,
+   "ratio": 1.02
+  },
+  {
+   "en": "Fogo",
+   "q": "Q426555",
+   "ring_km2": 409.6,
+   "wikidata_km2": 476,
+   "ratio": 0.86
+  },
+  {
+   "en": "São Nicolau",
+   "q": "Q492509",
+   "ring_km2": 284.5,
+   "wikidata_km2": 343,
+   "ratio": 0.83
+  },
+  {
+   "en": "Santo Antão",
+   "q": "Q112232",
+   "ring_km2": 690.5,
+   "wikidata_km2": 779,
+   "ratio": 0.89
+  },
+  {
+   "en": "Sal",
+   "q": "Q111989",
+   "ring_km2": 168.7,
+   "wikidata_km2": 215,
+   "ratio": 0.78
+  },
+  {
+   "en": "Boa Vista",
+   "q": "Q110440",
+   "ring_km2": 577.1,
+   "wikidata_km2": 620,
+   "ratio": 0.93
+  },
+  {
+   "en": "Fuerteventura",
+   "q": "Q192534",
+   "ring_km2": 1557.5,
+   "wikidata_km2": 1633,
+   "ratio": 0.95
+  },
+  {
+   "en": "Réunion",
+   "q": "Q17070",
+   "ring_km2": 2505,
+   "wikidata_km2": 2512,
+   "ratio": 1
+  },
+  {
+   "en": "El Hierro",
+   "q": "Q1036287",
+   "ring_km2": 250.8,
+   "wikidata_km2": 269,
+   "ratio": 0.93
+  },
+  {
+   "en": "La Palma",
+   "q": "Q201689",
+   "ring_km2": 644.9,
+   "wikidata_km2": 708.3,
+   "ratio": 0.91
+  },
+  {
+   "en": "St. Matthew Island",
+   "q": "Q1655937",
+   "ring_km2": 345.6,
+   "wikidata_km2": 375,
+   "ratio": 0.92
+  },
+  {
+   "en": "Atka Island",
+   "q": "Q756016",
+   "ring_km2": 952.5,
+   "wikidata_km2": 1061,
+   "ratio": 0.9
+  },
+  {
+   "en": "Pribilof Islands",
+   "q": "Q1144173",
+   "ring_km2": 144.9,
+   "wikidata_km2": 194.436,
+   "ratio": 0.75
+  },
+  {
+   "en": "Prince Patrick Island",
+   "q": "Q213146",
+   "ring_km2": 14884.3,
+   "wikidata_km2": 15848,
+   "ratio": 0.94
+  },
+  {
+   "en": "Bathurst Island",
+   "q": "Q217369",
+   "ring_km2": 15341.3,
+   "wikidata_km2": 16042,
+   "ratio": 0.96
+  },
+  {
+   "en": "Mansel Island",
+   "q": "Q1322393",
+   "ring_km2": 3138.4,
+   "wikidata_km2": 3180,
+   "ratio": 0.99
+  },
+  {
+   "en": "Coats Island",
+   "q": "Q338670",
+   "ring_km2": 5382.8,
+   "wikidata_km2": 5498,
+   "ratio": 0.98
+  },
+  {
+   "en": "King William Island",
+   "q": "Q143246",
+   "ring_km2": 12547.7,
+   "wikidata_km2": 13111,
+   "ratio": 0.96
+  },
+  {
+   "en": "Cornwallis Island",
+   "q": "Q674504",
+   "ring_km2": 6650.7,
+   "wikidata_km2": 6995,
+   "ratio": 0.95
+  },
+  {
+   "en": "Somerset Island",
+   "q": "Q212219",
+   "ring_km2": 23729.4,
+   "wikidata_km2": 24786,
+   "ratio": 0.96
+  },
+  {
+   "en": "Bylot Island",
+   "q": "Q645180",
+   "ring_km2": 10595.7,
+   "wikidata_km2": 11067,
+   "ratio": 0.96
+  },
+  {
+   "en": "Akimiski Island",
+   "q": "Q418485",
+   "ring_km2": 2653.8,
+   "wikidata_km2": 3001,
+   "ratio": 0.88
+  },
+  {
+   "en": "Andros",
+   "q": "Q514070",
+   "ring_km2": 5048.7,
+   "wikidata_km2": 3439,
+   "ratio": 1.47
+  },
+  {
+   "en": "Tarawa",
+   "q": "Q2486",
+   "ring_km2": 26.7,
+   "wikidata_km2": 31.02,
+   "ratio": 0.86
+  },
+  {
+   "en": "Banaba Island",
+   "q": "Q271901",
+   "ring_km2": 6.9,
+   "wikidata_km2": 6,
+   "ratio": 1.16
+  },
+  {
+   "en": "Atafu",
+   "q": "Q642787",
+   "ring_km2": 1.8,
+   "wikidata_km2": 3.5,
+   "ratio": 0.52
+  },
+  {
+   "en": "Futuna",
+   "q": "Q664321",
+   "ring_km2": 52.5,
+   "wikidata_km2": 46.3,
+   "ratio": 1.13
+  },
+  {
+   "en": "Starbuck Island",
+   "q": "Q911028",
+   "ring_km2": 13.3,
+   "wikidata_km2": 16.2,
+   "ratio": 0.82
+  },
+  {
+   "en": "Nukufetau",
+   "q": "Q745924",
+   "ring_km2": 3.3,
+   "wikidata_km2": 2.99,
+   "ratio": 1.09
+  },
+  {
+   "en": "Butaritari",
+   "q": "Q867325",
+   "ring_km2": 24.7,
+   "wikidata_km2": 13.49,
+   "ratio": 1.83
+  },
+  {
+   "en": "Mussau Island",
+   "q": "Q1589522",
+   "ring_km2": 375.9,
+   "wikidata_km2": 414,
+   "ratio": 0.91
+  },
+  {
+   "en": "Karkar",
+   "q": "Q720720",
+   "ring_km2": 314.8,
+   "wikidata_km2": 362,
+   "ratio": 0.87
+  },
+  {
+   "en": "Nendo Island",
+   "q": "Q1267157",
+   "ring_km2": 448.1,
+   "wikidata_km2": 506,
+   "ratio": 0.89
+  },
+  {
+   "en": "Rennell Island",
+   "q": "Q59580",
+   "ring_km2": 592.4,
+   "wikidata_km2": 660,
+   "ratio": 0.9
+  },
+  {
+   "en": "Isle of Pines",
+   "q": "Q292500",
+   "ring_km2": 95,
+   "wikidata_km2": 130,
+   "ratio": 0.73
+  },
+  {
+   "en": "Ambrym",
+   "q": "Q459948",
+   "ring_km2": 613.1,
+   "wikidata_km2": 678,
+   "ratio": 0.9
+  },
+  {
+   "en": "Erromango",
+   "q": "Q859646",
+   "ring_km2": 832.2,
+   "wikidata_km2": 888,
+   "ratio": 0.94
+  },
+  {
+   "en": "Vanua Lava",
+   "q": "Q1509208",
+   "ring_km2": 253.5,
+   "wikidata_km2": 314,
+   "ratio": 0.81
+  },
+  {
+   "en": "Guadalupe Island",
+   "q": "Q853909",
+   "ring_km2": 247.2,
+   "wikidata_km2": 244,
+   "ratio": 1.01
+  },
+  {
+   "en": "Fatu Hiva",
+   "q": "Q632061",
+   "ring_km2": 51.9,
+   "wikidata_km2": 84,
+   "ratio": 0.62
+  },
+  {
+   "en": "Simushir",
+   "q": "Q1423489",
+   "ring_km2": 281.6,
+   "wikidata_km2": 344.86,
+   "ratio": 0.82
+  },
+  {
+   "en": "Kunashir Island",
+   "q": "Q847285",
+   "ring_km2": 1476.5,
+   "wikidata_km2": 1489.27,
+   "ratio": 0.99
+  },
+  {
+   "en": "Onekotan",
+   "q": "Q1043134",
+   "ring_km2": 413.3,
+   "wikidata_km2": 315,
+   "ratio": 1.31
+  },
+  {
+   "en": "Bering Island",
+   "q": "Q193962",
+   "ring_km2": 1091.2,
+   "wikidata_km2": 1667,
+   "ratio": 0.65
+  },
+  {
+   "en": "Phuket",
+   "q": "Q1777775",
+   "ring_km2": 502.8,
+   "wikidata_km2": 536,
+   "ratio": 0.94
+  },
+  {
+   "en": "Wellington Island",
+   "q": "Q1048284",
+   "ring_km2": 5969.3,
+   "wikidata_km2": 5556,
+   "ratio": 1.07
+  },
+  {
+   "en": "Darien Gap",
+   "q": "Q917276",
+   "ring_km2": 8429.7,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Santiago",
+   "q": "Q108448",
+   "ring_km2": 915.2,
+   "wikidata_km2": 992,
+   "ratio": 0.92
+  },
+  {
+   "en": "São Miguel Island",
+   "q": "Q209036",
+   "ring_km2": 682,
+   "wikidata_km2": 744.55,
+   "ratio": 0.92
+  },
+  {
+   "en": "Grande Comore",
+   "q": "Q244978",
+   "ring_km2": 944.7,
+   "wikidata_km2": 1017,
+   "ratio": 0.93
+  },
+  {
+   "en": "Mauritius Island",
+   "q": "Q2656389",
+   "ring_km2": 1839.4,
+   "wikidata_km2": 1874,
+   "ratio": 0.98
+  },
+  {
+   "en": "Nunivak Island",
+   "q": "Q530454",
+   "ring_km2": 3723.3,
+   "wikidata_km2": 4209,
+   "ratio": 0.88
+  },
+  {
+   "en": "St. Lawrence Island",
+   "q": "Q638407",
+   "ring_km2": 4196.4,
+   "wikidata_km2": 5135,
+   "ratio": 0.82
+  },
+  {
+   "en": "Prince Charles Island",
+   "q": "Q837267",
+   "ring_km2": 8996.5,
+   "wikidata_km2": 9521,
+   "ratio": 0.94
+  },
+  {
+   "en": "Anticosti Island",
+   "q": "Q575033",
+   "ring_km2": 7665.8,
+   "wikidata_km2": 7941,
+   "ratio": 0.97
+  },
+  {
+   "en": "Manus Island",
+   "q": "Q602106",
+   "ring_km2": 1768,
+   "wikidata_km2": 1940,
+   "ratio": 0.91
+  },
+  {
+   "en": "Malaita",
+   "q": "Q641568",
+   "ring_km2": 3721.8,
+   "wikidata_km2": 4307,
+   "ratio": 0.86
+  },
+  {
+   "en": "Choiseul Island",
+   "q": "Q867864",
+   "ring_km2": 2727.1,
+   "wikidata_km2": 2971,
+   "ratio": 0.92
+  },
+  {
+   "en": "Efate",
+   "q": "Q266594",
+   "ring_km2": 820.2,
+   "wikidata_km2": 900,
+   "ratio": 0.91
+  },
+  {
+   "en": "Tanna",
+   "q": "Q378281",
+   "ring_km2": 519.4,
+   "wikidata_km2": 555,
+   "ratio": 0.94
+  },
+  {
+   "en": "Pohnpei",
+   "q": "Q319836",
+   "ring_km2": 311.2,
+   "wikidata_km2": 372,
+   "ratio": 0.84
+  },
+  {
+   "en": "Kadavu Island",
+   "q": "Q1048944",
+   "ring_km2": 413.8,
+   "wikidata_km2": 411,
+   "ratio": 1.01
+  },
+  {
+   "en": "Saipan",
+   "q": "Q51679",
+   "ring_km2": 106.9,
+   "wikidata_km2": 115.38405449999998,
+   "ratio": 0.93
+  },
+  {
+   "en": "Rota",
+   "q": "Q949090",
+   "ring_km2": 64.4,
+   "wikidata_km2": 85.38,
+   "ratio": 0.75
+  },
+  {
+   "en": "Molokaʻi",
+   "q": "Q193253",
+   "ring_km2": 595.2,
+   "wikidata_km2": 673.3974,
+   "ratio": 0.88
+  },
+  {
+   "en": "Moorea",
+   "q": "Q673400",
+   "ring_km2": 89.5,
+   "wikidata_km2": 133.5,
+   "ratio": 0.67
+  },
+  {
+   "en": "Ua Pu",
+   "q": "Q614645",
+   "ring_km2": 84.5,
+   "wikidata_km2": 105,
+   "ratio": 0.8
+  },
+  {
+   "en": "Lanai",
+   "q": "Q187063",
+   "ring_km2": 306.2,
+   "wikidata_km2": 363.97,
+   "ratio": 0.84
+  },
+  {
+   "en": "Niʻihau",
+   "q": "Q239743",
+   "ring_km2": 175.4,
+   "wikidata_km2": 179.9,
+   "ratio": 0.97
+  },
+  {
+   "en": "Upolu",
+   "q": "Q274569",
+   "ring_km2": 1061.4,
+   "wikidata_km2": 1125,
+   "ratio": 0.94
+  },
+  {
+   "en": "Tutuila",
+   "q": "Q269205",
+   "ring_km2": 107.5,
+   "wikidata_km2": 140.3,
+   "ratio": 0.77
+  },
+  {
+   "en": "Tongatapu",
+   "q": "Q620452",
+   "ring_km2": 205.3,
+   "wikidata_km2": 260.48,
+   "ratio": 0.79
+  },
+  {
+   "en": "Niue",
+   "q": "Q34020",
+   "ring_km2": 187.7,
+   "wikidata_km2": 260,
+   "ratio": 0.72
+  },
+  {
+   "en": "Marajó",
+   "q": "Q193264",
+   "ring_km2": 37571.3,
+   "wikidata_km2": 40100,
+   "ratio": 0.94
+  },
+  {
+   "en": "Vize Island",
+   "q": "Q387757",
+   "ring_km2": 275.7,
+   "wikidata_km2": 288,
+   "ratio": 0.96
+  },
+  {
+   "en": "Ushakov Island",
+   "q": "Q1320517",
+   "ring_km2": 322.8,
+   "wikidata_km2": 324,
+   "ratio": 1
+  },
+  {
+   "en": "Bely Island",
+   "q": "Q548594",
+   "ring_km2": 1976.5,
+   "wikidata_km2": 1810,
+   "ratio": 1.09
+  },
+  {
+   "en": "Jeju Island",
+   "q": "Q29151",
+   "ring_km2": 1783.5,
+   "wikidata_km2": 1848,
+   "ratio": 0.97
+  },
+  {
+   "en": "West Falkland",
+   "q": "Q733338",
+   "ring_km2": 4456.3,
+   "wikidata_km2": 4531,
+   "ratio": 0.98
+  },
+  {
+   "en": "East Falkland",
+   "q": "Q642226",
+   "ring_km2": 6446.1,
+   "wikidata_km2": 6605,
+   "ratio": 0.98
+  },
+  {
+   "en": "Groote Eylandt",
+   "q": "Q21891506",
+   "ring_km2": 2154.7,
+   "wikidata_km2": 2285,
+   "ratio": 0.94
+  },
+  {
+   "en": "Mornington Island",
+   "q": "Q1586110",
+   "ring_km2": 970.8,
+   "wikidata_km2": 648,
+   "ratio": 1.5
+  },
+  {
+   "en": "Karaginsky Island",
+   "q": "Q1146381",
+   "ring_km2": 1861.8,
+   "wikidata_km2": 2404,
+   "ratio": 0.77
+  },
+  {
+   "en": "Wrangel Island",
+   "q": "Q106594",
+   "ring_km2": 7041.5,
+   "wikidata_km2": 7600,
+   "ratio": 0.93
+  },
+  {
+   "en": "Ayon Island",
+   "q": "Q1166036",
+   "ring_km2": 1973.4,
+   "wikidata_km2": 2000,
+   "ratio": 0.99
+  },
+  {
+   "en": "New Siberia",
+   "q": "Q860726",
+   "ring_km2": 6014.9,
+   "wikidata_km2": 6201,
+   "ratio": 0.97
+  },
+  {
+   "en": "Kotelny",
+   "q": "Q648391",
+   "ring_km2": 22238.2,
+   "wikidata_km2": 23200,
+   "ratio": 0.96
+  },
+  {
+   "en": "King Island",
+   "q": "Q794502",
+   "ring_km2": 1059,
+   "wikidata_km2": 1098,
+   "ratio": 0.96
+  },
+  {
+   "en": "Flinders Island",
+   "q": "Q21943427",
+   "ring_km2": 1280.3,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Kangaroo Island",
+   "q": "Q210371",
+   "ring_km2": 4272.3,
+   "wikidata_km2": 4374,
+   "ratio": 0.98
+  },
+  {
+   "en": "Fraser Island",
+   "q": "Q134905",
+   "ring_km2": 1560.4,
+   "wikidata_km2": 1840,
+   "ratio": 0.85
+  },
+  {
+   "en": "Melville Island",
+   "q": "Q504763",
+   "ring_km2": 5551.1,
+   "wikidata_km2": 5765,
+   "ratio": 0.96
+  },
+  {
+   "en": "Biak",
+   "q": "Q855314",
+   "ring_km2": 2471.3,
+   "wikidata_km2": 1904,
+   "ratio": 1.3
+  },
+  {
+   "en": "Kolepom",
+   "q": "Q329452",
+   "ring_km2": 10903,
+   "wikidata_km2": 11742,
+   "ratio": 0.93
+  },
+  {
+   "en": "Buru",
+   "q": "Q271030",
+   "ring_km2": 8171.7,
+   "wikidata_km2": 8473,
+   "ratio": 0.96
+  },
+  {
+   "en": "Taliabu",
+   "q": "Q27868248",
+   "ring_km2": 2823.2,
+   "wikidata_km2": 2913,
+   "ratio": 0.97
+  },
+  {
+   "en": "Morotai",
+   "q": "Q19146",
+   "ring_km2": 2197.5,
+   "wikidata_km2": 20270.0163,
+   "ratio": 0.11
+  },
+  {
+   "en": "Alor",
+   "q": "Q1130641",
+   "ring_km2": 1987.1,
+   "wikidata_km2": 2120,
+   "ratio": 0.94
+  },
+  {
+   "en": "Wetar",
+   "q": "Q615657",
+   "ring_km2": 2455.1,
+   "wikidata_km2": 2600,
+   "ratio": 0.94
+  },
+  {
+   "en": "Flores",
+   "q": "Q148440",
+   "ring_km2": 13845.4,
+   "wikidata_km2": 13540,
+   "ratio": 1.02
+  },
+  {
+   "en": "Sumba",
+   "q": "Q206368",
+   "ring_km2": 10633.7,
+   "wikidata_km2": 10711,
+   "ratio": 0.99
+  },
+  {
+   "en": "Sumbawa",
+   "q": "Q186367",
+   "ring_km2": 13755.5,
+   "wikidata_km2": 14386,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lombok",
+   "q": "Q7564",
+   "ring_km2": 4467.8,
+   "wikidata_km2": 5435,
+   "ratio": 0.82
+  },
+  {
+   "en": "Bali",
+   "q": "Q4648",
+   "ring_km2": 5239.2,
+   "wikidata_km2": 5632.86,
+   "ratio": 0.93
+  },
+  {
+   "en": "Madura Island",
+   "q": "Q208134",
+   "ring_km2": 4216.9,
+   "wikidata_km2": 4429,
+   "ratio": 0.95
+  },
+  {
+   "en": "Billiton",
+   "q": "Q334771",
+   "ring_km2": 4307.1,
+   "wikidata_km2": 4478,
+   "ratio": 0.96
+  },
+  {
+   "en": "Bangka Island",
+   "q": "Q188428",
+   "ring_km2": 11334.7,
+   "wikidata_km2": 11413,
+   "ratio": 0.99
+  },
+  {
+   "en": "Natuna Besar",
+   "q": "Q267725",
+   "ring_km2": 1566.4,
+   "wikidata_km2": 1605,
+   "ratio": 0.98
+  },
+  {
+   "en": "Enggano Island",
+   "q": "Q1342338",
+   "ring_km2": 368.6,
+   "wikidata_km2": 397,
+   "ratio": 0.93
+  },
+  {
+   "en": "South Pagai",
+   "q": "Q1578047",
+   "ring_km2": 831.4,
+   "wikidata_km2": 900,
+   "ratio": 0.92
+  },
+  {
+   "en": "Siberut",
+   "q": "Q826041",
+   "ring_km2": 3706.4,
+   "wikidata_km2": 3829,
+   "ratio": 0.97
+  },
+  {
+   "en": "Nias",
+   "q": "Q505707",
+   "ring_km2": 4020.1,
+   "wikidata_km2": 5125,
+   "ratio": 0.78
+  },
+  {
+   "en": "Simeulue",
+   "q": "Q3809449",
+   "ring_km2": 1559.6,
+   "wikidata_km2": 1754,
+   "ratio": 0.89
+  },
+  {
+   "en": "Saaremaa",
+   "q": "Q951302",
+   "ring_km2": 2656.6,
+   "wikidata_km2": 2672,
+   "ratio": 0.99
+  },
+  {
+   "en": "Fasta Åland",
+   "q": "Q23038",
+   "ring_km2": 535.1,
+   "wikidata_km2": 685,
+   "ratio": 0.78
+  },
+  {
+   "en": "Gotland",
+   "q": "Q1027830",
+   "ring_km2": 2777.3,
+   "wikidata_km2": 2967.77,
+   "ratio": 0.94
+  },
+  {
+   "en": "Zealand",
+   "q": "Q25535",
+   "ring_km2": 6656.6,
+   "wikidata_km2": 7031.3,
+   "ratio": 0.95
+  },
+  {
+   "en": "Lofoten",
+   "q": "Q186822",
+   "ring_km2": 1239.8,
+   "wikidata_km2": 1227,
+   "ratio": 1.01
+  },
+  {
+   "en": "Vesterålen",
+   "q": "Q935795",
+   "ring_km2": 3740.8,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Peloponnese",
+   "q": "Q78967",
+   "ring_km2": 20825.3,
+   "wikidata_km2": 22200,
+   "ratio": 0.94
+  },
+  {
+   "en": "Rhodes",
+   "q": "Q43048",
+   "ring_km2": 1363,
+   "wikidata_km2": 1400.459,
+   "ratio": 0.97
+  },
+  {
+   "en": "Crete",
+   "q": "Q34374",
+   "ring_km2": 8009,
+   "wikidata_km2": 8335.88,
+   "ratio": 0.96
+  },
+  {
+   "en": "Graham Bell Island",
+   "q": "Q1465918",
+   "ring_km2": 1553,
+   "wikidata_km2": 1557,
+   "ratio": 1
+  },
+  {
+   "en": "Zemlya Georga",
+   "q": "Q540373",
+   "ring_km2": 2599.6,
+   "wikidata_km2": 2821,
+   "ratio": 0.92
+  },
+  {
+   "en": "Kvitøya",
+   "q": "Q851568",
+   "ring_km2": 211.6,
+   "wikidata_km2": 682,
+   "ratio": 0.31
+  },
+  {
+   "en": "Malta",
+   "q": "Q193896",
+   "ring_km2": 273.3,
+   "wikidata_km2": 246,
+   "ratio": 1.11
+  },
+  {
+   "en": "Menorca",
+   "q": "Q52636",
+   "ring_km2": 610.5,
+   "wikidata_km2": 692,
+   "ratio": 0.88
+  },
+  {
+   "en": "Mallorca",
+   "q": "Q8828",
+   "ring_km2": 3578.4,
+   "wikidata_km2": 3620,
+   "ratio": 0.99
+  },
+  {
+   "en": "Ibiza",
+   "q": "Q52631",
+   "ring_km2": 563.5,
+   "wikidata_km2": 577,
+   "ratio": 0.98
+  },
+  {
+   "en": "Bear Island",
+   "q": "Q194364",
+   "ring_km2": 171.1,
+   "wikidata_km2": 178,
+   "ratio": 0.96
+  },
+  {
+   "en": "Lesbos",
+   "q": "Q128087",
+   "ring_km2": 1538.6,
+   "wikidata_km2": 1641,
+   "ratio": 0.94
+  },
+  {
+   "en": "Edgeøya",
+   "q": "Q695120",
+   "ring_km2": 5284.3,
+   "wikidata_km2": 5073,
+   "ratio": 1.04
+  },
+  {
+   "en": "Spitsbergen",
+   "q": "Q21162",
+   "ring_km2": 36680.9,
+   "wikidata_km2": 39044,
+   "ratio": 0.94
+  },
+  {
+   "en": "Nordaustlandet",
+   "q": "Q207374",
+   "ring_km2": 13846.7,
+   "wikidata_km2": 14467,
+   "ratio": 0.96
+  },
+  {
+   "en": "Vaygach Island",
+   "q": "Q207677",
+   "ring_km2": 3178.3,
+   "wikidata_km2": 3329,
+   "ratio": 0.95
+  },
+  {
+   "en": "Kolguyev Island",
+   "q": "Q216161",
+   "ring_km2": 4666.2,
+   "wikidata_km2": 3497,
+   "ratio": 1.33
+  },
+  {
+   "en": "Jan Mayen",
+   "q": "Q14056",
+   "ring_km2": 409.6,
+   "wikidata_km2": 377,
+   "ratio": 1.09
+  },
+  {
+   "en": "São Tomé Island",
+   "q": "Q233124",
+   "ring_km2": 829.6,
+   "wikidata_km2": 855,
+   "ratio": 0.97
+  },
+  {
+   "en": "Príncipe",
+   "q": "Q210636",
+   "ring_km2": 133.4,
+   "wikidata_km2": 136,
+   "ratio": 0.98
+  },
+  {
+   "en": "Zanzibar Archipelago",
+   "q": "Q706541",
+   "ring_km2": 1451.4,
+   "wikidata_km2": 2654,
+   "ratio": 0.55
+  },
+  {
+   "en": "Socotra",
+   "q": "Q82859",
+   "ring_km2": 3457.9,
+   "wikidata_km2": 3796,
+   "ratio": 0.91
+  },
+  {
+   "en": "Bioko",
+   "q": "Q205022",
+   "ring_km2": 1899.7,
+   "wikidata_km2": 1935,
+   "ratio": 0.98
+  },
+  {
+   "en": "Tenerife",
+   "q": "Q40846",
+   "ring_km2": 1974.8,
+   "wikidata_km2": 2034,
+   "ratio": 0.97
+  },
+  {
+   "en": "Gran Canaria",
+   "q": "Q178925",
+   "ring_km2": 1460.2,
+   "wikidata_km2": 1560,
+   "ratio": 0.94
+  },
+  {
+   "en": "Madeira Island",
+   "q": "Q30188",
+   "ring_km2": 692.9,
+   "wikidata_km2": 741,
+   "ratio": 0.94
+  },
+  {
+   "en": "Long Island",
+   "q": "Q18438",
+   "ring_km2": 3351.3,
+   "wikidata_km2": 3566,
+   "ratio": 0.94
+  },
+  {
+   "en": "Grand Bahama",
+   "q": "Q866345",
+   "ring_km2": 811.9,
+   "wikidata_km2": 1096,
+   "ratio": 0.74
+  },
+  {
+   "en": "Disko Island",
+   "q": "Q1228827",
+   "ring_km2": 8072.4,
+   "wikidata_km2": 8612,
+   "ratio": 0.94
+  },
+  {
+   "en": "Melville Island",
+   "q": "Q134116",
+   "ring_km2": 40104.4,
+   "wikidata_km2": 42149,
+   "ratio": 0.95
+  },
+  {
+   "en": "Southampton Island",
+   "q": "Q207751",
+   "ring_km2": 41972.5,
+   "wikidata_km2": 41214,
+   "ratio": 1.02
+  },
+  {
+   "en": "Prince of Wales Island",
+   "q": "Q207925",
+   "ring_km2": 30920.1,
+   "wikidata_km2": 33339,
+   "ratio": 0.93
+  },
+  {
+   "en": "Axel Heiberg Island",
+   "q": "Q207666",
+   "ring_km2": 41044.3,
+   "wikidata_km2": 43178,
+   "ratio": 0.95
+  },
+  {
+   "en": "Devon Island",
+   "q": "Q186841",
+   "ring_km2": 54183.3,
+   "wikidata_km2": 55247,
+   "ratio": 0.98
+  },
+  {
+   "en": "Kodiak Island",
+   "q": "Q204387",
+   "ring_km2": 8670.2,
+   "wikidata_km2": 9310,
+   "ratio": 0.93
+  },
+  {
+   "en": "Hainan Island",
+   "q": "Q1081204",
+   "ring_km2": 33860.8,
+   "wikidata_km2": 33210,
+   "ratio": 1.02
+  },
+  {
+   "en": "Komsomolets Island",
+   "q": "Q248654",
+   "ring_km2": 9498.5,
+   "wikidata_km2": 9006,
+   "ratio": 1.05
+  },
+  {
+   "en": "Bolshevik Island",
+   "q": "Q650720",
+   "ring_km2": 10982.1,
+   "wikidata_km2": 11206,
+   "ratio": 0.98
+  },
+  {
+   "en": "October Revolution Island",
+   "q": "Q217372",
+   "ring_km2": 14222.1,
+   "wikidata_km2": 14204,
+   "ratio": 1
+  },
+  {
+   "en": "Arkticheskiy Institut Islands",
+   "q": "Q779867",
+   "ring_km2": 312.2,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Schmidt Island",
+   "q": "Q944346",
+   "ring_km2": 335.5,
+   "wikidata_km2": 467,
+   "ratio": 0.72
+  },
+  {
+   "en": "Chiloé Island",
+   "q": "Q504449",
+   "ring_km2": 8355.4,
+   "wikidata_km2": 8394,
+   "ratio": 1
+  },
+  {
+   "en": "Seram Island",
+   "q": "Q185532",
+   "ring_km2": 16950.1,
+   "wikidata_km2": 70369.6,
+   "ratio": 0.24
+  },
+  {
+   "en": "Halmahera Island",
+   "q": "Q201398",
+   "ring_km2": 17605.9,
+   "wikidata_km2": 17780,
+   "ratio": 0.99
+  },
+  {
+   "en": "Timor",
+   "q": "Q83067",
+   "ring_km2": 28024,
+   "wikidata_km2": 30777,
+   "ratio": 0.91
+  },
+  {
+   "en": "Palawan Island",
+   "q": "Q1061269",
+   "ring_km2": 10697.3,
+   "wikidata_km2": 12189,
+   "ratio": 0.88
+  },
+  {
+   "en": "Bohol",
+   "q": "Q6497558",
+   "ring_km2": 3582.4,
+   "wikidata_km2": 3820.7,
+   "ratio": 0.94
+  },
+  {
+   "en": "Negros",
+   "q": "Q212777",
+   "ring_km2": 12689.5,
+   "wikidata_km2": 13075,
+   "ratio": 0.97
+  },
+  {
+   "en": "Leyte",
+   "q": "Q211377",
+   "ring_km2": 6640.4,
+   "wikidata_km2": 7368,
+   "ratio": 0.9
+  },
+  {
+   "en": "Samar",
+   "q": "Q219737",
+   "ring_km2": 12189.2,
+   "wikidata_km2": 13428.8,
+   "ratio": 0.91
+  },
+  {
+   "en": "Panay",
+   "q": "Q332359",
+   "ring_km2": 11248.1,
+   "wikidata_km2": 12011,
+   "ratio": 0.94
+  },
+  {
+   "en": "Mindoro",
+   "q": "Q211800",
+   "ring_km2": 9688.9,
+   "wikidata_km2": 10572,
+   "ratio": 0.92
+  },
+  {
+   "en": "Cyprus",
+   "q": "Q644636",
+   "ring_km2": 8967.4,
+   "wikidata_km2": 9234,
+   "ratio": 0.97
+  },
+  {
+   "en": "Banks Island",
+   "q": "Q200226",
+   "ring_km2": 70014.2,
+   "wikidata_km2": 70028,
+   "ratio": 1
+  },
+  {
+   "en": "Jamaica",
+   "q": "Q27508031",
+   "ring_km2": 10481,
+   "wikidata_km2": 11190,
+   "ratio": 0.94
+  },
+  {
+   "en": "Puerto Rico",
+   "q": "Q2076337",
+   "ring_km2": 8556.5,
+   "wikidata_km2": 9100,
+   "ratio": 0.94
+  },
+  {
+   "en": "Trinidad",
+   "q": "Q128323",
+   "ring_km2": 4231.1,
+   "wikidata_km2": 4768,
+   "ratio": 0.89
+  },
+  {
+   "en": "Prince Edward Island",
+   "q": "Q15120268",
+   "ring_km2": 5362,
+   "wikidata_km2": 5620,
+   "ratio": 0.95
+  },
+  {
+   "en": "Cape Breton Island",
+   "q": "Q188489",
+   "ring_km2": 9912.3,
+   "wikidata_km2": 10311,
+   "ratio": 0.96
+  },
+  {
+   "en": "Hispaniola",
+   "q": "Q25277",
+   "ring_km2": 72671.8,
+   "wikidata_km2": 77900,
+   "ratio": 0.93
+  },
+  {
+   "en": "Cuba",
+   "q": "Q586657",
+   "ring_km2": 103529.7,
+   "wikidata_km2": 105806,
+   "ratio": 0.98
+  },
+  {
+   "en": "Bolshoy Begichev Island",
+   "q": "Q891593",
+   "ring_km2": 1690.3,
+   "wikidata_km2": 1764,
+   "ratio": 0.96
+  },
+  {
+   "en": "Great Nicobar Island",
+   "q": "Q219774",
+   "ring_km2": 1098.9,
+   "wikidata_km2": 921,
+   "ratio": 1.19
+  },
+  {
+   "en": "South Andaman Island",
+   "q": "Q1473243",
+   "ring_km2": 1326,
+   "wikidata_km2": 1246.49,
+   "ratio": 1.06
+  },
+  {
+   "en": "Middle Andaman",
+   "q": "Q222853",
+   "ring_km2": 1663.9,
+   "wikidata_km2": 1535.5,
+   "ratio": 1.08
+  },
+  {
+   "en": "North Andaman Island",
+   "q": "Q2000510",
+   "ring_km2": 1153.3,
+   "wikidata_km2": 1375.99,
+   "ratio": 0.84
+  },
+  {
+   "en": "Tierra del Fuego",
+   "q": "Q82601",
+   "ring_km2": 57783.5,
+   "wikidata_km2": 73753,
+   "ratio": 0.78
+  },
+  {
+   "en": "Vancouver Island",
+   "q": "Q170479",
+   "ring_km2": 30423.6,
+   "wikidata_km2": 32134,
+   "ratio": 0.95
+  },
+  {
+   "en": "Victoria Island",
+   "q": "Q158129",
+   "ring_km2": 218096.1,
+   "wikidata_km2": 217291,
+   "ratio": 1
+  },
+  {
+   "en": "Ellesmere Island",
+   "q": "Q146841",
+   "ring_km2": 194094.8,
+   "wikidata_km2": 196235,
+   "ratio": 0.99
+  },
+  {
+   "en": "Baffin Island",
+   "q": "Q81178",
+   "ring_km2": 505272.9,
+   "wikidata_km2": 507451,
+   "ratio": 1
+  },
+  {
+   "en": "Newfoundland",
+   "q": "Q48335",
+   "ring_km2": 105035.3,
+   "wikidata_km2": 108860,
+   "ratio": 0.96
+  },
+  {
+   "en": "Sulawesi",
+   "q": "Q3812",
+   "ring_km2": 167077.8,
+   "wikidata_km2": 174600,
+   "ratio": 0.96
+  },
+  {
+   "en": "Java",
+   "q": "Q3757",
+   "ring_km2": 124412,
+   "wikidata_km2": 128297,
+   "ratio": 0.97
+  },
+  {
+   "en": "Mindanao",
+   "q": "Q124873",
+   "ring_km2": 92389.7,
+   "wikidata_km2": 97530,
+   "ratio": 0.95
+  },
+  {
+   "en": "Luzon",
+   "q": "Q125384",
+   "ring_km2": 103281,
+   "wikidata_km2": 109965,
+   "ratio": 0.94
+  },
+  {
+   "en": "Taiwan",
+   "q": "Q22502",
+   "ring_km2": 35563.7,
+   "wikidata_km2": 35883,
+   "ratio": 0.99
+  },
+  {
+   "en": "Kyushu",
+   "q": "Q13987",
+   "ring_km2": 35423.3,
+   "wikidata_km2": 36782.11,
+   "ratio": 0.96
+  },
+  {
+   "en": "Shikoku",
+   "q": "Q13991",
+   "ring_km2": 18131.3,
+   "wikidata_km2": 18297.32,
+   "ratio": 0.99
+  },
+  {
+   "en": "Hokkaidō",
+   "q": "Q35581",
+   "ring_km2": 76986.4,
+   "wikidata_km2": 77984.49,
+   "ratio": 0.99
+  },
+  {
+   "en": "Sakhalin",
+   "q": "Q7792",
+   "ring_km2": 74230.4,
+   "wikidata_km2": 72492,
+   "ratio": 1.02
+  },
+  {
+   "en": "Sardinia",
+   "q": "Q1462",
+   "ring_km2": 23768.9,
+   "wikidata_km2": 23949,
+   "ratio": 0.99
+  },
+  {
+   "en": "Corsica",
+   "q": "Q14112",
+   "ring_km2": 8625,
+   "wikidata_km2": 8680,
+   "ratio": 0.99
+  },
+  {
+   "en": "Sicily",
+   "q": "Q4951156",
+   "ring_km2": 25301.1,
+   "wikidata_km2": 25662,
+   "ratio": 0.99
+  },
+  {
+   "en": "Sri Lanka",
+   "q": "Q4526612",
+   "ring_km2": 66033.8,
+   "wikidata_km2": 67655,
+   "ratio": 0.98
+  },
+  {
+   "en": "Tasmania",
+   "q": "Q3593416",
+   "ring_km2": 63129.9,
+   "wikidata_km2": 65022,
+   "ratio": 0.97
+  },
+  {
+   "en": "New Guinea",
+   "q": "Q40285",
+   "ring_km2": 778241.4,
+   "wikidata_km2": 785753,
+   "ratio": 0.99
+  },
+  {
+   "en": "Borneo",
+   "q": "Q36117",
+   "ring_km2": 728128.5,
+   "wikidata_km2": 748168,
+   "ratio": 0.97
+  },
+  {
+   "en": "Sumatra",
+   "q": "Q3492",
+   "ring_km2": 425770.7,
+   "wikidata_km2": 473481,
+   "ratio": 0.9
+  },
+  {
+   "en": "Honshu",
+   "q": "Q13989",
+   "ring_km2": 224968.5,
+   "wikidata_km2": 227939.66,
+   "ratio": 0.99
+  },
+  {
+   "en": "Ireland",
+   "q": "Q22890",
+   "ring_km2": 81292.6,
+   "wikidata_km2": 84421,
+   "ratio": 0.96
+  },
+  {
+   "en": "Great Britain",
+   "q": "Q23666",
+   "ring_km2": 212977.9,
+   "wikidata_km2": 209331,
+   "ratio": 1.02
+  },
+  {
+   "en": "Iceland",
+   "q": "Q3740828",
+   "ring_km2": 101167.8,
+   "wikidata_km2": 102775,
+   "ratio": 0.98
+  },
+  {
+   "en": "Greenland",
+   "q": "Q223",
+   "ring_km2": 2154787.1,
+   "wikidata_km2": 2166086,
+   "ratio": 0.99
+  },
+  {
+   "en": "Madagascar",
+   "q": "Q7463928",
+   "ring_km2": 591044.8,
+   "wikidata_km2": 587713,
+   "ratio": 1.01
+  },
+  {
+   "en": "Ross Island",
+   "q": "Q209899",
+   "ring_km2": 2474.6,
+   "wikidata_km2": 2460,
+   "ratio": 1.01
+  },
+  {
+   "en": "Mill Island",
+   "q": "Q2705728",
+   "ring_km2": 1100.7,
+   "wikidata_km2": 1258,
+   "ratio": 0.87
+  },
+  {
+   "en": "Berkner Island",
+   "q": "Q741243",
+   "ring_km2": 43194.9,
+   "wikidata_km2": 43873,
+   "ratio": 0.98
+  },
+  {
+   "en": "Hearst Island",
+   "q": "Q3105373",
+   "ring_km2": 875.7,
+   "wikidata_km2": 871,
+   "ratio": 1.01
+  },
+  {
+   "en": "James Ross Island",
+   "q": "Q1022143",
+   "ring_km2": 1868.4,
+   "wikidata_km2": 2598,
+   "ratio": 0.72
+  },
+  {
+   "en": "Joinville Island",
+   "q": "Q887590",
+   "ring_km2": 1195.4,
+   "wikidata_km2": 1607,
+   "ratio": 0.74
+  },
+  {
+   "en": "Elephant Island",
+   "q": "Q988689",
+   "ring_km2": 356.3,
+   "wikidata_km2": 558,
+   "ratio": 0.64
+  },
+  {
+   "en": "King George Island",
+   "q": "Q859440",
+   "ring_km2": 1285.2,
+   "wikidata_km2": 1150,
+   "ratio": 1.12
+  },
+  {
+   "en": "Livingston Island",
+   "q": "Q856906",
+   "ring_km2": 672.7,
+   "wikidata_km2": 974,
+   "ratio": 0.69
+  },
+  {
+   "en": "Brabant Island",
+   "q": "Q896462",
+   "ring_km2": 863.8,
+   "wikidata_km2": 977,
+   "ratio": 0.88
+  },
+  {
+   "en": "Anvers Island",
+   "q": "Q612965",
+   "ring_km2": 1974.9,
+   "wikidata_km2": 2432,
+   "ratio": 0.81
+  },
+  {
+   "en": "Adelaide Island",
+   "q": "Q353920",
+   "ring_km2": 3578.3,
+   "wikidata_km2": 4463,
+   "ratio": 0.8
+  },
+  {
+   "en": "Charcot Island",
+   "q": "Q1063104",
+   "ring_km2": 1682.8,
+   "wikidata_km2": 1500,
+   "ratio": 1.12
+  },
+  {
+   "en": "Alexander Island",
+   "q": "Q200223",
+   "ring_km2": 45654.8,
+   "wikidata_km2": 49070,
+   "ratio": 0.93
+  },
+  {
+   "en": "Latady Island",
+   "q": "Q1292073",
+   "ring_km2": 3218.6,
+   "wikidata_km2": 3300,
+   "ratio": 0.98
+  },
+  {
+   "en": "Spaatz Island",
+   "q": "Q1470057",
+   "ring_km2": 2991,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Thurston Island",
+   "q": "Q583990",
+   "ring_km2": 11287.7,
+   "wikidata_km2": 15700,
+   "ratio": 0.72
+  },
+  {
+   "en": "Siple Island",
+   "q": "Q1130726",
+   "ring_km2": 5137.8,
+   "wikidata_km2": 6390,
+   "ratio": 0.8
+  },
+  {
+   "en": "Carney Island",
+   "q": "Q1044030",
+   "ring_km2": 4673.8,
+   "wikidata_km2": 8500,
+   "ratio": 0.55
+  },
+  {
+   "en": "Roosevelt Island",
+   "q": "Q501337",
+   "ring_km2": 7430.3,
+   "wikidata_km2": 7910,
+   "ratio": 0.94
+  },
+  {
+   "en": "Heard Island",
+   "q": "Q1592377",
+   "ring_km2": 406.8,
+   "wikidata_km2": 368,
+   "ratio": 1.11
+  },
+  {
+   "en": "South Georgia",
+   "q": "Q1137202",
+   "ring_km2": 3500.8,
+   "wikidata_km2": 3718,
+   "ratio": 0.94
+  },
+  {
+   "en": "Burke Island",
+   "q": "Q4998950",
+   "ring_km2": 287.3,
+   "wikidata_km2": 334.43,
+   "ratio": 0.86
+  },
+  {
+   "en": "Farwell Island",
+   "q": "Q5436548",
+   "ring_km2": 1320,
+   "wikidata_km2": null,
+   "ratio": null
+  },
+  {
+   "en": "Stewart Island / Rakiura",
+   "q": "Q41684",
+   "ring_km2": 1510,
+   "wikidata_km2": 1746,
+   "ratio": 0.86
+  },
+  {
+   "en": "South Island",
+   "q": "Q120755",
+   "ring_km2": 146895,
+   "wikidata_km2": 150437,
+   "ratio": 0.98
+  },
+  {
+   "en": "North Island",
+   "q": "Q118863",
+   "ring_km2": 111360.7,
+   "wikidata_km2": 113729,
+   "ratio": 0.98
+  },
+  {
+   "en": "Ryan Bullard",
+   "q": "Q2081472",
+   "ring_km2": 56.7,
+   "wikidata_km2": 69,
+   "ratio": 0.82
+  },
+  {
+   "en": "Gardner Pinnacles",
+   "q": "Q1494164",
+   "ring_km2": 76.7,
+   "wikidata_km2": 0.024,
+   "ratio": 3195.46
+  },
+  {
+   "en": "Manihiki",
+   "q": "Q967796",
+   "ring_km2": 82.5,
+   "wikidata_km2": 4,
+   "ratio": 20.63
+  },
+  {
+   "en": "Tubuai",
+   "q": "Q514626",
+   "ring_km2": 77,
+   "wikidata_km2": 45,
+   "ratio": 1.71
+  },
+  {
+   "en": "Niau",
+   "q": "Q1984650",
+   "ring_km2": 81.3,
+   "wikidata_km2": 33,
+   "ratio": 2.46
+  },
+  {
+   "en": "Pitcairn Island",
+   "q": "Q1779748",
+   "ring_km2": 76.7,
+   "wikidata_km2": 4.5,
+   "ratio": 17.03
+  },
+  {
+   "en": "Clarion Island",
+   "q": "Q1095657",
+   "ring_km2": 79.6,
+   "wikidata_km2": 19.667,
+   "ratio": 4.05
+  },
+  {
+   "en": "Nihoa",
+   "q": "Q843411",
+   "ring_km2": 77.2,
+   "wikidata_km2": 0.7,
+   "ratio": 110.3
+  },
+  {
+   "en": "Lisianski Island",
+   "q": "Q661708",
+   "ring_km2": 76,
+   "wikidata_km2": 1.556,
+   "ratio": 48.86
+  },
+  {
+   "en": "Johnston Atoll",
+   "q": "Q131008",
+   "ring_km2": 80.3,
+   "wikidata_km2": 2.67,
+   "ratio": 30.09
+  },
+  {
+   "en": "Niuafoʻou",
+   "q": "Q966941",
+   "ring_km2": 81.5,
+   "wikidata_km2": 52,
+   "ratio": 1.57
+  },
+  {
+   "en": "Baker Island",
+   "q": "Q46879",
+   "ring_km2": 84.6,
+   "wikidata_km2": 2.15,
+   "ratio": 39.36
+  },
+  {
+   "en": "Suwarrow",
+   "q": "Q180547",
+   "ring_km2": 82.3,
+   "wikidata_km2": 150,
+   "ratio": 0.55
+  },
+  {
+   "en": "Pukapuka",
+   "q": "Q1130629",
+   "ring_km2": 82.4,
+   "wikidata_km2": 5,
+   "ratio": 16.48
+  },
+  {
+   "en": "Penrhyn",
+   "q": "Q950725",
+   "ring_km2": 83.6,
+   "wikidata_km2": 9.8,
+   "ratio": 8.53
+  },
+  {
+   "en": "Mangaia",
+   "q": "Q1359323",
+   "ring_km2": 78.5,
+   "wikidata_km2": 51.8,
+   "ratio": 1.52
+  },
+  {
+   "en": "Aitutaki",
+   "q": "Q223379",
+   "ring_km2": 79.4,
+   "wikidata_km2": 18.05,
+   "ratio": 4.4
+  },
+  {
+   "en": "Palmerston Island",
+   "q": "Q2048265",
+   "ring_km2": 80.5,
+   "wikidata_km2": 2.1,
+   "ratio": 38.31
+  },
+  {
+   "en": "Tematangi",
+   "q": "Q1531438",
+   "ring_km2": 78.6,
+   "wikidata_km2": 61,
+   "ratio": 1.29
+  },
+  {
+   "en": "Isla Salas y Gómez",
+   "q": "Q118821",
+   "ring_km2": 75.1,
+   "wikidata_km2": 0.15,
+   "ratio": 500.78
+  },
+  {
+   "en": "San Félix Island",
+   "q": "Q1891390",
+   "ring_km2": 75.9,
+   "wikidata_km2": 1.4,
+   "ratio": 54.2
+  },
+  {
+   "en": "Anaa",
+   "q": "Q483126",
+   "ring_km2": 80,
+   "wikidata_km2": 90,
+   "ratio": 0.89
+  },
+  {
+   "en": "Tatakoto",
+   "q": "Q953358",
+   "ring_km2": 80.8,
+   "wikidata_km2": 20,
+   "ratio": 4.04
+  },
+  {
+   "en": "Vostok Island",
+   "q": "Q976570",
+   "ring_km2": 82.6,
+   "wikidata_km2": 0.24,
+   "ratio": 344.19
+  },
+  {
+   "en": "Iwo Jima",
+   "q": "Q201633",
+   "ring_km2": 76.8,
+   "wikidata_km2": 23.73,
+   "ratio": 3.24
+  },
+  {
+   "en": "Nukuoro",
+   "q": "Q187864",
+   "ring_km2": 84.4,
+   "wikidata_km2": 40,
+   "ratio": 2.11
+  },
+  {
+   "en": "Oroluk Island",
+   "q": "Q1521653",
+   "ring_km2": 83.9,
+   "wikidata_km2": 0.13,
+   "ratio": 645.22
+  },
+  {
+   "en": "Utirik",
+   "q": "Q700015",
+   "ring_km2": 83,
+   "wikidata_km2": 2.43,
+   "ratio": 34.16
+  },
+  {
+   "en": "Enewetak",
+   "q": "Q649190",
+   "ring_km2": 82.9,
+   "wikidata_km2": 5.85,
+   "ratio": 14.18
+  },
+  {
+   "en": "Huahine",
+   "q": "Q521020",
+   "ring_km2": 27.8,
+   "wikidata_km2": 77.6,
+   "ratio": 0.36
+  },
+  {
+   "en": "Eiao",
+   "q": "Q1301066",
+   "ring_km2": 40.2,
+   "wikidata_km2": 43.8,
+   "ratio": 0.92
+  },
+  {
+   "en": "Aldabra",
+   "q": "Q272768",
+   "ring_km2": 124.2,
+   "wikidata_km2": 155.4,
+   "ratio": 0.8
+  },
+  {
+   "en": "Bora Bora",
+   "q": "Q183113",
+   "ring_km2": 15.2,
+   "wikidata_km2": 30.55,
+   "ratio": 0.5
+  },
+  {
+   "en": "Rowley Shoals",
+   "q": "Q1240906",
+   "ring_km2": 3003.1,
+   "wikidata_km2": null,
+   "ratio": null
+  }
+ ]
+}
