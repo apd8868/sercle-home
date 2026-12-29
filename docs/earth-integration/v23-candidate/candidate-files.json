@@ -38,5 +38,9 @@
  "site-b/natural-features.json": {
   "bytes": 417270,
   "sha256": "80fd4d8f2229e84d"
+ },
+ "site-b/summits.json": {
+  "bytes": 188546,
+  "sha256": "c5465a35be7132b5"
  }
 }
