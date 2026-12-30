@@ -1,0 +1,41 @@
+== Oslo: 46 lines, 18 flagged
+   EN 10 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m
+   EN 斯堪的纳维亚半岛或海角 · 位于该地形范围内 · Natural Earth
+   EN 半岛或海角 · 位于该地形范围内 · Natural Earth
+   EN 暂不可用Terrain Tiles (开放数据)
+   EN Terrain Tiles (开放数据)
+   EN 暂不可用EGM96 · Terrain Tiles (开放数据)
+   EN EGM96 · Terrain Tiles (开放数据)
+   EN -4.0 °C · 露点 -5.0 °C · 93 % RH (计算值) · 990.9 hPa (QNH)实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 2.6 m/s · NNE (20°)实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 1.30 km实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 雪或冰粒 (-SN BR)实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN METAR ENGM 301550Z 02005KT 1300 R19R/1700U R01R/1300N R19L/1400U R01L/1200N -SN BR VV003 M04/M05 Q0991 TEMPO 0800 FZFG实测 · METAR ENGM (37 km) · 2026-12-30 15:50
+   EN 实测 · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+== NorthSea: 61 lines, 20 flagged
+   EN -73 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m
+   EN 北海海域 · 位于该地形范围内 · Natural Earth
+   EN 海域 · 位于该地形范围内 · Natural Earth
+   EN 暂不可用Terrain Tiles (开放数据)
+   EN Terrain Tiles (开放数据)
+   EN 暂不可用EGM96 · Terrain Tiles (开放数据)
+   EN EGM96 · Terrain Tiles (开放数据)
+   EN 991.2 hPa · 0.2 mm/hNOAA GFS · 模式预报 · 2026-12-30 16:26 UTC (按 15:00 与 18:00 UTC 线性插值) · 网格 56.5°, 3.0°
+   EN 6.0 °C · 露点 1.0 °C · 70 % RH (计算值) · 988.8 hPa (QNH)实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 14.9 m/s · SW (230°)实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 无显著天气 (VCSH)实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN METAR ENLE 301550Z 23029KT 9999 VCSH SCT020CB 06/01 Q0989 W09/S5实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 实测 · 多种直接测量组合 (TID 17)GEBCO_2026 TID · 15″ 网格单元
+errors 0

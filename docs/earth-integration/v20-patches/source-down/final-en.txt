@@ -1,0 +1,90 @@
+== Oslo: 49 lines, 38 flagged
+   EN Location details
+   EN 0.5 m/s · 1.7 km/h · From NNE 21° · To SSW ↓GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN 10 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Nearby named feature
+   EN Scandinaviapeninsula or cape · inside the mapped feature · Natural Earth
+   EN peninsula or cape · inside the mapped feature · Natural Earth
+   EN Quick reading (terrain tiles)
+   EN Not availableTerrain Tiles (open data)
+   EN Terrain Tiles (open data)
+   EN Height above WGS84 ellipsoid
+   EN Not availableEGM96 · Terrain Tiles (open data)
+   EN EGM96 · Terrain Tiles (open data)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -3.1 °C · 94 % RHNOAA GFS · model forecast · 2026-12-30 16:23 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 16:23 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN Sea-level pressure · rain rate
+   EN 991.5 hPa · 0.4 mm/hNOAA GFS · model forecast · 2026-12-30 16:23 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 16:23 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN Observed precipitation
+   EN Not availableNASA GPM IMERG
+   EN Airport observation
+   EN -4.0 °C · dew point -5.0 °C · 93 % RH (computed) · 990.9 hPa (QNH)observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Station wind
+   EN 2.6 m/s · NNE (20°)observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN 1.30 kmobserved · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Present weather
+   EN Snow or ice pellets (-SN BR)observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Raw report
+   EN METAR ENGM 301550Z 02005KT 1300 R19R/1700U R01R/1300N R19L/1400U R01L/1200N -SN BR VV003 M04/M05 Q0991 TEMPO 0800 FZFGobserved · METAR ENGM (37 km) · 2026-12-30
+   EN observed · METAR ENGM (37 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+== NorthSea: 61 lines, 49 flagged
+   EN Location details
+   EN 12.4 m/s · 44.7 km/h · From WSW 246° · To ENE ↗GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN -73 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Nearby named feature
+   EN North Seasea, gulf or strait · inside the mapped feature · Natural Earth
+   EN sea, gulf or strait · inside the mapped feature · Natural Earth
+   EN Quick reading (terrain tiles)
+   EN Not availableTerrain Tiles (open data)
+   EN Terrain Tiles (open data)
+   EN Height above WGS84 ellipsoid
+   EN Not availableEGM96 · Terrain Tiles (open data)
+   EN EGM96 · Terrain Tiles (open data)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN 6.8 °C · 65 % RHNOAA GFS · model forecast · 2026-12-30 16:24 UTC (linear between 15:00 and 18:00 UTC) · grid 56.5°, 3.0°
+   EN NOAA GFS · model forecast · 2026-12-30 16:24 UTC (linear between 15:00 and 18:00 UTC) · grid 56.5°, 3.0°
+   EN Sea-level pressure · rain rate
+   EN 991.2 hPa · 0.2 mm/hNOAA GFS · model forecast · 2026-12-30 16:24 UTC (linear between 15:00 and 18:00 UTC) · grid 56.5°, 3.0°
+   EN NOAA GFS · model forecast · 2026-12-30 16:24 UTC (linear between 15:00 and 18:00 UTC) · grid 56.5°, 3.0°
+   EN Observed precipitation
+   EN Not availableNASA GPM IMERG
+   EN Surface current
+   EN 0.01 m/s · toward WNW (292°)NOAA AOML geostrophic (satellite altimetry) · daily analysis 2026-12-29 UTC · 1° grid
+   EN NOAA AOML geostrophic (satellite altimetry) · daily analysis 2026-12-29 UTC · 1° grid
+   EN Airport observation
+   EN 6.0 °C · dew point 1.0 °C · 70 % RH (computed) · 988.8 hPa (QNH)observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Station wind
+   EN 14.9 m/s · SW (230°)observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 kmobserved · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Present weather
+   EN No significant weather (VCSH)observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Raw report
+   EN METAR ENLE 301550Z 23029KT 9999 VCSH SCT020CB 06/01 Q0989 W09/S5observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENLE (13 km) · 2026-12-30 15:50 UTC · NOAA Aviation Weather Center
+   EN Depth source
+   EN measured · combined direct measurements (TID 17)GEBCO_2026 TID · 15″ cell
+   EN GEBCO_2026 TID · 15″ cell
+   EN Waves (height · period)
+   EN 3.2 m · 8.3 s · from WSW (253°)NOAA WaveWatch III · 2026-12-30 16:00 UTC model forecast · model cell 56.5°, 3.0°
+   EN NOAA WaveWatch III · 2026-12-30 16:00 UTC model forecast · model cell 56.5°, 3.0°
+   EN Sea surface temperature
+   EN Not availableNASA JPL MUR GHRSST L4
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+errors 0

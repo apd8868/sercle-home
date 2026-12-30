@@ -129,7 +129,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   row(dl,t('longitude'),coord(state.lon,'E','W'));
   const ref=state.reference;
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
-  else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'));
+  else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'),'NOAA NCEI DEM Global Mosaic');
   else if(state.refLake!=null)row(dl,t('qLakeBed'),fmt(ref)+' m',t('qLakeDatum',fmt(state.refLake,1),fmt(state.refLake-ref))+' · NOAA NCEI DEM Global Mosaic · '+state.refSource+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else if(inland(state.feature))row(dl,t('qInlandWater'),fmt(ref)+' m',t('qInlandNote',state.feature.name)+' · NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(/mhw/i.test(state.refSource||'')?' · '+t('qMhwDatum'):'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
@@ -141,6 +141,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],Math.min(3,(String(sm[3]).split('.')[1]||'').length))+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
   {const dp=nearDeep(state.lat,state.lon);if(dp)row(dl,t('qDeep'),fmt(dp[3])+' ± '+fmt(dp[4])+' m',dp[0]+' · '+dp[5]+' · '+t('qDeepNote'));}
   {const sm=nearSeamount(state.lat,state.lon);if(sm)row(dl,t('qSeamount'),fmt(sm[3])+' m',(sm[6]?sm[6]+' · ':'')+t('qRelHeight')+' '+fmt(sm[4])+' m'+({dd:1,di:1,ii:1}[sm[5]]?' · '+t({dd:'qSmDd',di:'qSmDi',ii:'qSmIi'}[sm[5]]):'')+' · NGU, Dolan et al. 2025 (NLOD 2.0) · '+t('qSeamountNote'));}
+  if(!state.local&&state.localFailed){row(dl,t('qLocalPreview'),t('qUnavailable'),'Terrain Tiles ('+t('qOpenData')+')');row(dl,t('qEllipsoid'),t('qUnavailable'),'EGM96 · Terrain Tiles ('+t('qOpenData')+')');}
   if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
@@ -153,7 +154,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   row(dl,t('qSolar'),solarTime(state.lon));
   const m=state.model;
   if(m===undefined)row(dl,t('qWeather'),t('qLoading'));
-  else if(!m)row(dl,t('qWeather'),t('qUnavailable'));
+  else if(!m)row(dl,t('qWeather'),t('qUnavailable'),'NOAA GFS');
   else{
    const W=window.EarthWindCore.speedDirection(m.u,m.v);
    const gfs='NOAA GFS · '+t('qForecast')+' · '+m.time.slice(0,16).replace('T',' ')+' UTC'+(m.between?' ('+t('qLinearBetween',m.between[0].slice(11,16),m.between[1].slice(11,16))+')':'')+' · '+t('qGridNote')+' '+m.lat.toFixed(1)+'°, '+m.lon.toFixed(1)+'°';
@@ -163,7 +164,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   }
   const o=state.observed;
   if(o===undefined)row(dl,t('qPrecipObs'),t('qLoading'));
-  else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'));
+  else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'),'NASA GPM IMERG');
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML '+t('qGeostrophic')+' · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
@@ -218,10 +219,11 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ds=state.depthSource;
   if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
   const wv=state.waves;
-  if(wv?.failed)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');
+  const knownLand=state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(state.reference)&&state.reference>0&&!inland(state.feature));
+  if(wv?.failed){if(!knownLand)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');}
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
   const sea=state.ocean;
-  if(sea?.failed)row(dl,t('qSst'),t('qUnavailable'),'NASA JPL MUR GHRSST L4');
+  if(sea?.failed){if(!knownLand)row(dl,t('qSst'),t('qUnavailable'),'NASA JPL MUR GHRSST L4');}
   else if(sea){
    const src='NASA JPL MUR GHRSST L4 · '+sea.day+' '+t('qAnalysis');
    if(sea.sst!==null)row(dl,t('qSst'),(sea.sst<=0?'< 0':sea.sst>=32?'≥ 32':fmt(sea.sst,1))+' °C',src+' · ±0.1 °C '+t('qColourBand'));
@@ -248,7 +250,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   const fill=(p,set)=>p.then(v=>{if(id!==seq)return;set(v);render(state);});
   await Promise.all([
    fill(get(!!window.EarthNatural?.nearest,()=>window.EarthNatural.nearest(state.lat,state.lon,window.EarthLocale?.language?.()||'en')),v=>{state.feature=ok(v);}),
-   fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);}),
+   fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);state.localFailed=v===FAIL||v===null;}),
    fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);}),
    fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;state.refLake=r?.lakeDatum??null;}),
    fill(get(window.EarthWind,()=>window.EarthWind.point(p.lat,p.lon)),v=>{state.model=ok(v);}),

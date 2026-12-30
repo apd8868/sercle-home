@@ -1,0 +1,35 @@
+== Oslo: 43 lines, 33 flagged
+   EN Location details
+   EN 0.5 m/s · 1.7 km/h · From NNE 21° · To SSW ↓GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN 10 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m
+   EN Nearby named feature
+   EN Scandinaviapeninsula or cape · inside the mapped feature · Natural Earth
+   EN peninsula or cape · inside the mapped feature · Natural Earth
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -3.4 °C · 94 % RHNOAA GFS · model forecast · 2026-12-30 15:25 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 15:25 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN Sea-level pressure · rain rate
+   EN 991.7 hPa · 0.6 mm/hNOAA GFS · model forecast · 2026-12-30 15:25 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 15:25 UTC (linear between 15:00 and 18:00 UTC) · grid 60.0°, 11.0°
+   EN Observed precipitation
+   EN None detected (below 0.1 mm/h)NASA GPM IMERG early run · 2026-12-30 09:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-30 09:30 UTC
+   EN Airport observation
+   EN -4.0 °C · dew point -5.0 °C · 93 % RH (computed) · 991.9 hPa (QNH)observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN Station wind
+   EN 2.1 m/s · ENE (70°)observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN 1.40 kmobserved · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN Present weather
+   EN Fog (PRFG)observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN Raw report
+   EN METAR ENGM 301450Z 07004KT 1400 0900SE R19R/P2000N R01R/1100N R19L/2000D R01L/1600D PRFG VV003 M04/M05 Q0992 TEMPO 0800 FZFGobserved · METAR ENGM (37 km) · 2026
+   EN observed · METAR ENGM (37 km) · 2026-12-30 14:50 UTC · NOAA Aviation Weather Center
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+errors 0
