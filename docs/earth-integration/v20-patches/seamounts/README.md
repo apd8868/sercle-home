@@ -1,6 +1,6 @@
 # NGU seamount summits (2026-12-29)
 
-Panorae page: /earth-runtime/ location query panel, new row "Seamount summit depth" (7 languages) within 1.5 km of a peak,
+Panorae page: /earth-runtime/ location query panel, new row "Undersea mountain summit depth" (7 languages; "Seamount summit depth" before review earth-079) within 1.5 km of a peak,
 beside the grid depth rows, never instead of them; left toolbar unchanged.
 
 Source: NGU (Geological Survey of Norway) "Undersjøiske fjell" (undersea mountains), Dolan, M., Bjarnadóttir, L.R.,
@@ -25,3 +25,19 @@ read 2026-12-29. Coverage: western Barents Sea, Norwegian Sea, northern North Se
 - Headless (local simulation, production page, routed files, V20-patched copy, 19:2x PT): Schulz Bank p417 en "579 m" with
   "over 90 % of data within 20 km measured directly", zh 海底山顶水深 579 m; indirect peak p3 1,762 m "mostly interpolated" /
   以插值为主; 1.6 km north of p417 no row; pick error 0 km; 0 page errors (qaudit-en.txt, qaudit-zh.txt).
+
+## Fixes from model review earth-079 (2026-12-29)
+The independent review ($1.48, 46 checks) found 6 issues; all were reproduced and fixed with `apply_review079.py`
+(branch, V20 copy, V23 site-a/site-b) and the builder:
+- an unknown quality code made `t(undefined)` throw and broke the whole panel; the class text is now left out instead;
+- label "Seamount summit depth" -> "Undersea mountain summit depth" in en/es/fr/ja/ko (NGU's "undersjøiske fjell" include
+  mounds, knolls, banks and rises: 937 of 974 peaks rise less than 1,000 m); zh 海底山 already meant undersea mountain;
+- "(mostly interpolated)" removed from the indirect class in all 7 languages: NGU defines ii only as < 50 % direct data,
+  and indirect data as interpolated and/or satellite-based;
+- Korean direct class "90 % 이상" (90 % or more) -> "90 % 초과" (over 90 %), matching NGU's > 90 %;
+- builder: EWKB with an embedded SRID now skips the 4 SRID bytes (tested with a synthetic polygon with a hole), and a NULL
+  SCUFN is no longer read as the name "None". Both were latent: rebuilt seamounts-ngu.json is byte-identical.
+VM regression earth-080-review079-fixes-0001 (129 checks; the earth-078 files fail 5).
+Headless after the fixes (local simulation, production page, routed V20 copy, 22:5x PT): en "Undersea mountain summit depth",
+ko 해저산 정상 수심 with "90 % 초과", indirect class without the interpolation claim, 1.6 km away no row, pick error 0, 0 page
+errors (qaudit079-en/zh/ko.txt).

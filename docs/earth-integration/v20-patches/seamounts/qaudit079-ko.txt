@@ -1,0 +1,41 @@
+== Schulz Bank p417: 52 lines, 13 flagged
+   EN 654 m해저 고도 -654 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 +319 m
+   EN 해저 고도 -654 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 +319 m
+   EN 노르웨이해해역 · 지형 범위 안 · Natural Earth
+   EN 해역 · 지형 범위 안 · Natural Earth
+   EN 579 mSchulz Bank · 주변 대비 높이 1,196 m · 반경 20 km 내 자료의 90 % 초과 직접 측정 · NGU, Dolan et al. 2025 (NLOD 2.0) · 편집 수심 격자에서 정상 등심선 안의 최소 수심(NGU 자동 분석, 단일 측심 아님)
+   EN Schulz Bank · 주변 대비 높이 1,196 m · 반경 20 km 내 자료의 90 % 초과 직접 측정 · NGU, Dolan et al. 2025 (NLOD 2.0) · 편집 수심 격자에서 정상 등심선 안의 최소 수심(NGU 자동 분석, 단일 측심 아님)
+   EN 973 m해저 고도 -973 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 해저 고도 -973 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 997.4 hPa · 0.6 mm/hNOAA GFS · 모델 예보 · 2026-12-30 06:58 UTC (06:00~09:00 UTC 선형 보간) · 격자 74.0°, 7.5°
+   EN 감지되지 않음 (0.1 mm/h 미만)NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN 실측 · 멀티빔 음향측심 (TID 11)GEBCO_2026 TID · 15″ 셀
+   EN 5.0 °CNASA JPL MUR GHRSST L4 · 2026-12-28 일별 분석 · ±0.1 °C 색상 단계 해상도
+== indirect p3: 52 lines, 13 flagged
+   EN 2,016 m해저 고도 -2,016 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 -121 m
+   EN 해저 고도 -2,016 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 -121 m
+   EN 노르웨이해해역 · 지형 범위 안 · Natural Earth
+   EN 해역 · 지형 범위 안 · Natural Earth
+   EN 1,762 m주변 대비 높이 422 m · 반경 20 km 내 자료의 50 % 미만 직접 측정 · NGU, Dolan et al. 2025 (NLOD 2.0) · 편집 수심 격자에서 정상 등심선 안의 최소 수심(NGU 자동 분석, 단일 측심 아님)
+   EN 주변 대비 높이 422 m · 반경 20 km 내 자료의 50 % 미만 직접 측정 · NGU, Dolan et al. 2025 (NLOD 2.0) · 편집 수심 격자에서 정상 등심선 안의 최소 수심(NGU 자동 분석, 단일 측심 아님)
+   EN 1,895 m해저 고도 -1,895 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 해저 고도 -1,895 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 999.6 hPa · 0.0 mm/hNOAA GFS · 모델 예보 · 2026-12-30 06:59 UTC (06:00~09:00 UTC 선형 보간) · 격자 69.5°, -10.0°
+   EN 감지되지 않음 (0.1 mm/h 미만)NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN 실측 · 멀티빔 음향측심 (TID 11)GEBCO_2026 TID · 15″ 셀
+   EN 2.9 °CNASA JPL MUR GHRSST L4 · 2026-12-28 일별 분석 · ±0.1 °C 색상 단계 해상도
+== 1.6 km N of p417: 49 lines, 11 flagged
+   EN 1,042 m해저 고도 -1,042 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 +156 m
+   EN 해저 고도 -1,042 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 격자 간격 ≈ 100 m · 지형 타일 판독값과의 차이 +156 m
+   EN 노르웨이해해역 · 지형 범위 안 · Natural Earth
+   EN 해역 · 지형 범위 안 · Natural Earth
+   EN 1,197 m해저 고도 -1,197 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 해저 고도 -1,197 m · Terrain Tiles (공개 데이터) · 1,852 m 타일 샘플 간격(원본 DEM 해상도는 지역마다 다름: SRTM, 3DEP, ETOPO 등)
+   EN 997.4 hPa · 0.6 mm/hNOAA GFS · 모델 예보 · 2026-12-30 06:59 UTC (06:00~09:00 UTC 선형 보간) · 격자 74.0°, 7.5°
+   EN 감지되지 않음 (0.1 mm/h 미만)NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN NASA GPM IMERG early run · 2026-12-30 00:30 UTC · 60° 이상은 위성 관측이 불완전
+   EN 실측 · 멀티빔 음향측심 (TID 11)GEBCO_2026 TID · 15″ 셀
+   EN 5.0 °CNASA JPL MUR GHRSST L4 · 2026-12-28 일별 분석 · ±0.1 °C 색상 단계 해상도
+errors 0

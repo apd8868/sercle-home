@@ -19,7 +19,8 @@ def rings(wkb):
         nonlocal o;v=struct.unpack(e+'I',wkb[o:o+4])[0];o+=4;return v
     def geomtype():
         nonlocal o;e='<' if wkb[o]==1 else '>';o+=1;t=u32(e)
-        z=bool(t&0x80000000);m=bool(t&0x40000000);t&=0x0fffffff
+        z=bool(t&0x80000000);m=bool(t&0x40000000);srid=bool(t&0x20000000);t&=0x0fffffff
+        if srid:o+=4  # EWKB: skip the embedded SRID (review earth-079 b8)
         k=t//1000;t%=1000;z=z or k in (1,3);m=m or k in (2,3)
         return e,t,2+z+m
     def poly(e,dim):
@@ -44,7 +45,7 @@ def inside(x,y,polys):
                 j=i
         if c:return True
     return False
-pm,pg,pf=read('UF_Fjellpolygon');named=[(str(f['SCUFN']).strip(),rings(bytes(g))) for g,f in zip(pg,pf) if str(f['SCUFN']).strip()]
+pm,pg,pf=read('UF_Fjellpolygon');named=[((f['SCUFN'] or '').strip(),rings(bytes(g))) for g,f in zip(pg,pf) if (f['SCUFN'] or '').strip()]  # NULL is not a name (review earth-079 b9)
 tm,tg,tf=read('UF_Fjelltopp');tr=Transformer.from_crs(tm['crs'],'EPSG:4326',always_xy=True)
 Q={'dd':'direct','di':'partly direct','ii':'indirect'}
 rows=[]

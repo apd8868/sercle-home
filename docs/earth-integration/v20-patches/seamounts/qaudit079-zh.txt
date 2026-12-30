@@ -1,0 +1,38 @@
+== Schulz Bank p417: 51 lines, 12 flagged
+   EN 654 m海底高程 -654 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 +319 m
+   EN 海底高程 -654 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 +319 m
+   EN 611 mGMRT (LDEO) · 有船载多波束测量处采用实测，其余为 GEBCO 网格 · CC BY 4.0
+   EN 挪威海海域 · 位于该地形范围内 · Natural Earth
+   EN 海域 · 位于该地形范围内 · Natural Earth
+   EN 579 mSchulz Bank · 相对高度 1,196 m · 周边20公里内超过90%为直接测量 · NGU, Dolan et al. 2025 (NLOD 2.0) · 汇编水深网格上山顶等深线内的最浅值（NGU自动分析，非单点测深）
+   EN Schulz Bank · 相对高度 1,196 m · 周边20公里内超过90%为直接测量 · NGU, Dolan et al. 2025 (NLOD 2.0) · 汇编水深网格上山顶等深线内的最浅值（NGU自动分析，非单点测深）
+   EN 973 m海底高程 -973 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 海底高程 -973 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 997.4 hPa · 0.6 mm/hNOAA GFS · 模式预报 · 2026-12-30 06:56 UTC (按 06:00 与 09:00 UTC 线性插值) · 网格 74.0°, 7.5°
+   EN 实测 · 多波束测深 (TID 11)GEBCO_2026 TID · 15″ 网格单元
+   EN 5.0 °CNASA JPL MUR GHRSST L4 · 2026-12-28 逐日分析 · ±0.1 °C 色阶分辨率
+== indirect p3: 51 lines, 12 flagged
+   EN 2,016 m海底高程 -2,016 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 -121 m
+   EN 海底高程 -2,016 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 -121 m
+   EN 2,197 mGMRT (LDEO) · 有船载多波束测量处采用实测，其余为 GEBCO 网格 · CC BY 4.0
+   EN 挪威海海域 · 位于该地形范围内 · Natural Earth
+   EN 海域 · 位于该地形范围内 · Natural Earth
+   EN 1,762 m相对高度 422 m · 周边20公里内不足50%为直接测量 · NGU, Dolan et al. 2025 (NLOD 2.0) · 汇编水深网格上山顶等深线内的最浅值（NGU自动分析，非单点测深）
+   EN 相对高度 422 m · 周边20公里内不足50%为直接测量 · NGU, Dolan et al. 2025 (NLOD 2.0) · 汇编水深网格上山顶等深线内的最浅值（NGU自动分析，非单点测深）
+   EN 1,895 m海底高程 -1,895 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 海底高程 -1,895 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 999.5 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 06:56 UTC (按 06:00 与 09:00 UTC 线性插值) · 网格 69.5°, -10.0°
+   EN 实测 · 多波束测深 (TID 11)GEBCO_2026 TID · 15″ 网格单元
+   EN 2.9 °CNASA JPL MUR GHRSST L4 · 2026-12-28 逐日分析 · ±0.1 °C 色阶分辨率
+== 1.6 km N of p417: 48 lines, 10 flagged
+   EN 1,042 m海底高程 -1,042 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 +156 m
+   EN 海底高程 -1,042 m · NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 +156 m
+   EN 1,171 mGMRT (LDEO) · 有船载多波束测量处采用实测，其余为 GEBCO 网格 · CC BY 4.0
+   EN 挪威海海域 · 位于该地形范围内 · Natural Earth
+   EN 海域 · 位于该地形范围内 · Natural Earth
+   EN 1,197 m海底高程 -1,197 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 海底高程 -1,197 m · Terrain Tiles (开放数据) · 1,852 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 997.4 hPa · 0.6 mm/hNOAA GFS · 模式预报 · 2026-12-30 06:57 UTC (按 06:00 与 09:00 UTC 线性插值) · 网格 74.0°, 7.5°
+   EN 实测 · 多波束测深 (TID 11)GEBCO_2026 TID · 15″ 网格单元
+   EN 5.0 °CNASA JPL MUR GHRSST L4 · 2026-12-28 逐日分析 · ±0.1 °C 色阶分辨率
+errors 0
