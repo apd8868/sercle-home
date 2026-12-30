@@ -1,0 +1,25 @@
+== Surtningssui: 40 lines, 11 flagged
+   EN 2,283 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN 斯堪的纳维亚山脉山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 2,367.814 mSurtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN Surtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 2,364 mTerrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 993.3 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 12:25 UTC (按 12:00 与 15:00 UTC 线性插值) · 网格 61.5°, 8.5°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 06:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 06:30 UTC · 60° 以外卫星覆盖不完整
+== Store Memurutind: 40 lines, 11 flagged
+   EN 2,253 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN 斯堪的纳维亚山脉山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 2,364.249 mStore Memurutind · Kartverket trig point E30T0017 on the top (NN2000; stated ±1.6 m; theodolite and tape; height at the foot of the cairn) · 官方实测值，非数
+   EN Store Memurutind · Kartverket trig point E30T0017 on the top (NN2000; stated ±1.6 m; theodolite and tape; height at the foot of the cairn) · 官方实测值，非数字高程网格值（网格单元
+   EN 2,335 mTerrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 993.3 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 12:26 UTC (按 12:00 与 15:00 UTC 线性插值) · 网格 61.5°, 8.5°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 06:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 06:30 UTC · 60° 以外卫星覆盖不完整
+errors 0
