@@ -1,0 +1,57 @@
+== Surtningssui: 40 lines, 11 flagged
+   EN 2,283 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN 斯堪的纳维亚山脉山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 2,367.814 mSurtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN Surtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 2,364 mTerrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 990.3 hPa · 0.1 mm/hNOAA GFS · 模式预报 · 2026-12-30 14:56 UTC (按 12:00 与 15:00 UTC 线性插值) · 网格 61.5°, 8.5°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+== Barlindåsen S.: 52 lines, 21 flagged
+   EN 373 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -32 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -32 m
+   EN 斯堪的纳维亚半岛或海角 · 位于该地形范围内 · Natural Earth
+   EN 半岛或海角 · 位于该地形范围内 · Natural Earth
+   EN 406.958 mBarlindåsen S. · Kartverket trig point G34T0670 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN Barlindåsen S. · Kartverket trig point G34T0670 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 406 mTerrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 991.9 hPa · 0.7 mm/hNOAA GFS · 模式预报 · 2026-12-30 14:56 UTC (按 12:00 与 15:00 UTC 线性插值) · 网格 60.0°, 11.0°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+   EN -4.0 °C · 露点 -5.0 °C · 93 % RH (计算值) · 991.9 hPa (QNH)实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 2.1 m/s · ENE (60°)实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 1.80 km实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 雾 (PRFG)实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN METAR ENGM 301420Z 06004KT 030V120 1800 1100NW PRFG BKN002 M04/M05 Q0992 TEMPO 0800 FZFG实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather C
+   EN 实测 · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+== Stormdalsfjell II: 52 lines, 21 flagged
+   EN 1,357 mNOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 -130 m
+   EN NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · 网格间距 ≈ 100 m · 与地形瓦片读数相差 -130 m
+   EN 斯堪的纳维亚山脉山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 1,488.522 mStormdalsfjell II · Kartverket trig point K15T0033 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数
+   EN Stormdalsfjell II · Kartverket trig point K15T0033 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 1,487 mTerrain Tiles (开放数据) · 4 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 4 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 994.7 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 14:57 UTC (按 12:00 与 15:00 UTC 线性插值) · 网格 66.5°, 14.5°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · 60° 以外卫星覆盖不完整
+   EN -8.0 °C · 露点 -10.0 °C · 86 % RH (计算值) · 991.9 hPa (QNH)实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 2.1 m/s · E (100°)实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 无显著天气实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN METAR ENRA 301420Z 10004KT 040V150 9999 BKN032 M08/M10 Q0992实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+errors 0

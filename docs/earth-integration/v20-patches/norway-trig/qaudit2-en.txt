@@ -1,0 +1,118 @@
+== Surtningssui: 40 lines, 30 flagged
+   EN Location details
+   EN 1.6 m/s · 5.7 km/h · From SSE 151° · To NNW ↖GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN 2,283 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -82 m
+   EN Nearby named feature
+   EN Scandinavian Mountainsmountain range · inside the mapped feature · Natural Earth
+   EN mountain range · inside the mapped feature · Natural Earth
+   EN Surveyed summit height
+   EN 2,367.814 mSurtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · official survey, not the DEM gri
+   EN Surtningssui · Kartverket trig point E30T0097 on the top (NN2000; stated ±1.6 m; theodolite and tape; bolt height) · official survey, not the DEM grid value (a 
+   EN Quick reading (terrain tiles)
+   EN 2,364 mTerrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Terrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 2,327.3 mEGM96 N = 44.8 m (1° grid, ±2 m typical)
+   EN EGM96 N = 44.8 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -10.0 °C · 95 % RHNOAA GFS · model forecast · 2026-12-30 14:53 UTC (linear between 12:00 and 15:00 UTC) · grid 61.5°, 8.5°
+   EN NOAA GFS · model forecast · 2026-12-30 14:53 UTC (linear between 12:00 and 15:00 UTC) · grid 61.5°, 8.5°
+   EN Sea-level pressure · rain rate
+   EN 990.3 hPa · 0.1 mm/hNOAA GFS · model forecast · 2026-12-30 14:53 UTC (linear between 12:00 and 15:00 UTC) · grid 61.5°, 8.5°
+   EN NOAA GFS · model forecast · 2026-12-30 14:53 UTC (linear between 12:00 and 15:00 UTC) · grid 61.5°, 8.5°
+   EN Observed precipitation
+   EN None detected (below 0.1 mm/h)NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN Airport observation
+   EN No reporting airport within 60 kmNOAA AWC METAR
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+== Barlindåsen S.: 52 lines, 42 flagged
+   EN Location details
+   EN 0.7 m/s · 2.5 km/h · From NNE 33° · To SSW ↙GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN 373 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -32 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · Grid spacing ≈ 464 m · differs from the terrain-tile reading by -32 m
+   EN Nearby named feature
+   EN Scandinaviapeninsula or cape · inside the mapped feature · Natural Earth
+   EN peninsula or cape · inside the mapped feature · Natural Earth
+   EN Surveyed summit height
+   EN 406.958 mBarlindåsen S. · Kartverket trig point G34T0670 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · official survey, not the DEM gri
+   EN Barlindåsen S. · Kartverket trig point G34T0670 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · official survey, not the DEM grid value (
+   EN Quick reading (terrain tiles)
+   EN 406 mTerrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Terrain Tiles (open data) · 5 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 412.2 mEGM96 N = 38.9 m (1° grid, ±2 m typical)
+   EN EGM96 N = 38.9 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -3.5 °C · 94 % RHNOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 60.0°, 11.0°
+   EN Sea-level pressure · rain rate
+   EN 991.9 hPa · 0.7 mm/hNOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 60.0°, 11.0°
+   EN NOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 60.0°, 11.0°
+   EN Observed precipitation
+   EN None detected (below 0.1 mm/h)NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN Airport observation
+   EN -4.0 °C · dew point -5.0 °C · 93 % RH (computed) · 991.9 hPa (QNH)observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Station wind
+   EN 2.1 m/s · ENE (60°)observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN 1.80 kmobserved · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Present weather
+   EN Fog (PRFG)observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Raw report
+   EN METAR ENGM 301420Z 06004KT 030V120 1800 1100NW PRFG BKN002 M04/M05 Q0992 TEMPO 0800 FZFGobserved · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Wea
+   EN observed · METAR ENGM (26 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+== Stormdalsfjell II: 52 lines, 42 flagged
+   EN Location details
+   EN 1.5 m/s · 5.5 km/h · From ENE 57° · To WSW ↙GFS Forecast · 2026-12-30 15:00 UTC
+   EN Ground elevation
+   EN 1,357 mNOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · Grid spacing ≈ 100 m · differs from the terrain-tile reading by -130 m
+   EN NOAA NCEI DEM Global Mosaic · ibcao_v5_2024_100m_ice · Grid spacing ≈ 100 m · differs from the terrain-tile reading by -130 m
+   EN Nearby named feature
+   EN Scandinavian Mountainsmountain range · inside the mapped feature · Natural Earth
+   EN mountain range · inside the mapped feature · Natural Earth
+   EN Surveyed summit height
+   EN 1,488.522 mStormdalsfjell II · Kartverket trig point K15T0033 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · official survey, not the DE
+   EN Stormdalsfjell II · Kartverket trig point K15T0033 on the top (NN2000; stated ±0.6 m; theodolite and tape; bolt height) · official survey, not the DEM grid valu
+   EN Quick reading (terrain tiles)
+   EN 1,487 mTerrain Tiles (open data) · 4 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Terrain Tiles (open data) · 4 m tile sample spacing (source DEM resolution varies by region: SRTM, 3DEP, ETOPO and others)
+   EN Height above WGS84 ellipsoid
+   EN 1,389.6 mEGM96 N = 32.4 m (1° grid, ±2 m typical)
+   EN EGM96 N = 32.4 m (1° grid, ±2 m typical)
+   EN Mean solar time
+   EN Air temperature · humidity (2 m)
+   EN -12.3 °C · 88 % RHNOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 66.5°, 14.5°
+   EN NOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 66.5°, 14.5°
+   EN Sea-level pressure · rain rate
+   EN 994.7 hPa · 0.0 mm/hNOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 66.5°, 14.5°
+   EN NOAA GFS · model forecast · 2026-12-30 14:54 UTC (linear between 12:00 and 15:00 UTC) · grid 66.5°, 14.5°
+   EN Observed precipitation
+   EN None detected (below 0.1 mm/h)NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN NASA GPM IMERG early run · 2026-12-30 08:30 UTC · satellite coverage incomplete beyond 60°
+   EN Airport observation
+   EN -8.0 °C · dew point -10.0 °C · 86 % RH (computed) · 991.9 hPa (QNH)observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Station wind
+   EN 2.1 m/s · E (100°)observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 kmobserved · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Present weather
+   EN No significant weatherobserved · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Raw report
+   EN METAR ENRA 301420Z 10004KT 040V150 9999 BKN032 M08/M10 Q0992observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN observed · METAR ENRA (28 km) · 2026-12-30 14:20 UTC · NOAA Aviation Weather Center
+   EN Heights above mean sea level (EGM96 geoid). Values are the source's grid, not a survey of this exact point.
+errors 0
