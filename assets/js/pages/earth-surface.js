@@ -25,8 +25,10 @@ function pixels(bitmap){
 }
 function cached(map,limit,key,load){
  let p=map.get(key);
+ // A failure is kept for 60 s only, so a source outage clears once it recovers (and is not retried on every frame).
+ if(p&&p.failedAt&&Date.now()-p.failedAt>60000){map.delete(key);p=null;}
  if(p){map.delete(key);map.set(key,p);return p;}
- p=load().catch(()=>null);map.set(key,p);
+ const q=load().catch(()=>{q.failedAt=Date.now();return null;});p=q;map.set(key,p);
  if(map.size>limit)map.delete(map.keys().next().value);
  return p;
 }

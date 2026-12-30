@@ -4,10 +4,10 @@
    such. Fetched only while the layer is on; refreshed every 6 hours. */
 (function(){
 'use strict';
-let field=null,busy=false,tried=0,revision=0,failed=false;
+let field=null,busy=false,tried=0,revision=0,failed=false,on=false;
 const status=m=>document.querySelectorAll('.currents-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
 async function update(){
- if(busy||Date.now()-tried<6*3600000&&field)return;busy=true;tried=Date.now();
+ if(busy||Date.now()-tried<6*3600000&&field)return;busy=true;tried=Date.now();failed=false;
  try{
   const r=await fetch('/api/earth-currents',{credentials:'omit',signal:AbortSignal.timeout(25000)});
   if(!r.ok)throw Error('currents '+r.status);
@@ -18,10 +18,10 @@ async function update(){
 }
 window.EarthCurrents={
  get:()=>({field,revision}),
- // True while the layer has no field because the relay failed (not when it is off or still loading).
- failed:()=>failed&&!field,
- start(){void update();},
- stop(){status('');},
+ // True while the layer is on and has no field because the last relay request failed (not when off or reloading).
+ failed:()=>on&&failed&&!field,
+ start(){on=true;void update();},
+ stop(){on=false;status('');},
  // Speed and direction at a point (bilinear on the 1-degree grid), or null on land / outside.
  point(lat,lon){
   if(!field)return null;const w=window.EarthWindCore.sample(field,lat,lon);if(!w)return null;

@@ -128,13 +128,17 @@ window.EarthQuery=function(C,viewer,host,surface){
   row(dl,t('latitude'),coord(state.lat,'N','S'));
   row(dl,t('longitude'),coord(state.lon,'E','W'));
   const ref=state.reference;
+  // Known land: the terrain-tile kind when tiles answered, else the elevation reference above sea level; never inland water.
+  const knownLand=!inland(state.feature)&&(state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(ref)&&ref>0));
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'),'NOAA NCEI DEM Global Mosaic');
   else if(state.refLake!=null)row(dl,t('qLakeBed'),fmt(ref)+' m',t('qLakeDatum',fmt(state.refLake,1),fmt(state.refLake-ref))+' · NOAA NCEI DEM Global Mosaic · '+state.refSource+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else if(inland(state.feature))row(dl,t('qInlandWater'),fmt(ref)+' m',t('qInlandNote',state.feature.name)+' · NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(/mhw/i.test(state.refSource||'')?' · '+t('qMhwDatum'):'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.gmrt)row(dl,inland(state.feature)?t('qInlandMultibeam'):t('qMultibeam'),fmt(inland(state.feature)?-state.gmrt:state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
-  {const onLand=!!state.local&&(state.local.kind==='land'||state.local.kind==='below-sea-land'),F=state.feature;let f=F&&F.cls==='undersea'&&onLand?F.land:F;
+  else if(state.gmrtFailed&&!knownLand)row(dl,t('qMultibeam'),t('qUnavailable'),'GMRT (LDEO)');
+  if(!state.feature&&state.featureFailed)row(dl,t('qFeature'),t('qUnavailable'),'Natural Earth');
+  {const onLand=state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(ref)&&ref>0),F=state.feature;let f=F&&F.cls==='undersea'&&onLand?F.land:F;
    // An island group (hull over sea) is shown only on land, where nothing more specific than a sea matched.
    // On land a sea or ocean is not the feature of the click (review earth-056: coarse marine polygons cover coastal cities).
    if(onLand&&(!f||f.cls==='sea'||f.cls==='ocean'))f=F&&F.group||null;if(f&&f.cls==='group'&&!onLand)f=null;if(f)row(dl,t('qFeature'),f.name,(f.kind?t('qLand'+f.kind):t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1)))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'+(f.wd?' · Wikidata':'')));}
@@ -175,7 +179,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'),'NASA GPM IMERG');
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
-  if(!cur&&window.EarthCurrents?.failed?.()&&!(state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(state.reference)&&state.reference>0&&!inland(state.feature))))row(dl,t('qCurrent'),t('qUnavailable'),'NOAA AOML');
+  if(!cur&&window.EarthCurrents?.failed?.()&&!knownLand)row(dl,t('qCurrent'),t('qUnavailable'),'NOAA AOML');
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML '+t('qGeostrophic')+' · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
   const td=state.tide;
   if(td?.failed)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS');
@@ -226,9 +230,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
+  if(!ds&&state.dsFailed&&!knownLand)row(dl,t('qDepthSource'),t('qUnavailable'),'GEBCO_2026 TID');
   if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
   const wv=state.waves;
-  const knownLand=state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(state.reference)&&state.reference>0&&!inland(state.feature));
   if(wv?.failed){if(!knownLand)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');}
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
   const sea=state.ocean;
@@ -258,15 +262,15 @@ window.EarthQuery=function(C,viewer,host,surface){
   const ok=v=>v===FAIL?null:v;
   const fill=(p,set)=>p.then(v=>{if(id!==seq)return;set(v);render(state);});
   await Promise.all([
-   fill(get(!!window.EarthNatural?.nearest,()=>window.EarthNatural.nearest(state.lat,state.lon,window.EarthLocale?.language?.()||'en')),v=>{state.feature=ok(v);}),
+   fill(get(!!window.EarthNatural?.nearest,()=>window.EarthNatural.nearest(state.lat,state.lon,window.EarthLocale?.language?.()||'en')),v=>{state.feature=ok(v);state.featureFailed=v===FAIL;}),
    fill(get(true,()=>surface.elevationAt(p.lat,p.lon,14)),v=>{state.local=ok(v);state.localFailed=v===FAIL||v===null;}),
-   fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);}),
+   fill(get(true,()=>gmrt(p.lat,p.lon)),v=>{state.gmrt=ok(v);state.gmrtFailed=v===FAIL;}),
    fill(get(true,()=>noaa(p.lat,p.lon)),v=>{const r=ok(v);state.reference=r?r.v:null;state.refSource=r?.source||'';state.refCell=r?.cell??null;state.refLake=r?.lakeDatum??null;}),
    fill(get(window.EarthWind,()=>window.EarthWind.point(p.lat,p.lon)),v=>{state.model=ok(v);}),
    fill(get(true,()=>observed(p.lat,p.lon)),v=>{state.observed=ok(v);}),
    fill(get(window.EarthOcean,()=>window.EarthOcean.point(p.lat,p.lon,pixel)),v=>{state.ocean=v;}),
    fill(get(window.EarthWaves,()=>window.EarthWaves.point(p.lat,p.lon)),v=>{state.waves=v;}),
-   fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);}),
+   fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL;}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
    fill(get(window.EarthTides?.gauge&&layer('tides'),()=>window.EarthTides.gauge(p.lat,p.lon)),v=>{state.uhslc=v;}),
    fill(get(window.EarthTides?.anomaly&&layer('tides'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),
