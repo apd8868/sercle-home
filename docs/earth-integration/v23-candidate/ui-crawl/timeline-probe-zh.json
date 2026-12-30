@@ -1,0 +1,123 @@
+{
+ "lang": "zh",
+ "steps": [
+  [
+   "mode",
+   "explore"
+  ],
+  [
+   "timeline before",
+   [
+    {
+     "t": "现在",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "远古",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "▶",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "−",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "+",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "现在",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    }
+   ]
+  ],
+  [
+   "learn button found",
+   true
+  ],
+  [
+   "mode after",
+   "learn"
+  ],
+  [
+   "stale handles still attached",
+   [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  [
+   "timeline after (fresh)",
+   [
+    {
+     "t": "现在",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "远古",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "▶",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "−",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "+",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    },
+    {
+     "t": "现在",
+     "vis": true,
+     "disabled": false,
+     "coveredBy": null
+    }
+   ]
+  ],
+  [
+   "fresh click ▶",
+   "ok"
+  ],
+  [
+   "fresh click −",
+   "ok"
+  ],
+  [
+   "fresh click +",
+   "ok"
+  ]
+ ],
+ "errors": []
+}

@@ -24,3 +24,8 @@ plus time out once per run, only on Through Time / Explore right after "Learn ab
 (69 timeline clicks per run). Connection resets are host network (EOX tiles), not page errors.
 An earlier run (12:59, production zh) was tool-broken (7 clicks: #tabs rebuilt on navigation, fullscreen not restored)
 and is not counted.
+
+Timeline probe (2026-12-29 20:5x PT, local headless, production, zh; timeline-probe.mjs / timeline-probe-zh.json): Through Time /
+Explore -> "Learn about this topic" switches to Learn; afterwards play, minus and plus are visible, enabled and not covered
+(elementFromPoint), and fresh clicks all succeed, 0 page errors. The crawl timeouts were the crawler clicking during the
+re-render, not a page defect.
