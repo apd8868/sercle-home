@@ -1,27 +1,33 @@
 {
  "site-a/earth-natural.js": {
   "bytes": 13995,
-  "sha256": "214238f88a5229c5"
+  "sha256": "214238f88a5229c5",
+  "cr": false
  },
  "site-b/earth-natural.js": {
   "bytes": 17229,
-  "sha256": "64ff860bd0c9b34e"
+  "sha256": "64ff860bd0c9b34e",
+  "cr": false
  },
  "site-a/earth-query.js": {
-  "bytes": 27779,
-  "sha256": "258caf72a0fa3852"
+  "bytes": 28734,
+  "sha256": "16441ed7670f68bb",
+  "cr": false
  },
  "site-b/earth-query.js": {
-  "bytes": 28280,
-  "sha256": "9370f80950d689ef"
+  "bytes": 29235,
+  "sha256": "7d62cbf88114d9a2",
+  "cr": false
  },
  "site-a/earth-locale.js": {
-  "bytes": 111038,
-  "sha256": "0ee861c78657d8c8"
+  "bytes": 113769,
+  "sha256": "2b4e613f512edf93",
+  "cr": false
  },
  "site-b/earth-locale.js": {
-  "bytes": 111262,
-  "sha256": "66fa0fdf4fdee571"
+  "bytes": 113993,
+  "sha256": "62fc3cffc2279434",
+  "cr": false
  },
  "site-b/island-shapes.json": {
   "bytes": 495902,
@@ -46,5 +52,9 @@
  "site-b/deeps.json": {
   "bytes": 2018,
   "sha256": "1d8809ce4b6107ae"
+ },
+ "site-b/seamounts-ngu.json": {
+  "bytes": 43000,
+  "sha256": "8911e95dccb7e451"
  }
 }
