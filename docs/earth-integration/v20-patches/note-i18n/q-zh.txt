@@ -1,0 +1,55 @@
+== Surtningssui: 40 lines, 11 flagged
+   EN 2,283 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -82 m
+   EN 斯堪的纳维亚山脉山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 2,367.814 mSurtningssui · 挪威测绘局（Kartverket）三角点 E30T0097，位于峰顶（NN2000；标称精度 ±1.6 m；经纬仪加钢尺；标志高程） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN Surtningssui · 挪威测绘局（Kartverket）三角点 E30T0097，位于峰顶（NN2000；标称精度 ±1.6 m；经纬仪加钢尺；标志高程） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 2,364 mTerrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 5 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 992.0 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 20:53 UTC (按 18:00 与 21:00 UTC 线性插值) · 网格 61.5°, 8.5°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 14:30 UTC · 60° 以外卫星覆盖不完整
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC · 60° 以外卫星覆盖不完整
+== Grenzgipfel: 52 lines, 21 flagged
+   EN 4,390 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -113 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -113 m
+   EN 阿尔卑斯山山脉 · 位于该地形范围内 · Natural Earth
+   EN 山脉 · 位于该地形范围内 · Natural Earth
+   EN 4,617 mGrenzgipfel · 瑞士联邦测绘局 swisstopo swissNAMES3D 2026（主峰，LN02，米） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN Grenzgipfel · 瑞士联邦测绘局 swisstopo swissNAMES3D 2026（主峰，LN02，米） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 4,503 mTerrain Tiles (开放数据) · 7 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 7 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 1,015.3 hPa · 0.3 mm/hNOAA GFS · 模式预报 · 2026-12-30 20:54 UTC (按 18:00 与 21:00 UTC 线性插值) · 网格 46.0°, 8.0°
+   EN 未探测到（低于 0.1 毫米/小时）NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN 3.0 °C · 露点 0.0 °C · 81 % RH (计算值) · 1,010.8 hPa (QNH)实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 1.5 m/s · E (90°)实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 无显著天气实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN METAR LSGS 302020Z AUTO 09003KT 010V160 9999 SCT110 BKN120 03/M00 Q1011实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR LSGS (52 km) · 2026-12-30 20:20 UTC · NOAA Aviation Weather Center
+== 南岳 (Minami-dake): 49 lines, 19 flagged
+   EN 2,931 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -90 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 网格间距 ≈ 464 m · 与地形瓦片读数相差 -90 m
+   EN 3,033 m南岳 (Minami-dake) · 日本国土地理院（GSI）1,003座山岳名录 2026-03-31，第536行（三角点，米） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 南岳 (Minami-dake) · 日本国土地理院（GSI）1,003座山岳名录 2026-03-31，第536行（三角点，米） · 官方实测值，非数字高程网格值（网格单元会平均峰顶，读数通常偏低）
+   EN 3,022 mTerrain Tiles (开放数据) · 8 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN Terrain Tiles (开放数据) · 8 m 瓦片采样间距（源高程数据分辨率因地区而异：SRTM、3DEP、ETOPO 等）
+   EN 1,020.0 hPa · 0.0 mm/hNOAA GFS · 模式预报 · 2026-12-30 20:54 UTC (按 18:00 与 21:00 UTC 线性插值) · 网格 36.5°, 137.5°
+   EN 1.3 mm/h · 雪NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN 6.0 °C · 露点 -1.0 °C · 61 % RH (计算值) · 1,015.9 hPa (QNH)实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 3.6 m/s · SSW (200°)实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 无显著天气实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN METAR RJNT 302000Z AUTO 20007KT 9999 NSC 06/M01 Q1016实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 实测 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+errors 0

@@ -138,7 +138,15 @@ window.EarthQuery=function(C,viewer,host,surface){
    // An island group (hull over sea) is shown only on land, where nothing more specific than a sea matched.
    // On land a sea or ocean is not the feature of the click (review earth-056: coarse marine polygons cover coastal cities).
    if(onLand&&(!f||f.cls==='sea'||f.cls==='ocean'))f=F&&F.group||null;if(f&&f.cls==='group'&&!onLand)f=null;if(f)row(dl,t('qFeature'),f.name,(f.kind?t('qLand'+f.kind):t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1)))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'+(f.wd?' · Wikidata':'')));}
-  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],Math.min(3,(String(sm[3]).split('.')[1]||'').length))+' m',sm[0]+' · '+sm[4]+' · '+t('qSurveyedNote'));}
+  // Summit authority note in the user's language: the three regular templates are rebuilt from locale strings with the
+  // point number, accuracy, list date and row copied from the stored note; anything else is shown as stored.
+  const smNote=n=>{let m=n.match(/^Kartverket trig point (\S+) on the top \(NN2000; stated ±([\d.]+) m; (theodolite and tape|theodolite and EDM|levelling|static GNSS|unknown method); (bolt height|height at the foot of the cairn)\)$/);
+   if(m)return t('qKvNote',m[1],m[2],t({'theodolite and tape':'qMTape','theodolite and EDM':'qMEdm','levelling':'qMLevel','static GNSS':'qMGnss','unknown method':'qMUnknown'}[m[3]]),t(m[4]==='bolt height'?'qRefBolt':'qRefCairn'));
+   m=n.match(/^swisstopo swissNAMES3D (\d{4}) \((main|alpine) summit, LN02, metre\)$/);if(m)return t('qChNote',m[1],t(m[2]==='main'?'qChMain':'qChAlpine'));
+   m=n.match(/^Geospatial Information Authority of Japan \(GSI\), ([\d,]+)-mountain list (\d{4}-\d\d-\d\d), row (\d+) \((triangulation point|spot height|measured point), metre(; kanji not encodable in the Shift_JIS CSV restored)?\)$/);
+   if(m)return t('qGsiNote',m[1],m[2],m[3],t({'triangulation point':'qGsiTri','spot height':'qGsiSpot','measured point':'qGsiMeas'}[m[4]]),m[5]?t('qGsiKanji'):'');
+   return n;};
+  {const sm=nearSummit(state.lat,state.lon);if(sm)row(dl,t('qSurveyed'),fmt(sm[3],Math.min(3,(String(sm[3]).split('.')[1]||'').length))+' m',sm[0]+' · '+smNote(sm[4])+' · '+t('qSurveyedNote'));}
   {const dp=nearDeep(state.lat,state.lon);if(dp)row(dl,t('qDeep'),fmt(dp[3])+' ± '+fmt(dp[4])+' m',dp[0]+' · '+dp[5]+' · '+t('qDeepNote'));}
   {const sm=nearSeamount(state.lat,state.lon);if(sm)row(dl,t('qSeamount'),fmt(sm[3])+' m',(sm[6]?sm[6]+' · ':'')+t('qRelHeight')+' '+fmt(sm[4])+' m'+({dd:1,di:1,ii:1}[sm[5]]?' · '+t({dd:'qSmDd',di:'qSmDi',ii:'qSmIi'}[sm[5]]):'')+' · NGU, Dolan et al. 2025 (NLOD 2.0) · '+t('qSeamountNote'));}
   if(!state.local&&state.localFailed){row(dl,t('qLocalPreview'),t('qUnavailable'),'Terrain Tiles ('+t('qOpenData')+')');row(dl,t('qEllipsoid'),t('qUnavailable'),'EGM96 · Terrain Tiles ('+t('qOpenData')+')');}

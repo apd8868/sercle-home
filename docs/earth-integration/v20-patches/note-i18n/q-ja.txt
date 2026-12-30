@@ -1,0 +1,55 @@
+== Surtningssui: 40 lines, 11 flagged
+   EN 2,283 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -82 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -82 m
+   EN スカンディナヴィア山脈山脈 · 地形の範囲内 · Natural Earth
+   EN 山脈 · 地形の範囲内 · Natural Earth
+   EN 2,367.814 mSurtningssui · ノルウェー地図局（Kartverket）三角点 E30T0097、山頂（NN2000、公称精度 ±1.6 m、セオドライトと巻尺、標識の高さ） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN Surtningssui · ノルウェー地図局（Kartverket）三角点 E30T0097、山頂（NN2000、公称精度 ±1.6 m、セオドライトと巻尺、標識の高さ） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN 2,364 mTerrain Tiles (オープンデータ) · 5 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN Terrain Tiles (オープンデータ) · 5 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN 992.0 hPa · 0.0 mm/hNOAA GFS · モデル予報 · 2026-12-30 20:56 UTC (18:00～21:00 UTC の線形補間) · 格子 61.5°, 8.5°
+   EN 検出なし（0.1 mm/h 未満）NASA GPM IMERG early run · 2026-12-30 14:30 UTC · 60° 以遠は衛星観測が不完全
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC · 60° 以遠は衛星観測が不完全
+== Grenzgipfel: 52 lines, 21 flagged
+   EN 4,390 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -113 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -113 m
+   EN アルプス山脈山脈 · 地形の範囲内 · Natural Earth
+   EN 山脈 · 地形の範囲内 · Natural Earth
+   EN 4,617 mGrenzgipfel · スイス連邦地形局 swisstopo swissNAMES3D 2026（主峰、LN02、メートル） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN Grenzgipfel · スイス連邦地形局 swisstopo swissNAMES3D 2026（主峰、LN02、メートル） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN 4,503 mTerrain Tiles (オープンデータ) · 7 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN Terrain Tiles (オープンデータ) · 7 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN 1,015.3 hPa · 0.3 mm/hNOAA GFS · モデル予報 · 2026-12-30 20:56 UTC (18:00～21:00 UTC の線形補間) · 格子 46.0°, 8.0°
+   EN 検出なし（0.1 mm/h 未満）NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN 3.0 °C · 露点 0.0 °C · 81 % RH (計算値) · 1,009.8 hPa (QNH)実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 2.1 m/s · VRB実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 顕著な天気なし実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN METAR LSGS 302050Z AUTO VRB04KT 9999 BKN120 03/M00 Q1010実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR LSGS (52 km) · 2026-12-30 20:50 UTC · NOAA Aviation Weather Center
+== 南岳 (Minami-dake): 49 lines, 19 flagged
+   EN 2,931 mNOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -90 m
+   EN NOAA NCEI DEM Global Mosaic · ETOPO_2022_v1_15s_surface_elev · 格子間隔 ≈ 464 m · 地形タイルの読み取り値との差 -90 m
+   EN 3,033 m南岳 (Minami-dake) · 国土地理院（GSI）日本の主な山岳標高 1,003山 2026-03-31、536行目（三角点、メートル） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN 南岳 (Minami-dake) · 国土地理院（GSI）日本の主な山岳標高 1,003山 2026-03-31、536行目（三角点、メートル） · 公式測量値。DEM格子値ではありません（格子は山頂を平均するため通常は低く出ます）
+   EN 3,022 mTerrain Tiles (オープンデータ) · 8 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN Terrain Tiles (オープンデータ) · 8 m タイルのサンプル間隔（元の標高データの解像度は地域により異なる：SRTM、3DEP、ETOPO など）
+   EN 1,020.0 hPa · 0.0 mm/hNOAA GFS · モデル予報 · 2026-12-30 20:57 UTC (18:00～21:00 UTC の線形補間) · 格子 36.5°, 137.5°
+   EN 1.3 mm/h · 雪NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN NASA GPM IMERG early run · 2026-12-30 14:30 UTC
+   EN 6.0 °C · 露点 -1.0 °C · 61 % RH (計算値) · 1,015.9 hPa (QNH)実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 3.6 m/s · SSW (200°)実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN ≥ 10.0 km実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 顕著な天気なし実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN METAR RJNT 302000Z AUTO 20007KT 9999 NSC 06/M01 Q1016実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+   EN 実測 · METAR RJNT (55 km) · 2026-12-30 20:00 UTC · NOAA Aviation Weather Center
+errors 0
