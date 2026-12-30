@@ -31,30 +31,37 @@
  },
  "site-b/island-shapes.json": {
   "bytes": 495902,
-  "sha256": "d6ecdbe6b558e593"
+  "sha256": "d6ecdbe6b558e593",
+  "cr": false
  },
  "site-b/group-shapes.json": {
   "bytes": 230109,
-  "sha256": "6046aa27868ecc6c"
+  "sha256": "6046aa27868ecc6c",
+  "cr": false
  },
  "site-b/lake-shapes.json": {
   "bytes": 143593,
-  "sha256": "df5130c42b7ea3ec"
+  "sha256": "df5130c42b7ea3ec",
+  "cr": false
  },
  "site-b/natural-features.json": {
   "bytes": 417270,
-  "sha256": "80fd4d8f2229e84d"
+  "sha256": "80fd4d8f2229e84d",
+  "cr": false
  },
  "site-b/summits.json": {
-  "bytes": 485975,
-  "sha256": "1767443ed3769669"
+  "bytes": 1345310,
+  "sha256": "b0f2ead31cd3c9ed",
+  "cr": false
  },
  "site-b/deeps.json": {
   "bytes": 2018,
-  "sha256": "1d8809ce4b6107ae"
+  "sha256": "1d8809ce4b6107ae",
+  "cr": false
  },
  "site-b/seamounts-ngu.json": {
   "bytes": 43000,
-  "sha256": "8911e95dccb7e451"
+  "sha256": "8911e95dccb7e451",
+  "cr": false
  }
 }
