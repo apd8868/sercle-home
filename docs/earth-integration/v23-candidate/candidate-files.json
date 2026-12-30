@@ -10,23 +10,23 @@
   "cr": false
  },
  "site-a/earth-query.js": {
-  "bytes": 29277,
-  "sha256": "071d112b2ffd6f8b",
+  "bytes": 30554,
+  "sha256": "e282ad4c0dbdcc07",
   "cr": false
  },
  "site-b/earth-query.js": {
-  "bytes": 29778,
-  "sha256": "a895e834e9deb0bd",
+  "bytes": 31055,
+  "sha256": "e24fc5ef299a120d",
   "cr": false
  },
  "site-a/earth-locale.js": {
-  "bytes": 113657,
-  "sha256": "4354e818db620fd9",
+  "bytes": 118096,
+  "sha256": "9005b3c0bbe305e0",
   "cr": false
  },
  "site-b/earth-locale.js": {
-  "bytes": 113881,
-  "sha256": "8de2cec2263af735",
+  "bytes": 118320,
+  "sha256": "414ac4da129724a0",
   "cr": false
  },
  "site-b/island-shapes.json": {
