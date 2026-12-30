@@ -1,0 +1,1761 @@
+{
+ "prod-zh": {
+  "fetched": "2026-12-29T23:25:18.476Z",
+  "candidate": false,
+  "lang": "zh",
+  "clicks": 389,
+  "seconds": 602,
+  "pageErrors": 0,
+  "dialogsLeftOpen": 0,
+  "restores": 45,
+  "clickTimeouts": [
+   ".timeline :: ▶",
+   ".timeline :: −",
+   ".timeline :: +"
+  ],
+  "consoleErrorsFirst80": {
+   "Executing inline script violates the following Content Security Policy": 1,
+   "Applying inline style violates the following Content Security Policy d": 61,
+   "Failed to load resource: net::ERR_CONNECTION_RESET": 18
+  },
+  "tabs": [
+   {
+    "tab": "自然事件",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "事件中心",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "事件中心",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "地球系统",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 14,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "时间演化",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "空间天气",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "科研",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 18,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 13,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "prod-en": {
+  "fetched": "2026-12-29T23:46:23.280Z",
+  "candidate": false,
+  "lang": "en",
+  "clicks": 394,
+  "seconds": 605,
+  "pageErrors": 0,
+  "dialogsLeftOpen": 0,
+  "restores": 45,
+  "clickTimeouts": [
+   ".timeline :: ▶",
+   ".timeline :: −",
+   ".timeline :: +"
+  ],
+  "consoleErrorsFirst80": {
+   "Executing inline script violates the following Content Security Policy": 1,
+   "Applying inline style violates the following Content Security Policy d": 78,
+   "Failed to load resource: net::ERR_CONNECTION_RESET": 1
+  },
+  "tabs": [
+   {
+    "tab": "Events",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Event center",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 17,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Event center",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Earth Systems",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 14,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Through Time",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data center",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Space Weather",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data center",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Research",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 18,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 13,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cand-zh": {
+  "fetched": "2026-12-30T00:55:44.918Z",
+  "candidate": true,
+  "lang": "zh",
+  "clicks": 389,
+  "seconds": 588,
+  "pageErrors": 0,
+  "dialogsLeftOpen": 0,
+  "restores": 45,
+  "clickTimeouts": [
+   ".timeline :: ▶",
+   ".timeline :: −",
+   ".timeline :: +"
+  ],
+  "consoleErrorsFirst80": {
+   "Executing inline script violates the following Content Security Policy": 1,
+   "Applying inline style violates the following Content Security Policy d": 42,
+   "Failed to load resource: net::ERR_CONNECTION_RESET": 37
+  },
+  "tabs": [
+   {
+    "tab": "自然事件",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "事件中心",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "事件中心",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "地球系统",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 14,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "时间演化",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "空间天气",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "科研",
+    "modes": [
+     {
+      "mode": "探索",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "学习",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 18,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "科研",
+      "views": [
+       {
+        "view": "地球视图",
+        "clicks": 13,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "四维地球",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "立体剖面",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "联合研究",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据分析",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "数据中心",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "科研项目",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cand-en": {
+  "fetched": "2026-12-30T01:48:39.937Z",
+  "candidate": true,
+  "lang": "en",
+  "clicks": 392,
+  "seconds": 591,
+  "pageErrors": 0,
+  "dialogsLeftOpen": 0,
+  "restores": 45,
+  "clickTimeouts": [
+   ".timeline :: ▶",
+   ".timeline :: −",
+   ".timeline :: +"
+  ],
+  "consoleErrorsFirst80": {
+   "Executing inline script violates the following Content Security Policy": 1,
+   "Applying inline style violates the following Content Security Policy d": 79
+  },
+  "tabs": [
+   {
+    "tab": "Events",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Event center",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Event center",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Earth Systems",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 14,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Through Time",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data center",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Space Weather",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 15,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 16,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Data center",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "no-frame"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "no-frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Research",
+    "modes": [
+     {
+      "mode": "Explore",
+      "views": [
+       {
+        "view": "",
+        "clicks": 12,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Learn",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 18,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     },
+     {
+      "mode": "Research",
+      "views": [
+       {
+        "view": "Earth view",
+        "clicks": 13,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "4D Earth",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Cross-section",
+        "clicks": 3,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Coupled systems",
+        "clicks": 5,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data analysis",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Data center",
+        "clicks": 4,
+        "errors": 0,
+        "frame": "ok"
+       },
+       {
+        "view": "Research projects",
+        "clicks": 6,
+        "errors": 0,
+        "frame": "ok"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
