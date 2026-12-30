@@ -1,0 +1,316 @@
+{
+ "fetched": "2026-12-29T23:52:56.359Z",
+ "median": -28,
+ "min": -478,
+ "max": 43,
+ "byQuality": {
+  "Delvis indirekte målinger": [
+   -85,
+   -21,
+   43,
+   -48,
+   5,
+   -112,
+   -7,
+   6,
+   -14,
+   -49
+  ],
+  "Direkte målinger": [
+   -62,
+   -1,
+   -28,
+   -5,
+   -9,
+   20,
+   -13,
+   -65,
+   -9,
+   -36,
+   1,
+   -28
+  ],
+  "Indirekte målinger": [
+   -70,
+   -95,
+   -65,
+   -10,
+   -311,
+   -478,
+   -162,
+   -85
+  ]
+ },
+ "rows": [
+  {
+   "id": "p1",
+   "lat": 69.911687,
+   "lon": -3.038846,
+   "ngu": -2670,
+   "gmrt": -2755,
+   "diff": -85,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p436",
+   "lat": 73.669432,
+   "lon": 8.894421,
+   "ngu": -1864,
+   "gmrt": -1926,
+   "diff": -62,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p304",
+   "lat": 74.88544,
+   "lon": 6.14979,
+   "ngu": -2422,
+   "gmrt": -2443,
+   "diff": -21,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p44",
+   "lat": 68.257781,
+   "lon": -4.157809,
+   "ngu": -3436,
+   "gmrt": -3393,
+   "diff": 43,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p839",
+   "lat": 71.454051,
+   "lon": 1.875474,
+   "ngu": -2686,
+   "gmrt": -2687,
+   "diff": -1,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p398",
+   "lat": 74.063176,
+   "lon": 4.173938,
+   "ngu": -2651,
+   "gmrt": -2721,
+   "diff": -70,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p505",
+   "lat": 73.37126,
+   "lon": 4.212786,
+   "ngu": -1708,
+   "gmrt": -1756,
+   "diff": -48,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p456",
+   "lat": 73.698147,
+   "lon": 2.54464,
+   "ngu": -2834,
+   "gmrt": -2929,
+   "diff": -95,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p460",
+   "lat": 73.665503,
+   "lon": 3.289251,
+   "ngu": -2765,
+   "gmrt": -2760,
+   "diff": 5,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p275",
+   "lat": 75.234385,
+   "lon": 8.248256,
+   "ngu": -2410,
+   "gmrt": -2438,
+   "diff": -28,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p213",
+   "lat": 76.520657,
+   "lon": -1.93763,
+   "ngu": -2074,
+   "gmrt": -2079,
+   "diff": -5,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p696",
+   "lat": 72.189484,
+   "lon": 4.774363,
+   "ngu": -2453,
+   "gmrt": -2462,
+   "diff": -9,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p137",
+   "lat": 65.731245,
+   "lon": -3.755293,
+   "ngu": -2834,
+   "gmrt": -2814,
+   "diff": 20,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p371",
+   "lat": 74.222938,
+   "lon": -4.744011,
+   "ngu": -2954,
+   "gmrt": -3066,
+   "diff": -112,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p573",
+   "lat": 72.931417,
+   "lon": -2.421683,
+   "ngu": -2186,
+   "gmrt": -2251,
+   "diff": -65,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p806",
+   "lat": 71.664636,
+   "lon": 0.093454,
+   "ngu": -1988,
+   "gmrt": -1998,
+   "diff": -10,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p373",
+   "lat": 74.259804,
+   "lon": 2.263812,
+   "ngu": -3073,
+   "gmrt": -3080,
+   "diff": -7,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p83",
+   "lat": 67.349952,
+   "lon": -0.539686,
+   "ngu": -2946,
+   "gmrt": -2959,
+   "diff": -13,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p212",
+   "lat": 76.513841,
+   "lon": 3.689692,
+   "ngu": -2246,
+   "gmrt": -2557,
+   "diff": -311,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p717",
+   "lat": 72.121172,
+   "lon": -3.265066,
+   "ngu": -1571,
+   "gmrt": -2049,
+   "diff": -478,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p577",
+   "lat": 72.913653,
+   "lon": -3.060743,
+   "ngu": -2241,
+   "gmrt": -2403,
+   "diff": -162,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p541",
+   "lat": 73.104073,
+   "lon": 5.097937,
+   "ngu": -1994,
+   "gmrt": -2059,
+   "diff": -65,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p467",
+   "lat": 73.666218,
+   "lon": 1.837057,
+   "ngu": -2643,
+   "gmrt": -2728,
+   "diff": -85,
+   "quality": "Indirekte målinger"
+  },
+  {
+   "id": "p229",
+   "lat": 76.240177,
+   "lon": 0.71873,
+   "ngu": -2476,
+   "gmrt": -2470,
+   "diff": 6,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p300",
+   "lat": 74.985924,
+   "lon": -3.336223,
+   "ngu": -3392,
+   "gmrt": -3401,
+   "diff": -9,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p776",
+   "lat": 71.749542,
+   "lon": 4.825035,
+   "ngu": -2555,
+   "gmrt": -2591,
+   "diff": -36,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p12",
+   "lat": 69.320447,
+   "lon": -1.893665,
+   "ngu": -2620,
+   "gmrt": -2634,
+   "diff": -14,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p189",
+   "lat": 76.908793,
+   "lon": 4.937064,
+   "ngu": -2531,
+   "gmrt": -2530,
+   "diff": 1,
+   "quality": "Direkte målinger"
+  },
+  {
+   "id": "p562",
+   "lat": 73.0191,
+   "lon": 2.756743,
+   "ngu": -2140,
+   "gmrt": -2189,
+   "diff": -49,
+   "quality": "Delvis indirekte målinger"
+  },
+  {
+   "id": "p695",
+   "lat": 72.247297,
+   "lon": 2.104156,
+   "ngu": -1856,
+   "gmrt": -1884,
+   "diff": -28,
+   "quality": "Direkte målinger"
+  }
+ ]
+}
