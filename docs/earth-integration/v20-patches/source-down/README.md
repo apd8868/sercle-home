@@ -21,3 +21,14 @@ Evidence: VM regression earth-084-source-down-0001 144/144 (the previous file fa
 S3 both blocked (`final-*.txt`): Oslo and a North Sea point show each missing source by name, Oslo no sea row, North Sea
 "sea surface temperature unavailable", 0 page errors. Normal run unchanged apart from newer observations (`base-en.txt`).
 Not tested: relay (panorae.sercle.com path) outages, real device.
+
+## Relay outages (2026-12-30)
+Headless probe blocking the site's own relays one at a time (`relay-20261230/`; note: under Git Bash a pattern given in
+an environment variable must not start with "/", which it rewrites into a Windows path):
+- /api/earth-metar blocked: "Airport observation: unavailable · NOAA AWC METAR" at all three points: already correct.
+- /api/earth-currents blocked: the "Surface current" row at the North Sea point vanished. Fixed by
+  `apply_currents_down.py`: EarthCurrents.failed() (relay failed and no field) and an "unavailable · NOAA AOML" row unless
+  the point is known land (`cur-down-en.txt`: North Sea shows it, Oslo not). VM regression earth-086-currents-down-0001
+  149/149 (the previous files fail 3).
+- /api/earth-upper-wind and /api/earth-sealevel were not requested at these points; lightning over Europe comes from
+  EUMETSAT MTG LI, not the relay: not exercised.

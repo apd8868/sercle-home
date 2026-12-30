@@ -4,20 +4,22 @@
    such. Fetched only while the layer is on; refreshed every 6 hours. */
 (function(){
 'use strict';
-let field=null,busy=false,tried=0,revision=0;
+let field=null,busy=false,tried=0,revision=0,failed=false;
 const status=m=>document.querySelectorAll('.currents-status').forEach(e=>{e.textContent=m;e.hidden=!m;});
 async function update(){
  if(busy||Date.now()-tried<6*3600000&&field)return;busy=true;tried=Date.now();
  try{
   const r=await fetch('/api/earth-currents',{credentials:'omit',signal:AbortSignal.timeout(25000)});
   if(!r.ok)throw Error('currents '+r.status);
-  field=window.EarthWindCore.parseCurrents(await r.json());revision++;
+  field=window.EarthWindCore.parseCurrents(await r.json());revision++;failed=false;
   status('Ocean currents: NOAA AOML geostrophic (satellite altimetry) · '+field.time.slice(0,10)+' (daily analysis) · not tidal or wind-driven flow');
- }catch(_){tried=Date.now()-6*3600000+120000;if(!field)status('Ocean currents unavailable');}
+ }catch(_){tried=Date.now()-6*3600000+120000;if(!field){failed=true;status('Ocean currents unavailable');}}
  finally{busy=false;}
 }
 window.EarthCurrents={
  get:()=>({field,revision}),
+ // True while the layer has no field because the relay failed (not when it is off or still loading).
+ failed:()=>failed&&!field,
  start(){void update();},
  stop(){status('');},
  // Speed and direction at a point (bilinear on the 1-degree grid), or null on land / outside.
