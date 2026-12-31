@@ -10,33 +10,33 @@
   "cr": false
  },
  "site-a/earth-query.js": {
-  "bytes": 30810,
-  "sha256": "981d2eb75d97f824",
+  "bytes": 31017,
+  "sha256": "e1e09b0ea00a8deb",
   "cr": false
  },
  "site-b/earth-query.js": {
-  "bytes": 31311,
-  "sha256": "0502fe5eb2d397e1",
+  "bytes": 31545,
+  "sha256": "69ab478a1b9be4b9",
   "cr": false
  },
  "site-a/earth-locale.js": {
-  "bytes": 118096,
-  "sha256": "9005b3c0bbe305e0",
+  "bytes": 118122,
+  "sha256": "d6feb5bff9c37a25",
   "cr": false
  },
  "site-b/earth-locale.js": {
-  "bytes": 118320,
-  "sha256": "414ac4da129724a0",
+  "bytes": 118346,
+  "sha256": "59cad94b4c689eb3",
   "cr": false
  },
  "site-a/earth-currents.js": {
-  "bytes": 1822,
-  "sha256": "2e6abd3651ba2e8e",
+  "bytes": 1878,
+  "sha256": "707b5fc59e9249de",
   "cr": false
  },
  "site-b/earth-currents.js": {
-  "bytes": 1822,
-  "sha256": "2e6abd3651ba2e8e",
+  "bytes": 1878,
+  "sha256": "707b5fc59e9249de",
   "cr": false
  },
  "site-b/island-shapes.json": {
@@ -72,6 +72,16 @@
  "site-b/seamounts-ngu.json": {
   "bytes": 43000,
   "sha256": "8911e95dccb7e451",
+  "cr": false
+ },
+ "site-a/earth-surface.js": {
+  "bytes": 13846,
+  "sha256": "ee2016ddf29ccab6",
+  "cr": false
+ },
+ "site-b/earth-surface.js": {
+  "bytes": 13846,
+  "sha256": "ee2016ddf29ccab6",
   "cr": false
  }
 }
