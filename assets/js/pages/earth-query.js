@@ -128,17 +128,21 @@ window.EarthQuery=function(C,viewer,host,surface){
   row(dl,t('latitude'),coord(state.lat,'N','S'));
   row(dl,t('longitude'),coord(state.lon,'E','W'));
   const ref=state.reference;
-  // Known land: the terrain-tile kind when tiles answered, else the elevation reference above sea level; never inland water.
-  const knownLand=!inland(state.feature)&&(state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(ref)&&ref>0));
+  // Land or sea: terrain tiles when they answered; else GEBCO TID 0 (land) or a measured TID (sea; TID 40 also marks land below sea level), the reference above sea level,
+  // then a Natural Earth outline the point lies inside. Inland water is water. No evidence -> null (unknown), never a guess.
+  const inShape=f=>!!f&&f.ref==='shape'&&f.km===0,dsc=state.depthSource?state.depthSource.code:undefined,seaShape=inShape(state.feature)&&['sea','ocean','undersea'].includes(state.feature.cls);
+  const surfaceKind=inland(state.feature)?'water':state.local?((state.local.kind==='land'||state.local.kind==='below-sea-land')?'land':'sea'):dsc===0?'land':state.depthSource&&state.depthSource.measured?'sea':(Number.isFinite(ref)&&ref>0)?(seaShape?null:'land')
+   :seaShape?'sea':inShape(state.feature)&&['land','island','group','range','canyon'].includes(state.feature.cls)?'land':null;
+  const knownLand=surfaceKind==='land',seaRows=surfaceKind==='sea'||surfaceKind==='water';
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
   else if(ref===null)row(dl,t('qAuthoritative'),t('qUnavailable'),'NOAA NCEI DEM Global Mosaic');
   else if(state.refLake!=null)row(dl,t('qLakeBed'),fmt(ref)+' m',t('qLakeDatum',fmt(state.refLake,1),fmt(state.refLake-ref))+' · NOAA NCEI DEM Global Mosaic · '+state.refSource+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else if(inland(state.feature))row(dl,t('qInlandWater'),fmt(ref)+' m',t('qInlandNote',state.feature.name)+' · NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':''));
   else {const [l,v,n]=describe(window.EarthElevationCore.classify(ref,state.local?.ocean??null),t('qElevation'));row(dl,l,v,(n?n+' · ':'')+'NOAA NCEI DEM Global Mosaic · '+(state.refSource||'')+(/mhw/i.test(state.refSource||'')?' · '+t('qMhwDatum'):'')+(state.refCell?' · '+t('qGrid')+' ≈ '+fmt(state.refCell)+' m':'')+(()=>{const q=state.local?.elevation,d=Number.isFinite(q)?ref-q:NaN;return Number.isFinite(d)&&Math.abs(d)>Math.max(25,Math.abs(q)*.02)?' · '+t('qSourcesDiffer')+' '+(d>0?'+':'')+fmt(d)+' m':'';})());}
   if(state.gmrt)row(dl,inland(state.feature)?t('qInlandMultibeam'):t('qMultibeam'),fmt(inland(state.feature)?-state.gmrt:state.gmrt)+' m','GMRT (LDEO) · '+t('qMultibeamNote')+' · CC BY 4.0');
-  else if(state.gmrtFailed&&!knownLand)row(dl,t('qMultibeam'),t('qUnavailable'),'GMRT (LDEO)');
+  else if(state.gmrtFailed&&seaRows)row(dl,t('qMultibeam'),t('qUnavailable'),'GMRT (LDEO)');
   if(!state.feature&&state.featureFailed)row(dl,t('qFeature'),t('qUnavailable'),'Natural Earth');
-  {const onLand=state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):(Number.isFinite(ref)&&ref>0),F=state.feature;let f=F&&F.cls==='undersea'&&onLand?F.land:F;
+  {const onLand=state.local?(state.local.kind==='land'||state.local.kind==='below-sea-land'):knownLand,F=state.feature;let f=F&&F.cls==='undersea'&&onLand?F.land:F;
    // An island group (hull over sea) is shown only on land, where nothing more specific than a sea matched.
    // On land a sea or ocean is not the feature of the click (review earth-056: coarse marine polygons cover coastal cities).
    if(onLand&&(!f||f.cls==='sea'||f.cls==='ocean'))f=F&&F.group||null;if(f&&f.cls==='group'&&!onLand)f=null;if(f)row(dl,t('qFeature'),f.name,(f.kind?t('qLand'+f.kind):t('qFeat'+f.cls[0].toUpperCase()+f.cls.slice(1)))+' · '+(f.ref==='shape'?(f.km<0.05?t('qFeatInside'):t('qFeatFromShape',fmt(f.km,f.km<10?1:0))):t('qFeatAway',fmt(f.km,f.km<10?1:0)))+' · '+(f.cls==='undersea'?'IHO-IOC GEBCO':'Natural Earth'+(f.wd?' · Wikidata':'')));}
@@ -154,6 +158,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   {const dp=nearDeep(state.lat,state.lon);if(dp)row(dl,t('qDeep'),fmt(dp[3])+' ± '+fmt(dp[4])+' m',dp[0]+' · '+dp[5]+' · '+t('qDeepNote'));}
   {const sm=nearSeamount(state.lat,state.lon);if(sm)row(dl,t('qSeamount'),fmt(sm[3])+' m',(sm[6]?sm[6]+' · ':'')+t('qRelHeight')+' '+fmt(sm[4])+' m'+({dd:1,di:1,ii:1}[sm[5]]?' · '+t({dd:'qSmDd',di:'qSmDi',ii:'qSmIi'}[sm[5]]):'')+' · NGU, Dolan et al. 2025 (NLOD 2.0) · '+t('qSeamountNote'));}
   if(!state.local&&state.localFailed){row(dl,t('qLocalPreview'),t('qUnavailable'),'Terrain Tiles ('+t('qOpenData')+')');row(dl,t('qEllipsoid'),t('qUnavailable'),'EGM96 · Terrain Tiles ('+t('qOpenData')+')');}
+  if(!state.local&&state.localFailed&&surfaceKind===null&&state.depthSource!==undefined&&state.feature!==undefined&&state.reference!==undefined)row(dl,t('qSurfaceKind'),t('qUnknown'),t('qSurfaceNote'));
   if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
@@ -179,7 +184,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(!o)row(dl,t('qPrecipObs'),t('qUnavailable'),'NASA GPM IMERG');
   else row(dl,t('qPrecipObs'),o.phase==='none'?t('qPrecipNone'):fmt(o.rate,o.rate<1?2:1)+' mm/h · '+t(o.phase==='snow'?'qSnow':'qRain'),'NASA GPM IMERG early run · '+String(o.time).slice(0,16).replace('T',' ')+' UTC'+(Math.abs(state.lat)>60?' · '+t('qPrecipPolar'):''));
   const cur=window.EarthCurrents?.point(state.lat,state.lon);
-  if(!cur&&window.EarthCurrents?.failed?.()&&!knownLand)row(dl,t('qCurrent'),t('qUnavailable'),'NOAA AOML');
+  if(!cur&&window.EarthCurrents?.failed?.()&&seaRows)row(dl,t('qCurrent'),t('qUnavailable'),'NOAA AOML');
   if(cur)row(dl,t('qCurrent'),fmt(cur.speed,2)+' m/s · '+t('qToward')+' '+window.EarthWindCore.compass(cur.to)+' ('+fmt(cur.to)+'°)','NOAA AOML '+t('qGeostrophic')+' · '+t('qAnalysis')+' '+cur.time.slice(0,10)+' UTC · 1° '+t('qGridNote'));
   const td=state.tide;
   if(td?.failed)row(dl,t('qTideObs'),t('qUnavailable'),'NOAA CO-OPS');
@@ -230,13 +235,13 @@ window.EarthQuery=function(C,viewer,host,surface){
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
-  if(!ds&&state.dsFailed&&!knownLand)row(dl,t('qDepthSource'),t('qUnavailable'),'GEBCO_2026 TID');
-  if(ds&&ds.code!==0)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
+  if(!ds&&state.dsFailed&&seaRows)row(dl,t('qDepthSource'),t('qUnavailable'),'GEBCO_2026 TID');
+  if(ds&&ds.code!==0&&!knownLand)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
   const wv=state.waves;
-  if(wv?.failed){if(!knownLand)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');}
+  if(wv?.failed){if(seaRows)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');}
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');
   const sea=state.ocean;
-  if(sea?.failed){if(!knownLand)row(dl,t('qSst'),t('qUnavailable'),'NASA JPL MUR GHRSST L4');}
+  if(sea?.failed){if(seaRows)row(dl,t('qSst'),t('qUnavailable'),'NASA JPL MUR GHRSST L4');}
   else if(sea){
    const src='NASA JPL MUR GHRSST L4 · '+sea.day+' '+t('qAnalysis');
    if(sea.sst!==null)row(dl,t('qSst'),(sea.sst<=0?'< 0':sea.sst>=32?'≥ 32':fmt(sea.sst,1))+' °C',src+' · ±0.1 °C '+t('qColourBand'));
