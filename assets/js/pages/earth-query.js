@@ -118,7 +118,13 @@ window.EarthQuery=function(C,viewer,host,surface){
   const cm=await gpmColormap,d=await pixel(w.template,lat,lon,6),v=K.precipFromPixel(cm,d[0],d[1],d[2],d[3]);
   return v?{...v,time:w.stamp}:null;
  }
- function render(state){
+ // Terrain Tiles are wrong in the ocean near 180 deg and read 0 where deep-ocean tiles are missing: label the reading when the NOAA NCEI reference disagrees.
+function tileSuspect(state){
+ const q=state.local?.elevation,ref=state.reference;if(!Number.isFinite(q)||!Number.isFinite(ref)||ref>=0)return false;
+ const d=Math.abs(ref-q);if(!(d>Math.max(25,Math.abs(q)*.02)))return false;
+ return Math.abs(state.lon)>=179.5||(q===0&&ref<=-50);
+}
+function render(state){
   last=state;panel.replaceChildren();
   const head=document.createElement('header');
   const h=document.createElement('h3');h.textContent=t('qTitle');
@@ -161,7 +167,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   {const sm=nearSeamount(state.lat,state.lon);if(sm)row(dl,t('qSeamount'),fmt(sm[3])+' m',(sm[6]?sm[6]+' · ':'')+t('qRelHeight')+' '+fmt(sm[4])+' m'+({dd:1,di:1,ii:1}[sm[5]]?' · '+t({dd:'qSmDd',di:'qSmDi',ii:'qSmIi'}[sm[5]]):'')+' · NGU, Dolan et al. 2025 (NLOD 2.0) · '+t('qSeamountNote'));}
   if(!state.local&&state.localFailed){row(dl,t('qLocalPreview'),t('qUnavailable'),'Terrain Tiles ('+t('qOpenData')+')');row(dl,t('qEllipsoid'),t('qUnavailable'),'EGM96 · Terrain Tiles ('+t('qOpenData')+')');}
   if(!state.local&&state.localFailed&&surfaceKind===null&&state.depthSource!==undefined&&state.feature!==undefined&&state.reference!==undefined)row(dl,t('qSurfaceKind'),t('qUnknown'),t('qSurfaceNote'));
-  if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing'));}
+  if(state.local){const iwl=inland(state.feature)&&Number.isFinite(state.local.elevation);const [l,v,n]=iwl?[null,fmt(state.local.elevation)+' m',t('qInlandWater')]:describe(state.local,t('qElevation'));row(dl,t('qLocalPreview'),v,(n?n+' · ':'')+'Terrain Tiles ('+t('qOpenData')+') · '+fmt(state.local.resolution)+' m '+t('qTileSpacing')+(tileSuspect(state)?' · '+t('qTileSeam'):''));}
   if(state.local&&Number.isFinite(ref??state.local.elevation)){
    // Over a Great Lake (chart datum known) the water surface is the chart datum unless the sea floor is shown.
    const lake=state.refLake!=null&&!surface.seafloor(),iw=!lake&&inland(state.feature),lagoon=iw&&!surface.seafloor()&&SEA_LAGOON.includes(state.feature.en);
