@@ -74,6 +74,7 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
    det=JSON.stringify({c1,a2:!!a2,b1,b2:!!b2,d1,n3:m3.calls.length});}catch(e){det=String(e);}
   check(s+': GEBCO TID point: one retry after ~2 s, cached when answered, failure not cached (answers after recovery), 404 not retried; tiles wrapped by EarthSurface.reliable',ok,det);
   // 6 review earth-087 rows present
+  check(s+': GEBCO point() returns null instead of throwing: null counts as failure when EarthDepthSource is present (scenario C 2026-12-30), not when the module is absent',Q.includes('v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL||(v===null&&!!window.EarthDepthSource);}')&&/catch\(_\)\{return null;\}/.test(G),'');
   check(s+': GEBCO TID and Natural Earth failures name the source; knownLand one definition before first use',/if\(!ds&&state\.dsFailed&&seaRows\)row\(dl,t\('qDepthSource'\),t\('qUnavailable'\),'GEBCO_2026 TID'\)/.test(Q)&&/if\(!state\.feature&&state\.featureFailed\)row\(dl,t\('qFeature'\),t\('qUnavailable'\),'Natural Earth'\)/.test(Q)&&(Q.match(/const knownLand=/g)||[]).length===1&&Q.indexOf('const knownLand=')<Q.indexOf('seaRows)'),'');
  }
  const slow=[...res].sort((x,y)=>y.dt-x.dt).slice(0,5).map(r=>[r.n.slice(0,60),r.dt]);console.log('slowest: '+JSON.stringify(slow));

@@ -275,7 +275,7 @@ window.EarthQuery=function(C,viewer,host,surface){
    fill(get(true,()=>observed(p.lat,p.lon)),v=>{state.observed=ok(v);}),
    fill(get(window.EarthOcean,()=>window.EarthOcean.point(p.lat,p.lon,pixel)),v=>{state.ocean=v;}),
    fill(get(window.EarthWaves,()=>window.EarthWaves.point(p.lat,p.lon)),v=>{state.waves=v;}),
-   fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL;}),
+   fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL||(v===null&&!!window.EarthDepthSource);}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
    fill(get(window.EarthTides?.gauge&&layer('tides'),()=>window.EarthTides.gauge(p.lat,p.lon)),v=>{state.uhslc=v;}),
    fill(get(window.EarthTides?.anomaly&&layer('tides'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),

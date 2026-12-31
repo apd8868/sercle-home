@@ -10,13 +10,13 @@
   "cr": false
  },
  "site-a/earth-query.js": {
-  "bytes": 31914,
-  "sha256": "1a5cb0f8d7799ad1",
+  "bytes": 31953,
+  "sha256": "71e849cc1347f63f",
   "cr": false
  },
  "site-b/earth-query.js": {
-  "bytes": 32422,
-  "sha256": "458367c11cc76846",
+  "bytes": 32461,
+  "sha256": "b665a96e964c32f5",
   "cr": false
  },
  "site-a/earth-locale.js": {
