@@ -1,4 +1,4 @@
-// earth-091: regression of the actual V23 candidate files (site-a, site-b) and the branch files (branch) after ac40541, d1b2332,
+// earth-092: + Terrain Tiles seam label (347549e). earth-091: regression of the actual V23 candidate files (site-a, site-b) and the branch files (branch) after ac40541, d1b2332,
 // 3a5158b, 8600928 and the review earth-090 fixes. Was earth-089.
 // Reads ./src/site-a/*.js, ./src/site-b/*.js and ./src/candidate-files.json. No network, no packages.
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
@@ -41,10 +41,10 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
   // 2 locale: 3 new keys in 7 languages, arrays aligned
   ok=false;det='';
   try{const {keys,values}=new Function(L.slice(L.indexOf('const keys='),L.indexOf('const select='))+';return {keys:typeof keys==="string"?keys.split(" "):keys,values};')();
-   const g=Object.keys(values);const i=['qSurfaceKind','qUnknown','qSurfaceNote'].map(k=>keys.indexOf(k));
+   const g=Object.keys(values);const i=['qSurfaceKind','qUnknown','qSurfaceNote','qTileSeam'].map(k=>keys.indexOf(k));
    ok=g.length===7&&g.every(x=>values[x].length===keys.length)&&i.every(x=>x>=0)&&g.every(x=>i.every(j=>values[x][j]&&values[x][j]!==values.en[j]||x==='en'))&&values['zh-CN'][i[1]]==='未知'&&values.ja[i[1]]==='不明'&&new Set(keys).size===keys.length;
    det=JSON.stringify(g.map(x=>[x,values[x].length,i.map(j=>values[x][j]).join(' / ').slice(0,60)]));}catch(e){det=String(e);}
-  check(s+': locale: qSurfaceKind / qUnknown / qSurfaceNote in all 7 languages, arrays aligned with the keys, no duplicate key',ok,det);
+  check(s+': locale: qSurfaceKind / qUnknown / qSurfaceNote / qTileSeam in all 7 languages, arrays aligned with the keys, no duplicate key',ok,det);
   // 3 currents failed() state machine (findings 1-2)
   ok=false;det='';
   try{let mode='fail',hold=null,now=1e12;const w={EarthWindCore:{parseCurrents:j=>({time:j.time,u:1}),sample:()=>({u:0.3,v:0.4})}};
@@ -101,6 +101,15 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
    const req={state:'f',cancelled:false};const pr=rel.requestImage(0,0,1,req);req.cancel=()=>{req.cancelled=true;};req.cancel();let err=null;await pr.catch(e=>{err=e;});
    ok=n===1&&!!err&&/req\.cancelled/.test(U);det=JSON.stringify({requests:n,err:String(err)});}catch(e){det=String(e);}
   check(s+': reliable(): a failed tile request that is cancelled (layer removed) is not retried (Cesium sets .cancelled, state stays FAILED)',ok,det);
+  // 8 Terrain Tiles seam label (347549e), cases from the 2026-12-30 antimeridian survey
+  ok=false;det='';
+  try{const i8=Q.indexOf('function tileSuspect(');const ts=new Function(Q.slice(i8,Q.indexOf('\n}\n',i8)+3)+';return tileSuspect;')();
+   const c=[[{lon:-179.9995,reference:-5787,local:{elevation:-1939}},true],[{lon:180,reference:-2533,local:{elevation:-1341}},true],[{lon:179.5,reference:-2533,local:{elevation:0}},true],
+    [{lon:-179,reference:-5283,local:{elevation:-5288}},false],[{lon:-179.9995,reference:623,local:{elevation:612}},false],[{lon:-150,reference:-4000,local:{elevation:0}},true],
+    [{lon:-150,reference:-10,local:{elevation:0}},false],[{lon:142.2,reference:-10900,local:{elevation:-10850}},false],[{lon:180,reference:undefined,local:{elevation:-1341}},false]];
+   const got=c.map(([st])=>ts(st));const lab=/t\('qLocalPreview'\)[^\n]*tileSuspect\(state\)\?' · '\+t\('qTileSeam'\)/.test(Q);
+   ok=c.every(([,e],k)=>got[k]===e)&&lab;det=JSON.stringify({got,lab});}catch(e){det=String(e);}
+  check(s+': Terrain Tiles reading labelled where known wrong (ocean within 0.5 deg of 180, 0 m tile over deep reference), land and agreeing points unlabelled',ok,det);
   // 6 review earth-087 rows present
   check(s+': GEBCO point() returns null instead of throwing: null counts as failure when EarthDepthSource is present (scenario C 2026-12-30), not when the module is absent',Q.includes('v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL||(v===null&&!!window.EarthDepthSource);}')&&/catch\(_\)\{return null;\}/.test(G),'');
   check(s+': GEBCO TID and Natural Earth failures name the source; knownLand one definition before first use',/if\(!ds&&state\.dsFailed&&seaRows\)row\(dl,t\('qDepthSource'\),t\('qUnavailable'\),'GEBCO_2026 TID'\)/.test(Q)&&/if\(!state\.feature&&state\.featureFailed\)row\(dl,t\('qFeature'\),t\('qUnavailable'\),'Natural Earth'\)/.test(Q)&&(Q.match(/const knownLand=/g)||[]).length===1&&Q.indexOf('const knownLand=')<Q.indexOf('seaRows)'),'');
