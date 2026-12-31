@@ -1,4 +1,5 @@
-// earth-089: regression of the actual V23 candidate files (site-a, site-b) after ac40541, d1b2332 and 3a5158b.
+// earth-091: regression of the actual V23 candidate files (site-a, site-b) and the branch files (branch) after ac40541, d1b2332,
+// 3a5158b, 8600928 and the review earth-090 fixes. Was earth-089.
 // Reads ./src/site-a/*.js, ./src/site-b/*.js and ./src/candidate-files.json. No network, no packages.
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
 const T0=Date.now();let TL=T0;const res=[];
@@ -8,11 +9,11 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
 (async()=>{
  // 0 the files tested are the candidate files
  const man=JSON.parse(fs.readFileSync(path.join(SRC,'candidate-files.json'),'utf8'));
- for(const s of ['site-a','site-b'])for(const f of ['earth-query.js','earth-locale.js','earth-currents.js','earth-surface.js','earth-depthsource.js']){
+ for(const s of ['site-a','site-b','branch'])for(const f of ['earth-query.js','earth-locale.js','earth-currents.js','earth-surface.js','earth-depthsource.js']){
   const b=fs.readFileSync(path.join(SRC,s,f));const h=crypto.createHash('sha256').update(b).digest('hex').slice(0,16);
-  check(s+'/'+f+': same bytes and sha256 as candidate-files.json',man[s+'/'+f]&&man[s+'/'+f].sha256===h&&man[s+'/'+f].bytes===b.length,JSON.stringify([man[s+'/'+f],h,b.length]));
+  if(s!=='branch')check(s+'/'+f+': same bytes and sha256 as candidate-files.json',man[s+'/'+f]&&man[s+'/'+f].sha256===h&&man[s+'/'+f].bytes===b.length,JSON.stringify([man[s+'/'+f],h,b.length]));
   let ok=true,e='';try{new vm.Script(b.toString('utf8'),{filename:f});}catch(x){ok=false;e=String(x);}check(s+'/'+f+': parses',ok,e);}
- for(const s of ['site-a','site-b']){
+ for(const s of ['site-a','site-b','branch']){
   const Q=rd(s,'earth-query.js'),L=rd(s,'earth-locale.js'),C=rd(s,'earth-currents.js'),U=rd(s,'earth-surface.js'),G=rd(s,'earth-depthsource.js');
   const lines=Q.split('\n');const a=lines.findIndex(l=>l.includes('const inShape=')),b=lines.findIndex(l=>l.startsWith('  const knownLand='));const SK=a>=0&&b>a?lines.slice(a,b+1).join('\n'):'';
   // 1 land/sea when tiles fail (finding 8 / QA-003 item 2)
@@ -22,7 +23,8 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
    const cases=[[{local:null,reference:-86,depthSource:D40,feature:sh('land','Great Basin')},'land'],[{local:null,reference:-86,depthSource:D40,feature:null},null],[{local:null,reference:-60,depthSource:D40,feature:sh('land','Western Desert')},'land'],
     [{local:{kind:'below-sea-land'},reference:-86,depthSource:D40},'land'],[{local:null,reference:3,depthSource:D0,feature:sh('sea','North Sea')},'land'],[{local:null,reference:2,depthSource:D40,feature:sh('sea','North Sea')},null],
     [{local:null,reference:2,depthSource:D11,feature:null},'sea'],[{local:null,reference:-4000,depthSource:D40,feature:sh('ocean','Pacific Ocean')},'sea'],[{local:null,reference:-4000,depthSource:null,feature:null},null],
-    [{local:{kind:'land'},reference:183,feature:sh('lake','Lake Superior')},'water'],[{local:null,reference:-28,depthSource:D40,feature:sh('sea','Caspian Sea')},'water'],[{local:{kind:'ocean'},reference:12},'sea']];
+    [{local:{kind:'land'},reference:183,feature:sh('lake','Lake Superior')},'water'],[{local:null,reference:-28,depthSource:D40,feature:sh('sea','Caspian Sea')},'water'],[{local:{kind:'ocean'},reference:12},'sea'],
+    [{local:null,reference:25,depthSource:D11,feature:sh('land','Jutland')},'water'],[{local:null,reference:150,depthSource:D11,feature:null},'water'],[{local:undefined,reference:-4000,depthSource:D11,feature:sh('ocean','Pacific Ocean')},null]];
    const got=cases.map(([st])=>K(st));ok=cases.every(([,e],i)=>got[i]===e);det=JSON.stringify(got);}catch(e){det=String(e);}
   check(s+': land or sea with Terrain Tiles failing: Death Valley/Qattara (GEBCO TID 40) land by outline, unknown without one; coast conflict unknown; measured TID sea; lakes and Caspian water',ok,det);
   const T=k=>'<'+k+'>';const R=(code,st)=>{const rows=[];new Function('state','row','dl','t','inland','fmt','const ref=state.reference;'+SK+';const ds=state.depthSource;const cur=null;const wv=state.waves,sea=state.sst;'+code)(st,(d,x,y,z)=>rows.push(x+'|'+y+'|'+z),null,T,inland,String);return rows;};
@@ -73,6 +75,32 @@ const inland=f=>!!f&&f.ref==='shape'&&f.km===0&&(f.cls==='lake'||(f.cls==='sea'&
    ok=a1&&a1.code===11&&c1===3&&m.waits.includes(2000)&&a2&&m.calls.length===3&&b1===null&&b2&&b2.code===11&&d1===null&&m3.calls.length===2&&/window\.EarthSurface\?\.reliable\?window\.EarthSurface\.reliable\(C,provider\):provider/.test(G);
    det=JSON.stringify({c1,a2:!!a2,b1,b2:!!b2,d1,n3:m3.calls.length});}catch(e){det=String(e);}
   check(s+': GEBCO TID point: one retry after ~2 s, cached when answered, failure not cached (answers after recovery), 404 not retried; tiles wrapped by EarthSurface.reliable',ok,det);
+  // 7 review earth-090 fixes
+  ok=false;det='';
+  try{const dl2=lines.find(l=>l.startsWith('  if(ds&&ds.code!==0'));const R2=st=>{const rows=[];new Function('state','row','dl','t','inland','fmt','const ref=state.reference;'+SK+';const ds=state.depthSource;'+dl2)(st,(d,x,y)=>rows.push(x+'|'+y),null,k=>'<'+k+'>',inland,String);return rows;};
+   const load=R2({local:undefined,reference:-2,depthSource:{code:11,measured:true,name:'m'}}),land=R2({local:{kind:'land'},reference:-2,depthSource:{code:11,measured:true,name:'m'}}),sea=R2({local:{kind:'ocean'},reference:-3000,depthSource:{code:null,measured:false,name:'x'}});
+   ok=load.length===0&&land.length===0&&sea.length===1&&/<qTidMeasuredOther>/.test(sea[0])&&!/qTidNotMeasured/.test(Q);det=JSON.stringify({load,land,sea});}catch(e){det=String(e);}
+  check(s+': depth-source row waits for the terrain tiles (no show-then-hide), and an unidentified TID colour is "type not identified", never "predicted or interpolated"',ok,det);
+  ok=false;det='';
+  try{const mk=plan=>{const calls=[];let i=0;const px={GEBCO_LATEST_TID:[255,0,0,255],GEBCO_LATEST_TID_2:[230,0,0,255]};
+    const ctx={window:{},document:{querySelectorAll:()=>[]},Math,Promise,Error,Map,Set,Object,AbortSignal:{timeout:ms=>({ms})},setTimeout:(f)=>setTimeout(f,0),createImageBitmap:async b=>b,
+     OffscreenCanvas:class{getContext(){return {drawImage:b=>{this.b=b;},getImageData:()=>({data:this.b.px})};}},
+     fetch:async(u,o)=>{const nm=/layers=([A-Z_0-9]+)/.exec(u)[1];calls.push({nm,u,ms:o&&o.signal&&o.signal.ms});const st=plan[i++]??'ok';if(st==='blank')return {ok:true,status:200,blob:async()=>({width:49,height:49,px:[0,0,0,0]})};return {ok:true,status:200,blob:async()=>({width:49,height:49,px:px[nm]})};}};
+    vm.createContext(ctx);vm.runInContext(G,ctx);return {E:ctx.window.EarthDepthSource,calls};};
+   let m=mk(['blank','blank']);const b1=await m.E.point(10,20),nb=m.calls.length;const b2=await m.E.point(10,20);
+   const m2=mk([]);await m2.E.point(0,180);const na=m2.calls.length;await m2.E.point(0,-180);const bb=/bbox=([^&]+)/.exec(m2.calls[0].u)[1].split(',').map(Number);
+   const m3=mk([]);const p90=await m3.E.point(90,0);
+   ok=b1===null&&m.calls.length>nb&&b2&&b2.code===11&&m2.calls.length===na&&(bb[0]+bb[2])/2>=-180&&(bb[0]+bb[2])/2<180&&p90&&m3.calls.every(c=>c.ms===10000);
+   det=JSON.stringify({b1,again:m.calls.length-nb,na,after:m2.calls.length,bb,timeouts:[...new Set(m3.calls.map(c=>c.ms))]});}catch(e){det=String(e);}
+  check(s+': GEBCO point: blank (transparent) answer is no answer and not cached; lon +180 and -180 share one cell (request centred inside the grid); lat 90 inside the grid; 10 s per try (10+2+10 s < 25 s panel limit)',ok,det);
+  ok=false;det='';
+  try{const i0=U.indexOf('function reliable(');const j0=U.indexOf('\n}\n',i0)+3;const RT=U.slice(U.indexOf('const RETRY_MS='),U.indexOf('\n',U.indexOf('const RETRY_MS=')))+'\n'+U.slice(i0,j0);
+   let n=0;const C={RequestState:{CANCELLED:'c',FAILED:'f'}};const prov={requestImage:()=>{n++;return Promise.reject(new Error('reset'));}};
+   const env={navigator:{onLine:true},addEventListener:()=>{},setTimeout:(f)=>setTimeout(f,0),Math,Promise};
+   const rel=new Function('env','C','prov','with(env){'+RT+';return reliable(C,prov);}')(env,C,prov);
+   const req={state:'f',cancelled:false};const pr=rel.requestImage(0,0,1,req);req.cancel=()=>{req.cancelled=true;};req.cancel();let err=null;await pr.catch(e=>{err=e;});
+   ok=n===1&&!!err&&/req\.cancelled/.test(U);det=JSON.stringify({requests:n,err:String(err)});}catch(e){det=String(e);}
+  check(s+': reliable(): a failed tile request that is cancelled (layer removed) is not retried (Cesium sets .cancelled, state stays FAILED)',ok,det);
   // 6 review earth-087 rows present
   check(s+': GEBCO point() returns null instead of throwing: null counts as failure when EarthDepthSource is present (scenario C 2026-12-30), not when the module is absent',Q.includes('v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL||(v===null&&!!window.EarthDepthSource);}')&&/catch\(_\)\{return null;\}/.test(G),'');
   check(s+': GEBCO TID and Natural Earth failures name the source; knownLand one definition before first use',/if\(!ds&&state\.dsFailed&&seaRows\)row\(dl,t\('qDepthSource'\),t\('qUnavailable'\),'GEBCO_2026 TID'\)/.test(Q)&&/if\(!state\.feature&&state\.featureFailed\)row\(dl,t\('qFeature'\),t\('qUnavailable'\),'Natural Earth'\)/.test(Q)&&(Q.match(/const knownLand=/g)||[]).length===1&&Q.indexOf('const knownLand=')<Q.indexOf('seaRows)'),'');

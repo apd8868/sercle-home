@@ -118,7 +118,8 @@ function reliable(C,provider){
  const free=()=>{const next=queue.shift();if(next)next();else active--;};
  const online=()=>navigator.onLine?null:new Promise(r=>addEventListener('online',r,{once:true}));
  const sleep=ms=>new Promise(r=>setTimeout(r,ms*(.75+Math.random()*.5)));
- const final=(req,error)=>req&&req.state===C.RequestState.CANCELLED||error&&error.statusCode>=400&&error.statusCode<500;
+ // Cesium's Request.cancel() only sets .cancelled; a request that already failed keeps state FAILED, so check both.
+ const final=(req,error)=>req&&(req.state===C.RequestState.CANCELLED||req.cancelled)||error&&error.statusCode>=400&&error.statusCode<500;
  provider.requestImage=(x,y,level,req)=>{
   const first=request(x,y,level,req);
   if(!first)return first;

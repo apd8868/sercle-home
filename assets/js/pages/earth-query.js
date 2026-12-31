@@ -131,7 +131,9 @@ window.EarthQuery=function(C,viewer,host,surface){
   // Land or sea: terrain tiles when they answered; else GEBCO TID 0 (land) or a measured TID (sea; TID 40 also marks land below sea level), the reference above sea level,
   // then a Natural Earth outline the point lies inside. Inland water is water. No evidence -> null (unknown), never a guess.
   const inShape=f=>!!f&&f.ref==='shape'&&f.km===0,dsc=state.depthSource?state.depthSource.code:undefined,seaShape=inShape(state.feature)&&['sea','ocean','undersea'].includes(state.feature.cls);
-  const surfaceKind=inland(state.feature)?'water':state.local?((state.local.kind==='land'||state.local.kind==='below-sea-land')?'land':'sea'):dsc===0?'land':state.depthSource&&state.depthSource.measured?'sea':(Number.isFinite(ref)&&ref>0)?(seaShape?null:'land')
+  // Tiles still loading: undecided (no sea rows, no unknown row) so nothing appears and then disappears. Measured soundings with the
+  // surface reference 10 m or more above sea level are inland water (a lake missing from the outline data).
+  const surfaceKind=inland(state.feature)?'water':state.local===undefined?null:state.local?((state.local.kind==='land'||state.local.kind==='below-sea-land')?'land':'sea'):dsc===0?'land':state.depthSource&&state.depthSource.measured?(Number.isFinite(ref)&&ref>=10?'water':'sea'):(Number.isFinite(ref)&&ref>0)?(seaShape?null:'land')
    :seaShape?'sea':inShape(state.feature)&&['land','island','group','range','canyon'].includes(state.feature.cls)?'land':null;
   const knownLand=surfaceKind==='land',seaRows=surfaceKind==='sea'||surfaceKind==='water';
   if(ref===undefined)row(dl,t('qAuthoritative'),t('qLoading'));
@@ -236,7 +238,7 @@ window.EarthQuery=function(C,viewer,host,surface){
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
   const ds=state.depthSource;
   if(!ds&&state.dsFailed&&seaRows)row(dl,t('qDepthSource'),t('qUnavailable'),'GEBCO_2026 TID');
-  if(ds&&ds.code!==0&&!knownLand)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t(ds.measured?'qTidMeasuredOther':'qTidNotMeasured'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
+  if(ds&&ds.code!==0&&!knownLand&&state.local!==undefined)row(dl,t('qDepthSource'),(ds.code===44?t('qSoundingConstrained'):ds.measured?t('qMeasured'):t('qPredicted'))+' · '+(ds.code===null?t('qTidMeasuredOther'):[10,11,17,40,41,44].includes(ds.code)?t('qTid'+ds.code):ds.name)+(ds.code!==null?' (TID '+ds.code+')':''),'GEBCO_2026 TID · 15″ '+t('qCell'));
   const wv=state.waves;
   if(wv?.failed){if(seaRows)row(dl,t('qWaves'),t('qUnavailable'),'NOAA WaveWatch III');}
   else if(wv)row(dl,t('qWaves'),fmt(wv.height,1)+' m · '+fmt(wv.period,1)+' s · '+t('qFrom')+' '+window.EarthWindCore.compass(wv.from)+' ('+fmt(wv.from)+'°)','NOAA WaveWatch III · '+wv.time.slice(0,13).replace('T',' ')+':00 UTC '+t('qForecast')+' · '+t('qModelCell')+' '+fmt(wv.lat,1)+'°, '+fmt(wv.lon,1)+'°');

@@ -30,7 +30,8 @@ async function centre(name,lat,lon){
  const C=240,ci=Math.floor((lon+180)*C),cj=Math.floor((lat+90)*C),x0=(ci-24)/C-180,y0=(cj-24)/C-90,x1=(ci+25)/C-180,y1=(cj+25)/C-90;
  const u=WMS+'?service=WMS&version=1.1.1&request=GetMap&styles=&srs=EPSG:4326&format=image/png&transparent=true&width=49&height=49&layers='+name+'&bbox='+[x0,y0,x1,y1].map(v=>v.toFixed(6)).join(',');
  // One retry after about 2 s for a network error or 5xx (DNS failures and resets were seen in the soak runs); 4xx is final.
- let r;for(let k=0;;k++){try{r=await fetch(u,{...opt,signal:AbortSignal.timeout(15000)});if(r.ok||r.status<500||k)break;}catch(e){if(k)throw e;}await new Promise(f=>setTimeout(f,2000));}
+ // 10 s per try keeps both tries (10 + 2 + 10 s) inside the query panel's 25 s limit.
+ let r;for(let k=0;;k++){try{r=await fetch(u,{...opt,signal:AbortSignal.timeout(10000)});if(r.ok||r.status<500||k)break;}catch(e){if(k)throw e;}await new Promise(f=>setTimeout(f,2000));}
  if(!r.ok)throw Error('gebco '+r.status);
  const b=await createImageBitmap(await r.blob()),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d');x.drawImage(b,0,0);
  return [...x.getImageData(b.width>>1,b.height>>1,1,1).data];
@@ -38,6 +39,8 @@ async function centre(name,lat,lon){
 // {measured:bool, code:int|null, name} for the GEBCO cell at lat, lon; null if GEBCO cannot be read.
 const cells=new Map();// successful point answers per 15" cell (fixed grid), at most 256; failures are not kept
 async function point(lat,lon){
+ // Same meridian for +180 and -180; latitude kept inside the 15" grid.
+ lon=((lon+180)%360+360)%360-180;lat=Math.max(-90,Math.min(89.999999,lat));
  const key=Math.floor((lon+180)*240)+'/'+Math.floor((lat+90)*240);
  if(cells.has(key))return cells.get(key);
  const v=await read(lat,lon);
@@ -47,11 +50,12 @@ async function point(lat,lon){
 async function read(lat,lon){
  let m,t;
  try{[m,t]=await Promise.all([centre('GEBCO_LATEST_TID',lat,lon),centre('GEBCO_LATEST_TID_2',lat,lon)]);}catch(_){return null;}
- let code=COLOURS[t.slice(0,3).join(',')];if(code===undefined||t[3]===0)code=null;
+ if(t[3]===0)return null;// blank TID_2 render (every GEBCO cell, land included, has a colour): no answer, not cached
+ let code=COLOURS[t.slice(0,3).join(',')];if(code===undefined)code=null;
  const measured=m[3]>0;
  if(code!==null&&MEASURED.has(code)!==measured)code=null;
  if(code===0)return {measured:false,code:0,name:NAMES[0]};
- return {measured,code,name:code!==null?NAMES[code]:(measured?'measured (type not identified)':'not measured (predicted or interpolated)')};
+ return {measured,code,name:code!==null?NAMES[code]:(measured?'measured (type not identified)':'not measured (type not identified)')};
 }
 window.EarthDepthSource={sync,point,COLOURS,MEASURED};
 })();
