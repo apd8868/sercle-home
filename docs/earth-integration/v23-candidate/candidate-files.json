@@ -10,23 +10,23 @@
   "cr": false
  },
  "site-a/earth-query.js": {
-  "bytes": 31017,
-  "sha256": "e1e09b0ea00a8deb",
+  "bytes": 31914,
+  "sha256": "1a5cb0f8d7799ad1",
   "cr": false
  },
  "site-b/earth-query.js": {
-  "bytes": 31545,
-  "sha256": "69ab478a1b9be4b9",
+  "bytes": 32422,
+  "sha256": "458367c11cc76846",
   "cr": false
  },
  "site-a/earth-locale.js": {
-  "bytes": 118122,
-  "sha256": "d6feb5bff9c37a25",
+  "bytes": 119245,
+  "sha256": "f46554c85322b09e",
   "cr": false
  },
  "site-b/earth-locale.js": {
-  "bytes": 118346,
-  "sha256": "59cad94b4c689eb3",
+  "bytes": 119469,
+  "sha256": "0f128199e31272d8",
   "cr": false
  },
  "site-a/earth-currents.js": {
@@ -82,6 +82,16 @@
  "site-b/earth-surface.js": {
   "bytes": 13846,
   "sha256": "ee2016ddf29ccab6",
+  "cr": false
+ },
+ "site-a/earth-depthsource.js": {
+  "bytes": 4393,
+  "sha256": "a446cca41a31cc9a",
+  "cr": false
+ },
+ "site-b/earth-depthsource.js": {
+  "bytes": 4393,
+  "sha256": "a446cca41a31cc9a",
   "cr": false
  }
 }
