@@ -1,4 +1,4 @@
-# P4.2 Named seafloor features (EARTH-PRO-001 phase 4, 2027-01-01 ~09:35 PT)
+# P4.2 Named seafloor features (EARTH-PRO-001 phase 4, 2027-01-01 ~09:20 PT)
 Oceans page, left toolbar "Ocean structure": new layer Undersea feature names (GEBCO), own key `seafeatures`, data
 kind "Reference data (static)". Recorded as a phase-4 addition outside the 210-item baseline.
 - Source: IHO-IOC GEBCO Gazetteer of Undersea Feature Names, served by NOAA NCEI for the IHO DCDB (ArcGIS

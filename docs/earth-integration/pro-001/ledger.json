@@ -4501,5 +4501,26 @@
   "export": "EarthSeaFeatures.at (research export in phase 5)",
   "test": "p4-seafeatures/sf.json (headless)",
   "blocker": ""
+ },
+ {
+  "id": "weather-p4-raob",
+  "page": "weather",
+  "name": "高空探空廓线 / Upper-air soundings (radiosonde)",
+  "status": "CONNECTED (P4.5)",
+  "connected": true,
+  "phase": "P4 addition (beyond the 210 baseline catalog)",
+  "engine": "raob",
+  "source": "NOAA NCEI IGRA v2.2 data-y2d station files, read directly from www.ncei.noaa.gov (CORS open); station list bundled",
+  "licence": "US Government work, public domain",
+  "coverage": "812 radiosonde stations with launches in the current year, worldwide",
+  "resolution": "every reported level (mandatory, significant, wind levels), typically 50-200 per launch",
+  "update": "launches 00/12 UTC; archive lags about 1-4 days (shown)",
+  "accuracy": "values exactly as archived (tenths); only the 0 degC level is computed (linear between bracketing levels), labelled",
+  "render": "station dots; temperature/dewpoint vs log-pressure chart; standard-level table with height, RH, wind",
+  "query": "click: nearest station within 300 km, latest launch, 850/500 hPa T/Td, 0 degC level",
+  "timeline": "latest launch only",
+  "export": "EarthRaob.last (research export in phase 5)",
+  "test": "p4-raob/raob.json (headless, live NCEI)",
+  "blocker": ""
  }
 ]

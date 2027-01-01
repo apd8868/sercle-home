@@ -1,4 +1,4 @@
-# P4.1 Wind display fidelity (EARTH-PRO-001 phase 4, 2027-01-01 ~09:20 PT)
+# P4.1 Wind display fidelity (EARTH-PRO-001 phase 4, 2027-01-01 ~09:12 PT)
 Audit of particles, arrows and barbs against "speed, direction, density and strength must carry clear scientific
 meaning; never change the physical quantity for visuals". Data path unchanged (GFS u/v, sampling, readout).
 Found correct, kept:
