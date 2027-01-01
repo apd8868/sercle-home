@@ -1,0 +1,111 @@
+{
+ "when": "2027-01-01T16:33:21.725Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "name": "Future Earth load: timeline follows the module year (2050), default kept",
+   "ok": true,
+   "info": {
+    "label": "2050 · 情景",
+    "view": "所选时间：2050 · 情景 · 地球与图表：IPCC AR6 情景，2050.",
+    "range": 31.5
+   }
+  },
+  {
+   "name": "timeline -> runtime: 2080 sets the AR6 year",
+   "ok": true,
+   "info": {
+    "fy": 2080,
+    "s": {
+     "label": "2080 · 情景",
+     "view": "所选时间：2080 · 情景 · 地球与图表：IPCC AR6 情景，2080.",
+     "range": 72.6
+    }
+   }
+  },
+  {
+   "name": "runtime -> timeline: AR6 slider 2030 moves the timeline",
+   "ok": true,
+   "info": {
+    "label": "2030 · 情景",
+    "view": "所选时间：2030 · 情景 · 地球与图表：IPCC AR6 情景，2030.",
+    "range": 4.1
+   }
+  },
+  {
+   "name": "future geology: +50 Myr future continents",
+   "ok": true,
+   "info": {
+    "label": "+50 Ma",
+    "view": "所选时间：+50 Ma · 未来大陆：+50 百万年（按当今板块运动外推）。",
+    "range": 20
+   }
+  },
+  {
+   "name": "beyond +100 Myr is stated, not drawn",
+   "ok": true,
+   "info": {
+    "label": "+150 Ma",
+    "view": "所选时间：+150 Ma · 未来大陆最多外推到 +1 亿年；+150 百万年超出此范围（不绘制）。",
+    "range": 60
+   }
+  },
+  {
+   "name": "future solar: +1.20 Gyr",
+   "ok": true,
+   "info": {
+    "label": "+1.20 Ga",
+    "view": "所选时间：+1.20 Ga · 太阳演化：+1.20 十亿年（Gough 1981）。",
+    "range": 24
+   }
+  },
+  {
+   "name": "Earth History load: timeline follows the reconstruction time",
+   "ok": true,
+   "info": {
+    "hm": 200,
+    "s": {
+     "label": "200 Ma",
+     "view": "所选时间：200 Ma · 地球：板块重建，200 Ma（MERDITH2021，经 GPlates）。",
+     "range": 95.59
+    }
+   }
+  },
+  {
+   "name": "milestone 200 Ma drives the reconstruction",
+   "ok": true,
+   "info": {
+    "h2": 200,
+    "s": {
+     "label": "200 Ma",
+     "view": "所选时间：200 Ma · 地球：板块重建，200 Ma（MERDITH2021，经 GPlates）。",
+     "range": 95.59
+    }
+   }
+  },
+  {
+   "name": "4 Ga: outside the reconstruction model is stated",
+   "ok": true,
+   "info": {
+    "label": "4.00 Ga",
+    "view": "所选时间：4.00 Ga · 地球：显示 MERDITH2021 最早的 10 亿年前板块重建；4.00 Ga 超出模型范围（仅显示早期地球事件）。",
+    "range": 11.89
+   }
+  },
+  {
+   "name": "historical mode: observed global temperature of the year shown on the timeline (NOAA)",
+   "ok": true,
+   "info": {
+    "label": "2012",
+    "view": "所选时间：2012 · 全球观测气温 2012: +0.81 °C，相对 1850–1900（NOAA GlobalTemp）。",
+    "range": 91.3
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}

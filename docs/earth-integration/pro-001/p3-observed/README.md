@@ -1,4 +1,4 @@
-# P3.2 Observed present joined to projections (EARTH-PRO-001 phase 3, 2027-01-01 ~08:25 PT)
+# P3.2 Observed present joined to projections (EARTH-PRO-001 phase 3, 2027-01-01 ~08:24 PT)
 Future Earth page, "Temperature anomaly" layer (left toolbar, Scenario outputs): the AR6 scenario chart now also
 draws the observed global temperature record (white dashed, legend in the chart), on the same 1850–1900 baseline as
 the AR6 SPM.8 projections, and the status row reports the latest year and the 2011–2020 mean.
