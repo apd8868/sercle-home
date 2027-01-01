@@ -1,0 +1,42 @@
+// Candidate layers are a design inventory, not available datasets.
+const bilingual = s=>s.split('|');
+const mk=(id,name,desc,group,crop,sections,learn,source)=>({id,name:bilingual(name),desc:bilingual(desc),group,crop,sections:sections.map(([title,items])=>({title:bilingual(title),items:items.map((x,i)=>({id:id+'-'+title.split('|')[0].replace(/[^a-z]/gi,'').toLowerCase()+'-'+i,label:bilingual(x)}))})),learn:bilingual(learn),source});
+const catalog=[
+mk('global-events','Global Events|全球自然事件','Reports, official alerts and risk outlooks|全球报道、官方预警与风险展望','events',[286,1201,54,770],[
+ ['Event types|事件类型',['Earthquakes|地震','Volcanoes|火山','Tropical cyclones|热带气旋','Severe weather|极端天气','Floods|洪水','Wildfires|山火','Tsunamis|海啸','Landslides|滑坡']],['Event filters|事件筛选',['Confirmed reports|已确认报道','Official alerts|官方预警','Forecasts / risk outlooks|预测与风险展望','Archived events|历史事件']]
+],'Earthquake early warning is issued after rupture starts; exact earthquake prediction is not currently possible. Distinguish observations, official alerts and probabilistic outlooks.|地震预警在破裂开始后发布；当前无法精准预测地震。应区分观测、官方预警与概率风险展望。',['USGS','NOAA','NASA']),
+mk('living-earth','Living Earth|地球全景','Explore Earth as a connected system|探索相互联系的地球系统','systems',[286,1371,54,770],[
+ ['Atmosphere|大气',['Satellite clouds|卫星云图','Wind|风向与风速','Rain and snow|雨雪','Storms|风暴','Day and night|昼夜变化']],['Surface and oceans|地表与海洋',['Topography|地形','Ocean currents|洋流','Sea temperature|海温','Geographic labels|地理名称','Street map|街道地图','Observation stations|全球观测站']],['Natural activity|自然活动',['Earthquakes|地震','Volcanoes|火山','Plate boundaries|板块边界','Wildfires|山火','Floods|洪水']]
+],'Earth systems interact through exchanges of energy, water and matter. Select layers to plan a comparison.|地球各系统通过能量、水和物质交换相互作用。选择图层以规划比较。',['NASA','NOAA','USGS']),
+mk('weather','Weather|气象','Atmosphere, precipitation and forecast planning|大气、降水与天气预报','systems',[286,1278,54,770],[
+ ['Atmosphere|大气',['Satellite clouds|卫星云图','Wind speed and direction|风速风向','Rain|降雨','Snow|降雪','Temperature|气温','Surface pressure|地面气压','Humidity|湿度','Visibility|能见度']],['Severe weather & air|烈性天气与空气',['Lightning|雷电','Tropical cyclones|热带气旋','Air quality (PM2.5, ozone)|空气质量（PM2.5、臭氧）','Wind gusts|阵风','Weather fronts|天气锋面']]
+],'Weather forecasts are valid for a specific time and scenario. Wind at the surface differs from winds aloft.|天气预测有特定有效时间和条件。地面风与高空风并不相同。',['NOAA','NASA','ECMWF']),
+mk('oceans','Oceans|海洋','Surface circulation, depth and marine environment|洋流、深度与海洋环境','systems',[286,1278,54,770],[
+ ['Ocean dynamics|海洋动力',['Surface currents|表层洋流','Sea surface temperature|海表温度','Wave height|浪高','Tides|潮汐','Sea level anomaly|海平面异常']],['Ocean structure|海洋结构',['Salinity|盐度','Deep currents|深层洋流','Temperature at depth|深海温度','Seafloor bathymetry|海底地形']],['Marine environment|海洋环境',['Sea ice|海冰','Chlorophyll|叶绿素','Marine heatwaves|海洋热浪','Ocean pH / acidification|酸碱度与酸化','Dissolved oxygen|溶解氧']]
+],'Surface currents transport heat; deep ocean properties are measured and modeled at different depths.|表层洋流搬运热量；深海特征需要按不同深度观测与建模。',['NOAA','Copernicus','NASA']),
+mk('geology','Geology|地质','Tectonics, geological activity and Earth structure|板块、地质活动与内部结构','systems',[286,1226,54,770],[
+ ['Tectonics|板块构造',['Plate boundaries|板块边界','Plate velocity (mm/yr)|板块速度（毫米/年）','Fault lines|断层','Crustal deformation|地壳形变']],['Geological events|地质事件',['Earthquakes|地震','Earthquake depth|震源深度','Volcanoes|火山','Tsunami reports|海啸报道']],['Earth structure|地球结构',['Topography|地形','Bathymetry|海底地形','Interior cross-section|地球内部剖面','Gravity field|重力场']]
+],'Plate motion is measured relative to a reference frame. A cross-section is a model, not a direct view of Earth’s interior.|板块运动必须指定参考系。内部剖面是科学模型而不是直接观测。',['USGS','EarthByte']),
+mk('biosphere','Biosphere|生物圈','Vegetation, biodiversity and ecosystems|植被、生物多样性与生态系统','systems',[286,1280,54,777],[
+ ['Vegetation|植被',['Forest cover|森林覆盖','Wetlands|湿地','Vegetation index (NDVI)|植被指数','Land cover change|土地覆盖变化']],['Biodiversity|生物多样性',['Species observations|物种观测','Habitat range|栖息地范围','Migration routes|迁徙路线','Biodiversity richness|物种丰富度']],['Marine ecosystems|海洋生态',['Coral reefs|珊瑚礁','Chlorophyll|叶绿素']]
+],'Vegetation indices are spectral indicators, not direct measures of species diversity. Observation gaps are not evidence of species absence.|植被指数是光谱指标，并非物种多样性的直接测量。观测缺失不等于物种不存在。',['NASA','GBIF']),
+mk('climate-cryosphere','Climate & Cryosphere|气候与冰冻圈','Climate indicators and frozen Earth|气候指标及冰冻圈','systems',[286,1228,54,751],[
+ ['Climate indicators|气候指标',['Temperature anomaly|温度异常','Atmospheric CO₂|大气二氧化碳','Methane|甲烷','Precipitation anomaly|降水异常','Drought|干旱','Sea level change|海平面变化']],['Cryosphere|冰冻圈',['Sea ice extent|海冰范围','Snow cover|积雪','Glaciers|冰川','Ice sheet mass|冰盖质量','Permafrost|永久冻土']]
+],'A temperature anomaly is relative to a stated reference period. Compare only compatible baselines and metrics.|温度异常必须注明参考时段。仅在基准期和指标兼容时进行比较。',['NASA','NOAA','Copernicus','IPCC']),
+mk('land-water','Land & Water|陆地与水文','Watersheds, resources and the land surface|流域、水资源和地表环境','systems',[330,1263,54,771],[
+ ['Hydrology|水文',['River networks|河流网络','Lakes and reservoirs|湖泊与水库','Soil moisture|土壤水分','Surface runoff|地表径流','Groundwater|地下水']],['Land surface|陆地表面',['Elevation|海拔','Land cover|土地覆盖','Erosion risk|侵蚀风险','Flood extent|洪水范围','Water resource change|水资源变化']]
+],'Watershed boundaries follow drainage divides. A satellite estimate is not the same as a gauge measurement.|流域边界由分水岭决定。卫星估计与地面水文站测量不同。',['NASA','USGS']),
+mk('earth-history','Earth History|地球历史','From formation to modern Earth|从地球形成到现代','time',[286,1227,54,770],[
+ ['Eons (major divisions)|宙（主要分级）',['Hadean|冥古宙','Archean|太古宙','Proterozoic|元古宙','Phanerozoic|显生宙']],['Eras within Phanerozoic|显生宙的代',['Paleozoic|古生代','Mesozoic|中生代','Cenozoic|新生代']],['Reconstruction layers|历史重建图层',['Earth & Moon formation|地球与月球形成','Ancient continents|古大陆','Plate boundaries|板块边界','Paleo sea level|古海平面','Paleoclimate|古气候','Fossils and extinction events|化石与灭绝事件','Origin of life|生命起源']]
+],'Ancient Earth reconstructions rely on models and evidence, with uncertainty increasing for poorly constrained periods. The geological hierarchy follows eon, era, period, epoch and age.|古地球重建依赖模型与证据，证据不足时期不确定性更高。年代等级为宙、代、纪、世、期。',['ICS','EarthByte']),
+mk('future-earth','Future Earth|未来地球','Multiple climate, geological and solar scenarios|多种气候、地质及太阳演化情景','time',[286,1280,54,770],[
+ ['Climate scenarios|气候情景',['SSP1-1.9 (very low)|SSP1-1.9（极低排放）','SSP1-2.6 (low)|SSP1-2.6（低排放）','SSP2-4.5 (intermediate)|SSP2-4.5（中等排放）','SSP3-7.0 (high)|SSP3-7.0（高排放）','SSP5-8.5 (very high)|SSP5-8.5（极高排放）']],['Geological & planetary future|地质与行星未来',['Plate motion|板块移动','Future continents|未来大陆','Ocean basins|海盆','Solar evolution|太阳演化','Habitability|宜居性']],['Scenario outputs|情景指标',['Temperature anomaly|温度异常','Sea level change|海平面变化','Ice extent|冰川范围','Uncertainty|不确定性']]
+],'Climate projections use conditional emissions scenarios, not predictions of a single outcome. Use one explicitly stated baseline when comparing temperature anomalies.|气候投影使用有条件的排放情景，不代表唯一未来。对比温度异常时必须明确一致基准期。',['IPCC','EarthByte']),
+mk('space-weather','Space Weather|空间天气','Solar activity and the near-Earth environment|太阳活动与近地空间环境','space',[286,1280,54,777],[
+ ['Solar activity|太阳活动',['Solar X-rays|太阳X射线','Sunspots|太阳黑子','Coronal mass ejections|日冕物质抛射','Solar flares|太阳耀斑']],['Near-Earth environment|近地空间',['Solar wind|太阳风','Magnetosphere|磁层','Geomagnetic activity (Kp)|地磁活动（Kp）','Radiation belts|辐射带','Ionosphere|电离层']],['Aurora|极光',['Auroral oval|极光椭圆','Visibility outlook|可见性展望']]
+],'The magnetosphere diagram illustrates field geometry; solar wind and Earth–Sun distances are not drawn to scale.|磁层图用于说明磁场几何形状；太阳与地球的距离和太阳风并非按比例展示。',['NOAA','NASA']),
+mk('research-lab','Research Lab|科学研究中心','Build reproducible analysis plans|建立可复现研究方案','research',[286,825,54,776],[
+ ['Analysis|分析',['Spatial measurement|空间测量','Time series|时间序列','Dataset comparison|数据集对比','Vertical cross-section|垂直剖面','Uncertainty|不确定性']]
+],'Reproducible research records dataset identifiers, versions, units, reference periods, transformations and selected areas.|可复现科研需记录数据集编号、版本、单位、基准期、转换过程及研究区域。',['CF','NASA','NOAA'])
+];
+const sources={NASA:'https://earthdata.nasa.gov/',NOAA:'https://www.noaa.gov/',USGS:'https://www.usgs.gov/',ECMWF:'https://www.ecmwf.int/',Copernicus:'https://www.copernicus.eu/',EarthByte:'https://www.earthbyte.org/',GBIF:'https://www.gbif.org/',ICS:'https://stratigraphy.org/',IPCC:'https://www.ipcc.ch/report/ar6/wg1/',CF:'https://cfconventions.org/'};

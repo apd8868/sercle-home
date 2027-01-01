@@ -1,0 +1,308 @@
+'use strict';
+// Existing released Earth implementation, isolated from speculative scientific reference pages.
+const earthEntryLabels={
+ en:'Interactive Earth',zh:'交互地球','zh-TW':'互動地球',es:'Tierra interactiva',fr:'Terre interactive',ja:'インタラクティブ地球',ko:'대화형 지구'
+};
+const earthEntryCopy={
+ en:'Open the existing interactive globe, street maps and available agency data. Historical and future views remain scientific previews.',
+ zh:'打开已有交互地球、街道地图及可用的机构数据。历史和未来视图仍为科研预览。',
+ 'zh-TW':'開啟既有互動地球、街道地圖及可用的機構資料。歷史與未來視圖仍為科研預覽。',
+ es:'Abre el globo interactivo, mapas de calles y datos disponibles. Las vistas históricas y futuras siguen en vista previa.',
+ fr:'Ouvrir le globe interactif, les cartes et les données disponibles. Le passé et le futur restent en aperçu.',
+ ja:'既存の対話型地球儀、地図、利用可能な機関データを開きます。過去と未来はプレビューです。',
+ ko:'기존 대화형 지구본, 거리 지도 및 사용 가능한 기관 데이터를 엽니다. 과거와 미래는 미리보기입니다.'
+};
+(()=>{
+const pages={
+ 'global-events':['Earthquakes','Volcanoes','Severe storms and cyclones'],
+ 'living-earth':['Geographic labels','Satellite clouds','Day and night'],
+ weather:['Wind speed and direction','Satellite clouds'],
+ oceans:['Surface currents'],geology:['Earthquakes','Volcanoes'],
+ 'land-water':['Elevation contours · 250 m','River networks'], 'climate-cryosphere':['Sea ice'],
+ 'research-lab':['Geographic labels']
+};
+const binding={
+ Floods:'floods',Wildfires:'wildfires',Landslides:'landslides',Earthquakes:'earthquakes',Volcanoes:'volcanoes','Tropical cyclones':'storms',Storms:'storms',
+ 'Satellite clouds':'clouds',Wind:'wind','Wind speed and direction':'wind','Rain and snow':'rain snow',Rain:'rain',Snow:'snow',
+ 'Day and night':'daynight',Topography:'terrain',Elevation:'terrain','Ocean currents':'currents','Surface currents':'currents',
+ 'Sea temperature':'ocean','Sea surface temperature':'ocean','Sea ice':'ocean','Geographic labels':'labels',
+ 'River networks':'labels','Lakes and reservoirs':'labels','Street map':'map','Observation stations':'metar',
+ Temperature:'weathermap:temperature','Surface pressure':'weathermap:pressure',Humidity:'weathermap:humidity',
+ Visibility:'metar',Lightning:'lightning','Wave height':'waves',Tides:'tides','Sea level anomaly':'tides',
+ 'Seafloor bathymetry':'seafloor',Bathymetry:'seafloor'
+};
+const extra={
+ terrain:['Elevation contours · 250 m','等高线 · 250 米'],floods:['Floods','洪水'],wildfires:['Wildfires','山火'],landslides:['Landslides','滑坡'],
+ buildings:['3D buildings','三维建筑'],roads:['Roads','道路'],labels:['Geographic labels','地理标注'],
+ depthsource:['Depth sources','水深来源'],seafloor:['Seafloor','海底地形'],ocean:['Sea ice','海冰'],
+ wind:['Wind','风场'],daynight:['Day and night','昼夜'],metar:['Observation stations','观测站'],
+ lightning:['Lightning','闪电'],rain:['Rain','降水'],clouds:['Satellite clouds','卫星云图'],
+ earthquakes:['Earthquakes','地震'],volcanoes:['Volcanoes','火山'],currents:['Surface currents','表层洋流'],
+ tides:['Tides','潮位'],waves:['Wave height','浪高'],snow:['Snow','降雪'],storms:['Storms','风暴'],
+ 'weathermap:temperature':['Temperature','气温'],'weathermap:pressure':['Surface pressure','海平面气压'],'weathermap:humidity':['Humidity','湿度']
+};
+const items=p=>p.sections.flatMap(s=>s.items);
+const key=i=>i.engine||binding[i.label[0]];
+// One source drives each of the temperature/ice, gauge/anomaly and name groups.
+function syncGroup(p,i,on){
+ if(!pages[p.id]||!key(i))return;
+ for(const j of items(p)){
+  if(key(j)===key(i))on?selected.add(j.id):selected.delete(j.id);
+  else if(on&&key(i).startsWith('weathermap:')&&key(j)?.startsWith('weathermap:'))selected.delete(j.id);
+ }
+}
+window.catalogChange=(p,i,on)=>{
+ syncGroup(p,i,on);
+ if(on)selected.add(i.id);else selected.delete(i.id);
+ if(page===p){window.beforeLayerChange(i,on);layers();right()}
+ for(const input of document.querySelectorAll('[data-catalog-id]'))input.checked=selected.has(input.dataset.catalogId);
+};
+for(const p of catalog.filter(p=>pages[p.id])){
+ const add=['living-earth','research-lab'].includes(p.id)?Object.keys(extra):
+ ({weather:['labels'],oceans:['depthsource','labels'],geology:['landslides','depthsource','labels'], 'global-events':['lightning','labels'],'climate-cryosphere':['ocean','labels'],'land-water':['floods','seafloor','depthsource','buildings','roads']})[p.id];
+ const more=[...new Set([...add,'wind','buildings','roads'])].filter(k=>!items(p).some(i=>key(i)===k)).map(k=>({id:p.id+'-earth-'+k,engine:k,label:extra[k]}));
+ // Keep independent switches for rain and snow. Combined modes share one control.
+ for(const section of p.sections)section.items=section.items.filter(i=>i.label[0]!=='Rain and snow');
+ if(more.length)p.sections.unshift({title:['Earth tools','地球工具'],items:more});
+ for(const i of items(p)){
+  if(p.id==='global-events'&&i.label[0]==='Tropical cyclones'){i.label=['Severe storms and cyclones','强风暴及热带气旋'];i.engine='storms'}
+  if(i.label[0]==='Visibility'){i.engine='metar';i.label=['Observation stations · visibility','观测站 · 能见度']}
+  if(key(i)==="terrain"){i.engine="terrain";i.label=["Elevation contours · 250 m","等高线 · 250 米"]}
+  if(pages[p.id].includes(i.label[0])||['buildings','roads'].includes(key(i)))selected.add(i.id);
+  if(['River networks','Lakes and reservoirs'].includes(i.label[0]))i.label=[i.label[0]+' · names',i.label[1]+' · 名称'],i.engine='labels';
+  if(i.label[0]==='Surface pressure')i.engine='weathermap:pressure',i.label=['Sea-level pressure','海平面气压'];
+ }
+}
+for(const p of catalog.filter(p=>pages[p.id]))for(const i of items(p))if(selected.has(i.id))syncGroup(p,i,true);
+let frame,ready=false,lastArea='',currentPage='',street=false;
+window.mapConnected=i=>!!key(i)&&catalog.some(p=>pages[p.id]&&items(p).some(j=>j.id===i.id));
+window.mapCatalogAction=(p,i)=>{
+ if(!window.mapConnected(i))return null;
+ return btn(tr('Open map','打开地图'),e=>{
+  e.preventDefault();syncGroup(p,i,true);selected.add(i.id);street=key(i)==='map';
+  if(!street)for(const j of items(p))if(key(j)==='map'||(j!==i&&key(i).startsWith('weathermap:')&&key(j)?.startsWith('weathermap:')))selected.delete(j.id);
+  scienceView='map';if(page.id===p.id)render();else location.hash=p.id;
+ });
+};
+let focus=null,graphicsReset=false,restorePoint=null;
+function replaceLostGlobe(e){
+ if(graphicsReset||e.target!==frame)return;
+ // Retire the whole failed WebGL document, including all render loops and async layer callbacks.
+ graphicsReset=true;
+ restorePoint=e.detail;
+ frame.onload=null;frame.remove();frame=null;ready=false;lastArea='';
+ sync();
+}
+window.returnToGlobe=()=>{street=false;focus=null};
+window.locateReport=(r,k)=>{
+ focus={coords:r.coords,history:k==='week',title:r.title};
+ if(k!=='week')point(r.type,true);
+ street=false;scienceView='map';if(location.hash==='#event-center')history.pushState(null,'','#global-events');render()
+};
+const active=()=>!!pages[page.id]&&scienceView==='map';
+const doc=()=>frame?.contentDocument;
+const child=q=>doc()?.querySelector(q);
+const change=(e,v,type='change')=>{if(e&&e.value!==v){e.value=v;e.dispatchEvent(new frame.contentWindow.Event(type,{bubbles:true}))}};
+const labels=()=>currentLayers().map(key).filter(Boolean).flatMap(x=>x.split(' '));
+window.markLayer=(i,l)=>{
+ if(pages[page.id]&&key(i))l.classList.add('linked');
+ if(pages[page.id]&&key(i)==='seafloor'){
+  const slot=el('div','sea-settings');
+  queueMicrotask(()=>{if(l.isConnected){l.after(slot);fillSea(slot)}});
+ }
+ if(page.id!=='global-events')return;
+ const link={'Confirmed reports':'live','Official alerts':'alerts','Archived events':'history','Forecasts / risk outlooks':'forecast','Severe weather':'alerts'}[i.label[0]];
+ if(link)i.redirect=link;
+ if(link)l.replaceChildren(btn(L(i.label)+' ↗',()=>{eventCategory=link;showScience('events')}));
+};
+window.bulkLayers=(entries,on)=>{
+ let field=false;
+ const list=entries.filter(i=>!i.redirect);
+ for(const i of list){
+  const k=key(i);
+  if(on&&pages[page.id]){
+   if(k==='map'&&list.some(j=>key(j)&&key(j)!=='map'))continue;
+   if(k?.startsWith('weathermap:')){if(field)continue;field=true}
+  }
+  if(pages[page.id])window.beforeLayerChange(i,on);
+  if(on)selected.add(i.id);else selected.delete(i.id);
+ }
+ if(pages[page.id]&&(!on||list.some(i=>key(i)&&key(i)!=='map'))){street=false;point('map',false)}
+};
+window.beforeLayerChange=(i,on)=>{
+ if(!pages[page.id])return;
+ if(on&&street&&key(i)&&key(i)!=='map'){street=false;point('map',false)}
+
+ syncGroup(page,i,on);
+ if(key(i)==='map')street=on;
+
+ if(!on&&page.id==='global-events'&&ready)frame?.contentWindow.EarthView?.reportPin?.();
+};
+const point=(k,on)=>{
+ const i=items(page).find(i=>key(i)===k);
+ if(i){window.beforeLayerChange(i,on);if(on)selected.add(i.id);else selected.delete(i.id)}
+};
+function apply(){
+ if(!active()||!ready)return;
+ if(page.id==='living-earth')street=labels().includes('map');
+ const w=frame.contentWindow;
+ if(w.PanoraeWindMode!==mode){
+  w.PanoraeWindMode=mode;
+  doc().dispatchEvent(new w.Event('panorae-wind-mode'));
+ }
+ if(!w.EarthLayerControl)return;
+ for(const k of ['floods','wildfires','landslides']){
+  const show=labels().includes(k);if(w.EarthLayerControl.isOn(k)!==show)w.EarthLayerControl.set(k,show)
+ }
+ change(child('#earth-language'),lang==='zh'?'zh-CN':lang);
+ const list=labels(),field=list.find(k=>k.startsWith('weathermap:'));
+ if(field)change(child('[data-weathermap-field]'),field.split(':')[1]);
+ for(const b of doc().querySelectorAll('[data-layer]')){
+  const k=b.dataset.layer,on=k==='weathermap'?!!field:list.includes(k);
+  b.checked=on;if(w.EarthLayerControl.isOn(k)!==on)w.EarthLayerControl.set(k,on);
+ }
+ const modeButton=child(street?'[data-mode=map]':'[data-mode=globe]');
+ if(modeButton?.getAttribute('aria-pressed')==='false')modeButton.click();
+ if(studyBounds&&lastArea!==JSON.stringify(studyBounds)&&w.EarthView?.native&&!street){
+  const {south,north,west,east,antimeridian}=studyBounds,span=east-west+(antimeridian?360:0);
+  w.EarthView.location((south+north)/2,(west+span/2+540)%360-180,Math.max(400,Math.min(35e6,Math.max(north-south,span)*155000)));
+  lastArea=JSON.stringify(studyBounds);
+ }
+ if(!studyBounds)lastArea='';
+ if(focus&&graphicsReset&&w.EarthView){w.EarthView.location(focus.coords[1],focus.coords[0]);focus=null}
+ if(focus&&w.EarthView?.native){w.EarthView.location(focus.coords[1],focus.coords[0],900000);
+ w.EarthView.reportPin?.(focus.coords,(focus.history?tr('Historical · ','历史 · '):'')+focus.title);focus=null;}
+ for(const b of document.querySelectorAll('[data-variable]'))b.checked=selected.has(b.dataset.variable);
+}
+function info(){
+ const box=$('planet-info');if(!box||!ready||!active())return;
+ const targets=box.querySelector('.feed');
+ const values=Array.from(doc().querySelectorAll('.panel-note [class$="-status"],#earth-engine-status,.weathermap-legend')).filter(x=>!x.hidden&&x.textContent.trim()).map(x=>x.textContent.trim());
+ const text=street?child('.map-foot')?.textContent.trim():values.join('\n');
+ if(targets&&targets.textContent!==text)targets.textContent=text||'';
+}
+const windCopy={
+ en:['Wind','Wind level','Weak','Strong'],zh:['风场','风场高度','弱','强'],'zh-TW':['風場','風場高度','弱','強'],
+ es:['Viento','Nivel del viento','Débil','Fuerte'],fr:['Vent','Altitude du vent','Faible','Fort'],
+ ja:['風','風の高度','弱','強'],ko:['바람','바람 고도','약','강']
+};
+const windHints={
+ en:['Faster winds leave longer trails.','Arrows point downwind. Longer, faster trails show stronger winds.','Barbs point upwind. Half, full and triangle marks add 5, 10 and 50 kt. Circle ≈ calm.'],
+ zh:['风越快，流线越长。','箭头指向风吹去的方向。流线越快、越长，风越强。','风羽指向来风方向。短羽 5 节，长羽 10 节，三角旗 50 节，累加读数。空圈表示近静风。'],
+ 'zh-TW':['風越快，流線越長。','箭頭指向風吹去的方向。流線越快、越長，風越強。','風羽指向來風方向。短羽 5 節，長羽 10 節，三角旗 50 節，累加讀數。空圈表示近靜風。'],
+ es:['Más velocidad, estelas más largas.','Las flechas indican hacia dónde sopla el viento. A más velocidad, estelas más largas.','Las barbas apuntan al origen. Sume 5, 10 y 50 kt por media barba, barba y triángulo. Círculo ≈ calma.'],
+ fr:['Plus le vent est fort, plus la trace est longue.','Les flèches suivent le vent. Les longues traces indiquent un vent plus fort.','La hampe pointe vers la provenance. Additionnez demi-barbe, barbe et fanion (5, 10 et 50 kt). Cercle ≈ calme.'],
+ ja:['強い風ほど軌跡が長くなります。','矢印は風下を示します。速く長い軌跡ほど強い風です。','矢羽根は風上を指します。短線 5、長線 10、三角 50 ノットを合計します。丸はほぼ無風です。'],
+ ko:['바람이 빠를수록 궤적이 깁니다.','화살표는 바람이 향하는 방향입니다. 빠르고 긴 궤적은 강한 바람입니다.','풍향봉은 바람이 불어오는 쪽입니다. 짧은 선 5, 긴 선 10, 삼각형 50 kt를 합산하세요. 원은 거의 무풍입니다.']
+};
+function fillWind(slot){
+ slot.replaceChildren();
+ slot.hidden=graphicsReset||!ready||street||!labels().includes('wind');
+ if(slot.hidden)return;
+ const input=child('[data-wind-level]');if(!input)return;
+ const [,level,weak,strong]=windCopy[lang]||windCopy.en;
+ const select=input.cloneNode(true);select.value=input.value;select.removeAttribute('aria-describedby');
+ const label=el('label','',level);label.append(select);
+ const scale=el('div','wind-bands');
+ const ends=el('div','wind-ends');ends.append(el('span','',weak),el('span','','m/s'),el('span','',strong));
+ function paint(){
+  scale.replaceChildren();
+  for(const [speed,color,width] of window.PanoraeWindScale(select.value)){
+   const band=el('span','',speed+'+'),line=el('i');
+   line.style.backgroundColor=color;line.style.height=Math.round(width*2)+'px';band.prepend(line);scale.append(band);
+  }
+ }
+ select.onchange=()=>{change(input,select.value);paint()};paint();slot.append(label,scale,ends,el('p','wind-hint',(windHints[lang]||windHints.en)[mode==='research'?2:mode==='learn'?1:0]));
+}
+window.windLayerRow=(item,label)=>{
+ if(!pages[page.id]||key(item)!=='wind')return null;
+ const wrap=el('div','wind-options'),slot=el('div','wind-settings');
+ label.lastChild.textContent=(windCopy[lang]||windCopy.en)[0];
+ wrap.append(label,slot);fillWind(slot);return wrap;
+};
+function fillSea(slot){
+ slot.replaceChildren();
+ const input=ready&&child('[data-sea-clarity]');
+ slot.hidden=!input||street||!labels().includes('seafloor');
+ if(slot.hidden)return;
+ const control=input.cloneNode(true),value=el('output');
+ control.removeAttribute('aria-describedby');control.value=input.value;
+ const label=el('label','',tr('Water transparency','海水透明度')+' ');
+ const update=()=>{change(input,control.value,'input');value.textContent=control.value+'%'};
+ control.oninput=update;update();label.append(value,control);slot.append(label);
+}
+function state(){
+ if(!active())return;
+ apply();
+ document.querySelectorAll('#left-body .sea-settings').forEach(fillSea);
+ const slot=document.querySelector('#left-body .wind-settings');if(slot)fillWind(slot);
+ $('planet-info')?.remove();
+ const box=section(tr('Data status','数据状态'));box.id='planet-info';
+ const list=labels();
+ if(ready&&!street){
+  const notes=new Set();
+  for(const b of doc().querySelectorAll('[data-layer]:checked')){
+   const note=b.closest('label')?.querySelector('small')?.textContent;if(note)notes.add(note);
+  }
+  if(notes.size)box.append(el('p','muted',[...notes].join(' · ')));
+ }
+ box.append(el('p','feed',ready?'':tr('Loading…','加载中…')));
+ const a=el('a','',tr('Data sources','数据来源'));a.href='earth-runtime/credits.html';a.target='_blank';a.rel='noopener';box.append(a);
+ $('right-body').prepend(box);info();
+}
+function tools(){
+ $('planet-tools')?.remove();if(!active())return;
+ const bar=el('div');bar.id='planet-tools';
+ const globeName=graphicsReset?tr('Basic globe','基础地球'):tr('3D Earth','三维地球');
+ const map=btn(street?globeName:tr('Street map','街道地图'),()=>{street=!street;point('map',street);layers();state();tools()});
+ const select=el('select');select.setAttribute('aria-label',tr('Map layers','地图图层'));
+ select.append(new Option(tr('Map layers','地图图层'),''));
+ for(const i of items(page).filter(i=>key(i)&&!['map','wind'].includes(key(i))))select.append(new Option((selected.has(i.id)?'✓ ':'')+L(i.label),i.id));
+ select.onchange=()=>{const i=items(page).find(v=>v.id===select.value);if(!i)return;street=false;point('map',false);const on=!selected.has(i.id);window.beforeLayerChange(i,on);on?selected.add(i.id):selected.delete(i.id);layers();right()};
+ bar.append(map);
+ bar.append(select);$('workbench-bar').append(bar);
+ $('type-badge').textContent=street?tr('Street map','街道地图'):globeName;
+ $('visual-note').textContent=street?'OpenStreetMap':graphicsReset?(child('#earth-engine-status')?.textContent||globeName):tr('Click for elevation, depth and weather','点击查询海拔、水深及天气');
+}
+const previousRight=right;
+right=function(){previousRight();if(active()){state();tools()}};
+const previousLayersView=layers;
+layers=function(){previousLayersView();if(active()){
+ const n=$('left-body').querySelector(':scope > .notice:last-child');if(n)n.textContent=tr('◆ Connected to the map. Other layers are for planning only.','◆ 已接入地图，其余仅用于研究计划。');
+}};
+function sync(){
+ const live=active();document.body.classList.toggle('planet',live);
+ $('image-clip').hidden=live;$('background').hidden=live;
+ if(!live){focus=null;if(frame)frame.onload=null;frame?.remove();frame=null;ready=false;lastArea='';$('planet-tools')?.remove();return}
+
+ if(currentPage!==page.id){if(ready)frame?.contentWindow.EarthView?.reportPin?.();currentPage=page.id;street=labels().includes('map')}
+ document.querySelector('.timeline').hidden=true;
+ $('footnote').textContent=tr('◆ Map layer · Check source times and coverage. Other selections are planning tools.','◆ 地图图层 · 请查看来源时间与覆盖范围。其他选项用于研究计划。');
+ if(!frame){
+  frame=el('iframe');frame.id='planet-frame';frame.title=earthEntryLabels[lang]||earthEntryLabels.en;
+  if(graphicsReset)frame.dataset.basic='true';
+  else frame.addEventListener('panorae-graphics-reset',replaceLostGlobe,{once:true});
+  frame.onload=()=>{ready=true;
+ if(graphicsReset&&restorePoint){
+  const {lat,lon}=restorePoint;
+  if(Number.isFinite(lat)&&Number.isFinite(lon))frame.contentWindow.EarthView?.location(lat,lon);
+  restorePoint=null;
+ }
+ doc().addEventListener('panorae-view',e=>{street=e.detail==='map';point('map',street);layers();state();tools()});doc().addEventListener('panorae-ready',()=>{
+  for(const selector of ['[data-weathermap-field]','[data-wind-level]'])child(selector)?.dispatchEvent(new frame.contentWindow.Event('change'));
+  state()
+ });state();tools()};
+  frame.src='earth-runtime/index.html';$('illustration').append(frame);
+ }
+ tools();state();
+}
+for(const [name,selector,n] of [['plus','[data-zoom-in]',1],['minus','[data-zoom-out]',-1],['reset-view','[data-reset]',0]]){
+ const b=$(name),old=b.onclick;
+ b.onclick=e=>{if(!active())return old?.call(b,e);if(!ready)return;
+ if(street){frame.contentWindow.EarthStreetControl?.(n)}else child(selector)?.click()};
+}
+const oldScienceView=renderScience;renderScience=function(){window.stopReports?.();oldScienceView();sync()};
+const oldPage=render;render=function(){oldPage();const a=$('interactive-earth-link');if(a){a.textContent=earthEntryLabels[lang]||earthEntryLabels.en;a.title=earthEntryCopy[lang]||earthEntryCopy.en}sync()};
+setInterval(()=>{if(ready&&active()&&!document.hidden){info();if(focus||(studyBounds&&!lastArea))apply()}},2000);
+render();
+})();

@@ -1,0 +1,27 @@
+html.embedded,html.embedded body.earth-explorer{height:100%;min-height:0;overflow:hidden;margin:0}
+.embedded .explore-header,.embedded .layers-panel,.embedded .view-switch,.embedded .place-title,.embedded .city-list,.embedded .rotate-hint,.embedded .globe-controls{display:none!important}
+html.embedded body .explorer-stage,html.embedded body .globe-area,html.embedded body .globe-wrap,html.embedded body .map-view{position:absolute;inset:0;min-height:0;height:100%;width:100%;padding:0;margin:0;max-height:none;border:0;border-radius:0}
+.embedded .explorer-stage,.embedded .globe-area{display:block!important}
+html.embedded .globe-area .place-bar{position:absolute;display:flex;gap:4px;top:8px;bottom:auto;left:8px;right:auto;transform:none;padding:4px;width:max-content;max-width:calc(100% - 16px);margin:0;flex-wrap:nowrap}
+.embedded .place-bar .place-select{display:flex;max-width:42vw}
+.embedded .place-select select{min-width:0;max-width:100%;width:145px}
+.embedded .place-bar .street-btn{width:auto;white-space:nowrap;padding:6px;font-size:11px}
+.embedded .geo-readout{bottom:32px;left:8px;font-size:10px;max-width:94%}
+.embedded .engine-status{right:5px;bottom:55px;top:auto}
+.embedded .map-view:not([hidden]){display:flex;flex-direction:column;padding-top:58px!important}
+.embedded .precipitation-key{bottom:60px}
+.embedded .map-foot{flex-wrap:wrap}
+.embedded #globe-view[hidden],.embedded #map-view[hidden]{display:none!important}
+.embedded .place-select span{display:none}.embedded #geo-readout{bottom:36px;max-width:96%;top:auto}.embedded #earth-engine-status{top:auto;bottom:64px;left:auto}
+html.embedded .map-view #vector-map,html.embedded .map-view #street-frame{min-height:0;flex:1 1 0;width:100%}
+html.embedded .map-view .map-foot{flex:none;font-size:10px;gap:4px 12px;padding:5px 10px}
+html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
+.wind-card{position:absolute;top:60px;left:9px;z-index:5;pointer-events:none;padding:8px 10px;border:1px solid #82b6c755;border-radius:9px;background:#05121ee6;color:#cee0eb;font:11px/1.45 system-ui;max-width:calc(100% - 18px);font-variant-numeric:tabular-nums}
+.wind-card strong{display:block;color:#fff;font-size:14px;margin:2px 0}
+.wind-ramp{display:flex;gap:2px;margin:6px 0 2px}
+.wind-ramp span{flex:1;border-top:4px solid;text-align:center}
+.wind-card small{display:block;font-size:10px;color:#b6cbd9}
+@media(max-height:420px){.wind-card{padding:4px 7px;top:53px}.wind-card .wind-ramp{display:none}.wind-card strong{font-size:12px}}
+.wind-symbols{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.wind-symbols[hidden]{display:none}
+.embedded #earth-engine-status[data-i18n="engineContextLost"]{max-width:min(360px,calc(100% - 18px));white-space:normal;line-height:1.5;color:#ffe1a9;background:#0a1627f2}
