@@ -36,7 +36,7 @@ Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior sec
   Check: 3000 km → Vp 8.25 km/s, Vs 0, density 10.07 g/cm³ (outer core).
 - New kind tag "Reference model / 参考模型" (was showing "not connected"). Full geology test 6/6, 0 page errors (cand.json, prem.jpg).
 
-## P2.3e Gravity field; crustal deformation blocked (2027-01-01 ~03:25 PT, headless simulation)
+## P2.3e Gravity field; crustal deformation blocked (2027-01-01 ~03:05 PT, headless simulation)
 - `earth-runtime/assets/js/pages/earth-gravity.js` + `assets/data/earth/gravity-egm2008.{png,i16,json}` (1.6 MB + 2.1 MB).
   EGM2008 free-air anomaly computed by build_gravity.py (numpy; readmat.py reads the MATLAB v5 files without scipy):
   degree/order 720, 0.25° cell centres, evaluated on the WGS84 ellipsoid, WGS84 normal field (even zonals to degree 10)

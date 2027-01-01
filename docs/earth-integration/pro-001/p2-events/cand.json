@@ -1,0 +1,65 @@
+{
+ "when": "2027-01-01T11:12:31.841Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "k": "nwsalerts",
+   "label": "极端天气 · 美国气象局预警官方预警（实时）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "US weather alerts (NWS, api.weather.gov): 538 active · 5 extreme, 180 severe, 159 moderate, 181 minor · 71 polygons drawn, 467 zone-based alerts listed only · United States only · checked 2027-01-01 11:11 UTC",
+   "near": {
+    "nws": [
+     {
+      "event": "Flood Advisory",
+      "severity": "Minor",
+      "expires": "2027-01-01T08:45:00-08:00",
+      "sender": "NWS Los Angeles/Oxnard CA"
+     }
+    ]
+   }
+  },
+  {
+   "k": "gdacs",
+   "label": "官方预警 · GDACS 全球灾害预警官方预警（实时）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "GDACS current events (EC JRC / UN OCHA): 100 · 0 red, 4 orange, 96 green alert · earthquakes, cyclones, floods, volcanoes, droughts, wildfires · checked 2027-01-01 11:11 UTC",
+   "near": {
+    "gdacs": {
+     "name": "Earthquake in Fiji",
+     "type": "earthquake",
+     "level": "Green",
+     "severity": "Magnitude 4.6M, Depth:483.218km",
+     "from": "2027-01-01T08:21:52",
+     "id": 1585495,
+     "km": 1.836167906104255
+    }
+   }
+  },
+  {
+   "k": "tsunami",
+   "label": "海啸 · NOAA NCEI 1900 年以来历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 11:12 UTC",
+   "near": {
+    "date": "2011-03-11",
+    "place": "HONSHU ISLAND, JAPAN",
+    "cause": "earthquake",
+    "eqMagnitude": 9.1,
+    "maxWaterHeight": 39.26,
+    "deaths": 18423,
+    "runups": 6429,
+    "validity": "definite",
+    "id": 5413,
+    "km": 2.37965111722475
+   }
+  }
+ ]
+}

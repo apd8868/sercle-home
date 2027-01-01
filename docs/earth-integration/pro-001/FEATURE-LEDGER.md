@@ -243,3 +243,4 @@
 - P2.3c NOAA NCEI tsunami reports connected (CSP + www.ngdc.noaa.gov). Totals: 147 connected, 60 to connect, 3 blocked.
 - P2.3d PREM interior cross-section panel. Totals: 148 connected, 59 to connect, 3 blocked.
 - P2.3e EGM2008 gravity anomaly connected; crustal deformation blocked (licence). Totals: 149 connected, 57 to connect, 4 blocked.
+- P2.4a NWS alerts, GDACS alerts, tsunamis on global-events (CSP + api.weather.gov, www.gdacs.org). Totals: 152 connected, 54 to connect, 4 blocked.
