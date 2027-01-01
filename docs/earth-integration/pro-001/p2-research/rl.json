@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T15:31:27.438Z",
+ "when": "2027-01-01T15:36:39.726Z",
  "kind": "headless simulation",
  "res": [
   {
@@ -33,7 +33,7 @@
     "length_m": 443770.9,
     "area_m2": 12363711935,
     "area_method": "spherical excess, authalic sphere R=6371007.2 m",
-    "created": "2027-01-01T15:30:59.311Z"
+    "created": "2027-01-01T15:35:41.451Z"
    }
   },
   {
@@ -56,6 +56,31 @@
      "rects": 497
     },
     "s": "Vertical cross-section: 5192.1 km, 64 samples · elevation -5549 to 0 m (Terrain Tiles on land, ETOPO1 at sea, zoom 10, EGM96) · ocean temperature 2.2 to 18.6 °C (WOA23 annual mean, NOAA NCEI, 1°, 10 depths) · samples spaced by geodesic distance"
+   }
+  },
+  {
+   "name": "time series London: NASA POWER 1981-, trend per decade",
+   "ok": true,
+   "info": {
+    "lt": "时间序列 · NASA POWER 自 1981 年逐月单点序列再分析",
+    "s": "Time series at 51.500°, -0.130°: 1981–2025 monthly 2 m temperature and corrected precipitation; temperature trend +0.36 °C/decade (least squares on annual means) · NASA POWER, MERRA-2 reanalysis, 0.5° × 0.625° · reanalysis, not a station record"
+   }
+  },
+  {
+   "name": "uncertainty: trend 95 % with autocorrelation, comparison bias CI",
+   "ok": true,
+   "info": {
+    "lu": "不确定性 · 趋势与偏差的 95% 区间分析工具",
+    "s": "Uncertainty: temperature trend 0.36 ± 0.14 °C/decade, 95 % interval with lag-1 autocorrelation 0.09 (effective n 37.4 of 45 years, Santer et al. 2000); trend distinguishable from zero · statistical uncertainty of the fit only, not of the reanalysis itself · comparison bias -0.67 ± 0.30 mm/day (95 %, t with 11 df)"
+   }
+  },
+  {
+   "name": "dataset comparison GPCP vs POWER, >= 9 months, correlation",
+   "ok": true,
+   "info": {
+    "lc": "数据集对比 · GPCP 与 NASA POWER 降水分析工具",
+    "s": "Dataset comparison at 51.500°, -0.130°: 12 months 2025-10 to 2026-09: GPCP v2.3 mean 2.30, POWER 1.63 mm/day; POWER − GPCP bias -0.67 ± 0.30 (95 %), RMSD 0.81, correlation 0.97 · GPCP v2.3 monthly (NOAA NCEI, bundled) vs NASA POWER corrected precipitation (MERRA-2, daily averaged to months, at least 20 days)",
+    "n": 12
    }
   },
   {

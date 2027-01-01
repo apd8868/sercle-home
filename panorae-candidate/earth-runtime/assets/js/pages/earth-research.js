@@ -11,7 +11,8 @@
 const RA=6371007.2,D=Math.PI/180,NS='http://www.w3.org/2000/svg';
 let ctx=null,pts=[],drawn=null,panel=null,xsSeq=0,lastXs=null;
 const isOn=k=>!!window.EarthLayerControl?.isOn(k);
-const active=()=>isOn('measure')||isOn('xsection');
+const TS=['tseries','compare','uncert'];
+const active=()=>isOn('measure')||isOn('xsection')||TS.some(isOn);
 function geod(C,a,b){const g=new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a.lon,a.lat),C.Cartographic.fromDegrees(b.lon,b.lat),C.Ellipsoid.WGS84);return {m:g.surfaceDistance,az:((C.Math.toDegrees(g.startHeading)%360)+360)%360,g};}
 function area(P){   // spherical excess on the authalic sphere, m^2 (polygon closed implicitly)
  if(P.length<3)return null;let s=0;
@@ -40,8 +41,8 @@ function ensurePanel(){if(panel)return panel;panel=document.createElement('secti
  btn('Undo',()=>{pts.pop();update();});btn('Clear',()=>{pts=[];closed=false;update();});
  btn('Close polygon',()=>{closed=!closed;update();}).className='rl-close';
  btn('Export GeoJSON',()=>{if(pts.length<2)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(geojson(),null,1)],{type:'application/geo+json'}));a.download='panorae-measurement.geojson';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
- const m=document.createElement('div');m.className='rl-measure';const x=document.createElement('div');x.className='rl-xs';
- panel.append(h,bar,m,x);document.body.appendChild(panel);return panel;}
+ const m=document.createElement('div');m.className='rl-measure';const x=document.createElement('div');x.className='rl-xs';const ts=document.createElement('div');ts.className='rl-ts';
+ panel.append(h,bar,m,x,ts);document.body.appendChild(panel);return panel;}
 function measureText(){const {C}=ctx;if(pts.length<2)return pts.length?'1 point: '+pts[0].lat.toFixed(4)+'°, '+pts[0].lon.toFixed(4)+'°. Add another.':'No points yet.';
  const seg=[];for(let i=1;i<pts.length;i++){const g=geod(C,pts[i-1],pts[i]);seg.push(km(g.m)+' at '+g.az.toFixed(1)+'°');}
  const a=closed&&pts.length>2?area(pts):null;
@@ -49,12 +50,74 @@ function measureText(){const {C}=ctx;if(pts.length<2)return pts.length?'1 point:
 function update(){
  const mOn=isOn('measure'),xOn=isOn('xsection');
  if(!mOn)window.EarthStatus?.set('measure-status','');if(!xOn)window.EarthStatus?.set('xsection-status','');
- if(!mOn&&!xOn){panel?.remove();panel=null;redraw();return;}
+ for(const k of TS)if(!isOn(k))window.EarthStatus?.set(k+'-status','');
+ if(!mOn&&!xOn&&!TS.some(isOn)){panel?.remove();panel=null;redraw();return;}
  ensurePanel();panel.querySelector('.rl-close').textContent=closed?'Open line':'Close polygon';panel.querySelector('.rl-close').disabled=!mOn;
  const mt=measureText();panel.querySelector('.rl-measure').textContent=mOn?mt:'';
  if(mOn)window.EarthStatus?.set('measure-status','Spatial measurement: '+mt+' · geodesic on the WGS84 ellipsoid (Cesium EllipsoidGeodesic); bearings are initial azimuths from north; area by spherical excess on the authalic sphere · export as GeoJSON');
  redraw();
  if(xOn)void xsection();else panel.querySelector('.rl-xs').replaceChildren();
+ if(TS.some(isOn))void analysis();else panel.querySelector('.rl-ts').replaceChildren();
+}
+// ---- Time series, dataset comparison, uncertainty at the last clicked point ----
+// NASA POWER (power.larc.nasa.gov; MERRA-2 based; NASA open data, citation requested), direct browser request.
+const POWER='https://power.larc.nasa.gov/api/temporal/';let tsSeq=0,lastTs=null;const cache={};
+const pget=u=>cache[u]||(cache[u]=fetch(u,{signal:AbortSignal.timeout(45000)}).then(r=>{if(!r.ok)throw Error('NASA POWER '+r.status);return r.json();}).catch(e=>{delete cache[u];throw e;}));
+const tq=df=>{const z=1.959964;return z+(z**3+z)/(4*df)+(5*z**5+16*z**3+3*z)/(96*df*df)+(3*z**7+19*z**5+17*z**3-15*z)/(384*df**3);};   // Student t 97.5 % (Cornish-Fisher)
+function trend(x,y){   // OLS slope with lag-1 autocorrelation adjustment of the sample size (Santer et al. 2000)
+ const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let sxx=0,sxy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);}
+ const b=sxy/sxx,a=my-b*mx,e=y.map((v,i)=>v-a-b*x[i]);let c0=0,c1=0;for(let i=0;i<n;i++){c0+=e[i]*e[i];if(i)c1+=e[i]*e[i-1];}
+ const r1=Math.max(0,c1/c0),ne=Math.max(3,n*(1-r1)/(1+r1)),se=Math.sqrt(c0/(ne-2)/sxx),h=tq(ne-2)*se;return {b,a,se,h,r1,ne,n};}
+function pt(){return pts.length?pts[pts.length-1]:null;}
+async function analysis(){
+ const my=++tsSeq,box=panel?.querySelector('.rl-ts');if(!box)return;const p=pt();
+ if(!p){box.textContent='Time series: click a point on the globe.';for(const k of TS)if(isOn(k))window.EarthStatus?.set(k+'-status',({tseries:'Time series',compare:'Dataset comparison',uncert:'Uncertainty'})[k]+': click a point on the globe.');return;}
+ const la=p.lat.toFixed(3),lo=p.lon.toFixed(3),y1=new Date().getUTCFullYear()-1;box.textContent='Loading NASA POWER for '+la+'°, '+lo+'°…';
+ const out=document.createDocumentFragment(),svg=(W,H)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',String(W));s.setAttribute('height',String(H));return s;};
+ const add=(s,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;s.appendChild(e);return e;};
+ try{
+  let j=null,end=y1;for(const y of [y1,y1-1]){try{j=await pget(POWER+'monthly/point?parameters=T2M,PRECTOTCORR&community=RE&longitude='+lo+'&latitude='+la+'&start=1981&end='+y+'&format=JSON');end=y;break;}catch(e){if(y===y1-1)throw e;}}
+  if(my!==tsSeq)return;
+  const P=j.properties.parameter,fill=j.header.fill_value,mon=k=>Object.entries(P[k]).filter(([d])=>d.slice(4)!=='13').map(([d,v])=>[+d.slice(0,4)+(+d.slice(4)-0.5)/12,v===fill?null:v]);
+  const ann=k=>Object.entries(P[k]).filter(([d])=>d.slice(4)==='13').map(([d,v])=>[+d.slice(0,4),v===fill?null:v]).filter(x=>x[1]!=null);
+  const T=mon('T2M'),TA=ann('T2M'),PA=ann('PRECTOTCORR'),t0=TA[0][0],t1=TA[TA.length-1][0];
+  const tr=trend(TA.map(x=>x[0]),TA.map(x=>x[1])),trp=trend(PA.map(x=>x[0]),PA.map(x=>x[1]));lastTs={point:p,T,TA,PA,tr,trp};
+  const cell='NASA POWER monthly (MERRA-2, 0.5° × 0.625°), '+t0+'–'+t1+', '+la+'°, '+lo+'°';
+  if(isOn('tseries')||isOn('uncert')){
+   const W=420,H=120,l=34,r=8,X=y=>l+(y-t0)/(t1+1-t0)*(W-l-r),vs=T.map(x=>x[1]).filter(v=>v!=null),lo_=Math.floor(Math.min(...vs)),hi=Math.ceil(Math.max(...vs)),Y=v=>6+(1-(v-lo_)/((hi-lo_)||1))*(H-22),s=svg(W,H);
+   for(const v of [lo_,(lo_+hi)/2,hi])add(s,'text',{x:2,y:Y(v)+3,fill:'#9aa4b2','font-size':9},(+v.toFixed(0))+' °C');
+   for(let y=Math.ceil(t0/10)*10;y<=t1;y+=10)add(s,'text',{x:X(y),y:H-4,fill:'#9aa4b2','font-size':9,'text-anchor':'middle'},String(y));
+   add(s,'polyline',{points:T.filter(x=>x[1]!=null).map(x=>X(x[0])+','+Y(x[1])).join(' '),fill:'none',stroke:'#5ac8fa','stroke-width':.8,'stroke-opacity':.6});
+   add(s,'polyline',{points:TA.map(x=>X(x[0]+0.5)+','+Y(x[1])).join(' '),fill:'none',stroke:'#ffd166','stroke-width':1.8});
+   if(isOn('uncert')){const f=(y,d)=>tr.a+(tr.b+d)*y,xm=(t0+t1)/2,g=y=>tr.a+tr.b*y,up=[],dn=[];for(let y=t0;y<=t1;y++){const sp=Math.abs(y-xm)*tr.h;up.push(X(y+0.5)+','+Y(g(y)+sp));dn.unshift(X(y+0.5)+','+Y(g(y)-sp));}
+    add(s,'polygon',{points:up.concat(dn).join(' '),fill:'#ff9f43','fill-opacity':.25});}
+   add(s,'line',{x1:X(t0+0.5),x2:X(t1+0.5),y1:Y(tr.a+tr.b*t0),y2:Y(tr.a+tr.b*t1),stroke:'#ff9f43','stroke-width':1.5});
+   const h=document.createElement('p');h.className='fut-title';h.textContent='Time series: 2 m air temperature (monthly blue, annual yellow, trend orange)';out.append(h,s);
+   const tp=document.createElement('p');tp.textContent=cell+': annual mean '+(TA.reduce((a,b)=>a+b[1],0)/TA.length).toFixed(2)+' °C; trend '+(tr.b*10>=0?'+':'')+(tr.b*10).toFixed(2)+' °C/decade'+(isOn('uncert')?' ± '+(tr.h*10).toFixed(2)+' (95 %)':'')+'; precipitation '+(PA.reduce((a,b)=>a+b[1],0)/PA.length).toFixed(2)+' mm/day, trend '+(trp.b*10>=0?'+':'')+(trp.b*10).toFixed(2)+' mm/day per decade'+(isOn('uncert')?' ± '+(trp.h*10).toFixed(2):'')+'.';out.appendChild(tp);
+   if(isOn('tseries'))window.EarthStatus?.set('tseries-status','Time series at '+la+'°, '+lo+'°: '+t0+'–'+t1+' monthly 2 m temperature and corrected precipitation; temperature trend '+(tr.b*10>=0?'+':'')+(tr.b*10).toFixed(2)+' °C/decade (least squares on annual means) · NASA POWER, MERRA-2 reanalysis, 0.5° × 0.625° · reanalysis, not a station record');
+   if(isOn('uncert'))window.EarthStatus?.set('uncert-status','Uncertainty: temperature trend '+(tr.b*10).toFixed(2)+' ± '+(tr.h*10).toFixed(2)+' °C/decade, 95 % interval with lag-1 autocorrelation '+tr.r1.toFixed(2)+' (effective n '+tr.ne.toFixed(1)+' of '+tr.n+' years, Santer et al. 2000)'+(Math.abs(tr.b)>tr.h?'; trend distinguishable from zero':'; trend not distinguishable from zero')+' · statistical uncertainty of the fit only, not of the reanalysis itself');
+  }
+  if(isOn('compare')){
+   const g=window.EarthGpcp?await window.EarthGpcp.series(p.lat,p.lon):null;if(!g)throw Error('GPCP grid unavailable');
+   const a=g.months[0][0].replace('-',''),b=g.months[g.months.length-1][0].replace('-','');
+   const d=await pget(POWER+'daily/point?parameters=PRECTOTCORR&community=RE&longitude='+lo+'&latitude='+la+'&start='+a+'01&end='+b+String(new Date(Date.UTC(+b.slice(0,4),+b.slice(4,6),0)).getUTCDate())+'&format=JSON');if(my!==tsSeq)return;
+   const dv=d.properties.parameter.PRECTOTCORR,df=d.header.fill_value,acc={};for(const [k,v] of Object.entries(dv)){if(v===df)continue;const m=k.slice(0,4)+'-'+k.slice(4,6);(acc[m]=acc[m]||[]).push(v);}
+   const pairs=g.months.map(([m,v])=>[m,v,acc[m]&&acc[m].length>=20?acc[m].reduce((x,y)=>x+y,0)/acc[m].length:null]).filter(x=>x[1]!=null&&x[2]!=null);
+   if(pairs.length<3)throw Error('fewer than 3 overlapping months');
+   const n=pairs.length,dif=pairs.map(x=>x[2]-x[1]),bias=dif.reduce((x,y)=>x+y,0)/n,sd=Math.sqrt(dif.reduce((x,y)=>x+(y-bias)**2,0)/(n-1)),rmsd=Math.sqrt(dif.reduce((x,y)=>x+y*y,0)/n);
+   const ma=pairs.reduce((x,y)=>x+y[1],0)/n,mb=pairs.reduce((x,y)=>x+y[2],0)/n;let sab=0,saa=0,sbb=0;for(const [,u,v] of pairs){sab+=(u-ma)*(v-mb);saa+=(u-ma)**2;sbb+=(v-mb)**2;}const rr=saa&&sbb?sab/Math.sqrt(saa*sbb):null,ci=tq(n-1)*sd/Math.sqrt(n);
+   const W=420,H=110,l=34,r=8,mx=Math.max(1,...pairs.flatMap(x=>[x[1],x[2]])),X=i=>l+(i+0.5)/n*(W-l-r),Y=v=>6+(1-v/mx)*(H-22),s=svg(W,H),bw=(W-l-r)/n/3;
+   pairs.forEach((x,i)=>{add(s,'rect',{x:X(i)-bw,y:Y(x[1]),width:bw,height:Y(0)-Y(x[1]),fill:'#5ac8fa'});add(s,'rect',{x:X(i),y:Y(x[2]),width:bw,height:Y(0)-Y(x[2]),fill:'#c39bff'});add(s,'text',{x:X(i),y:H-4,fill:'#9aa4b2','font-size':8,'text-anchor':'middle'},x[0].slice(2));});
+   for(const v of [0,mx/2,mx])add(s,'text',{x:2,y:Y(v)+3,fill:'#9aa4b2','font-size':9},v.toFixed(1));
+   const h=document.createElement('p');h.className='fut-title';h.textContent='Dataset comparison: monthly precipitation, mm/day (GPCP blue, NASA POWER purple)';out.append(h,s);
+   const txt=n+' months '+pairs[0][0]+' to '+pairs[n-1][0]+': GPCP v2.3 mean '+ma.toFixed(2)+', POWER '+mb.toFixed(2)+' mm/day; POWER − GPCP bias '+(bias>=0?'+':'')+bias.toFixed(2)+(isOn('uncert')?' ± '+ci.toFixed(2)+' (95 %)':'')+', RMSD '+rmsd.toFixed(2)+', correlation '+(rr==null?'unavailable':rr.toFixed(2));
+   const cp=document.createElement('p');cp.textContent=txt+'. GPCP cell '+g.cell.join(', ')+' (2.5°) vs POWER point (0.5° × 0.625°): part of any difference is scale.';out.appendChild(cp);
+   window.EarthStatus?.set('compare-status','Dataset comparison at '+la+'°, '+lo+'°: '+txt+' · GPCP v2.3 monthly (NOAA NCEI, bundled) vs NASA POWER corrected precipitation (MERRA-2, daily averaged to months, at least 20 days)');
+   lastTs.compare={pairs,bias,sd,rmsd,r:rr,ci};
+   if(isOn('uncert'))window.EarthStatus?.set('uncert-status',(document.querySelector('.panel-note .uncert-status')?.textContent||'Uncertainty:')+' · comparison bias '+bias.toFixed(2)+' ± '+ci.toFixed(2)+' mm/day (95 %, t with '+(n-1)+' df)');
+  }
+  if(my!==tsSeq)return;box.replaceChildren(out);
+ }catch(e){if(my!==tsSeq)return;box.textContent='Time series unavailable: '+(e.message||e);for(const k of TS)if(isOn(k))window.EarthStatus?.fail(k+'-status',({tseries:'Time series',compare:'Dataset comparison',uncert:'Uncertainty'})[k],'NASA POWER / GPCP',e);}
 }
 async function xsection(){
  const my=++xsSeq,box=panel?.querySelector('.rl-xs');if(!box)return;
@@ -91,5 +154,5 @@ async function xsection(){
 }
 function capture(p){if(!active())return false;pts.push({lat:p.lat,lon:p.lon});update();return true;}
 function sync(C,viewer,on){ctx={C,viewer};update();}
-window.EarthResearch={sync,capture,points:()=>pts.map(p=>({...p})),set:list=>{pts=list.map(p=>({lat:+p.lat,lon:+p.lon}));closed=false;update();},close:v=>{closed=!!v;update();},geojson,lastSection:()=>lastXs,total:()=>ctx?total():null,area:()=>area(pts)};
+window.EarthResearch={sync,capture,points:()=>pts.map(p=>({...p})),set:list=>{pts=list.map(p=>({lat:+p.lat,lon:+p.lon}));closed=false;update();},close:v=>{closed=!!v;update();},geojson,lastSection:()=>lastXs,lastSeries:()=>lastTs,total:()=>ctx?total():null,area:()=>area(pts)};
 })();

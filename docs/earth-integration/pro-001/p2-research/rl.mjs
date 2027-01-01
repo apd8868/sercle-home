@@ -27,7 +27,15 @@ await earth().evaluate(()=>window.EarthResearch.set([{lat:40.5,lon:-70},{lat:36.
 s=await st('xsection-status');const sec=await earth().evaluate(()=>{const x=window.EarthResearch.lastSection();return x&&{n:x.length,minh:Math.min(...x.map(s=>s.h??0)),wet:x.filter(s=>s.T&&s.T[0][1]!=null).length,rects:document.querySelectorAll('.rl-xs rect').length}});
 ok('Atlantic section: seabed below -4000 m, ocean temperature at depth',!!l&&sec&&sec.n===64&&sec.minh<-4000&&sec.rects>100&&/ocean temperature -?\d+\.\d to \d+\.\d °C/.test(s||''),{l,sec,s});
 await shot('xsection-atlantic');
-await tick('^空间测量|^Spatial measurement');await tick('^垂直剖面|^Vertical cross-section');await p.waitForTimeout(1500);
+await tick('^空间测量|^Spatial measurement');await tick('^垂直剖面|^Vertical cross-section');
+const lt=await tick('^时间序列|^Time series'),lc=await tick('^数据集对比|^Dataset comparison'),lu=await tick('^不确定性|^Uncertainty');
+await earth().evaluate(()=>window.EarthResearch.set([{lat:51.5,lon:-0.13}]));await earth().evaluate(()=>window.EarthView.location(51.5,-0.13,6e6));await p.waitForTimeout(30000);
+s=await st('tseries-status');ok('time series London: NASA POWER 1981-, trend per decade',!!lt&&/Time series at 51\.500°, -0\.130°: 1981–20\d\d/.test(s||'')&&/°C\/decade/.test(s||''),{lt,s});
+s=await st('uncert-status');ok('uncertainty: trend 95 % with autocorrelation, comparison bias CI',!!lu&&/± \d\.\d\d °C\/decade, 95 %/.test(s||'')&&/effective n/.test(s||'')&&/comparison bias -?\d\.\d\d ± \d\.\d\d mm\/day/.test(s||''),{lu,s});
+s=await st('compare-status');const cm=await earth().evaluate(()=>window.EarthResearch.lastSeries()?.compare);
+ok('dataset comparison GPCP vs POWER, >= 9 months, correlation',!!lc&&cm&&cm.pairs.length>=9&&/correlation -?\d\.\d\d/.test(s||''),{lc,s,n:cm&&cm.pairs.length});
+await shot('timeseries-london');
+for(const r of ['^时间序列|^Time series','^数据集对比|^Dataset comparison','^不确定性|^Uncertainty'])await tick(r);await p.waitForTimeout(1500);
 const off=await earth().evaluate(()=>!document.querySelector('.rl-panel'));ok('both off: panel removed, clicks go back to the point query',off&&!(await st('measure-status')),off);
 ok('no page errors',errors.length===0,errors.slice(0,5));
 fs.writeFileSync(`${OUT}/rl.json`,JSON.stringify({when:new Date().toISOString(),kind:'headless simulation',res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();

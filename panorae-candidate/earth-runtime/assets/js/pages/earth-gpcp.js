@@ -43,5 +43,11 @@ async function at(lat,lon){
  const val=v/100,ano=an/100,mean=val-ano;
  return {month:m.months[kk].month,value:+val.toFixed(2),anomaly:+ano.toFixed(2),mean:+mean.toFixed(2),percent:mean>=0.5?Math.round(ano/mean*100):null,cell:[g.lat0-i*g.res,g.lon0+j*g.res]};
 }
-window.EarthGpcp={sync,at,shown:()=>!!layer,setMonth(x){month=x;if(ctx)void draw(ctx.C,ctx.viewer,true);}};
+// All bundled months at one cell (for dataset comparison in the Research Lab).
+async function series(lat,lon){
+ const [m,a]=await Promise.all([meta(),grid()]),g=m.grid,n=g.nlat*g.nlon;
+ const i=Math.max(0,Math.min(g.nlat-1,Math.round((g.lat0-lat)/g.res))),j=((Math.round((lon-g.lon0)/g.res)%g.nlon)+g.nlon)%g.nlon;
+ return {cell:[g.lat0-i*g.res,g.lon0+j*g.res],res:g.res,unit:m.unit,months:m.months.map((x,k)=>{const v=a[(k*2)*n+i*g.nlon+j];return [x.month,v===-32768?null:v/100];})};
+}
+window.EarthGpcp={sync,at,series,shown:()=>!!layer,setMonth(x){month=x;if(ctx)void draw(ctx.C,ctx.viewer,true);}};
 })();
