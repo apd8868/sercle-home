@@ -28,10 +28,22 @@ Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior sec
   Check: 38.3N 142.4E → 2011-03-11 Honshu, earthquake M9.1, max water height 39 m.
 - Labelled historical record, not a warning product. Full geology test 5/5, 0 page errors (cand.json, tsunami.jpg).
 
-## P2.3d Interior cross-section (2027-01-01 ~02:55 PT, headless simulation)
+## P2.3d Interior cross-section (2027-01-01 ~02:50 PT, headless simulation)
 - `earth-runtime/assets/js/pages/earth-prem.js` + `assets/data/earth/prem.json` (PREM, Dziewonski & Anderson 1981; isotropic,
   ocean replaced by crust; 88 rows from ObsPy TauP prem.nd, built by build_prem.py). No network access.
 - Panel over the globe: to-scale cut-away of crust, mantle, outer and inner core, plus Vp, Vs and density against depth with
   the core-mantle (2891 km) and inner-core (5149.5 km) boundaries. Hover reads model values; Vs = 0 is marked liquid.
   Check: 3000 km → Vp 8.25 km/s, Vs 0, density 10.07 g/cm³ (outer core).
 - New kind tag "Reference model / 参考模型" (was showing "not connected"). Full geology test 6/6, 0 page errors (cand.json, prem.jpg).
+
+## P2.3e Gravity field; crustal deformation blocked (2027-01-01 ~03:25 PT, headless simulation)
+- `earth-runtime/assets/js/pages/earth-gravity.js` + `assets/data/earth/gravity-egm2008.{png,i16,json}` (1.6 MB + 2.1 MB).
+  EGM2008 free-air anomaly computed by build_gravity.py (numpy; readmat.py reads the MATLAB v5 files without scipy):
+  degree/order 720, 0.25° cell centres, evaluated on the WGS84 ellipsoid, WGS84 normal field (even zonals to degree 10)
+  removed, spherical approximation. GFZ ICGEM and NGA earth-info time out from this host, so the coefficients come from
+  Zenodo 10.5281/zenodo.24956808 (CC BY 4.0); checked exactly against published C20, C21, C22, S22, C30.
+  Global: mean −0.47, std 31.7 mGal, range −361 to +679. Spot checks: Hawaii +503, Mariana Trench −344,
+  Puerto Rico Trench −223, Hudson Bay −36, Everest area +452 mGal (all in the expected range of published maps).
+- Click adds a "Free-air gravity anomaly" row. Full geology test 7/7, 0 page errors (cand.json, gravity.jpg).
+- Crustal deformation → BLOCKED: GSRM v2.1 is CC BY-NC-SA 3.0 (non-commercial); EarthScope velocity files need an
+  account; NGL MIDAS states no licence. Needs an Owner decision (see ledger.json blocker text).

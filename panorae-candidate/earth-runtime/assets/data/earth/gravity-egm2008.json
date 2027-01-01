@@ -1,0 +1,21 @@
+{
+ "source": "EGM2008 (Pavlis et al. 2012, NGA) free-air gravity anomaly, computed to degree/order 720 on the WGS84 ellipsoid, WGS84 normal field removed, spherical approximation",
+ "coefficients": "EGM2008 tide-free normalized coefficients via Zenodo 10.5281/zenodo.24956808 (CC BY 4.0), verified against published values",
+ "grid": {
+  "res": 0.25,
+  "lat0": 89.875,
+  "lon0": -179.875,
+  "nlat": 720,
+  "nlon": 1440,
+  "scale": 0.1,
+  "unit": "mGal",
+  "order": "rows north to south, int16 little-endian"
+ },
+ "colour": "blue -150, white 0, red +150 mGal (clipped)",
+ "stats": {
+  "min": -361.05145263671875,
+  "max": 678.6339111328125,
+  "mean": -0.47337767481803894,
+  "std": 31.666786193847656
+ }
+}

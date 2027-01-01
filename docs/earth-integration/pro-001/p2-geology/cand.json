@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T10:51:24.013Z",
+ "when": "2027-01-01T11:07:59.749Z",
  "kind": "headless simulation",
  "cand": true,
  "errors": [],
@@ -70,7 +70,7 @@
    "ok": true,
    "on": true,
    "shown": true,
-   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 10:50 UTC",
+   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 11:07 UTC",
    "near": {
     "date": "2011-03-11",
     "place": "HONSHU ISLAND, JAPAN",
@@ -97,6 +97,20 @@
     0,
     10.073462600000001
    ]
+  },
+  {
+   "k": "gravity",
+   "label": "重力场 · EGM2008 自由空气异常参考模型",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Gravity field: EGM2008 free-air anomaly (Pavlis et al. 2012, NGA), degree/order 720, 0.25° grid · blue −150 → white 0 → red +150 mGal · global std 31.7 mGal · static model, not a local survey",
+   "near": {
+    "mgal": -343.70000000000005,
+    "cellLat": 11.375,
+    "cellLon": 142.125,
+    "res": 0.25
+   }
   }
  ]
 }

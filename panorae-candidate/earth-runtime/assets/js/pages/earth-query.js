@@ -246,6 +246,7 @@ function render(state){
   // Nearest PB2002 boundary step (within 150 km).
   {const pl=state.plate;if(pl&&!pl.failed&&pl.boundary)row(dl,'Plate boundary',pl.boundary+' · '+pl.type+' · '+pl.velocity+' mm/yr (azimuth '+pl.azimuth+'°)','Bird (2003) PB2002 · relative velocity, model · step '+Math.round(pl.km)+' km away');}
   {const f=state.fault;if(f&&!f.failed&&f.type)row(dl,'Active fault',(f.name||'unnamed fault')+' · '+f.type+(f.slipRate!=null?' · '+f.slipRate+' mm/yr net slip':''),'GEM Global Active Faults'+(f.catalog?' ('+f.catalog+')':'')+' · trace '+Math.round(f.km)+' km away');}
+  {const g=state.gravity;if(g&&!g.failed&&Number.isFinite(g.mgal))row(dl,'Free-air gravity anomaly',(g.mgal>0?'+':'')+g.mgal.toFixed(1)+' mGal','EGM2008 degree/order 720 · '+g.res+'° cell at '+g.cellLat.toFixed(3)+', '+g.cellLon.toFixed(3)+' · model');}
   {const t=state.tsunami;if(t&&!t.failed&&t.date)row(dl,'Tsunami report',t.date+' · '+t.place+' · '+t.cause+(t.eqMagnitude!=null?' M'+t.eqMagnitude:'')+(t.maxWaterHeight!=null?' · max water height '+t.maxWaterHeight+' m':'')+(t.deaths!=null?' · '+t.deaths+' deaths':''),'NOAA NCEI Global Historical Tsunami Database (event '+t.id+', '+t.validity+') · source '+Math.round(t.km)+' km away');}
   // NASA GIBS science layers that are on: colour band at the point, date and scope.
   for(const g of (Array.isArray(state.gibs)?state.gibs:[])){
@@ -308,6 +309,7 @@ function render(state){
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
    fill(get(window.EarthTectonics&&(layer('plates')||layer('platevel')),()=>window.EarthTectonics.nearest(p.lat,p.lon)),v=>{state.plate=v;}),
    fill(get(window.EarthTectonics&&layer('faults'),()=>window.EarthTectonics.nearestFault(p.lat,p.lon)),v=>{state.fault=v;}),
+   fill(get(window.EarthGravity&&layer('gravity'),()=>window.EarthGravity.at(p.lat,p.lon)),v=>{state.gravity=v;}),
    fill(get(window.EarthTsunami&&layer('tsunami'),()=>window.EarthTsunami.nearest(p.lat,p.lon)),v=>{state.tsunami=v;}),
    fill(get(window.EarthGibs&&window.EarthGibs.keys.some(layer),()=>window.EarthGibs.point(p.lat,p.lon,pixel)),v=>{state.gibs=v;})]);
  }
