@@ -233,3 +233,6 @@
 ## Update 2027-01-01 P2.1 NASA GIBS engine
 - 19 items connected (ledger.json status "CONNECTED (P2.1 GIBS)", each with source, resolution, update, limits, test).
 - Totals: 132 connected, 75 to connect, 3 blocked (of 210). Evidence: p2-gibs/.
+
+## Update 2027-01-01 P2.2 NOAA SWPC space weather
+- 10 items connected (status "CONNECTED (P2.2 SWPC)"); CME left: needs a key. Totals: 142 connected, 65 to connect, 3 blocked.

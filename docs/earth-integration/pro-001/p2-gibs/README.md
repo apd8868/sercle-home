@@ -1,4 +1,4 @@
-# P2.1 NASA GIBS science layer engine (headless simulation, software GL, 2027-01-01 ~02:30 PT)
+# P2.1 NASA GIBS science layer engine (headless simulation, software GL, 2027-01-01 ~02:00 PT)
 
 `earth-runtime/assets/js/pages/earth-gibs.js`: one registry entry per control (GIBS id, tile level, colour map, data kind,
 honest scope). Newest date from GIBS DescribeDomains at switch-on; click query reads the same tile through the GIBS colour
