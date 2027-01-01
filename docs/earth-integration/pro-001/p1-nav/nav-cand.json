@@ -1,0 +1,282 @@
+{
+ "when": "2027-01-01T07:33:47.691Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "steps": [
+  {
+   "name": "start #global-events",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "street map on",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "街道地图",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "三维地球"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": true,
+   "globeVisible": false
+  },
+  {
+   "name": "back to globe",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "place selected: 东京",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 1,
+   "lat": 35.67,
+   "lon": 139.65,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "explore street from place (3D street level)",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 1,
+   "lat": 35.67,
+   "lon": 139.65,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "street map at Tokyo",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "街道地图",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "三维地球"
+   ],
+   "h": 1,
+   "lat": 35.67,
+   "lon": 139.65,
+   "streetVisible": true,
+   "globeVisible": false
+  },
+  {
+   "name": "globe follows the panned street map (east of Tokyo)",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 1,
+   "lat": 35.67,
+   "lon": 139.66,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "reset view",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "fullscreen on",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": true,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "fullscreen off",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "event centre",
+   "ok": true,
+   "hash": "#event-center",
+   "badge": "设计参考 · 非实时",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": []
+  },
+  {
+   "name": "Back -> globe",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "Forward -> event centre",
+   "ok": true,
+   "hash": "#event-center",
+   "badge": "设计参考 · 非实时",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": []
+  },
+  {
+   "name": "Back again",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "tab Earth systems",
+   "ok": true,
+   "hash": "#living-earth",
+   "badge": "三维地球",
+   "title": "地球全景",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "street on Earth systems",
+   "ok": true,
+   "hash": "#living-earth",
+   "badge": "街道地图",
+   "title": "地球全景",
+   "fs": false,
+   "mapBtn": [
+    "三维地球"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": true,
+   "globeVisible": false
+  },
+  {
+   "name": "Back from street page -> global events globe",
+   "ok": true,
+   "hash": "#global-events",
+   "badge": "三维地球",
+   "title": "全球自然事件",
+   "fs": false,
+   "mapBtn": [
+    "街道地图"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": false,
+   "globeVisible": true
+  },
+  {
+   "name": "Forward -> Earth systems (globe or street restored)",
+   "ok": true,
+   "hash": "#living-earth",
+   "badge": "街道地图",
+   "title": "地球全景",
+   "fs": false,
+   "mapBtn": [
+    "三维地球"
+   ],
+   "h": 11500,
+   "lat": 18,
+   "lon": 18,
+   "streetVisible": true,
+   "globeVisible": false
+  }
+ ]
+}
