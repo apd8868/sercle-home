@@ -13,7 +13,7 @@
   evolution / habitability.
 - fut.json 11/11, 0 page errors (headless simulation).
 
-## P2.7b Scenario warming maps on the globe (2027-01-01 ~07:20 PT)
+## P2.7b Scenario warming maps on the globe (2027-01-01 ~07:00 PT)
 - AR6 WGI SPM.5 panels a2, b1–b3 (CEDA, CC BY 4.0; NetCDF3 read with scipy): CMIP6 multi-model mean annual warming at
   1, 1.5, 2 and 4 °C global warming, 1° → PNG + .i16 in `assets/data/earth/ar6/` (build_spm5.py). Check: area-weighted
   means 1.02 / 1.50 / 2.00 / 4.01 °C, matching each level.
@@ -23,3 +23,13 @@
 - Fixes: map kept the old scenario after a new one was ticked (now follows the newly ticked one); overlapping redraws
   duplicated panel content (now built off-screen, newest redraw wins).
 - fut.json 15/15, 0 page errors (headless simulation).
+
+## P2.7c Plate motion and ocean basins (2027-01-01 ~07:30 PT)
+- Plate motion: present-day velocities from the MULLER2019 model (Müller et al. 2019, CC BY 4.0) via the GPlates Web
+  Service (already an allowed host), 1° grid snapshot → `geo-future/plates-vel.i32`. MERDITH2021 was checked first and
+  rejected for this: at 0 Ma every plate drifts ~35–50 mm/yr north (Eurasia 53 mm/yr N), unlike GPS. MULLER2019:
+  Australia 66.5 mm/yr N27°E, Pacific 73 mm/yr WNW, Eurasia 24 mm/yr NE. Arrows = 5 Myr displacement at today's rate.
+  Plate names: MULLER2019 feature names plus the EarthByte ID convention for the 8 major plates; else the ID.
+- Ocean basins: Seton et al. 2020 ocean floor age + full spreading rate (Zenodo 6782543, CC BY 4.0); only the two
+  6′ grids and README read from the 915 MB archive by HTTP range. Mean age 64 Ma, oldest 338.7 Ma.
+- Click query: plate speed/direction/name; crust age and spreading rate. fut.json 18/18, 0 page errors.

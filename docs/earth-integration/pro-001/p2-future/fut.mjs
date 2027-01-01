@@ -28,5 +28,12 @@ s=await st('ssp119-status');ok('SSP1-1.9 own status',/SSP1-1\.9 in 2090/.test(s|
 await shot('future-2090');
 mp=await earth().evaluate(()=>window.EarthFuture.map());ok('map follows the last ticked scenario: SSP5-8.5 2090 (+4.3) -> +4 degC map',mp.scenario==='ssp585'&&mp.level==='4',mp);
 await tick('^SSP5-8\\.5');await p.waitForTimeout(1500);ok('SSP5-8.5 off clears its status',!(await st('ssp585-status')),null);
+for(const r of ['^温度异常|^Temperature anomaly','^海平面变化|^Sea level change','^冰|^Ice extent','^不确定性|^Uncertainty','^SSP1-1\\.9','^SSP2-4\\.5'])await tick(r);
+const lp=await tick('^板块移动|^Plate motion'),lb=await tick('^海盆|^Ocean basins');await earth().evaluate(()=>window.EarthView.location(-10,150,2.2e7));await p.waitForTimeout(12000);
+s=await st('platemotion-status');ok('plate motion arrows (MULLER2019)',!!lp&&await earth().evaluate(()=>window.EarthGeoFuture.shown('platemotion'))&&/Plate motion today: \d+ arrows/.test(s||''),{lp,s});
+s=await st('oceanbasins-status');ok('ocean floor age layer (Seton 2020), mean 64 Ma',!!lb&&await earth().evaluate(()=>window.EarthGeoFuture.shown('oceanbasins'))&&/mean 64 Ma/.test(s||''),{lb,s});
+const qa2=await earth().evaluate(async()=>({aus:await window.EarthGeoFuture.at(-25,135),mar:await window.EarthGeoFuture.at(0,-15),pac:await window.EarthGeoFuture.at(20,155)}));
+ok('query: Australia ~67 mm/yr NNE; Atlantic ridge young; W Pacific old',qa2.aus.plate.plate==='Australia'&&qa2.aus.plate.speed>55&&qa2.aus.plate.speed<80&&qa2.aus.plate.azimuth<45&&qa2.mar.ocean.age!=null&&qa2.mar.ocean.age<20&&qa2.pac.ocean.age>140,qa2);
+await shot('geofuture-plates-ocean');
 ok('no page errors',errors.length===0,errors.slice(0,5));
 fs.writeFileSync(`${OUT}/fut.json`,JSON.stringify({res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();

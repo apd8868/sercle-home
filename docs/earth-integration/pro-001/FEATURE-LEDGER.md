@@ -263,3 +263,4 @@
 - P2.6d paleo sea level (PANALESIS, Franziskakis et al. 2025). Totals: 178 connected, 22 to connect, 10 blocked.
 - P2.6e Earth & Moon formation + origin of life (cited events, Wikidata CC0 localities). P2.6 complete. Totals: 180 connected, 20 to connect, 10 blocked.
 - P2.7a Future Earth: 5 SSP scenarios + temperature, sea level, sea ice, uncertainty (AR6 SPM.8, CC BY 4.0). Totals: 189 connected, 11 to connect, 10 blocked.
+- P2.7c plate motion (MULLER2019 via GPlates) + ocean basins (Seton 2020 age grid). Totals: 191 connected, 9 to connect, 10 blocked.
