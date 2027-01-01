@@ -28,6 +28,10 @@ s=await st('fossils-status');const dv=await earth().evaluate(()=>document.queryS
 ok('fossils at 65 Ma reconstructed + diversity panel shows End-Cretaceous',!!l&&/Fossils at 65 Ma/.test(s||'')&&/End-Cretaceous/.test(dv||'')&&/Cretaceous–Paleogene/.test(dv||''),{l,s,dv});
 await p.screenshot({path:`${OUT}/fossils-65.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
 const q2=await earth().evaluate(()=>window.EarthHistory.query(0,-150));ok('ocean point not on a plate gives null, not 999.99',q2&&q2.then===null||q2&&Math.abs(q2.then[0])<=90,q2);
+await earth().evaluate(()=>window.EarthHistory.setTime(250));l=await tick('^古气候|^Paleoclimate');await p.waitForTimeout(12000);
+s=await st('paleoclimate-status');const pcx=await earth().evaluate(()=>document.querySelector('.pc-panel p')?.textContent||null);
+ok('paleoclimate at 250 Ma (end-Permian hothouse)',!!l&&/Paleoclimate at 250 Ma: global mean surface temperature 32\.86/.test(s||'')&&/Nearest map 250 Ma/.test(pcx||''),{l,s,pcx});
+await p.screenshot({path:`${OUT}/paleoclimate-250.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
 const feed=()=>p.evaluate(()=>document.querySelector('#planet-info .feed')?.textContent||'');
 let f=await feed();ok('data panel: no off-page core layers',!/USGS|EONET|GFS|IMERG/.test(f)&&/Ancient continents/.test(f),f.slice(0,300));
 await p.goto('https://panorae.sercle.com/#global-events',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(20000);

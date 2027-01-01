@@ -97,6 +97,35 @@ async function drawDiversity(){
  const near=j.extinctions.find(e=>Math.abs(e[1]-ma)<=5),st=stages.find(x=>x[1]>=ma&&x[2]<=ma);
  const p=document.createElement('p');p.textContent=(st?'At '+fmt(ma)+': '+st[0]+' stage, '+st[3]+' genera sampled. ':'Before the Phanerozoic record charted here. ')+(near?'Mass extinction: '+near[0]+' ('+near[2]+', '+near[1]+' Ma). ':'')+'Red lines: big five extinctions; yellow: current time. Snapshot '+j.retrieved+'.';divPanel.appendChild(p);
 }
+// Paleoclimate: Scotese et al. 2021 global mean surface temperature for 100 stage-level maps (0-540 Ma, Zenodo
+// 8238875, CC BY 4.0), means computed from the maps (assets/data/earth/paleoclimate.json). The maps use Scotese's
+// PALEOMAP geography, not MERDITH2021, so only the global curve and the zonal profile at the nearest map are shown.
+let pcP=null,pcPanel=null;
+const pcData=()=>pcP||(pcP=fetch('assets/data/earth/paleoclimate.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('paleoclimate '+r.status);return r.json();}).catch(e=>{pcP=null;throw e;}));
+async function paleoclimate(){
+ const stat=m=>window.EarthStatus?.set('paleoclimate-status',m);
+ if(!window.EarthLayerControl?.isOn('paleoclimate')){pcPanel?.remove();pcPanel=null;stat('');return;}
+ try{const j=await pcData(),S=j.series;if(!window.EarthLayerControl?.isOn('paleoclimate'))return;
+  const near=S.reduce((b,x)=>Math.abs(x[0]-ma)<Math.abs(b[0]-ma)?x:b,S[0]);
+  const NS='http://www.w3.org/2000/svg',W=420,H=150,L=34,R=10,T=12,B=22,X=a=>L+(540-a)/540*(W-L-R),lo=5,hi=40,Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  if(!pcPanel){pcPanel=document.createElement('section');pcPanel.className='prem-panel pc-panel';const h=document.createElement('strong');h.textContent='Global mean surface temperature (Scotese et al. 2021)';pcPanel.appendChild(h);document.body.appendChild(pcPanel);}
+  pcPanel.querySelectorAll('svg,p').forEach(e=>e.remove());
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',String(W));s.setAttribute('height',String(H));
+  const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;s.appendChild(e);return e;};
+  for(const v of [10,20,30,40]){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#2a3342'});el('text',{x:4,y:Y(v)+3,fill:'#9aa4b2','font-size':10},v+' °C');}
+  for(const a of [500,400,300,200,100,0])el('text',{x:X(a),y:H-6,fill:'#9aa4b2','font-size':10,'text-anchor':'middle'},a+' Ma');
+  el('line',{x1:L,x2:W-R,y1:Y(14.31),y2:Y(14.31),stroke:'#5a6b80','stroke-dasharray':'2 3'});
+  el('polyline',{points:S.map(x=>X(x[0])+','+Y(x[1])).join(' '),fill:'none',stroke:'#ff9f43','stroke-width':1.8});
+  if(ma<=540)el('line',{x1:X(ma),x2:X(ma),y1:T,y2:H-B,stroke:'#ffd166','stroke-width':2});
+  pcPanel.appendChild(s);
+  const z=document.createElementNS(NS,'svg');z.setAttribute('viewBox','0 0 420 60');z.setAttribute('width','420');z.setAttribute('height','60');
+  near[2].forEach((v,q)=>{const x=10+q*22,hgt=Math.max(1,(v+50)/90*44),r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',50-hgt);r.setAttribute('width','18');r.setAttribute('height',String(hgt));r.setAttribute('fill',v>=20?'#ff7a45':v>=0?'#ffd166':'#5ac8fa');const tt=document.createElementNS(NS,'title');tt.textContent=(-90+q*10)+'° to '+(-80+q*10)+'°: '+v+' °C';r.appendChild(tt);z.appendChild(r);});
+  const zl=document.createElementNS(NS,'text');zl.setAttribute('x','10');zl.setAttribute('y','59');zl.setAttribute('fill','#9aa4b2');zl.setAttribute('font-size','9');zl.textContent='90°S · zonal mean by 10° band · 90°N';z.appendChild(zl);pcPanel.appendChild(z);
+  const odd=near[0]===65;
+  const p=document.createElement('p');p.textContent='Nearest map '+near[0]+' Ma: global mean '+near[1]+' °C (today\'s map 14.3 °C, dashed), equator band '+near[2][9]+' °C, poles '+near[2][0]+' / '+near[2][17]+' °C.'+(odd?' This dataset\'s 65 Ma map is far colder than 60 and 70 Ma (22.2, 20.8 °C); shown as published.':'')+' Model (HadCM3L) adjusted to δ¹⁸O proxies and climate-sensitive rocks.';pcPanel.appendChild(p);
+  stat('Paleoclimate at '+fmt(ma)+': global mean surface temperature '+near[1]+' °C (nearest map '+near[0]+' Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C');}
+ catch(e){window.EarthStatus?.fail('paleoclimate-status','Paleoclimate','paleoclimate.json (Scotese et al. 2021)',e);}
+}
 async function intervals(keys){
  const j=await ics(),L=j.intervals;
  return keys.map(k=>{const name=k.slice(4);const x=L.find(i=>i.name.toLowerCase()===name&&(i.type==='eon'||i.type==='era'));if(!x)return null;
@@ -125,13 +154,14 @@ async function refresh(){
  pn.querySelector('.history-info').textContent=(lab||'')+' · reconstructions: MERDITH2021, 0–1000 Ma';
 }
 function setTime(t){ma=Math.max(0,Math.min(MAX,Math.round(t/5)*5));clearTimeout(timer);
- timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);},150);void refresh();}
+ timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);void paleoclimate();},150);void refresh();}
 let lastIcs='';
 async function sync(C,viewer,on){
  ctx={C,viewer};
  const icsKeys=['ics:hadean','ics:archean','ics:proterozoic','ics:phanerozoic','ics:paleozoic','ics:mesozoic','ics:cenozoic'].filter(on);
- const any=on('paleocoast')||on('paleoplates')||on('fossils')||icsKeys.length;
+ const any=on('paleocoast')||on('paleoplates')||on('fossils')||on('paleoclimate')||icsKeys.length;
  showPanel(!!any);
+ void paleoclimate();
  if(!on('fossils')){drop(viewer,'fossils');divPanel?.remove();divPanel=null;window.EarthStatus?.set('fossils-status','');}else if(!prims.fossils)void fossils(C,viewer);
  for(const k of ['paleocoast','paleoplates']){
   if(!on(k)){drop(viewer,k);window.EarthStatus?.set(k+'-status','');}

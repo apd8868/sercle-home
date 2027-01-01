@@ -19,7 +19,7 @@
   - A panel update after the page closed threw "reading 'querySelector'" → guarded.
 - hist.json 9/9, 0 page errors. Pages: Earth history, Global events (data panel check).
 
-## P2.6b Fossils and extinction events (2027-01-01 ~06:20 PT)
+## P2.6b Fossils and extinction events (2027-01-01 ~06:05 PT)
 - Layer `fossils` (Earth history): PBDB collection clusters (colls/summary level 2, animals and plants, age mostly
   within ±5 Myr), live; present-day coordinates reconstructed with GPlates MERDITH2021 (POST, 999.99 = not on a plate),
   so fossils sit on the drawn continents. CSP: exact host https://paleobiodb.org.
@@ -29,3 +29,12 @@
 - Fixes: first version listed 300 occurrences in taxonomic order (all molluscs, one region) → clusters; diversity drew
   unsorted stages (zigzag) → sorted; point query now returns null instead of 999.99 off-plate.
 - hist.json 11/11, 0 page errors.
+
+## P2.6c Paleoclimate (2027-01-01 ~06:35 PT)
+- Scotese et al. 2021 paleotemperature maps (Zenodo 8238875, CC BY 4.0; 100 stage-level 1° maps, 0–540 Ma). Global mean
+  (cos-latitude weighted) and 10° zonal means computed by build_paleoclimate.py → `assets/data/earth/paleoclimate.json`.
+  The maps use PALEOMAP geography, so they are not drawn on the MERDITH2021 continents; a curve and zonal bars are shown.
+- Checks: 0 Ma 14.31 °C; 55 Ma 24.06 °C (PETM); 250 Ma 32.86 °C (end-Permian hothouse, equator 38.7 °C, poles ~11 °C).
+- The dataset's 65 Ma map gives 8.09 °C, far below 60 Ma (22.16) and 70 Ma (20.76); the accompanying PDF has no table
+  to compare. Shown as published, with a note in the panel — not smoothed or removed.
+- Panel placed bottom right (first placement overlapped the diversity panel). hist.json 12/12, 0 page errors.

@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T14:07:20.741Z",
+ "when": "2027-01-01T14:16:07.589Z",
  "kind": "headless simulation",
  "errors": [],
  "res": [
@@ -80,14 +80,23 @@
    }
   },
   {
+   "name": "paleoclimate at 250 Ma (end-Permian hothouse)",
+   "ok": true,
+   "info": {
+    "l": "古气候 · 全球平均温度（Scotese 等 2021）参考模型",
+    "s": "Paleoclimate at 250 Ma: global mean surface temperature 32.86 °C (nearest map 250 Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C",
+    "pcx": "Nearest map 250 Ma: global mean 32.86 °C (today's map 14.3 °C, dashed), equator band 38.7 °C, poles 11.4 / 11.9 °C. Model (HadCM3L) adjusted to δ¹⁸O proxies and climate-sensitive rocks."
+   }
+  },
+  {
    "name": "data panel: no off-page core layers",
    "ok": true,
-   "info": "Fossils at 65 Ma (±5 Myr, Phanerozoic › Cenozoic › Paleogene › Paleocene): 542 PBDB collection clusters (10,400 collections, 78,423 animal and plant occurrences), 18 clusters not on a reconstructed plate · size and colour by occurrence count · positions reconstructed with MERDITH2021 · Paleobiology "
+   "info": "Paleoclimate at 250 Ma: global mean surface temperature 32.86 °C (nearest map 250 Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C\nFossils at 250 Ma (±5 Myr, Phanerozoic › Mesozoic › Triassic "
   },
   {
    "name": "data panel: on-page core layers still listed (global events)",
    "ok": true,
-   "info": "USGS · M4.5+ · 24 h · 5 · 14:07:05 UTC\nNASA EONET · 风暴与火山 · 36 · 14:05:08 UTC\nCesium · 三维地球"
+   "info": "USGS · M4.5+ · 24 h · 5 · 14:15:40 UTC\nNASA EONET · 风暴与火山 · 36 · 14:13:40 UTC\nCesium · 三维地球"
   }
  ]
 }
