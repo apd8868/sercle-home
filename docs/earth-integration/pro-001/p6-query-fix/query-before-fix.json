@@ -1,0 +1,44 @@
+{
+ "when": "2027-01-01T19:08:58.343Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "n": "weather: point query panel opens with rows incl. \"Radiosonde\" and no page error",
+   "ok": false,
+   "i": {
+    "l": "探空廓线 · 高空气温、露点、湿度、风（NOAA IGRA2）观测（存档，约延迟 1–4 天）",
+    "tail": "",
+    "errs": [
+     "layer is not defined"
+    ]
+   }
+  },
+  {
+   "n": "oceans: point query panel opens with rows incl. \"Undersea feature\" and no page error",
+   "ok": false,
+   "i": {
+    "l": "海底地名 · 海沟、海山、海岭、海盆（GEBCO 地名录）参考数据（静态）",
+    "tail": "",
+    "errs": [
+     "layer is not defined"
+    ]
+   }
+  },
+  {
+   "n": "geology: point query panel opens with rows and no page error",
+   "ok": false,
+   "i": {
+    "l": "板块边界参考数据（静态）",
+    "tail": "",
+    "errs": [
+     "layer is not defined"
+    ]
+   }
+  }
+ ],
+ "errors": [
+  "layer is not defined",
+  "layer is not defined",
+  "layer is not defined"
+ ]
+}

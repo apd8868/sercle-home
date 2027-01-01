@@ -1,0 +1,34 @@
+{
+ "when": "2027-01-01T19:06:47.076Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "n": "weather: point query panel opens with rows incl. \"Radiosonde\" and no page error",
+   "ok": true,
+   "i": {
+    "l": "探空廓线 · 高空气温、露点、湿度、风（NOAA IGRA2）观测（存档，约延迟 1–4 天）",
+    "tail": "027-01-01 18:51 UTC · NOAA Aviation Weather Center\nRadiosonde\nPittsburgh/Greater Pittsburgh (USM00072520), 5 km · launch 2026-12-28 12:00 UTC · 850 hPa T/Td -2.7 °C / -2.7 °C · 500 hPa -21.2 °C / -23.3 °C · 0 °C level 554 m (computed)\nNOAA NCEI IGRA2, observed",
+    "errs": []
+   }
+  },
+  {
+   "n": "oceans: point query panel opens with rows incl. \"Undersea feature\" and no page error",
+   "ok": true,
+   "i": {
+    "l": "海底地名 · 海沟、海山、海岭、海盆（GEBCO 地名录）参考数据（静态）",
+    "tail": " Feature Names, www.gebco.net\n水深来源\n实测 · 多波束测深 (TID 11)\nGEBCO_2026 TID · 15″ 网格单元\n海浪（波高 · 周期）\n1.9 m · 10.3 s · 来自 ENE (66°)\nNOAA WaveWatch III · 2027-01-01 19:00 UTC 模式预报 · 模式格点 11.5°, 142.0°\n海表温度\n28.1 °C\nNASA JPL MUR GHRSST L4 · 2026-12-31 逐日分析 · ±0.1 °C 色阶分辨率",
+    "errs": []
+   }
+  },
+  {
+   "n": "geology: point query panel opens with rows and no page error",
+   "ok": true,
+   "i": {
+    "l": "板块边界参考数据（静态）",
+    "tail": "11830Z VRB01KT CAVOK 02/M10 Q1007 NOSIG\n实测 · METAR RJTT (15 km) · 2027-01-01 18:30 UTC · NOAA Aviation Weather Center\nPlate boundary\nOK-PS · continental transform fault · 35.7 mm/yr (azimuth 137°)\nBird (2003) PB2002 · relative velocity, model · step 88 km away",
+    "errs": []
+   }
+  }
+ ],
+ "errors": []
+}

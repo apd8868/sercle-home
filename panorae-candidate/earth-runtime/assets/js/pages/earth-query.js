@@ -127,6 +127,9 @@ function tileSuspect(state){
  const d=Math.abs(ref-q);if(!(d>Math.max(25,Math.abs(q)*.02)))return false;
  return Math.abs(state.lon)>=179.5||(q===0&&ref<=-50);
 }
+// layer on/off as the runtime checkbox says; render() needs it too (it was only defined inside query(), so a panel
+// row guarded by layer() threw 'layer is not defined' - found by the EARTH-PRO-001 P6.1 control sweep)
+const layer=k=>!!document.querySelector('[data-layer="'+k+'"]')?.checked;
 function render(state){
   last=state;panel.replaceChildren();
   const head=document.createElement('header');
@@ -302,7 +305,6 @@ function render(state){
   // 'failed' rows say unavailable; null means the source does not apply here (e.g. waves on land).
   const FAIL={failed:true};
   const get=(on,f)=>on?Promise.race([Promise.resolve().then(f).then(v=>v??null),new Promise(r=>setTimeout(()=>r(FAIL),25000))]).catch(()=>FAIL):Promise.resolve(null);
-  const layer=k=>!!document.querySelector('[data-layer="'+k+'"]')?.checked;
   // Each row fills in as its source answers, so a slow source never holds the others at Loading.
   const ok=v=>v===FAIL?null:v;
   const fill=(p,set)=>p.then(v=>{if(id!==seq)return;set(v);render(state);});
