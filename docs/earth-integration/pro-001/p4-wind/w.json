@@ -1,0 +1,104 @@
+{
+ "when": "2027-01-01T17:17:02.474Z",
+ "kind": "headless simulation + numerical",
+ "res": [
+  {
+   "name": "particle seeds: equal density per km2 at all latitudes (70-80N vs 0-10N ~1.0; old uniform-latitude ~3.8)",
+   "ok": true,
+   "info": {
+    "areaSeed": true,
+    "newRatio": 1.004,
+    "oldRatio": 3.87
+   }
+  },
+  {
+   "name": "WMO barbs: 50 kt pennant, 65 kt pennant+full+half, 15 kt full+half, 2 kt calm",
+   "ok": true,
+   "info": {
+    "b50": {
+     "flags": 1,
+     "full": 0,
+     "half": 0
+    },
+    "b65": {
+     "flags": 1,
+     "full": 1,
+     "half": 1
+    },
+    "b15": {
+     "flags": 0,
+     "full": 1,
+     "half": 1
+    },
+    "b2": {
+     "flags": 0,
+     "full": 0,
+     "half": 0
+    },
+    "l10": [
+     9,
+     11,
+     15,
+     17,
+     18.6
+    ],
+    "lup": [
+     10.2,
+     13.4,
+     16.6,
+     18.2
+    ]
+   }
+  },
+  {
+   "name": "learn arrows: length strictly increases with speed at 10 m (to 30 m/s) and aloft (to 75 m/s); 25 vs 29 m/s now differ",
+   "ok": true,
+   "info": {
+    "b50": {
+     "flags": 1,
+     "full": 0,
+     "half": 0
+    },
+    "b65": {
+     "flags": 1,
+     "full": 1,
+     "half": 1
+    },
+    "b15": {
+     "flags": 0,
+     "full": 1,
+     "half": 1
+    },
+    "b2": {
+     "flags": 0,
+     "full": 0,
+     "half": 0
+    },
+    "l10": [
+     9,
+     11,
+     15,
+     17,
+     18.6
+    ],
+    "lup": [
+     10.2,
+     13.4,
+     16.6,
+     18.2
+    ]
+   }
+  },
+  {
+   "name": "wind layer still on by default on Weather",
+   "ok": true,
+   "info": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}

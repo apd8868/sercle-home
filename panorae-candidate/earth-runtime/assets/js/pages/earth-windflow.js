@@ -29,7 +29,8 @@ window.EarthWindFlow=function(C,viewer,isOn,opt={}){
   return {w,e,s,n};
  }
  function spawn(p,b){
-  p.lat=b.s+(b.n-b.s)*rnd();p.lon=b.w+(b.e-b.w)*rnd();if(p.lon>180)p.lon-=360;
+  // Uniform in sin(lat): equal seeds per unit area at every latitude (uniform lat/lon would crowd the poles).
+ const s0=Math.sin(b.s*Math.PI/180),s1=Math.sin(b.n*Math.PI/180);p.lat=Math.asin(s0+(s1-s0)*rnd())*180/Math.PI;p.lon=b.w+(b.e-b.w)*rnd();if(p.lon>180)p.lon-=360;
   p.age=Math.floor(rnd()*MAX_AGE);p.trail.length=0;p.times.length=0;
  }
  for(let i=0;i<COUNT;i++){

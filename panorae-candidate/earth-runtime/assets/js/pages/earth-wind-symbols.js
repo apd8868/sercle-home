@@ -1,11 +1,12 @@
 (()=>{
 'use strict';
 // Meteorological barbs point upwind. Round only the symbol, never the sampled wind.
+window.EarthWindSymbolMath={parts:s=>parts(s),arrowLength:(s,top=30)=>s<.3?0:7+12*Math.min(1,s/top)};
 function parts(speed){
  const units=Math.round(speed*3600/1852/5);
  return {flags:Math.floor(units/10),full:Math.floor(units%10/2),half:units%2};
 }
-function symbol(g,mode,x,y,angle,speed,south,color){
+function symbol(g,mode,x,y,angle,speed,south,color,top=30){
  g.save();g.translate(x,y);g.rotate(angle+(mode==='research'?Math.PI:0));
  g.lineCap='round';g.lineJoin='round';
  const segment=(a,b,c,d)=>{g.moveTo(a,b);g.lineTo(c,d)};
@@ -13,7 +14,7 @@ function symbol(g,mode,x,y,angle,speed,south,color){
  g.beginPath();
  if(mode==='learn'){
   if(speed<.3)g.arc(0,0,2,0,Math.PI*2);
-  else{const len=Math.min(19,7+speed*.5);segment(-len,0,len,0);segment(len-6,-4,len,0);g.lineTo(len-6,4)}
+  else{const len=7+12*Math.min(1,speed/top);/* linear in speed up to the top band of this level */segment(-len,0,len,0);segment(len-6,-4,len,0);g.lineTo(len-6,4)}
   outline();
  }else{
   const {flags,full,half}=parts(speed),sign=south?-1:1;
@@ -62,7 +63,7 @@ function install(C,viewer,host){
     const tip=C.SceneTransforms.worldToWindowCoordinates(scene,q);if(!tip)continue;
     const angle=Math.atan2(tip.y-y,tip.x-x);
     let color=bands[0][1];for(const [min,c] of bands)if(speed>=min)color=c;
-    symbol(g,mode,x,y,angle,speed,lat<0,color);
+    symbol(g,mode,x,y,angle,speed,lat<0,color,bands[bands.length-1][0]);
    }
   last=key;
  }
