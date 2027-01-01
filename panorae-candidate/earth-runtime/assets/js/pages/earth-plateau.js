@@ -51,7 +51,7 @@ window.EarthPlateau=function(C,viewer,isOn){
    // view cycle, 2026-12-23). A unique id per tileset lets every callback be removed.
    t.id='earth-plateau-'+w[0]+'-'+(++serial);
    entry.tileset=viewer.scene.primitives.add(t);t.show=false;viewer.scene.requestRender();
-  }catch(e){sets.delete(w[0]);}
+  }catch(e){sets.delete(w[0]);window.EarthStatus?.fail('plateau-status','PLATEAU 3D city model ('+w[0]+')','assets.cms.plateau.reearth.io',e,'retried when you come back to this area');}
  }
  function update(lat,lon,alt){
   covered=WARDS.some(w=>inside(w,lat,lon,0));

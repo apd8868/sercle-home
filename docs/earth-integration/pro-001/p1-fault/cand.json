@@ -1,0 +1,54 @@
+{
+ "when": "2027-01-01T08:45:09.397Z",
+ "kind": "headless simulation, host blocked by request routing",
+ "cand": true,
+ "res": [
+  {
+   "pg": "oceans",
+   "host": "gibs.earthdata.nasa.gov",
+   "layers": [
+    "snow",
+    "sst"
+   ],
+   "ok": true,
+   "lines": [
+    [
+     "ocean-status",
+     "Sea surface temperature unavailable: NASA GIBS (JPL MUR) — network error or blocked (checked 08:44 UTC) · retrying in 30 s"
+    ],
+    [
+     "snow-status",
+     "Snow cover unavailable: NASA GIBS (VIIRS) — network error or blocked (checked 08:44 UTC)"
+    ]
+   ]
+  },
+  {
+   "pg": "oceans",
+   "host": "tide-stations.json",
+   "layers": [
+    "tides"
+   ],
+   "ok": true,
+   "lines": [
+    [
+     "tides-status",
+     "Tide gauges unavailable: NOAA CO-OPS station list (tide-stations.json) — network error or blocked (checked 08:44 UTC)"
+    ]
+   ]
+  },
+  {
+   "pg": "living-earth",
+   "host": "places.json",
+   "layers": [
+    "labels"
+   ],
+   "ok": true,
+   "lines": [
+    [
+     "places-status",
+     "Place names unavailable: Natural Earth file (places.json) — network error or blocked (checked 08:44 UTC) · showing 21 built-in names"
+    ]
+   ]
+  }
+ ]
+}

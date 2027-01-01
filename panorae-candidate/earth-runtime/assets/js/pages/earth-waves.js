@@ -24,7 +24,7 @@ async function show(C,viewer){
   layer=l;shownHour=h;
   status('Waves: NOAA WaveWatch III model · significant height '+h.slice(0,13).replace('T',' ')+':00 UTC (forecast) · colour 0 m blue to 10 m dark red');
   viewer.scene.requestRender();
- }catch(_){if(!layer)status('Wave data unavailable');}
+ }catch(e){if(!layer)status(window.EarthStatus?.text?.('Ocean waves','PacIOOS WaveWatch III',e)||'Wave data unavailable');}
  finally{busy=false;}
 }
 window.EarthWaves={

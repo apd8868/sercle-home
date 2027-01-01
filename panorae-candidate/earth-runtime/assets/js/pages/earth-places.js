@@ -100,7 +100,7 @@ async function sync(c,v,on,code){
  C=c;want=!!on;if(code)lang=code;
  if(v!==viewer){if(off)off();off=null;viewer=v;items=[];shown=new Set();cached=[];labels=dots=null;}
  if(!want){hideAll();viewer?.scene.requestRender();return ready;}
- try{await load();}catch(_){ready=false;return false;}
+ try{await load();window.EarthStatus?.clear('places-status');}catch(e){ready=false;loading=null;window.EarthStatus?.fail('places-status','Place names','Natural Earth file (places.json)',e,'showing 21 built-in names');return false;}
  if(!want||viewer!==v)return ready;
  if(!items.length){build();off=viewer.scene.postRender.addEventListener(()=>update(false));}
  for(const it of cached)if(it.label)it.label.text=nameOf(it);

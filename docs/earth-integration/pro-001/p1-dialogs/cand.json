@@ -1,0 +1,96 @@
+{
+ "when": "2027-01-01T08:39:06.671Z",
+ "kind": "headless simulation (software GL), keyboard Enter/Escape",
+ "cand": true,
+ "dialogs": 5,
+ "pass": 5,
+ "nested": {
+  "ok": true,
+  "nested": {
+   "opener": "街道地图",
+   "title1": "Dialog B"
+  },
+  "n2": {
+   "open": true,
+   "title": "Dialog A",
+   "focus": "open B"
+  },
+  "n3": {
+   "open": false,
+   "focus": "街道地图"
+  }
+ },
+ "errors": [],
+ "res": [
+  {
+   "pg": "global-events",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "oceans",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "future-earth",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "future-earth",
+   "mode": 2,
+   "trigger": "设置研究区域",
+   "box": "left-body",
+   "title": "研究区域",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "设置研究区域",
+    "box": "left-body"
+   }
+  },
+  {
+   "pg": "research-lab",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  }
+ ]
+}

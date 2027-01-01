@@ -49,7 +49,7 @@ window.EarthBuildings=function(C,viewer,heightAt,isOn){
    entry.primitive=viewer.scene.primitives.add(new C.Primitive({geometryInstances:instances,appearance:new C.PerInstanceColorAppearance({translucent:false,closed:false}),asynchronous:true,releaseGeometryInstances:true,allowPicking:false}));
    entry.primitive.show=isOn();
    viewer.scene.requestRender();
-  }catch(e){if(loaded.get(key)===entry)entry.error=true;}
+  }catch(e){if(loaded.get(key)===entry){entry.error=true;window.EarthStatus?.fail('buildings-status','3D buildings (tile '+key+')','OpenFreeMap vector tiles',e,'that tile has no buildings drawn');}}
  }
  let idleSince=0,idleTimer=0;
  function release(){

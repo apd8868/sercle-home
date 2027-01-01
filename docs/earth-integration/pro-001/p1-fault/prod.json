@@ -1,0 +1,35 @@
+{
+ "when": "2027-01-01T08:46:30.581Z",
+ "kind": "headless simulation, host blocked by request routing",
+ "cand": false,
+ "res": [
+  {
+   "pg": "oceans",
+   "host": "gibs.earthdata.nasa.gov",
+   "layers": [
+    "snow",
+    "sst"
+   ],
+   "ok": false,
+   "lines": []
+  },
+  {
+   "pg": "oceans",
+   "host": "tide-stations.json",
+   "layers": [
+    "tides"
+   ],
+   "ok": false,
+   "lines": []
+  },
+  {
+   "pg": "living-earth",
+   "host": "places.json",
+   "layers": [
+    "labels"
+   ],
+   "ok": false,
+   "lines": []
+  }
+ ]
+}

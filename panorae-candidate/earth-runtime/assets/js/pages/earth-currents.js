@@ -13,7 +13,7 @@ async function update(){
   if(!r.ok)throw Error('currents '+r.status);
   field=window.EarthWindCore.parseCurrents(await r.json());revision++;failed=false;
   status('Ocean currents: NOAA AOML geostrophic (satellite altimetry) · '+field.time.slice(0,10)+' (daily analysis) · not tidal or wind-driven flow');
- }catch(_){tried=Date.now()-6*3600000+120000;if(!field){failed=true;status('Ocean currents unavailable');}}
+ }catch(e){tried=Date.now()-6*3600000+120000;if(!field){failed=true;status(window.EarthStatus?.text?.('Ocean currents','NOAA AOML',e,'retrying in 2 min')||'Ocean currents unavailable');}}
  finally{busy=false;}
 }
 window.EarthCurrents={

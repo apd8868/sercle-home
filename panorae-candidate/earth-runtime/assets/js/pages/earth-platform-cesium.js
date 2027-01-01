@@ -245,22 +245,30 @@ function syncSky(){
  sky.set(want,s=>{if(st){st.textContent=sky.text(s);st.hidden=false;}});
  if(!want&&st)st.hidden=true;
 }
-// Sea surface temperature and sea ice (daily analysis), below precipitation and clouds.
+// Sea surface temperature and sea-ice concentration (same daily MUR analysis) as two independent layers,
+// below precipitation and clouds. Sea ice is drawn above SST when both are on.
+let oceanProviders=null;
 async function syncOcean(){
- const want=on('ocean'),st=document.querySelector('.ocean-status');
- if(!want&&oceanLayers){for(const l of oceanLayers)viewer.imageryLayers.remove(l,true);oceanLayers=null;if(st)st.hidden=true;viewer.scene.requestRender();return;}
- if(!want||oceanLayers||oceanBusy||!window.EarthOcean)return;
+ const st=document.querySelector('.ocean-status'),wantT=on('sst'),wantI=on('seaice');
+ oceanLayers||=[null,null];
+ const drop=i=>{if(oceanLayers[i]){viewer.imageryLayers.remove(oceanLayers[i],true);oceanLayers[i]=null;}};
+ if(!wantT)drop(0);if(!wantI)drop(1);
+ const status=()=>{if(!st)return;const parts=[];if(oceanLayers[0])parts.push('sea surface temperature');if(oceanLayers[1])parts.push('sea-ice concentration (15 % and above)');
+  st.textContent=parts.length?'NASA JPL MUR GHRSST L4 · '+oceanProviders.day+' (daily analysis) · '+parts.join(' · '):'';st.hidden=!parts.length;};
+ if((!wantT||oceanLayers[0])&&(!wantI||oceanLayers[1])){status();viewer.scene.requestRender();return;}
+ if(oceanBusy||!window.EarthOcean)return;
  oceanBusy=true;
  try{
-  const p=await window.EarthOcean.providers(C);
-  if(!on('ocean'))return;
-  const sst=viewer.imageryLayers.addImageryProvider(p.sst);sst.alpha=.82;
-  const ice=viewer.imageryLayers.addImageryProvider(p.ice);
-  oceanLayers=[sst,ice];
+  // Providers are cached per analysis day; a new day (checked on each sync) rebuilds them.
+  const day=await window.EarthOcean.day();
+  if(!oceanProviders||oceanProviders.day!==day){oceanProviders=await window.EarthOcean.providers(C);drop(0);drop(1);}
+  if(on('sst')&&!oceanLayers[0]){oceanLayers[0]=viewer.imageryLayers.addImageryProvider(oceanProviders.sst);oceanLayers[0].alpha=.82;}
+  if(on('seaice')&&!oceanLayers[1])oceanLayers[1]=viewer.imageryLayers.addImageryProvider(oceanProviders.ice);
+  if(oceanLayers[0]&&oceanLayers[1])viewer.imageryLayers.raiseToTop(oceanLayers[1]);
   for(const l of [cloudLayer,...liveClouds,weatherLayer])if(l)viewer.imageryLayers.raiseToTop(l);
-  if(st){st.textContent='Sea temperature and ice: NASA JPL MUR · '+p.day+' (daily analysis) · ice shown at 15 % and above';st.hidden=false;}
- }catch(e){if(st){st.textContent='Sea temperature unavailable';st.hidden=false;}}
- finally{oceanBusy=false;viewer.scene.requestRender();}
+  status();
+ }catch(e){if(st){st.textContent=window.EarthStatus?.text(on('sst')?'Sea surface temperature':'Sea ice','NASA GIBS (JPL MUR)',e,'retrying in 30 s')||'Sea temperature unavailable';st.hidden=false;}}
+ finally{oceanBusy=false;viewer.scene.requestRender();if((on('sst')&&!oceanLayers[0])||(on('seaice')&&!oceanLayers[1]))setTimeout(()=>{if(viewer)void syncOcean();},30000);}
 }
 function syncSeafloor(){
  const S=window.EarthSurface;if(!S||surface?.kind!=='open'||S.seafloor()===on('seafloor'))return;

@@ -72,7 +72,7 @@ async function liRefresh(C,viewer){
  showStatus();viewer.scene.requestRender();
 }
 async function refresh(force){
- try{const j=await load(force);if(timer&&viewerRef)draw(Cref,viewerRef,j);}catch(_){if(timer){glmText='Lightning (GOES GLM) unavailable';showStatus();}}
+ try{const j=await load(force);if(timer&&viewerRef)draw(Cref,viewerRef,j);}catch(e){if(timer){glmText=window.EarthStatus?.text?.('Lightning (GOES GLM)','NOAA GLM relay',e)||'Lightning (GOES GLM) unavailable';showStatus();}}
 }
 async function sync(C,viewer,on){
  Cref=C;viewerRef=viewer;

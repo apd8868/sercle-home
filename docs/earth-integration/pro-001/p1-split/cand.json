@@ -1,0 +1,98 @@
+{
+ "when": "2027-01-01T08:41:26.273Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "steps": [
+  {
+   "name": "both off",
+   "ok": true,
+   "l": {
+    "sst": 0,
+    "ice": 0
+   },
+   "t": {
+    "id": "oceans-oceandynamics-1",
+    "checked": false,
+    "label": "海表温度日分析"
+   },
+   "i": {
+    "id": "oceans-marineenvironment-0",
+    "checked": false,
+    "label": "海冰日分析"
+   }
+  },
+  {
+   "name": "SST only",
+   "ok": true,
+   "l": {
+    "sst": 1,
+    "ice": 0
+   },
+   "t": {
+    "id": "oceans-oceandynamics-1",
+    "checked": true,
+    "label": "海表温度日分析"
+   },
+   "i": {
+    "id": "oceans-marineenvironment-0",
+    "checked": false,
+    "label": "海冰日分析"
+   }
+  },
+  {
+   "name": "SST + sea ice",
+   "ok": true,
+   "l": {
+    "sst": 1,
+    "ice": 1
+   },
+   "t": {
+    "id": "oceans-oceandynamics-1",
+    "checked": true,
+    "label": "海表温度日分析"
+   },
+   "i": {
+    "id": "oceans-marineenvironment-0",
+    "checked": true,
+    "label": "海冰日分析"
+   }
+  },
+  {
+   "name": "sea ice only",
+   "ok": true,
+   "l": {
+    "sst": 0,
+    "ice": 1
+   },
+   "t": {
+    "id": "oceans-oceandynamics-1",
+    "checked": false,
+    "label": "海表温度日分析"
+   },
+   "i": {
+    "id": "oceans-marineenvironment-0",
+    "checked": true,
+    "label": "海冰日分析"
+   }
+  },
+  {
+   "name": "both off again",
+   "ok": true,
+   "l": {
+    "sst": 0,
+    "ice": 0
+   },
+   "t": {
+    "id": "oceans-oceandynamics-1",
+    "checked": false,
+    "label": "海表温度日分析"
+   },
+   "i": {
+    "id": "oceans-marineenvironment-0",
+    "checked": false,
+    "label": "海冰日分析"
+   }
+  }
+ ]
+}

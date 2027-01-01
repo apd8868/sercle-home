@@ -42,7 +42,7 @@ async function show(C,viewer){
   legend(leg);
   status('Weather map: NOAA GFS model · '+f.text+' · valid '+t.slice(0,13).replace('T',' ')+':00 UTC (forecast)');
   viewer.scene.requestRender();
- }catch(_){if(g===gen&&!layers.length){status('Weather map unavailable');legend('');}}
+ }catch(e){if(g===gen&&!layers.length){status(window.EarthStatus?.text?.('Weather map','NOAA GFS relay',e)||'Weather map unavailable');legend('');}}
  finally{
   busy=false;
   // Only a field switch during the request is followed up at once; failures wait for the interval.

@@ -23,9 +23,9 @@ const pages={
 };
 const binding={
  Floods:'floods',Wildfires:'wildfires',Landslides:'landslides',Earthquakes:'earthquakes',Volcanoes:'volcanoes','Tropical cyclones':'storms',Storms:'storms',
- 'Satellite clouds':'clouds',Wind:'wind','Wind speed and direction':'wind','Rain and snow':'rain snow',Rain:'rain',Snow:'snow',
+ 'Satellite clouds':'clouds',Wind:'wind','Wind speed and direction':'wind','Rain and snow':'rain snow',Rain:'rain',Snow:'snow','Snow cover':'snow',
  'Day and night':'daynight',Topography:'terrain',Elevation:'terrain','Ocean currents':'currents','Surface currents':'currents',
- 'Sea temperature':'ocean','Sea surface temperature':'ocean','Sea ice':'ocean','Geographic labels':'labels',
+ 'Sea temperature':'sst','Sea surface temperature':'sst','Sea ice':'seaice','Geographic labels':'labels',
  'River networks':'labels','Lakes and reservoirs':'labels','Street map':'map','Observation stations':'metar',
  Temperature:'weathermap:temperature','Surface pressure':'weathermap:pressure',Humidity:'weathermap:humidity',
  Visibility:'metar',Lightning:'lightning','Wave height':'waves',Tides:'tides','Sea level anomaly':'tides',
@@ -34,16 +34,16 @@ const binding={
 const extra={
  terrain:['Elevation contours · 250 m','等高线 · 250 米'],floods:['Floods','洪水'],wildfires:['Wildfires','山火'],landslides:['Landslides','滑坡'],
  buildings:['3D buildings','三维建筑'],roads:['Roads','道路'],labels:['Geographic labels','地理标注'],
- depthsource:['Depth sources','水深来源'],seafloor:['Seafloor','海底地形'],ocean:['Sea ice','海冰'],
+ depthsource:['Depth sources','水深来源'],seafloor:['Seafloor','海底地形'],sst:['Sea surface temperature','海表温度'],seaice:['Sea ice','海冰'],
  wind:['Wind','风场'],daynight:['Day and night','昼夜'],metar:['Observation stations','观测站'],
- lightning:['Lightning','闪电'],rain:['Rain','降水'],clouds:['Satellite clouds','卫星云图'],
+ lightning:['Lightning','闪电'],rain:['Precipitation (satellite estimate)','降水（卫星估算）'],clouds:['Satellite clouds','卫星云图'],
  earthquakes:['Earthquakes','地震'],volcanoes:['Volcanoes','火山'],currents:['Surface currents','表层洋流'],
- tides:['Tides','潮位'],waves:['Wave height','浪高'],snow:['Snow','降雪'],storms:['Storms','风暴'],
+ tides:['Tides','潮位'],waves:['Wave height','浪高'],snow:['Snow cover (satellite)','积雪（卫星观测）'],storms:['Storms','风暴'],
  'weathermap:temperature':['Temperature','气温'],'weathermap:pressure':['Surface pressure','海平面气压'],'weathermap:humidity':['Humidity','湿度']
 };
 const items=p=>p.sections.flatMap(s=>s.items);
 const key=i=>i.engine||binding[i.label[0]];
-// One source drives each of the temperature/ice, gauge/anomaly and name groups.
+// One source drives each of the gauge/anomaly and name groups (sea temperature and sea ice are separate layers).
 function syncGroup(p,i,on){
  if(!pages[p.id]||!key(i))return;
  for(const j of items(p)){
@@ -59,7 +59,7 @@ window.catalogChange=(p,i,on)=>{
 };
 for(const p of catalog.filter(p=>pages[p.id])){
  const add=['living-earth','research-lab'].includes(p.id)?Object.keys(extra):
- ({weather:['labels'],oceans:['depthsource','labels'],geology:['landslides','depthsource','labels'], 'global-events':['lightning','labels'],'climate-cryosphere':['ocean','labels'],'land-water':['floods','seafloor','depthsource','buildings','roads']})[p.id];
+ ({weather:['labels'],oceans:['depthsource','labels'],geology:['landslides','depthsource','labels'], 'global-events':['lightning','labels'],'climate-cryosphere':['seaice','labels'],'land-water':['floods','seafloor','depthsource','buildings','roads']})[p.id];
  const more=[...new Set([...add,'wind','buildings','roads'])].filter(k=>!items(p).some(i=>key(i)===k)).map(k=>({id:p.id+'-earth-'+k,engine:k,label:extra[k]}));
  // Keep independent switches for rain and snow. Combined modes share one control.
  for(const section of p.sections)section.items=section.items.filter(i=>i.label[0]!=='Rain and snow');
@@ -67,6 +67,10 @@ for(const p of catalog.filter(p=>pages[p.id])){
  for(const i of items(p)){
   if(p.id==='global-events'&&i.label[0]==='Tropical cyclones'){i.label=['Severe storms and cyclones','强风暴及热带气旋'];i.engine='storms'}
   if(i.label[0]==='Visibility'){i.engine='metar';i.label=['Observation stations · visibility','观测站 · 能见度']}
+  // Rain / Snow items drive satellite precipitation (IMERG, liquid-equivalent rate) and satellite snow cover (VIIRS,
+  // snow on the ground); say so, so snowfall is not confused with snow cover. Falling snow is in Observation stations.
+  if(key(i)==='snow'&&i.label[0]!=='Snow cover')i.label=['Snow cover (satellite) · not snowfall','积雪（卫星观测）· 非降雪'];
+  if(key(i)==='rain'&&i.label[0]==='Rain')i.label=['Precipitation (satellite estimate)','降水（卫星估算）'];
   if(key(i)==="terrain"){i.engine="terrain";i.label=["Elevation contours · 250 m","等高线 · 250 米"]}
   if(pages[p.id].includes(i.label[0])||['buildings','roads'].includes(key(i)))selected.add(i.id);
   if(['River networks','Lakes and reservoirs'].includes(i.label[0]))i.label=[i.label[0]+' · names',i.label[1]+' · 名称'],i.engine='labels';
@@ -104,8 +108,20 @@ const doc=()=>frame?.contentDocument;
 const child=q=>doc()?.querySelector(q);
 const change=(e,v,type='change')=>{if(e&&e.value!==v){e.value=v;e.dispatchEvent(new frame.contentWindow.Event(type,{bubbles:true}))}};
 const labels=()=>currentLayers().map(key).filter(Boolean).flatMap(x=>x.split(' '));
+// What each connected layer is, shown as a tag on its row: real-time observation, event report, satellite estimate,
+// daily analysis, model forecast, reference data or computed. Rows not connected to a dataset say so.
+const KIND={
+ obs:['Observed · near real time','实时观测'],report:['Event reports','事件报道'],sat:['Satellite observation','卫星观测'],
+ est:['Satellite estimate','卫星估算'],analysis:['Daily analysis','日分析'],forecast:['Model forecast','模型预报'],
+ gauge:['Observed + tide prediction','实测与天文预报'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算']};
+const KIND_OF={earthquakes:'obs',lightning:'obs',metar:'obs',volcanoes:'report',storms:'report',floods:'report',wildfires:'report',landslides:'report',
+ clouds:'sat',snow:'sat',rain:'est',sst:'analysis',seaice:'analysis',currents:'analysis',wind:'forecast',waves:'forecast',
+ 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',
+ terrain:'ref',seafloor:'ref',depthsource:'ref',labels:'ref',roads:'ref',buildings:'ref',map:'ref',daynight:'calc'};
+window.layerKind=i=>{const k=pages[page.id]&&key(i);return k?KIND[KIND_OF[k]]||null:null};
 window.markLayer=(i,l)=>{
  if(pages[page.id]&&key(i))l.classList.add('linked');
+ {const kind=window.layerKind(i);const tag=el('small','kind-tag'+(kind?'':' kind-none'),kind?L(kind):tr('Not connected · design reference','未接入 · 设计参考'));l.append(tag);}
  if(pages[page.id]&&key(i)==='seafloor'){
   const slot=el('div','sea-settings');
   queueMicrotask(()=>{if(l.isConnected){l.after(slot);fillSea(slot)}});

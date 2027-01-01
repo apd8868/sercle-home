@@ -23,7 +23,7 @@ async function sync(C,viewer,on){
   for(const [,,lat,lon,tidal] of L.stations)window.EarthHorizon(viewer).point(points,{position:C.Cartesian3.fromDegrees(lon,lat,50),pixelSize:7,color:C.Color.fromCssColorString(tidal?'#5ee6c4':'#8fb8ff'),outlineColor:C.Color.BLACK,outlineWidth:1,disableDepthTestDistance:0});
   let nU=0;try{const U=await uhslc();if(points){for(const [,,,lat,lon] of U.stations)window.EarthHorizon(viewer).point(points,{position:C.Cartesian3.fromDegrees(lon,lat,50),pixelSize:7,color:C.Color.fromCssColorString('#ffa24a'),outlineColor:C.Color.BLACK,outlineWidth:1,disableDepthTestDistance:0});nU=U.stations.length;}}catch(_){}
   status('Tide gauges: NOAA CO-OPS (green/blue, US) · '+L.stations.length+' stations (list '+L.retrieved+')'+(nU?' · UHSLC near-real-time (orange) · '+nU+' selected stations, mostly tropical Pacific, Indian Ocean and the Americas (none in Europe north of Portugal, Japan or Australia) · hourly, typically 6-24 h behind':' · UHSLC gauges unavailable')+' · click near a gauge for observed level vs predicted tide; open-ocean clicks add the satellite sea-level anomaly (daily, about 3 weeks behind)');
- }catch(_){status('Tide gauge data unavailable');}
+ }catch(e){status(window.EarthStatus?.text?.('Tide gauges','NOAA CO-OPS station list (tide-stations.json)',e)||'Tide gauge data unavailable');}
  viewer.scene.requestRender();
 }
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x));};

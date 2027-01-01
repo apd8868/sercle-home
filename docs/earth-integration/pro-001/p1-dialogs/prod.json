@@ -1,0 +1,96 @@
+{
+ "when": "2027-01-01T08:40:34.740Z",
+ "kind": "headless simulation (software GL), keyboard Enter/Escape",
+ "cand": false,
+ "dialogs": 5,
+ "pass": 4,
+ "nested": {
+  "ok": false,
+  "nested": {
+   "opener": "街道地图",
+   "title1": "Dialog B"
+  },
+  "n2": {
+   "open": false,
+   "title": "Dialog B",
+   "focus": "\nPanorae自然事件地球系统时间演化空间天气科研交互地球预览English简体中文繁體中文EspañolFrançais日本語한국어指南\nOpening Soon◆PREVIEW EDITION\n全球自然事件主题全球自然事件地球全景气象海洋地质生物圈气候与冰冻圈陆地与水文地球历史未来地球空间天气科学研究中心科研工具面积与周长距离研究区域图层对比参考图对比导出方案街道地图地图图层闪电地理标注✓ 三维建筑✓ 道路✓ 地震✓ 火山✓ 强风暴及热带气旋洪水山火滑坡探索学习科研\n地球视图四维地球立体剖面联合研究数据分析数据中心科研项目事件中心\n全球自然事件‹全球报道、官方预警与风险展望研究参数参数保存到研究方案；机构数据尚未接入。严重程度全部提示警戒预警紧急报道机构全部USGSNOAANASA其他官方机构设置研究区域选择图层5 / 17选择可见项清空本页风场地球工具闪电地理标注三维建筑道路事件类型地震火山强风暴及热带气旋极端天气 ↗洪水山火海啸滑坡事件筛选已确认报道 ↗官方预警 ↗预测与风险展望 ↗历史事件 ↗◆ 已接入地图，其余仅用于研究计划。\n☰三维地球全球自然事件背景全屏☷点击查询海拔、水深及天气−+重置视图设计参考所选时间：2026-12-31 20:39 UTC · 示意图固定不变，尚未加载时间序列数据。\n科研检查器›数据状态NASA 报告事件 · 示意涡旋 · USGS · 实测，可用时近实时 · NASA 报告事件；非实时警报 · 依据 OpenStreetMap 轮廓与高度生成的示意体块 · OpenStreetMap · 贴合地形USGS · M4.5+ · 24 h · 6 · 08:40:29 UTC\nNASA EONET · 洪水、火灾与滑坡 · 30 天 · 16 · 08:40:29 UTC\nNASA EONET · 风暴与火山 · 36 · 08:40:29 UTC\nNOAA GFS 模式 · 10 m 风 · 有效时间 2027-01-01 09:00 UTC（预报）\n云图：GOES · 向日葵 红外 · 07:40 UTC · 欧洲、非洲：EUMETSAT Meteosat 红外 10.8 µm 08:15 UTC（含经处理的 EUMETSAT Meteosat 数据，CC BY 4.0） · 印度洋：EUMETSAT Meteosat IODC 红外 10.8 µm 08:15 UTC · 极地：NASA MODIS 每日过境 2026-12-31（延迟）\nNASA IMERG · 2027-01-01 02:30 UTC · 6 小时前\nCesium · 三维地球数据来源研究范围地区全球 / 未指定严重程度全部报道机构全部全球事件分类已发生事件官方预警模型预报风险评估历史事件数据状态暂无数据 — 仅为设计示意。未连接实际观测、预报或应急警报。已选图层三维建筑道路地震火山强风暴及热带气旋数据来源与质量数据集尚未接入观测时间—模型 / 版本—分辨率—单位 / 基准期—覆盖 / 不确定性—候选科学数据来源USGSNOAANASA事件报道尚未接入经核实的事件数据。正式版每条报道应提供原始机构、发布时间、有效期、影响区域和预警级别。地震预警在破裂开始后发布；当前无法精准预测地震。应区分观测、官方预警与概率风险展望。科研工作区本地项目研究区域（计划）保存方案打开方案导出 JSON导出 CSV对比图层测量距离图层目录视图对照JSON/CSV 仅导出研究设置和已选图层元数据。真实科研 GeoTIFF、NetCDF 和 GeoJSON 需待数据接入。\n\n历史现在预报2026-12-31 20:39 UTC▶−+现在−24 h−12 h现在\n◆ 地图图层 · 请查看来源时间与覆盖范围。其他选项用于研究计划。\nDialog B×B body\n(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a730364d8fcd8ac8',t:'MTc5ODc5Mjc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a730364d8fcd8ac8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();\n"
+  },
+  "n3": {
+   "open": false,
+   "focus": "Panorae自然事件地球系统时间演化空间天气科研交互地球预览English简体中文繁體中文EspañolFrançais日本語한국어指南\nOpening Soon◆PREVIEW EDITION\n全球自然事件主题全球自然事件地球全景气象海洋地质生物圈气候与冰冻圈陆地与水文地球历史未来地球空间天气科学研究中心科研工具面积与周长距离研究区域图层对比参考图对比导出方案街道地图地图图层闪电地理标注✓ 三维建筑✓ 道路✓ 地震✓ 火山✓ 强风暴及热带气旋洪水山火滑坡探索学习科研\n地球视图四维地球立体剖面联合研究数据分析数据中心科研项目事件中心\n全球自然事件‹全球报道、官方预警与风险展望研究参数参数保存到研究方案；机构数据尚未接入。严重程度全部提示警戒预警紧急报道机构全部USGSNOAANASA其他官方机构设置研究区域选择图层5 / 17选择可见项清空本页风场地球工具闪电地理标注三维建筑道路事件类型地震火山强风暴及热带气旋极端天气 ↗洪水山火海啸滑坡事件筛选已确认报道 ↗官方预警 ↗预测与风险展望 ↗历史事件 ↗◆ 已接入地图，其余仅用于研究计划。\n☰三维地球全球自然事件背景全屏☷点击查询海拔、水深及天气−+重置视图设计参考所选时间：2026-12-31 20:39 UTC · 示意图固定不变，尚未加载时间序列数据。\n科研检查器›数据状态NASA 报告事件 · 示意涡旋 · USGS · 实测，可用时近实时 · NASA 报告事件；非实时警报 · 依据 OpenStreetMap 轮廓与高度生成的示意体块 · OpenStreetMap · 贴合地形USGS · M4.5+ · 24 h · 6 · 08:40:29 UTC\nNASA EONET · 洪水、火灾与滑坡 · 30 天 · 16 · 08:40:29 UTC\nNASA EONET · 风暴与火山 · 36 · 08:40:29 UTC\nNOAA GFS 模式 · 10 m 风 · 有效时间 2027-01-01 09:00 UTC（预报）\n云图：GOES · 向日葵 红外 · 07:40 UTC · 欧洲、非洲：EUMETSAT Meteosat 红外 10.8 µm 08:15 UTC（含经处理的 EUMETSAT Meteosat 数据，CC BY 4.0） · 印度洋：EUMETSAT Meteosat IODC 红外 10.8 µm 08:15 UTC · 极地：NASA MODIS 每日过境 2026-12-31（延迟）\nNASA IMERG · 2027-01-01 02:30 UTC · 6 小时前\nCesium · 三维地球数据来源研究范围地区全球 / 未指定严重程度全部报道机构全部全球事件分类已发生事件官方预警模型预报风险评估历史事件数据状态暂无数据 — 仅为设计示意。未连接实际观测、预报或应急警报。已选图层三维建筑道路地震火山强风暴及热带气旋数据来源与质量数据集尚未接入观测时间—模型 / 版本—分辨率—单位 / 基准期—覆盖 / 不确定性—候选科学数据来源USGSNOAANASA事件报道尚未接入经核实的事件数据。正式版每条报道应提供原始机构、发布时间、有效期、影响区域和预警级别。地震预警在破裂开始后发布；当前无法精准预测地震。应区分观测、官方预警与概率风险展望。科研工作区本地项目研究区域（计划）保存方案打开方案导出 JSON导出 CSV对比图层测量距离图层目录视图对照JSON/CSV 仅导出研究设置和已选图层元数据。真实科研 GeoTIFF、NetCDF 和 GeoJSON 需待数据接入。\n\n历史现在预报2026-12-31 20:39 UTC▶−+现在−24 h−12 h现在\n◆ 地图图层 · 请查看来源时间与覆盖范围。其他选项用于研究计划。\nDialog B×B body\n(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a730364d8fcd8ac8',t:'MTc5ODc5Mjc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a730364d8fcd8ac8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();"
+  }
+ },
+ "errors": [],
+ "res": [
+  {
+   "pg": "global-events",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "oceans",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "future-earth",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  },
+  {
+   "pg": "future-earth",
+   "mode": 2,
+   "trigger": "设置研究区域",
+   "box": "left-body",
+   "title": "研究区域",
+   "ok": false,
+   "after": {
+    "open": false,
+    "tag": "BODY",
+    "txt": "Panorae自然事件地球系统时间演化空间天气科研交互地球预览English简体中文繁體中文EspañolFrançais日本語한국어指南\nOpening Soon◆PREVIEW EDITION\n地球历史未来地球主题全球自然事件地球全景气象海洋地质生物圈气候与冰冻圈陆地与水文地球历史未来地球空间天气科学研究中心科研工具面积与周长距离研究区域图层对比参考图对比导出方案探索学习科研\n地球视图四维地球立体剖面联合研究数据分析数据中心科研项目\n未来地球‹多种气候、地质及太阳演化情景研究参数参数保存到研究方案；机构数据尚未接入。气候情景SSP1-1.9SSP1-2.6SSP2-4.5SSP3-7.0SSP5-8.5集合统计中位数第5百分位第95百分位设置研究区域选择图层0 / 14选择可见项清空本页气候情景SSP1-1.9（极低排放）SSP1-2.6（低排放）SSP2-4.5（中等排放）SSP3-7.0（高排放）SSP5-8.5（极高排放）地质与行星未来板块移动未来大陆海盆太阳演化宜居性情景指标温度异常海平面变化冰川范围不确定性图层选项仅定义计划，不会改变固定参考图。\n☰设计参考 · 非实时未来地球背景全屏☷固定设计参考；无实时图层。−+重置视图设计参考所选时间：2049 · 情景 · 示意图固定不变，尚未加载时间序列数据。\n科研检查器›研究范围地区全球 / 未指定气候情景SSP1-1.9集合统计中位数数据状态暂无数据 — 仅为设计示意。未连接实际观测、预报或应急警报。已选图层选择图层加入方案。数据来源与质量数据集尚未接入观测时间—模型 / 版本—分辨率—单位 / 基准期—覆盖 / 不确定性—候选科学数据来源IPCCEarthByte情景参考IPCC AR6：SSP2-4.5 情景下，2081—2100 年相对 1850—1900 年全球升温极可能为 2.1—3.5°C。并非实时或单一年份预报。科研工作区本地项目研究区域（计划）保存方案打开方案导出 JSON导出 CSV对比图层测量距离图层目录视图对照JSON/CSV 仅导出研究设置和已选图层元数据。真实科研 GeoTIFF、NetCDF 和 GeoJSON 需待数据接入。\n\n现在未来情景气候至 2100 年地质至未来 2.5 亿年太阳演化至未来 50 亿年2049 · 情景▶−+现在202720642100\n私人设计原型 · 示意图可能含旧英文文字及占位数值。\n研究区域×用地名或 WGS84 经纬度范围定义研究区；坐标范围可定位三维地图。研究区域名称南纬界西经界北纬界东经界应用研究区域清除区域\n(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a730364d8fcd8ac8',t:'MTc5ODc5Mjc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a730364d8fcd8ac8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();",
+    "box": ""
+   }
+  },
+  {
+   "pg": "research-lab",
+   "mode": 1,
+   "trigger": "科学原理",
+   "box": "workbench-bar",
+   "title": "科学原理",
+   "ok": true,
+   "after": {
+    "open": false,
+    "tag": "BUTTON",
+    "txt": "科学原理",
+    "box": "workbench-bar"
+   }
+  }
+ ]
+}

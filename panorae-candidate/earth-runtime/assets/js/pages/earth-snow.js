@@ -56,7 +56,7 @@ async function sync(C,viewer,on){
   const lay=viewer.imageryLayers.addImageryProvider(p);lay.alpha=.95;layers.push(lay);
   shownFor=key;
   status('Snow cover: NOAA-20 and NOAA-21 VIIRS satellites (observed) · newest clear daytime view of '+ds[2]+' to '+ds[0]+' UTC · brighter = more snow');
- }catch(_){if(g===gen)status('Snow cover unavailable');}
+ }catch(e){if(g===gen)status(window.EarthStatus?.text?.('Snow cover','NASA GIBS (VIIRS)',e)||'Snow cover unavailable');}
  viewer.scene.requestRender();
 }
 // {day, sat, ndsi} for the newest view with a snow value at the point, else {day:null} (no snow seen, or no clear view).

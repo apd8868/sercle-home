@@ -40,7 +40,7 @@ async function sync(C,viewer,on){
   for(const s of j.stations){const k=classify(s[11],s[9]);n[k]=(n[k]||0)+1;
    window.EarthHorizon(viewer).point(points,{position:C.Cartesian3.fromDegrees(s[2],s[1],60),pixelSize:k==='none'?4:7,color:C.Color.fromCssColorString(COL[k]),outlineColor:C.Color.BLACK,outlineWidth:1,disableDepthTestDistance:0});}
   status('Airport weather: NOAA Aviation Weather Center METAR · '+j.stations.length+' airports reporting in the last 6 h (retrieved '+j.retrieved.replace('T',' ').slice(0,16)+' UTC) · thunderstorm '+(n.thunder||0)+' · fog '+(n.fog||0)+' · snow '+(n.snow||0)+' · freezing '+(n.freezing||0)+' · colours: yellow thunderstorm, pink freezing, white fog, cyan snow, green rain or drizzle, tan mist or haze, small blue none · airports only: no reports over open ocean, sparse in Africa and polar regions');
- }catch(_){status('Airport weather (METAR) unavailable');}
+ }catch(e){status(window.EarthStatus?.text?.('Airport weather (METAR)','NOAA Aviation Weather Center relay',e)||'Airport weather (METAR) unavailable');}
  viewer.scene.requestRender();
 }
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x));};
