@@ -243,6 +243,8 @@ function render(state){
    row(dl,t('qPresentWx'),(mt.kind==='none'?t('wxNone'):t('wx_'+mt.kind))+(mt.wx?' ('+mt.wx+')':''),src);
    row(dl,t('qRawReport'),mt.raw,src);
   }
+  // Nearest PB2002 boundary step (within 150 km).
+  {const pl=state.plate;if(pl&&!pl.failed&&pl.boundary)row(dl,'Plate boundary',pl.boundary+' · '+pl.type+' · '+pl.velocity+' mm/yr (azimuth '+pl.azimuth+'°)','Bird (2003) PB2002 · relative velocity, model · step '+Math.round(pl.km)+' km away');}
   // NASA GIBS science layers that are on: colour band at the point, date and scope.
   for(const g of (Array.isArray(state.gibs)?state.gibs:[])){
    if(g.failed)row(dl,g.scope.split(' (')[0].split(';')[0],t('qUnavailable'),'NASA GIBS '+g.id+' · '+g.failed);
@@ -302,6 +304,7 @@ function render(state){
    fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
    fill(get(window.EarthLightning&&layer('lightning'),()=>window.EarthLightning.near(p.lat,p.lon)),v=>{state.lightning=v;}),
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
+   fill(get(window.EarthTectonics&&(layer('plates')||layer('platevel')),()=>window.EarthTectonics.nearest(p.lat,p.lon)),v=>{state.plate=v;}),
    fill(get(window.EarthGibs&&window.EarthGibs.keys.some(layer),()=>window.EarthGibs.point(p.lat,p.lon,pixel)),v=>{state.gibs=v;})]);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.

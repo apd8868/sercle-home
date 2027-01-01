@@ -1,4 +1,4 @@
-# P2.2 Space weather from NOAA SWPC (headless simulation, 2027-01-01 ~02:30 PT)
+# P2.2 Space weather from NOAA SWPC (headless simulation, 2027-01-01 ~02:15 PT)
 
 `earth-runtime/assets/js/pages/earth-space.js`. The space-weather page now has the globe. CSP: one exact host added to the
 runtime connect-src, `https://services.swpc.noaa.gov` (open JSON, CORS *, no key, US public domain). Nothing else changed.

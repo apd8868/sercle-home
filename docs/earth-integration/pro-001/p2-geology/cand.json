@@ -1,0 +1,53 @@
+{
+ "when": "2027-01-01T10:22:23.267Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "k": "plates",
+   "label": "板块边界参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Plate boundaries: Bird (2003) PB2002, 5824 steps · red ridge/rift, green transform, blue subduction, orange convergent · reference model",
+   "near": {
+    "boundary": "PA\\OK",
+    "type": "subduction zone",
+    "code": "SUB",
+    "velocity": 92.8,
+    "azimuth": 294,
+    "divergence": -91.8,
+    "rightLateral": 14.1,
+    "km": 13.796642720967894
+   }
+  },
+  {
+   "k": "platevel",
+   "label": "板块相对速度（毫米/年）· PB2002 模型参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Relative plate velocity across boundaries: PB2002 Euler poles (Bird 2003) · blue 0 → red ≥ 150 mm/yr · model, not GNSS at that place",
+   "near": {
+    "boundary": "PA\\OK",
+    "type": "subduction zone",
+    "code": "SUB",
+    "velocity": 92.8,
+    "azimuth": 294,
+    "divergence": -91.8,
+    "rightLateral": 14.1,
+    "km": 13.796642720967894
+   }
+  },
+  {
+   "k": "quakedepth",
+   "label": "震源深度实时观测",
+   "ok": true,
+   "on": true,
+   "shown": null,
+   "status": "Earthquake depth: USGS hypocentre depth, past 24 h M2.5+ feed · red < 70 km, yellow 70–300 km, blue > 300 km · observed",
+   "near": null
+  }
+ ]
+}

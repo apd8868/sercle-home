@@ -236,3 +236,6 @@
 
 ## Update 2027-01-01 P2.2 NOAA SWPC space weather
 - 10 items connected (status "CONNECTED (P2.2 SWPC)"); CME left: needs a key. Totals: 142 connected, 65 to connect, 3 blocked.
+
+## Update 2027-01-01 P2.3a geology
+- Plate boundaries, relative plate velocity (PB2002) and earthquake depth connected. Totals: 145 connected, 62 to connect, 3 blocked.

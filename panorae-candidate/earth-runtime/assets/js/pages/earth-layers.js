@@ -15,7 +15,7 @@ const reportStatus=(cls,name,s)=>{
 };
 const api=window.PanoraeEvents;
 api.watch('day',s=>{
- earthquakeData=s.rows.map(r=>[r.coords[1],r.coords[0],r.mag,r.title,r.time]);
+ earthquakeData=s.rows.map(r=>[r.coords[1],r.coords[0],r.mag,r.title,r.time,Number.isFinite(r.coords[2])?r.coords[2]:null]);
  earthquakeReady=!!s.success;reportStatus('quake-status','USGS · M4.5+ · 24 h',s)
 });
 api.watch('storms',s=>{
