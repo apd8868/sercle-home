@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T10:33:46.573Z",
+ "when": "2027-01-01T10:40:13.952Z",
  "kind": "headless simulation",
  "cand": true,
  "errors": [],
@@ -62,6 +62,26 @@
     "slipRate": 0.94,
     "catalog": "UCERF3",
     "km": 18.375425976313124
+   }
+  },
+  {
+   "k": "tsunami",
+   "label": "海啸报道 · NOAA NCEI 1900 年以来历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 10:40 UTC",
+   "near": {
+    "date": "2011-03-11",
+    "place": "HONSHU ISLAND, JAPAN",
+    "cause": "earthquake",
+    "eqMagnitude": 9.1,
+    "maxWaterHeight": 39.26,
+    "deaths": 18423,
+    "runups": 6429,
+    "validity": "definite",
+    "id": 5413,
+    "km": 2.37965111722475
    }
   }
  ]

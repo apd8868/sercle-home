@@ -11,7 +11,7 @@
 Page: Geology; toolbar: left layer panel, right data-status panel, globe click query.
 Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior section (PREM), gravity (EGM2008), tsunami reports.
 
-## P2.3b Active faults (2027-01-01 ~02:50 PT, headless simulation)
+## P2.3b Active faults (2027-01-01 ~02:30 PT, headless simulation)
 - `assets/data/earth/faults.json` (1.4 MB) from the GEM Global Active Faults Database (Styron & Pagani 2020, CC BY-SA 4.0;
   the derived file keeps that licence), built by build_faults.py: 13,297 traces, 0.01° rounding, every other vertex.
 - Coloured by mechanism: blue reverse/thrust, red normal, green strike-slip, grey other. Click adds an "Active fault" row
@@ -19,3 +19,11 @@ Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior sec
 - Fixed in testing: a shared material per mechanism was destroyed once per line when the layer was switched off
   (Cesium DeveloperError "This object was destroyed"); each line now has its own material.
 - Full geology test 4/4, 0 page errors (cand.json, faults.jpg).
+
+## P2.3c Tsunami reports (2027-01-01 ~02:40 PT, headless simulation)
+- `earth-runtime/assets/js/pages/earth-tsunami.js`: NOAA NCEI Global Historical Tsunami Database, live from the hazel
+  hazard-service API (6 pages, events since 1900 with validity probable/definite). CSP: exact host `https://www.ngdc.noaa.gov`
+  added to runtime connect-src (the API sends CORS *). 1,179 events listed; 1,103 with a source location are drawn (76 without coordinates are not).
+- Points sized by maximum water height, coloured by cause. Click adds a "Tsunami report" row (nearest event within 150 km).
+  Check: 38.3N 142.4E → 2011-03-11 Honshu, earthquake M9.1, max water height 39 m.
+- Labelled historical record, not a warning product. Full geology test 5/5, 0 page errors (cand.json, tsunami.jpg).
