@@ -1,0 +1,239 @@
+{
+ "when": "2027-01-01T22:07:12.738Z",
+ "kind": "headless simulation (automated checks; not a screen-reader test)",
+ "pages": [
+  {
+   "page": "global-events",
+   "shell": {
+    "controls": 55,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 86,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 3,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 4,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 44,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道"
+    ],
+    "noRingCount": 2,
+    "trap": false
+   }
+  },
+  {
+   "page": "weather",
+   "shell": {
+    "controls": 48,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 89,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 3,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 14,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 38,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道"
+    ],
+    "noRingCount": 2,
+    "trap": false
+   }
+  },
+  {
+   "page": "oceans",
+   "shell": {
+    "controls": 50,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 83,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 3,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 4,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 38,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道"
+    ],
+    "noRingCount": 2,
+    "trap": false
+   }
+  },
+  {
+   "page": "research-lab",
+   "shell": {
+    "controls": 92,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 169,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 3,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 4,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 37,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道"
+    ],
+    "noRingCount": 2,
+    "trap": false
+   }
+  },
+  {
+   "page": "future-earth",
+   "shell": {
+    "controls": 69,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 140,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 5,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 10,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 59,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道",
+     "INPUT Projection year",
+     "SELECT SSP2-4.5"
+    ],
+    "noRingCount": 4,
+    "trap": false
+   }
+  },
+  {
+   "page": "space-weather",
+   "shell": {
+    "controls": 65,
+    "unnamed": [],
+    "imgsNoAlt": [],
+    "lang": "zh-CN",
+    "text": 117,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "earth": {
+    "controls": 4,
+    "unnamed": [],
+    "imgsNoAlt": [
+     "th-runtime/assets/vendor/cesium/Assets/Images/ion-credit.png"
+    ],
+    "lang": "zh-CN",
+    "text": 6,
+    "lowContrast": 0,
+    "worst": []
+   },
+   "keyboard": {
+    "stops": 79,
+    "distinct": 58,
+    "reachesNav": true,
+    "reachesLeft": true,
+    "reachesGlobe": true,
+    "noRing": [
+     "A CesiumJS (globe engine) — open",
+     "BUTTON 探索街道",
+     "INPUT Projection year"
+    ],
+    "noRingCount": 3,
+    "trap": false
+   }
+  }
+ ],
+ "langSwitch": {
+  "options": [
+   "en",
+   "zh",
+   "zh-TW",
+   "es",
+   "fr",
+   "ja",
+   "ko"
+  ],
+  "after": "en",
+  "earthAfter": "en"
+ },
+ "errors": []
+}
