@@ -7,7 +7,11 @@
 'use strict';
 const S='https://services.swpc.noaa.gov';
 const opt={credentials:'omit',referrerPolicy:'no-referrer'};
-const get=(p,ms=25000)=>fetch(S+p,{...opt,signal:AbortSignal.timeout(ms)}).then(r=>r.ok?r.json():Promise.reject(Error('HTTP '+r.status)));
+// a dropped connection or a 5xx is retried twice (after 2 s and 6 s) before the value is shown as unavailable;
+// a 4xx or a timeout is not retried (P6 sweep: services.swpc.noaa.gov resets about a third of TLS handshakes from
+// some networks, which left a value 'unavailable' for the full 5-min poll)
+const once=(p,ms)=>fetch(S+p,{...opt,signal:AbortSignal.timeout(ms)}).then(r=>r.ok?r.json():Promise.reject(Object.assign(Error('HTTP '+r.status),{status:r.status})));
+const get=async(p,ms=25000)=>{for(let i=0;;i++){try{return await once(p,ms);}catch(e){const again=i<2&&e.name!=='TimeoutError'&&!(e.status>=400&&e.status<500);if(!again)throw e;await new Promise(r=>setTimeout(r,i?6000:2000));}}};
 const hm=t=>String(t).replace('T',' ').slice(0,16)+' UTC';
 const set=(k,m)=>window.EarthStatus?.set('sw-'+k+'-status',m);
 const fail=(k,label,path,e)=>window.EarthStatus?.fail('sw-'+k+'-status',label,'NOAA SWPC ('+path+')',e);
