@@ -246,3 +246,4 @@
 - P2.4a NWS alerts, GDACS alerts, tsunamis on global-events (CSP + api.weather.gov, www.gdacs.org). Totals: 152 connected, 54 to connect, 4 blocked.
 - P2.4b wind gusts and weather fronts BLOCKED (need relay approval; 2 m temperature front diagnostic rejected on quality). Totals: 152 connected, 52 to connect, 6 blocked.
 - P2.4c confirmed reports, archived events, SPC risk outlook (CSP + mapservices.weather.noaa.gov). Totals: 155 connected, 49 to connect, 6 blocked.
+- P2.5a NOAA GML atmospheric CO₂ panel (CSP + gml.noaa.gov). Totals: 156 connected, 48 to connect, 6 blocked.

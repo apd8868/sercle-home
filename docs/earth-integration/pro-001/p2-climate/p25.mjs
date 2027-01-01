@@ -1,0 +1,21 @@
+// EARTH-PRO-001 P2.5: one layer per case on its Panorae page (headless simulation).
+// CAND=<panorae-candidate> node p25.mjs <out> [key,...]   Cases: [page, row pattern, layer key, view, shown(), probe()]
+import {open} from '../tools/cand-context.mjs';import fs from 'fs';
+const OUT=process.argv[2]||'out';const only=(process.argv[3]||'').split(',').filter(Boolean);fs.mkdirSync(OUT,{recursive:true});
+const CASES=[
+ ['climate-cryosphere','^大气二氧化碳|^Atmospheric CO','co2',[20,-150,2e7],()=>window.EarthCO2.shown(),()=>window.EarthCO2.latest()],
+];
+const {b,p,errors}=await open();const res=[];let page='';
+const earth=()=>p.frames().find(f=>f.url().includes('/earth-runtime/'));
+for(const [pg,re,k,view,shown,probe] of CASES.filter(c=>!only.length||only.includes(c[2]))){
+ if(pg!==page){await p.goto('https://panorae.sercle.com/#'+pg,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(14000);page=pg;}
+ const label=await p.evaluate(([src])=>{const r=new RegExp(src);const i=[...document.querySelectorAll('input[data-variable]')].find(i=>r.test(i.closest('label')?.textContent||''));if(!i)return null;if(!i.checked)i.click();return i.closest('label').textContent.trim()},[re]);
+ await earth().evaluate(v=>window.EarthView.location(...v),view);await p.waitForTimeout(16000);
+ const st=await earth().evaluate(async ([k,s,q])=>{const l=document.querySelector('.panel-note .'+k+'-status');let near=null;try{near=await eval('('+q+')')();}catch(e){near='ERR '+e.message;}return {on:window.EarthLayerControl.isOn(k),shown:eval('('+s+')')(),status:l&&!l.hidden?l.textContent:null,near};},[k,String(shown),String(probe)]);
+ await p.screenshot({path:`${OUT}/${k}.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+ const ok=!!label&&st.on&&st.shown&&!!st.status&&!/unavailable/.test(st.status);
+ res.push({page:pg,k,label,ok,...st});console.log(ok?'ok  ':'FAIL',k,JSON.stringify(label),'|',st.status,'|',JSON.stringify(st.near).slice(0,260));
+ await p.evaluate(([src])=>{const r=new RegExp(src);const i=[...document.querySelectorAll('input[data-variable]')].find(i=>r.test(i.closest('label')?.textContent||''));if(i?.checked)i.click();},[re]);await p.waitForTimeout(1500);
+}
+fs.writeFileSync(`${OUT}/p25.json`,JSON.stringify({when:new Date().toISOString(),kind:'headless simulation',cand:!!process.env.CAND,errors,res},null,1));
+console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors).slice(0,200));await b.close();
