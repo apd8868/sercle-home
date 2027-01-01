@@ -54,3 +54,4 @@ html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
 .fut-panel .fut-year{display:flex;gap:8px;align-items:center;margin:4px 0}.fut-panel .fut-year input{flex:1}
 .fut-panel .fut-title{margin:6px 0 0;font-weight:600}
 .fut-panel .fut-map{display:flex;gap:6px;align-items:center;margin:4px 0}.fut-panel .fut-mapnote{font-size:11px;opacity:.9}
+.planet-panel{left:auto;right:14px;top:64px;bottom:auto;max-width:430px;max-height:calc(100vh - 120px);overflow:auto}.planet-panel ol{margin:4px 0;padding-left:18px;font-size:11px;line-height:1.35}

@@ -202,6 +202,31 @@
    }
   },
   {
+   "name": "solar evolution: brightness at +1.2 Gyr (Gough)",
+   "ok": true,
+   "info": {
+    "ls": "太阳演化 · 亮度随时间（Gough 1981）参考模型",
+    "s": "Solar evolution: 1.117× today's brightness 1.20 Gyr from now, about +0.9 % per 100 Myr now · Gough 1981 main-sequence formula (computed here) · main-sequence end and red giant from Sackmann et al. 1993 and Schröder & Smith 2008 · stellar-model estimates"
+   }
+  },
+  {
+   "name": "habitability at +1.2 Gyr: past 1D limits, inside 3D; O2 loss passed",
+   "ok": true,
+   "info": {
+    "lh": "宜居性 · 气候极限与生物圈时间线参考模型",
+    "s": "Habitability 1.20 Gyr from now: sunlight 1.117× today; beyond the 1D runaway limit, inside the 3D limit; passed: C3 photosynthesis limited by low CO2; C4 photosynthesis limited by low CO2; Atmosphere loses most of its oxygen · Kopparapu et al. 2013, Wolf & Toon 2015, Caldeira & Kasting 1992, Ozaki & Reinhard 2021 · model estimates, not forecasts"
+   }
+  },
+  {
+   "name": "planet panel: 2 charts, timeline list",
+   "ok": true,
+   "info": {
+    "svg": 2,
+    "li": 4,
+    "txt": "1D cloud-free limits (Kopparapu et al. 2013) are reached at +0.16 Gyr (moist) and +0.42 Gyr (runaway); the authors call these conservative. A 3D model with clouds (Wolf & Toon 2015) puts the moist greenhouse at +1.53 Gyr. Estimates differ by model; none is a forecast."
+   }
+  },
+  {
    "name": "no page errors",
    "ok": true,
    "info": []

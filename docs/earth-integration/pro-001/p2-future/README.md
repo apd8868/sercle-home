@@ -24,7 +24,7 @@
   duplicated panel content (now built off-screen, newest redraw wins).
 - fut.json 15/15, 0 page errors (headless simulation).
 
-## P2.7c Plate motion and ocean basins (2027-01-01 ~07:30 PT)
+## P2.7c Plate motion and ocean basins (2027-01-01 ~07:12 PT)
 - Plate motion: present-day velocities from the MULLER2019 model (Müller et al. 2019, CC BY 4.0) via the GPlates Web
   Service (already an allowed host), 1° grid snapshot → `geo-future/plates-vel.i32`. MERDITH2021 was checked first and
   rejected for this: at 0 Ma every plate drifts ~35–50 mm/yr north (Eurasia 53 mm/yr N), unlike GPS. MULLER2019:
@@ -33,3 +33,11 @@
 - Ocean basins: Seton et al. 2020 ocean floor age + full spreading rate (Zenodo 6782543, CC BY 4.0); only the two
   6′ grids and README read from the 915 MB archive by HTTP range. Mean age 64 Ma, oldest 338.7 Ma.
 - Click query: plate speed/direction/name; crust age and spreading rate. fut.json 18/18, 0 page errors.
+
+## P2.7d Solar evolution and habitability (2027-01-01 ~07:25 PT)
+- `geo-future/planetary.json`: cited constants only (Gough 1981; Kopparapu et al. 2013 + erratum; Wolf & Toon 2015;
+  Caldeira & Kasting 1992; Ozaki & Reinhard 2021; Sackmann et al. 1993; Schröder & Smith 2008). Curves computed in the
+  browser from these; each output line names its source.
+- Checks: Sun at formation 0.71× today (faint young Sun); +1.2 Gyr 1.117×; 1D moist / runaway greenhouse reached at
+  +0.16 / +0.42 Gyr vs 3D moist greenhouse +1.53 Gyr — both shown, with the authors' caveat that 1D limits are conservative.
+- One shared 0–2 Gyr slider; each layer has its own chart and status. fut.json 21/21, 0 page errors.

@@ -1,0 +1,11 @@
+{"source":"Published formulas and values, cited per item; curves computed in the browser from these constants",
+"gough":{"ref":"Gough 1981, Solar Physics 74, 21: L(t)/L_now = 1 / (1 + 0.4 (1 - t/t_now)), main-sequence approximation","t_now_Gyr":4.57},
+"kopparapu":{"ref":"Kopparapu et al. 2013, ApJ 765, 131 (with 2013 erratum): habitable-zone limits as effective stellar flux for a Sun-like star (Teff term at 5780 K)","recent_venus":1.7763,"runaway_greenhouse":1.0385,"moist_greenhouse":1.0146,"maximum_greenhouse":0.3507,"early_mars":0.3207},
+"events":[
+ {"en":"C3 photosynthesis limited by low CO2 (silicate weathering draws CO2 down as the Sun brightens)","zh":"C3 光合作用因二氧化碳过低受限","from_now_Gyr":0.5,"range":null,"status":"model estimate","ref":"Caldeira & Kasting 1992, Nature 360, 721"},
+ {"en":"C4 photosynthesis limited by low CO2","zh":"C4 光合作用受限","from_now_Gyr":0.9,"range":null,"status":"model estimate","ref":"Caldeira & Kasting 1992, Nature 360, 721"},
+ {"en":"Atmosphere loses most of its oxygen","zh":"大气失去大部分氧气","from_now_Gyr":1.08,"range":[0.94,1.22],"status":"model estimate (stochastic ensemble)","ref":"Ozaki & Reinhard 2021, Nature Geoscience 14, 138"},
+ {"en":"Moist greenhouse in a 3D climate model (solar constant +15.5 %)","zh":"三维气候模式中的湿温室（太阳常数 +15.5%）","from_now_Gyr":null,"flux":1.155,"status":"model estimate","ref":"Wolf & Toon 2015, J. Geophys. Res. Atmos. 120, 5775"},
+ {"en":"Sun leaves the main sequence","zh":"太阳离开主序","age_Gyr":10.9,"status":"stellar model","ref":"Sackmann, Boothroyd & Kraemer 1993, ApJ 418, 457"},
+ {"en":"Tip of the red giant branch: radius about 256 solar radii (1.2 au), Earth likely engulfed","zh":"红巨星支顶端：半径约 256 个太阳半径（1.2 天文单位），地球可能被吞没","from_now_Gyr":7.59,"status":"stellar model","ref":"Schröder & Smith 2008, MNRAS 386, 155"}
+]}

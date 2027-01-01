@@ -35,5 +35,12 @@ s=await st('oceanbasins-status');ok('ocean floor age layer (Seton 2020), mean 64
 const qa2=await earth().evaluate(async()=>({aus:await window.EarthGeoFuture.at(-25,135),mar:await window.EarthGeoFuture.at(0,-15),pac:await window.EarthGeoFuture.at(20,155)}));
 ok('query: Australia ~67 mm/yr NNE; Atlantic ridge young; W Pacific old',qa2.aus.plate.plate==='Australia'&&qa2.aus.plate.speed>55&&qa2.aus.plate.speed<80&&qa2.aus.plate.azimuth<45&&qa2.mar.ocean.age!=null&&qa2.mar.ocean.age<20&&qa2.pac.ocean.age>140,qa2);
 await shot('geofuture-plates-ocean');
+await tick('^板块移动|^Plate motion');await tick('^海盆|^Ocean basins');
+const ls=await tick('^太阳演化|^Solar evolution'),lh=await tick('^宜居性|^Habitability');await p.waitForTimeout(3000);
+await earth().evaluate(()=>window.EarthGeoFuture.setAhead(1.2));await p.waitForTimeout(1500);
+s=await st('solar-status');ok('solar evolution: brightness at +1.2 Gyr (Gough)',!!ls&&/Solar evolution: 1\.11\d× today's brightness 1\.20 Gyr from now/.test(s||''),{ls,s});
+s=await st('habit-status');ok('habitability at +1.2 Gyr: past 1D limits, inside 3D; O2 loss passed',!!lh&&/inside the 3D limit/.test(s||'')&&/Atmosphere loses most of its oxygen/.test(s||''),{lh,s});
+const pl=await earth().evaluate(()=>({svg:document.querySelectorAll('.planet-panel svg').length,li:document.querySelectorAll('.planet-panel li').length,txt:document.querySelector('.planet-panel p:last-child')?.textContent}));ok('planet panel: 2 charts, timeline list',pl.svg===2&&pl.li>=4,pl);
+await shot('planet-1_2gyr');
 ok('no page errors',errors.length===0,errors.slice(0,5));
 fs.writeFileSync(`${OUT}/fut.json`,JSON.stringify({res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();
