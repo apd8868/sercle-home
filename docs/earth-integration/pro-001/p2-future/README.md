@@ -34,10 +34,20 @@
   6′ grids and README read from the 915 MB archive by HTTP range. Mean age 64 Ma, oldest 338.7 Ma.
 - Click query: plate speed/direction/name; crust age and spreading rate. fut.json 18/18, 0 page errors.
 
-## P2.7d Solar evolution and habitability (2027-01-01 ~07:25 PT)
+## P2.7d Solar evolution and habitability (2027-01-01 ~07:18 PT)
 - `geo-future/planetary.json`: cited constants only (Gough 1981; Kopparapu et al. 2013 + erratum; Wolf & Toon 2015;
   Caldeira & Kasting 1992; Ozaki & Reinhard 2021; Sackmann et al. 1993; Schröder & Smith 2008). Curves computed in the
   browser from these; each output line names its source.
 - Checks: Sun at formation 0.71× today (faint young Sun); +1.2 Gyr 1.117×; 1D moist / runaway greenhouse reached at
   +0.16 / +0.42 Gyr vs 3D moist greenhouse +1.53 Gyr — both shown, with the authors' caveat that 1D limits are conservative.
 - One shared 0–2 Gyr slider; each layer has its own chart and status. fut.json 21/21, 0 page errors.
+
+## P2.7e Future continents (2027-01-01 ~07:30 PT)
+- MULLER2019 present coastlines (GPlates Web Service, 1584 polygons after 0.15° thinning) assigned to the plate under
+  most of their vertices; one Euler vector per plate fitted to the present 1° velocities (94 plates, RMS misfit
+  0.04 mm/yr: the model's present plates are rigid). Each polygon is rotated rigidly at today's rate; slider 0–100 Myr.
+- +50 Myr: Sydney 2,870 km (its own node speed 57.7 mm/yr; my first test wrongly used Australia's 66.5 mm/yr from
+  another point), Honolulu 3,486 km, London 1,174 km. Los Angeles was replaced as a probe: on the 1° grid it falls on
+  the North American plate, whereas the city lies west of the San Andreas fault on the Pacific plate.
+- Labelled as a kinematic extrapolation (no new rifts or subduction); published supercontinent scenarios are not bundled.
+- With this every Future Earth item is connected; P2.7 complete. fut.json 23/23, 0 page errors.

@@ -227,6 +227,19 @@
    }
   },
   {
+   "name": "future continents +50 Myr: Sydney ~2,870 km (its node speed 57.7 mm/yr x 50 Myr, straight-line), Honolulu ~3,500 km",
+   "ok": true,
+   "info": {
+    "lf": "未来大陆 · 当今板块运动外推参考模型",
+    "s": "Future continents +50 Myr: 1584 coastline polygons on 94 plates rotated at their present angular velocity · Sydney 2,870 km → -10.3°, 162.8° · Honolulu 3,486 km → 32.4°, 169.1° · London 1,174 km → 57.3°, 15.1° · MULLER2019 plate model (Müller et al. 2019, CC BY 4.0), Euler vectors fitted here · kinematic extrapolation, not a forecast"
+   }
+  },
+  {
+   "name": "0 Myr shows today",
+   "ok": true,
+   "info": "Future continents +0 Myr: 1584 coastline polygons on 94 plates rotated at their present angular velocity · MULLER2019 plate model (Müller et al. 2019, CC BY 4.0), Euler vectors fitted here · kinematic extrapolation, not a forecast"
+  },
+  {
    "name": "no page errors",
    "ok": true,
    "info": []

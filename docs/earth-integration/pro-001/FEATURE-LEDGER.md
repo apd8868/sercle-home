@@ -265,3 +265,4 @@
 - P2.7a Future Earth: 5 SSP scenarios + temperature, sea level, sea ice, uncertainty (AR6 SPM.8, CC BY 4.0). Totals: 189 connected, 11 to connect, 10 blocked.
 - P2.7c plate motion (MULLER2019 via GPlates) + ocean basins (Seton 2020 age grid). Totals: 191 connected, 9 to connect, 10 blocked.
 - P2.7d solar evolution + habitability (cited formulas). Totals: 193 connected, 7 to connect, 10 blocked.
+- P2.7e future continents (MULLER2019 extrapolation). P2.7 complete. Totals: 194 connected, 6 to connect, 10 blocked.

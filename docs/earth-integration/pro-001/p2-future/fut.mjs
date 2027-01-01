@@ -42,5 +42,12 @@ s=await st('solar-status');ok('solar evolution: brightness at +1.2 Gyr (Gough)',
 s=await st('habit-status');ok('habitability at +1.2 Gyr: past 1D limits, inside 3D; O2 loss passed',!!lh&&/inside the 3D limit/.test(s||'')&&/Atmosphere loses most of its oxygen/.test(s||''),{lh,s});
 const pl=await earth().evaluate(()=>({svg:document.querySelectorAll('.planet-panel svg').length,li:document.querySelectorAll('.planet-panel li').length,txt:document.querySelector('.planet-panel p:last-child')?.textContent}));ok('planet panel: 2 charts, timeline list',pl.svg===2&&pl.li>=4,pl);
 await shot('planet-1_2gyr');
+await tick('^太阳演化|^Solar evolution');await tick('^宜居性|^Habitability');
+const lf=await tick('^未来大陆|^Future continents');await earth().evaluate(()=>window.EarthView.location(0,150,2.2e7));await p.waitForTimeout(12000);
+await earth().evaluate(()=>window.EarthGeoFuture.setMyr(50));await p.waitForTimeout(8000);
+s=await st('futcontinents-status');const sy=+((s||'').match(/Sydney ([\d,]+) km/)||[])[1]?.replace(/,/g,'');
+ok('future continents +50 Myr: Sydney ~2,870 km (its node speed 57.7 mm/yr x 50 Myr, straight-line), Honolulu ~3,500 km',!!lf&&await earth().evaluate(()=>window.EarthGeoFuture.shown('futcontinents'))&&sy>2750&&sy<2950&&/Honolulu 3,[3-5]\d\d km/.test(s||''),{lf,s});
+await shot('future-continents-50');
+await earth().evaluate(()=>window.EarthGeoFuture.setMyr(0));await p.waitForTimeout(6000);s=await st('futcontinents-status');ok('0 Myr shows today',/\+0 Myr/.test(s||'')&&!/Sydney/.test(s||''),s);
 ok('no page errors',errors.length===0,errors.slice(0,5));
 fs.writeFileSync(`${OUT}/fut.json`,JSON.stringify({res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();

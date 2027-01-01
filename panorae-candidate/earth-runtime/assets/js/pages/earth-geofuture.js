@@ -94,6 +94,41 @@ async function planet(){
   window.EarthStatus?.set('habit-status','Habitability '+ahead.toFixed(2)+' Gyr from now: sunlight '+L.toFixed(3)+'× today; '+(L>=1.155?'beyond the 3D moist-greenhouse limit':L>=K.runaway_greenhouse?'beyond the 1D runaway limit, inside the 3D limit':L>=K.moist_greenhouse?'beyond the 1D moist-greenhouse limit, inside the 3D limit':'inside all listed limits')+(past.length?'; passed: '+past.join('; '):'')+' · Kopparapu et al. 2013, Wolf & Toon 2015, Caldeira & Kasting 1992, Ozaki & Reinhard 2021 · model estimates, not forecasts');}
  plPanel.querySelector('.planet-body').replaceChildren(body);
 }
-function sync(C,viewer,on){ctx={C,viewer};void drawArrows(C,viewer);void drawAge(C,viewer);void planet();}
-window.EarthGeoFuture={sync,at,setAhead:g=>{ahead=g;const r=plPanel?.querySelector('.fut-year input');if(r)r.value=String(g);return planet();},shown:k=>k==='platemotion'?!!arrows:k==='oceanbasins'?!!ageLayer:false};
+// Future continents: MULLER2019 present coastlines rotated rigidly, plate by plate, at today's angular velocity
+// (Euler vectors fitted by build_future_continents.py). Constant-rate kinematic extrapolation; published supercontinent
+// scenarios differ and are not bundled. Slider 0-100 Myr ahead.
+let fcP=null,fcLayer=null,fcPanel=null,fcMyr=50,fcBusy=false,fcWant=null;
+const fcData=()=>fcP||(fcP=get('future-continents.json',40000).catch(e=>{fcP=null;throw e;}));
+function rot(w,t,lat,lon){const a=Math.hypot(w[0],w[1],w[2])*t;if(!a)return [lat,lon];const k=[w[0],w[1],w[2]].map(x=>x/(a/t));
+ const la=lat*Math.PI/180,lo=lon*Math.PI/180,v=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];
+ const c=Math.cos(a),s=Math.sin(a),d=k[0]*v[0]+k[1]*v[1]+k[2]*v[2],x=[k[1]*v[2]-k[2]*v[1],k[2]*v[0]-k[0]*v[2],k[0]*v[1]-k[1]*v[0]];
+ const r=[0,1,2].map(i=>v[i]*c+x[i]*s+k[i]*d*(1-c));return [Math.asin(Math.max(-1,Math.min(1,r[2])))*180/Math.PI,Math.atan2(r[1],r[0])*180/Math.PI];}
+const GC=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 2*6371*Math.asin(Math.sqrt(h));};
+async function continents(C,viewer){
+ const stat=m=>window.EarthStatus?.set('futcontinents-status',m);
+ if(!isOn('futcontinents')){if(fcLayer){viewer.imageryLayers.remove(fcLayer,true);fcLayer=null;}fcPanel?.remove();fcPanel=null;stat('');return;}
+ if(fcBusy){fcWant=fcMyr;return;}fcBusy=true;
+ try{const j=await fcData();if(!isOn('futcontinents'))return;const t=fcMyr;
+  if(!fcPanel){fcPanel=document.createElement('section');fcPanel.className='prem-panel fc-panel';const h=document.createElement('strong');h.textContent='Future continents (extrapolated plate motion)';
+   const lab=document.createElement('label');lab.className='fut-year';const sp=document.createElement('span'),r=document.createElement('input');r.type='range';r.min='0';r.max='100';r.step='5';r.value=String(fcMyr);r.setAttribute('aria-label','Million years from now');
+   r.addEventListener('input',()=>{fcMyr=+r.value;void continents(C,viewer);});lab.append(r,sp);const p=document.createElement('p');fcPanel.append(h,lab,p);document.body.appendChild(fcPanel);}
+  fcPanel.querySelector('.fut-year span').textContent='+'+t+' Myr';
+  const W=4096,H=2048,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const X=lon=>(lon+180)/360*W,Y=lat=>(90-lat)/180*H;
+  const paint=(pts,fill,stroke)=>{for(const off of [-360,0,360]){g.beginPath();pts.forEach(([la,lo],i)=>{const x=X(lo+off),y=Y(la);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke();}}};
+  const unwrap=pts=>{let prev=null,sh=0;return pts.map(([la,lo])=>{if(prev!=null){const d=lo+sh-prev;if(d>180)sh-=360;else if(d<-180)sh+=360;}prev=lo+sh;return [la,lo+sh];});};
+  g.fillStyle='rgba(20,60,110,0.55)';g.fillRect(0,0,W,H);
+  for(const [pid,flat] of j.polygons){const w=j.poles[String(pid)],pts=[];for(let i=0;i<flat.length;i+=2)pts.push(t?rot(w,t,flat[i+1],flat[i]):[flat[i+1],flat[i]]);paint(unwrap(pts),'rgba(214,196,160,0.95)','rgba(90,70,40,0.9)');}
+  if(t)for(const [,flat] of j.polygons){const pts=[];for(let i=0;i<flat.length;i+=2)pts.push([flat[i+1],flat[i]]);paint(unwrap(pts),null,'rgba(255,255,255,0.35)');}
+  if(!isOn('futcontinents'))return;
+  const old=fcLayer;fcLayer=viewer.imageryLayers.addImageryProvider(new C.SingleTileImageryProvider({url:cv.toDataURL('image/png'),tileWidth:W,tileHeight:H,rectangle:C.Rectangle.fromDegrees(-180,-90,180,90)}));if(old)viewer.imageryLayers.remove(old,true);viewer.scene.requestRender();
+  const V=await vel(),probe=(name,la,lo)=>{const pid=node(V,la,lo).pid,w=j.poles[String(pid)];if(!w)return null;const q=rot(w,t,la,lo);return name+' '+Math.round(GC([la,lo],q)).toLocaleString('en')+' km → '+q[0].toFixed(1)+'°, '+q[1].toFixed(1)+'°';};
+  const moves=[probe('Sydney',-33.87,151.21),probe('Honolulu',21.31,-157.86),probe('London',51.51,-0.13)].filter(Boolean);
+  fcPanel.querySelector('p').textContent='+'+t+' Myr: '+(t?moves.join(' · ')+'. ':'today. ')+'Each plate keeps its present rotation (MULLER2019, fitted per plate, misfit under 0.1 mm/yr); white outlines are today\'s coasts. A simple extrapolation that becomes less realistic after a few tens of Myr; it does not model new rifts or subduction, and published supercontinent scenarios differ.';
+  stat('Future continents +'+t+' Myr: '+j.polygons.length+' coastline polygons on '+Object.keys(j.poles).length+' plates rotated at their present angular velocity'+(t?' · '+moves.join(' · '):'')+' · MULLER2019 plate model (Müller et al. 2019, CC BY 4.0), Euler vectors fitted here · kinematic extrapolation, not a forecast');}
+ catch(e){window.EarthStatus?.fail('futcontinents-status','Future continents','future-continents.json',e);}
+ finally{fcBusy=false;if(fcWant!=null&&fcWant!==null){const w=fcWant;fcWant=null;if(w===fcMyr)void continents(C,viewer);}}
+}
+function sync(C,viewer,on){ctx={C,viewer};void drawArrows(C,viewer);void drawAge(C,viewer);void planet();if(!isOn('futcontinents')||!fcLayer)void continents(C,viewer);}
+window.EarthGeoFuture={sync,at,setMyr:m=>{fcMyr=m;const r=fcPanel?.querySelector('.fut-year input');if(r)r.value=String(m);return ctx&&continents(ctx.C,ctx.viewer);},setAhead:g=>{ahead=g;const r=plPanel?.querySelector('.fut-year input');if(r)r.value=String(g);return planet();},shown:k=>k==='futcontinents'?!!fcLayer:k==='platemotion'?!!arrows:k==='oceanbasins'?!!ageLayer:false};
 })();
