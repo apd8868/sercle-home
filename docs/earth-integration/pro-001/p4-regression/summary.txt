@@ -1,0 +1,22 @@
+p2split/p2split rc=0 127s |  | FAIL lines: 0
+gibs/gibs rc=0 361s | pass 19 / 19 errors 0 | FAIL lines: 0
+space/sw rc=0 153s | pass 10 / 10 errors 0 [] | FAIL lines: 0
+geo/geo rc=0 110s | pass 7 / 7 errors 0 [] | FAIL lines: 0
+events/ev rc=0 121s | pass 6 / 6 errors 0 [] | FAIL lines: 0
+p25/p25 rc=0 294s | pass 9 / 10 errors 0 [] | FAIL lines: 1
+history/hist rc=0 203s | pass 17 / 17 errors 0 [] | FAIL lines: 0
+future/fut rc=0 78s | pass 24 / 24 errors 0 [] | FAIL lines: 0
+research/rl rc=0 80s | pass 11 / 11 errors 0 [] | FAIL lines: 0
+cme/cme rc=0 40s | pass 5 / 5 | FAIL lines: 0
+p3/reg rc=0 37s | pass 8 / 8 | FAIL lines: 0
+t4d/t4d rc=0 78s | pass 11 / 11 | FAIL lines: 0
+nav/nav rc=0 65s |  | FAIL lines: 0
+dialogs/dialogs rc=0 83s |  | FAIL lines: 0
+split/split rc=0 44s |  | FAIL lines: 0
+fault/fault rc=0 76s |  | FAIL lines: 0
+density/density rc=0 51s |  | FAIL lines: 0
+backside/probe rc=0 34s |  | FAIL lines: 0
+wind4/w rc=0 21s | pass 5 / 5 | FAIL lines: 0
+seafeat/sf rc=0 41s | pass 6 / 6 | FAIL lines: 0
+raob/raob rc=0 33s | pass 6 / 6 | FAIL lines: 0
+DONE

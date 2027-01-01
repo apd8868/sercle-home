@@ -1,0 +1,7 @@
+ok   own key on Weather, kind label says archive delay (not live); status names IGRA2 stations, public domain and delay | {"l":"探空廓线 · 高空气温、露点、湿度、风（NOAA IGRA2）观测（存档，约延迟 1–4 天）","s":"Radiosonde soundings: 812 IGRA2 stations with launches this year (dots) · click near a station for its latest observed profile of temperature, dewpoint, humidity and wind aloft · NOAA NCEI IGRA v2.2 (radiosonde archive, year-to-date files), public domain · archive delay about 1–4 days"}
+ok   parser: time, pressure hPa, height, T, Td=T-DPD, RH, wind; 0 °C level linear between 359 m (+2.0) and 1500 m (−1.2) = 1,072 m | {"time":"2026-12-28T12:00:00.000Z","n":3,"l0":{"type":"21","p":975.26,"z":359,"t":2,"rh":97,"td":1.6,"wd":350,"ws":2.1},"l1":{"type":"10","p":850,"z":1500,"t":-1.2,"rh":80,"td":-4.2,"wd":270,"ws":15},"fz":1072}
+ok   Pittsburgh click: nearest station PIT loaded from NCEI, latest launch within 7 days, surface ~970 hPa, panel with chart and standard-level table | {"r":{"id":"USM00072520","name":"Pittsburgh/Greater Pittsburgh","km":14,"time":"2026-12-28 12:00 UTC","levels":155,"t850":"-2.7 °C / -2.7 °C","t500":"-21.2 °C / -23.3 °C","freezing":554,"ms":4139},"panel":true,"sfc":{"type":"21","p":975.26,"z":359,"t":2,"rh":97,"td":1.6,"wd":350,"ws":2.1},"maxLev":155,"age_h":102,"hasChart":true,"rows":12}
+ok   mid-Pacific click: states no station within 300 km, names the nearest | {"none":true,"km":2313,"name":"Rapa"}
+ok   off removes dots, panel and status | null
+ok   no page errors (CSP allows www.ncei.noaa.gov) | []
+pass 6 / 6
