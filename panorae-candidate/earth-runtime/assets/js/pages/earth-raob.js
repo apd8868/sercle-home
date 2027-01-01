@@ -77,5 +77,7 @@ async function sync(C,viewer,on){ctx={C,viewer};
   window.EarthStatus?.set('raob-status','Radiosonde soundings: '+st.stations.length+' IGRA2 stations with launches this year (dots) · click near a station for its latest observed profile of temperature, dewpoint, humidity and wind aloft · '+SRC+', public domain · archive delay about 1–4 days');}
  catch(e){window.EarthStatus?.fail('raob-status','Radiosonde soundings','NOAA NCEI IGRA2 (www.ncei.noaa.gov)',e);}
  finally{busy=false;}}
-window.EarthRaob={sync,at,shown:()=>!!pts,panel:()=>!!panel,last:()=>last,_parse:lastSounding,_freezing:freezing};
+// for the Research Lab atmospheric profile: nearest station within 1,000 km, independent of the raob layer
+async function nearestSounding(lat,lon){await loadStations();const {s,d}=nearest(lat,lon);if(!s||d>1000)return {S:null,km:d,name:s&&s[4]};return {S:await sounding(s),km:d};}
+window.EarthRaob={sync,at,nearest:nearestSounding,chart,shown:()=>!!pts,panel:()=>!!panel,last:()=>last,_parse:lastSounding,_freezing:freezing};
 })();

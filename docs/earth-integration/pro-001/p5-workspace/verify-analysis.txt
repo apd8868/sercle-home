@@ -1,0 +1,11 @@
+ok   describe = numpy (mean, sd ddof=1, quartiles type 7, n, missing) | {'n': 119, 'missing': 1, 'mean': 1.7165193893893052, 'sd': 1.1589507972403468, 'se': 0.10624084539598733, 'min': -0.56077571997419, 'p25': 0.8438000606297938, 'median': 1.5712772964697042, 'p75': 2.737199624921283, 'max': 3.893763300692778}
+ok   pearson r, p = scipy | ({'n': 119, 'r': 0.619134303101864, 'p': 6.132648272004985e-14}, PearsonRResult(statistic=np.float64(0.619134303101864), pvalue=np.float64(6.1326482720047e-14)))
+ok   spearman rho, p = scipy | ({'n': 119, 'rho': 0.5989531405782652, 'p': 6.230636058009711e-13}, SignificanceResult(statistic=np.float64(0.5989531405782653), pvalue=np.float64(6.230636058009376e-13)))
+ok   OLS slope, intercept, se, p, r2 = scipy.linregress | ({'n': 119, 'slope': 0.032265935044232225, 'intercept': -0.21753871708555583, 'se': 0.000833599446084134, 'ci95': [0.030615035022971075, 0.033916835065493374], 'p': 1.550194004100153e-68, 'r2': 0.9275637507915393, 'lag1': None, 'neff': 119}, LinregressResult(s
+ok   autocorrelation-adjusted: lag-1 > 0, neff < n, wider CI | {'n': 119, 'slope': 0.032265935044232225, 'intercept': -0.21753871708555583, 'se': 0.0014402773393728363, 'ci95': [0.029353157737505884, 0.03517871235095856], 'p': 5.986936236276354e-24, 'r2': 0.9275637507915393, 'lag1': 0.48570792058415524, 'neff': 41.1929939
+ok   t critical df=10 = scipy 2.228 | 2.2281388519862757
+ok   bilinear sample = scipy RegularGridInterpolator | (13.350000000000025, array([13.35]))
+ok   register onto 1.5° grid = scipy | ([7.875, 10.125, 12.375, 21.375, 23.625, 25.875], [np.float64(7.875), np.float64(10.125), np.float64(12.375), np.float64(21.375), np.float64(23.625), np.float64(25.875)])
+ok   area-weighted grid mean = numpy average with cos(lat) | {'cells': 24, 'mean': 17.403418315705476, 'sd': 10.381552111743675, 'min': 0, 'max': 34.5, 'weighting': 'cos(latitude)'}
+ok   uncertainty of a difference = quadrature 0.5 | 0.5
+pass 10 / 10

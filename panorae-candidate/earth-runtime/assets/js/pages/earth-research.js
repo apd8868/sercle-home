@@ -12,7 +12,8 @@ const RA=6371007.2,D=Math.PI/180,NS='http://www.w3.org/2000/svg';
 let ctx=null,pts=[],drawn=null,panel=null,xsSeq=0,lastXs=null;
 const isOn=k=>!!window.EarthLayerControl?.isOn(k);
 const TS=['tseries','compare','uncert'];
-const active=()=>isOn('measure')||isOn('xsection')||TS.some(isOn);
+const WS=['ptprof','qsection','atmprof','stats','rgrid','export','projects'];   // phase-5 workspace tools also draw on these points
+const active=()=>isOn('measure')||isOn('xsection')||TS.some(isOn)||WS.some(isOn);
 function geod(C,a,b){const g=new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a.lon,a.lat),C.Cartographic.fromDegrees(b.lon,b.lat),C.Ellipsoid.WGS84);return {m:g.surfaceDistance,az:((C.Math.toDegrees(g.startHeading)%360)+360)%360,g};}
 function area(P){   // spherical excess on the authalic sphere, m^2 (polygon closed implicitly)
  if(P.length<3)return null;let s=0;
@@ -51,7 +52,7 @@ function update(){
  const mOn=isOn('measure'),xOn=isOn('xsection');
  if(!mOn)window.EarthStatus?.set('measure-status','');if(!xOn)window.EarthStatus?.set('xsection-status','');
  for(const k of TS)if(!isOn(k))window.EarthStatus?.set(k+'-status','');
- if(!mOn&&!xOn&&!TS.some(isOn)){panel?.remove();panel=null;redraw();return;}
+ if(!mOn&&!xOn&&!TS.some(isOn)){panel?.remove();panel=null;redraw();return;}   // workspace-only: points drawn, no Research Lab panel
  ensurePanel();panel.querySelector('.rl-close').textContent=closed?'Open line':'Close polygon';panel.querySelector('.rl-close').disabled=!mOn;
  const mt=measureText();panel.querySelector('.rl-measure').textContent=mOn?mt:'';
  if(mOn)window.EarthStatus?.set('measure-status','Spatial measurement: '+mt+' · geodesic on the WGS84 ellipsoid (Cesium EllipsoidGeodesic); bearings are initial azimuths from north; area by spherical excess on the authalic sphere · export as GeoJSON');

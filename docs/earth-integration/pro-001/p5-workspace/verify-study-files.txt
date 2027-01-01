@@ -1,0 +1,12 @@
+ok   quakes CSV: header, 3000+ rows, depths numeric, USGS source + query in header | 3475
+ok   sounding CSV: pressure decreasing upward in most levels, IGRA2 source | ['1018', '', '-3.1', '-3.6', '', '110', '2.1']
+ok   time series CSV: 500+ months, NASA POWER source | ['1981.0416666666667', '5.99']
+ok   time series NetCDF: CF, time + t2m, attributes | [5.99 5.85 7.25]
+ok   grid NetCDF and GeoTIFF hold the same elevation grid; EPSG:4326; lat descending | ((5, 20), -7571.333984375, 1572.54541015625)
+ok   raster calculation in the file: stratification = surface − 100 m exactly where both exist | 65
+ok   KMZ: valid zip, KML line with the two study points | ['doc.kml']
+ok   GeoJSON: LineString 140E→146E, provenance sources | ['Panorae Research Lab (EARTH-PRO-001 candidate)', 'NASA POWER monthly, MERRA-2 (power.larc.nasa.gov)', 'USGS ComCat, FDSN event service, retrieved 2027-01-01T18:11:18.617Z', 'NOAA NCEI IGRA v2.2 station JAM00047582', 'Terrain Tiles / ETOPO1 (zoom 9); NOAA NCEI WOA23 annual mean,
+ok   statistics JSON: describe, anomalies baseline, trend, grid | ['point', 'describe', 'anomalies', 'trend', 'annualTP', 'grid']
+ok   chart PNG decodes (rendered from the SVG at 2×) | (840, 340)
+ok   HTML report: study area, earthquake section with chart, workflow table, sources | 419193
+pass 11 / 11

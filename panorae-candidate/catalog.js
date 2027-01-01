@@ -36,7 +36,8 @@ mk('space-weather','Space Weather|空间天气','Solar activity and the near-Ear
  ['Solar activity|太阳活动',['Solar X-rays|太阳X射线','Sunspots|太阳黑子','Coronal mass ejections|日冕物质抛射','Solar flares|太阳耀斑']],['Near-Earth environment|近地空间',['Solar wind|太阳风','Magnetosphere|磁层','Geomagnetic activity (Kp)|地磁活动（Kp）','Radiation belts|辐射带','Ionosphere|电离层']],['Aurora|极光',['Auroral oval|极光椭圆','Visibility outlook|可见性展望']]
 ],'The magnetosphere diagram illustrates field geometry; solar wind and Earth–Sun distances are not drawn to scale.|磁层图用于说明磁场几何形状；太阳与地球的距离和太阳风并非按比例展示。',['NOAA','NASA']),
 mk('research-lab','Research Lab|科学研究中心','Build reproducible analysis plans|建立可复现研究方案','research',[286,825,54,776],[
- ['Analysis|分析',['Spatial measurement|空间测量','Time series|时间序列','Dataset comparison|数据集对比','Vertical cross-section|垂直剖面','Uncertainty|不确定性']]
+ ['Analysis|分析',['Spatial measurement|空间测量','Time series|时间序列','Dataset comparison|数据集对比','Vertical cross-section|垂直剖面','Uncertainty|不确定性']],
+ ['Workspace|研究工作区',['Point profile|点位剖面','Earthquake depth section|地震震源深度剖面','Atmospheric profile|大气垂直廓线','Statistics and anomalies|统计与异常','Region grid and raster calculation|区域栅格与计算','Export|导出','Research project|研究项目']]
 ],'Reproducible research records dataset identifiers, versions, units, reference periods, transformations and selected areas.|可复现科研需记录数据集编号、版本、单位、基准期、转换过程及研究区域。',['CF','NASA','NOAA'])
 ];
 const sources={NASA:'https://earthdata.nasa.gov/',NOAA:'https://www.noaa.gov/',USGS:'https://www.usgs.gov/',ECMWF:'https://www.ecmwf.int/',Copernicus:'https://www.copernicus.eu/',EarthByte:'https://www.earthbyte.org/',GBIF:'https://www.gbif.org/',ICS:'https://stratigraphy.org/',IPCC:'https://www.ipcc.ch/report/ar6/wg1/',CF:'https://cfconventions.org/'};

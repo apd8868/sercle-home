@@ -1,0 +1,10 @@
+const E=require('./earth-export.js'),fs=require('fs');
+const meta={title:'test export',sources:['NASA POWER (test)','GEBCO 2024'],parameters:{bbox:[10,40,12,41],step:0.5}};
+fs.writeFileSync('out/t.csv',E.csv(['lat','lon','note','v'],[[40,10,'a,"b"',1.5],[40.5,10.5,'line\nbreak',null]],meta));
+const w=4,h=3,vals=new Float32Array(w*h).map((_,i)=>i*1.25-3);vals[5]=NaN;
+fs.writeFileSync('out/t.tif',E.geotiff({w,h,west:10,north:41,dx:0.5,dy:0.5,values:vals,nodata:-9999},meta));
+fs.writeFileSync('out/t.nc',E.netcdf({dims:{lat:h,lon:w},vars:[{name:'lat',dims:['lat'],type:'f8',attrs:{units:'degrees_north',standard_name:'latitude'},data:[40.75,40.25,39.75]},{name:'lon',dims:['lon'],type:'f8',attrs:{units:'degrees_east'},data:[10.25,10.75,11.25,11.75]},{name:'t2m',dims:['lat','lon'],type:'f4',attrs:{units:'degC',long_name:'air temperature',_FillValue:-9999},data:vals}]},meta));
+const F=[{type:'Feature',properties:{name:'A & B <x>',km:343.9},geometry:{type:'LineString',coordinates:[[-0.1,51.5],[2.35,48.86]]}},{type:'Feature',properties:{name:'poly'},geometry:{type:'Polygon',coordinates:[[[0,0],[1,0],[1,1],[0,0]]]}}];
+fs.writeFileSync('out/t.kml',E.kml(F,meta));fs.writeFileSync('out/t.kmz',E.kmz(F,meta));fs.writeFileSync('out/t.geojson',E.geojson(F,meta));
+fs.writeFileSync('out/t.html',E.report({title:'study',sections:[{heading:'Result',text:'x<y',table:{cols:['a','b'],rows:[[1,2]]}}],meta}));
+console.log('written');

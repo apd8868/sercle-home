@@ -1,0 +1,55 @@
+{
+ "type": "FeatureCollection",
+ "provenance": {
+  "generator": "Panorae EARTH-PRO-001 candidate",
+  "created": "2027-01-01T18:11:26.609Z",
+  "crs": "EPSG:4326 (WGS 84 lon/lat, degrees)",
+  "sources": [
+   "Panorae Research Lab (EARTH-PRO-001 candidate)",
+   "NASA POWER monthly, MERRA-2 (power.larc.nasa.gov)",
+   "USGS ComCat, FDSN event service, retrieved 2027-01-01T18:11:18.617Z",
+   "NOAA NCEI IGRA v2.2 station JAM00047582",
+   "Terrain Tiles / ETOPO1 (zoom 9); NOAA NCEI WOA23 annual mean, 1°"
+  ],
+  "parameters": {
+   "points": [
+    {
+     "lat": 38,
+     "lon": 140
+    },
+    {
+     "lat": 38,
+     "lon": 146
+    }
+   ]
+  },
+  "notes": "",
+  "title": "Research Lab points"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      140,
+      38
+     ],
+     [
+      146,
+      38
+     ]
+    ]
+   },
+   "properties": {
+    "tool": "Panorae Research Lab measurement",
+    "datum": "WGS84",
+    "length_m": 526903.4,
+    "area_m2": null,
+    "area_method": "spherical excess, authalic sphere R=6371007.2 m",
+    "created": "2027-01-01T18:11:26.609Z"
+   }
+  }
+ ]
+}

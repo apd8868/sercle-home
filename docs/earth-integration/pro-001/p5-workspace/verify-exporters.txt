@@ -1,0 +1,8 @@
+ok   CSV: RFC4180 quoting round-trips comma, quote, newline; provenance header | [['lat', 'lon', 'note', 'v'], ['40', '10', 'a,"b"', '1.5'], ['40.5', '10.5', 'line\nbreak', '']]
+ok   GeoTIFF: float32 4x3 read by PIL, values, nodata, EPSG:4326 geokeys, tiepoint & pixel scale | ('F', [[-3.0, -1.75, -0.5, 0.75], [2.0, -9999.0, 4.5, 5.75], [7.0, 8.25, 9.5, 10.75]], (1, 1, 0, 4, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326, 2054, 0, 1, 9102), (0.0, 0.0, 0.0, 10.0, 41.0, 0.0), (0.5, 0.5, 0.0))
+ok   NetCDF-3: scipy reads dims, CF attrs, coords, data and fill | ({'lat': 3, 'lon': 4}, [[-3.0, -1.75, -0.5, 0.75], [2.0, -9999.0, 4.5, 5.75], [7.0, 8.25, 9.5, 10.75]], b'NASA POWER (test) | GEBCO 2024')
+ok   KML: valid XML, escaped names, coordinates, ExtendedData | ['A & B <x>', 'poly']
+ok   KMZ: zip with CRC check passes, doc.kml identical | ['doc.kml']
+ok   GeoJSON: FeatureCollection + provenance | 
+ok   HTML report: escaped text, sources, parameters | 
+pass 7 / 7
