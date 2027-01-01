@@ -1,0 +1,44 @@
+{
+ "when": "2027-01-01T12:20:39.065Z",
+ "kind": "headless simulation (software GL)",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "pg": "biosphere",
+   "k": "forest",
+   "label": "森林覆盖 · MODIS IGBP 森林类别卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2024-01-01",
+   "status": "IGBP classes 1-5 forests only (evergreen/deciduous needleleaf and broadleaf, mixed; MODIS annual land cover, tree cover > 60 %) · NASA GIBS MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual · 2024-01-01",
+   "pt": {
+    "key": "forest",
+    "id": "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",
+    "date": "2024-01-01",
+    "value": "Evergreen Broadleaf Forests",
+    "scope": "IGBP classes 1-5 forests only (evergreen/deciduous needleleaf and broadleaf, mixed; MODIS annual land cover, tree cover > 60 %)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_IGBP_Land_Cover_Type_H.png"
+   }
+  },
+  {
+   "pg": "biosphere",
+   "k": "wetlands",
+   "label": "湿地卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2024-01-01",
+   "status": "IGBP class 11 permanent wetlands only (MODIS annual land cover) · NASA GIBS MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual · 2024-01-01",
+   "pt": {
+    "key": "wetlands",
+    "id": "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",
+    "date": "2024-01-01",
+    "value": "not permanent wetlands (Savannas)",
+    "scope": "IGBP class 11 permanent wetlands only (MODIS annual land cover)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_IGBP_Land_Cover_Type_H.png"
+   }
+  }
+ ]
+}

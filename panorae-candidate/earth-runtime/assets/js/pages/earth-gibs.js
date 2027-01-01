@@ -14,6 +14,7 @@ const R={
  salinity:['Aquarius_Sea_Surface_Salinity_L3_Monthly','2km','Aquarius_Sea_Surface_Salinity_L3_Monthly','2015-05-01',60,'hist','Historical: Aquarius 2011-2015 (mission ended); no current salinity layer in GIBS'],
  chl:['OCI_PACE_Chlorophyll_a','1km','MODIS_Chlorophyll','2026-12-01',60,'sat','PACE OCI daily chlorophyll-a; clouds and polar night leave gaps'],
  sstanom:['GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies','1km','GHRSST_Sea_Surface_Temperature_Anomalies','2026-12-01',60,'analysis','Sea surface temperature anomaly (MUR daily analysis); not a marine-heatwave classification, no land'],
+ forest:['MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual','500m','MODIS_IGBP_Land_Cover_Type','2023-01-01',800,'sat','IGBP classes 1-5 forests only (evergreen/deciduous needleleaf and broadleaf, mixed; MODIS annual land cover, tree cover > 60 %)','any:Evergreen Needleleaf Forests|Evergreen Broadleaf Forests|Deciduous Needleleaf Forests|Deciduous Broadleaf Forests|Mixed Forests'],
  wetlands:['MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual','500m','MODIS_IGBP_Land_Cover_Type','2023-01-01',800,'sat','IGBP class 11 permanent wetlands only (MODIS annual land cover)','Permanent Wetlands'],
  ndvi:['MODIS_Aqua_L3_NDVI_16Day','250m','MODIS_L3_NDVI','2026-11-01',90,'sat','NDVI, 16-day composite (MODIS Aqua)'],
  landcover:['MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual','500m','MODIS_IGBP_Land_Cover_Type','2023-01-01',800,'sat','IGBP land cover classes (MODIS annual)'],
@@ -66,7 +67,8 @@ async function toCanvas(img){const c=document.createElement('canvas');c.width=im
 function filtered(C,k,prov,d,entries){
  const f=R[k][7];if(!f)return prov;
  const base=prov.requestImage.bind(prov);
- const keep=f==='extent15'?e=>e&&e.lo>=15:e=>e&&e.label===f;
+ const any=f.startsWith('any:')?f.slice(4).split('|'):null;
+ const keep=f==='extent15'?e=>e&&e.lo>=15:any?e=>e&&any.includes(e.label):e=>e&&e.label===f;
  let old=null;
  if(f.startsWith('change:')){old=new C.UrlTemplateImageryProvider({url:tpl(k,f.slice(7)),tilingScheme:new C.WebMercatorTilingScheme(),maximumLevel:LV[R[k][1]]});}
  prov.requestImage=(x,y,l,r)=>{const p=base(x,y,l,r);if(!p)return p;return Promise.all([p,old?old.requestImage(x,y,l):null]).then(async([img,img0])=>{
@@ -105,6 +107,7 @@ async function point(lat,lon,pixel){
    const px=await pixel(tpl(k,d),lat,lon,z);
    let e=px&&px[3]?nearest(entries,px[0],px[1],px[2]):null,value=e?fmtV(e):null;const f=R[k][7];
    if(f==='extent15')value=e?(e.lo>=15?'inside extent · '+value:'outside extent · '+value):null;
+   else if(f&&f.startsWith('any:'))value=e?(f.slice(4).split('|').includes(e.label)?value:'not forest ('+value+')'):null;
    else if(f&&!f.startsWith('change:'))value=e?(e.label===f?value:'not '+f.toLowerCase()+' ('+value+')'):null;
    else if(f){const p0=await pixel(tpl(k,f.slice(7)),lat,lon,z),e0=p0&&p0[3]?nearest(entries,p0[0],p0[1],p0[2]):null;value=e&&e0?(e0===e?'no change · '+fmtV(e):f.slice(7,11)+' '+fmtV(e0)+' → '+(d||'').slice(0,4)+' '+fmtV(e)):null;}
    out.push({key:k,id:R[k][0],date:d,value,scope:R[k][6],legend:LEG+R[k][2]+'_H.png'});

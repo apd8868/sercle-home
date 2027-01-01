@@ -249,3 +249,4 @@
 - P2.5a NOAA GML atmospheric CO₂ panel (CSP + gml.noaa.gov). Totals: 156 connected, 48 to connect, 6 blocked.
 - P2.5b glaciers (Natural Earth; RGI needs an account). Totals: 157 connected, 47 to connect, 6 blocked.
 - P2.5c WOA23 temperature at depth + dissolved oxygen. Totals: 159 connected, 45 to connect, 6 blocked.
+- P2.5d forest cover (GIBS IGBP classes 1-5). Totals: 160 connected, 44 to connect, 6 blocked.

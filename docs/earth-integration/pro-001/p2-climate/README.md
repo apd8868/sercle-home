@@ -14,7 +14,7 @@
 - Click row: Vatnajökull (64.4N 16.8W) → glaciated area "Vatnajökull"; 81S 175W → "Ross Ice Shelf"; Paris → none.
 - 2/2 pass, 0 page errors (cand.json, glaciers.jpg). No network access.
 
-## P2.5c Temperature at depth and dissolved oxygen (2027-01-01 ~04:15 PT)
+## P2.5c Temperature at depth and dissolved oxygen (2027-01-01 ~04:10 PT)
 - `earth-runtime/assets/js/pages/earth-woa.js` + `assets/data/earth/woa/` (3.1 MB): World Ocean Atlas 2023 annual 1°
   climatology (NOAA NCEI, public domain) at 0, 50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000 m, built by build_woa.py
   (h5py in a test-workspace venv; the WOA23 files are NetCDF4/HDF5). No network access.
@@ -25,3 +25,9 @@
 - Fixed: woa23.json was written in cp1252 (°C showed as "�C"); now UTF-8, and all data JSON files were checked as valid UTF-8.
   Test harness: probes no longer use eval inside the page (the runtime CSP forbids it).
 - Test deferred one tick (host CPU 93–100% from another project's render job); then 4/4 pass, 0 page errors.
+
+## P2.5d Forest cover (2027-01-01 ~04:25 PT)
+- GIBS engine key `forest`: MODIS annual IGBP land cover (500 m, newest 2024), new multi-class filter `any:` keeps
+  classes 1–5 (evergreen/deciduous needleleaf and broadleaf forests, mixed forests); other classes transparent.
+- Click: 4.5S 65W → "Evergreen Broadleaf Forests"; 3.1S 60W (Manaus city) → "not forest (Urban and Built-up Lands)".
+- Wetlands (single-class filter, same code path) re-tested: pass. forest.json 2/2, 0 page errors. Page: Biosphere.
