@@ -55,6 +55,7 @@ function build(C,viewer){
   const entity=viewer.entities.add({position:C.Cartesian3.fromDegrees(lon,lat,0),label:{text:'',font:s.font,scale:s.scale,
    fillColor:C.Color.fromCssColorString(s.color).withAlpha(.92),outlineColor:C.Color.BLACK.withAlpha(.72),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,
    heightReference:C.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:0,distanceDisplayCondition:new C.DistanceDisplayCondition(...range(cls,rank))}});
+  window.EarthHorizon(viewer).label(entity);
   labels.push({entity,l});
  }
 }
@@ -69,9 +70,9 @@ function seaUpdate(C,viewer){
  }
  pick.sort((a,b)=>a[0]-b[0]);const keep=new Set(pick.slice(0,SEA_MAX).map(x=>x[1])),s=STYLE.undersea;
  for(const [l,e] of seaShown)if(!keep.has(l)){viewer.entities.remove(e);seaShown.delete(l);}
- for(const l of keep)if(!seaShown.has(l))seaShown.set(l,viewer.entities.add({position:C.Cartesian3.fromDegrees(l[1],l[2],100),label:{text:nameFor(l,lang),font:s.font,scale:s.scale,
+ for(const l of keep)if(!seaShown.has(l))seaShown.set(l,window.EarthHorizon(viewer).label(viewer.entities.add({position:C.Cartesian3.fromDegrees(l[1],l[2],100),label:{text:nameFor(l,lang),font:s.font,scale:s.scale,
   fillColor:C.Color.fromCssColorString(s.color).withAlpha(.92),outlineColor:C.Color.BLACK.withAlpha(.72),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,
-  disableDepthTestDistance:0,distanceDisplayCondition:new C.DistanceDisplayCondition(...range('undersea',l[3]))}}));
+  disableDepthTestDistance:0,distanceDisplayCondition:new C.DistanceDisplayCondition(...range('undersea',l[3]))}})));
  viewer.scene.requestRender();
 }
 async function sync(C,viewer,on,code){

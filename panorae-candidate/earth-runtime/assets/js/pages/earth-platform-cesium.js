@@ -59,6 +59,7 @@ function geographicLabels(){
  for(const p of window.EarthGeography.labels){
  const condition=p.kind==='country'?[8_000_000,80_000_000]:p.kind==='capital'?[1_300_000,15_000_000]:[0,4_000_000];
  const entity=viewer.entities.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,0),label:{text:window.EarthLocale.place(p.name),font:p.kind==='city'?'500 13px Arial':'600 15px Arial',fillColor:C.Color.WHITE.withAlpha(.86),outlineColor:C.Color.BLACK.withAlpha(.75),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,scale:p.kind==='country'?.8:p.kind==='capital'?.62:.52,distanceDisplayCondition:new C.DistanceDisplayCondition(...condition),pixelOffset:new C.Cartesian2(0,0)}});
+ window.EarthHorizon(viewer).label(entity);
  placeLabels.push({entity,p});
  }
 }

@@ -1,0 +1,128 @@
+{
+ "when": "2027-01-01T06:53:17.225Z",
+ "kind": "headless simulation",
+ "candidate": false,
+ "errors": [],
+ "res": [
+  {
+   "name": "full-earth-18E18N",
+   "camH": 11500000,
+   "total": 747,
+   "drawnFront": 11,
+   "drawnBack": 7,
+   "samples": [
+    "中国",
+    "美国",
+    "巴西",
+    "澳大利亚",
+    "日本",
+    "太平洋"
+   ],
+   "shot": "prod/full-earth-18E18N.jpg"
+  },
+  {
+   "name": "antimeridian-180E0N",
+   "camH": 9000000,
+   "total": 747,
+   "drawnFront": 6,
+   "drawnBack": 9,
+   "samples": [
+    "中国",
+    "美国",
+    "印度",
+    "巴西",
+    "埃及",
+    "北京"
+   ],
+   "shot": "prod/antimeridian-180E0N.jpg"
+  },
+  {
+   "name": "north-pole",
+   "camH": 8000000,
+   "total": 747,
+   "drawnFront": 38,
+   "drawnBack": 5,
+   "samples": [
+    "印度",
+    "巴西",
+    "澳大利亚",
+    "南冰洋",
+    "印度洋"
+   ],
+   "shot": "prod/north-pole.jpg"
+  },
+  {
+   "name": "south-pole",
+   "camH": 8000000,
+   "total": 747,
+   "drawnFront": 7,
+   "drawnBack": 10,
+   "samples": [
+    "中国",
+    "美国",
+    "俄罗斯",
+    "印度",
+    "巴西",
+    "埃及"
+   ],
+   "shot": "prod/south-pole.jpg"
+  },
+  {
+   "name": "tilted-asia-35deg",
+   "camH": 4000000,
+   "total": 747,
+   "drawnFront": 1,
+   "drawnBack": 0,
+   "samples": [],
+   "shot": "prod/tilted-asia-35deg.jpg"
+  },
+  {
+   "name": "near-ground-alps-20deg",
+   "camH": 120000,
+   "total": 755,
+   "drawnFront": 3,
+   "drawnBack": 25,
+   "samples": [
+    "北冰洋",
+    "波弗特海",
+    "巴芬湾",
+    "挪威海",
+    "格陵兰海",
+    "波罗的海"
+   ],
+   "shot": "prod/near-ground-alps-20deg.jpg"
+  },
+  {
+   "name": "limb-edge-europe",
+   "camH": 16000000,
+   "total": 747,
+   "drawnFront": 6,
+   "drawnBack": 7,
+   "samples": [
+    "中国",
+    "美国",
+    "澳大利亚",
+    "日本",
+    "南冰洋",
+    "太平洋"
+   ],
+   "shot": "prod/limb-edge-europe.jpg"
+  },
+  {
+   "name": "rotated-heading-120",
+   "camH": 12000000,
+   "total": 747,
+   "drawnFront": 4,
+   "drawnBack": 8,
+   "samples": [
+    "中国",
+    "俄罗斯",
+    "印度",
+    "澳大利亚",
+    "埃及",
+    "日本"
+   ],
+   "shot": "prod/rotated-heading-120.jpg"
+  }
+ ]
+}
