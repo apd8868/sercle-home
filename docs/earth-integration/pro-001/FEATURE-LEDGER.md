@@ -251,3 +251,4 @@
 - P2.5c WOA23 temperature at depth + dissolved oxygen. Totals: 159 connected, 45 to connect, 6 blocked.
 - P2.5d forest cover (GIBS IGBP classes 1-5). Totals: 160 connected, 44 to connect, 6 blocked.
 - P2.5e GBIF species observations (CC0 / CC BY only; CSP + api.gbif.org). Totals: 161 connected, 43 to connect, 6 blocked.
+- P2.5f Living Earth plate boundaries bound to the PB2002 engine. Totals: 162 connected, 42 to connect, 6 blocked.

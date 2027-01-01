@@ -1,0 +1,27 @@
+{
+ "when": "2027-01-01T12:38:55.010Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "living-earth",
+   "k": "plates",
+   "label": "板块边界参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "status": "Plate boundaries: Bird (2003) PB2002, 5824 steps · red ridge/rift, green transform, blue subduction, orange convergent · reference model",
+   "shown": true,
+   "near": {
+    "boundary": "PS/PA",
+    "type": "subduction zone",
+    "code": "SUB",
+    "velocity": 25.2,
+    "azimuth": 130,
+    "divergence": -18.7,
+    "rightLateral": 16.9,
+    "km": 37.554151483062455
+   }
+  }
+ ]
+}

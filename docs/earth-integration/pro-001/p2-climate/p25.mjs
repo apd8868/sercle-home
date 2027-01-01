@@ -3,6 +3,7 @@
 import {open} from '../tools/cand-context.mjs';import fs from 'fs';
 const OUT=process.argv[2]||'out';const only=(process.argv[3]||'').split(',').filter(Boolean);fs.mkdirSync(OUT,{recursive:true});
 const CASES=[
+ ['living-earth','^板块边界|^Plate boundaries','plates',[10,140,1.6e7],()=>window.EarthLayerControl.isOn('plates'),async()=>window.EarthTectonics?.nearest?await window.EarthTectonics.nearest(11.3,142.2):'no nearest()'],
  ['biosphere','^物种观测|^Species observations','gbif',[37.8,-122.4,4e5],()=>window.EarthGbif.shown(),async()=>({view:window.EarthGbif.last(),sf:await window.EarthGbif.at(37.77,-122.45)})],
  ['oceans','^深海温度|^Temperature at depth','woatemp',[0,-150,2e7],()=>window.EarthWoa.shown('woatemp'),async()=>({pacific:await window.EarthWoa.at('woatemp',0.5,-150.5),redsea1000:(await window.EarthWoa.at('woatemp',21.5,38.5)),land:(await window.EarthWoa.at('woatemp',40,-100)).value})],
  ['oceans','^溶解氧|^Dissolved oxygen','woaoxygen',[10,-100,2e7],()=>window.EarthWoa.shown('woaoxygen'),async()=>({omz:(await window.EarthWoa.at('woaoxygen',10.5,-100.5)).profile,panel:!!document.querySelector('.woa-panel')})],
