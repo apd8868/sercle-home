@@ -1,0 +1,228 @@
+{
+ "when": "2027-01-01T09:30:45.027Z",
+ "kind": "headless simulation",
+ "cand": false,
+ "errors": [],
+ "steps": [
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "河流网络 · 名称",
+    "湖泊与水库 · 名称"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": null
+    },
+    "lakes": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "land-water",
+   "want": [
+    true,
+    false
+   ],
+   "labels": [
+    "河流网络 · 名称",
+    "湖泊与水库 · 名称"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": null
+    },
+    "lakes": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "land-water",
+   "want": [
+    true,
+    true
+   ],
+   "labels": [
+    "河流网络 · 名称",
+    "湖泊与水库 · 名称"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": null
+    },
+    "lakes": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    true
+   ],
+   "labels": [
+    "河流网络 · 名称",
+    "湖泊与水库 · 名称"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": null
+    },
+    "lakes": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "河流网络 · 名称",
+    "湖泊与水库 · 名称"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": null
+    },
+    "lakes": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "潮汐",
+    "海平面异常"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    true,
+    false
+   ],
+   "labels": [
+    "潮汐",
+    "海平面异常"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "oceans",
+   "want": [
+    true,
+    true
+   ],
+   "labels": [
+    "潮汐",
+    "海平面异常"
+   ],
+   "s": {
+    "tides": {
+     "on": true,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    true
+   ],
+   "labels": [
+    "潮汐",
+    "海平面异常"
+   ],
+   "s": {
+    "tides": {
+     "on": true,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": false
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "潮汐",
+    "海平面异常"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  }
+ ]
+}

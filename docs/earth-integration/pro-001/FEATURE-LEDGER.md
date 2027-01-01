@@ -223,3 +223,9 @@
 | research-lab-analysis-2 | 科学研究中心 | 分析 | 数据集对比 / Dataset comparison | TODO | lab:compare | swipe / difference of two connected layers | — | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | pending |
 | research-lab-analysis-3 | 科学研究中心 | 分析 | 垂直剖面 / Vertical cross-section | TODO | lab:section | GFS levels (relay) + terrain/bathymetry profile | — | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | pending |
 | research-lab-analysis-4 | 科学研究中心 | 分析 | 不确定性 / Uncertainty | TODO | lab:uncertainty | per-layer stated uncertainty + ensemble spread | — | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | record on connection | pending |
+
+## Update 2027-01-01 P2.0 (commit below)
+- River networks, Lakes and reservoirs: now real layers (Natural Earth 10m, public domain, global, ~1 km generalised, static reference, rendered on ground, no query/timeline; evidence p2-split). Previously names only.
+- Tides / Sea level anomaly: independent (gauges: NOAA CO-OPS + UHSLC observed; anomaly: NOAA/NESDIS altimetry 0.25° daily, click query).
+- Sea surface temperature / Sea ice: independent since P1.10.
+- Counts unchanged: 113 connected, 94 to connect, 3 blocked (of 210).

@@ -292,7 +292,7 @@ function render(state){
    fill(get(window.EarthDepthSource,()=>window.EarthDepthSource.point(p.lat,p.lon)),v=>{state.depthSource=ok(v);state.dsFailed=v===FAIL||(v===null&&!!window.EarthDepthSource);}),
    fill(get(window.EarthTides&&layer('tides'),()=>window.EarthTides.point(p.lat,p.lon)),v=>{state.tide=v;}),
    fill(get(window.EarthTides?.gauge&&layer('tides'),()=>window.EarthTides.gauge(p.lat,p.lon)),v=>{state.uhslc=v;}),
-   fill(get(window.EarthTides?.anomaly&&layer('tides'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),
+   fill(get(window.EarthTides?.anomaly&&layer('sla'),()=>window.EarthTides.anomaly(p.lat,p.lon)),v=>{state.sla=v;}),
    fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
    fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
    fill(get(window.EarthLightning&&layer('lightning'),()=>window.EarthLightning.near(p.lat,p.lon)),v=>{state.lightning=v;}),

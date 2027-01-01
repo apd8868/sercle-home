@@ -1,0 +1,228 @@
+{
+ "when": "2027-01-01T09:28:37.765Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "steps": [
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "河流网络参考数据（静态）",
+    "湖泊与水库参考数据（静态）"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": false
+    },
+    "lakes": {
+     "on": false,
+     "drawn": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "land-water",
+   "want": [
+    true,
+    false
+   ],
+   "labels": [
+    "河流网络参考数据（静态）",
+    "湖泊与水库参考数据（静态）"
+   ],
+   "s": {
+    "rivers": {
+     "on": true,
+     "drawn": true
+    },
+    "lakes": {
+     "on": false,
+     "drawn": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "land-water",
+   "want": [
+    true,
+    true
+   ],
+   "labels": [
+    "河流网络参考数据（静态）",
+    "湖泊与水库参考数据（静态）"
+   ],
+   "s": {
+    "rivers": {
+     "on": true,
+     "drawn": true
+    },
+    "lakes": {
+     "on": true,
+     "drawn": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    true
+   ],
+   "labels": [
+    "河流网络参考数据（静态）",
+    "湖泊与水库参考数据（静态）"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": false
+    },
+    "lakes": {
+     "on": true,
+     "drawn": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "land-water",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "河流网络参考数据（静态）",
+    "湖泊与水库参考数据（静态）"
+   ],
+   "s": {
+    "rivers": {
+     "on": false,
+     "drawn": false
+    },
+    "lakes": {
+     "on": false,
+     "drawn": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "潮汐实测与天文预报",
+    "海平面异常日分析"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    true,
+    false
+   ],
+   "labels": [
+    "潮汐实测与天文预报",
+    "海平面异常日分析"
+   ],
+   "s": {
+    "tides": {
+     "on": true,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    true,
+    true
+   ],
+   "labels": [
+    "潮汐实测与天文预报",
+    "海平面异常日分析"
+   ],
+   "s": {
+    "tides": {
+     "on": true,
+     "drawn": null
+    },
+    "sla": {
+     "on": true,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    true
+   ],
+   "labels": [
+    "潮汐实测与天文预报",
+    "海平面异常日分析"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": true,
+     "drawn": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "page": "oceans",
+   "want": [
+    false,
+    false
+   ],
+   "labels": [
+    "潮汐实测与天文预报",
+    "海平面异常日分析"
+   ],
+   "s": {
+    "tides": {
+     "on": false,
+     "drawn": null
+    },
+    "sla": {
+     "on": false,
+     "drawn": null
+    }
+   },
+   "ok": true
+  }
+ ]
+}

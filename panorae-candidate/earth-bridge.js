@@ -26,9 +26,9 @@ const binding={
  'Satellite clouds':'clouds',Wind:'wind','Wind speed and direction':'wind','Rain and snow':'rain snow',Rain:'rain',Snow:'snow','Snow cover':'snow',
  'Day and night':'daynight',Topography:'terrain',Elevation:'terrain','Ocean currents':'currents','Surface currents':'currents',
  'Sea temperature':'sst','Sea surface temperature':'sst','Sea ice':'seaice','Geographic labels':'labels',
- 'River networks':'labels','Lakes and reservoirs':'labels','Street map':'map','Observation stations':'metar',
+ 'River networks':'rivers','Lakes and reservoirs':'lakes','Street map':'map','Observation stations':'metar',
  Temperature:'weathermap:temperature','Surface pressure':'weathermap:pressure',Humidity:'weathermap:humidity',
- Visibility:'metar',Lightning:'lightning','Wave height':'waves',Tides:'tides','Sea level anomaly':'tides',
+ Visibility:'metar',Lightning:'lightning','Wave height':'waves',Tides:'tides','Sea level anomaly':'sla',
  'Seafloor bathymetry':'seafloor',Bathymetry:'seafloor'
 };
 const extra={
@@ -38,12 +38,12 @@ const extra={
  wind:['Wind','风场'],daynight:['Day and night','昼夜'],metar:['Observation stations','观测站'],
  lightning:['Lightning','闪电'],rain:['Precipitation (satellite estimate)','降水（卫星估算）'],clouds:['Satellite clouds','卫星云图'],
  earthquakes:['Earthquakes','地震'],volcanoes:['Volcanoes','火山'],currents:['Surface currents','表层洋流'],
- tides:['Tides','潮位'],waves:['Wave height','浪高'],snow:['Snow cover (satellite)','积雪（卫星观测）'],storms:['Storms','风暴'],
+ tides:['Tide gauges','潮位站'],sla:['Sea level anomaly (click query)','海平面异常（点击查询）'],rivers:['Rivers','河流'],lakes:['Lakes and reservoirs','湖泊与水库'],waves:['Wave height','浪高'],snow:['Snow cover (satellite)','积雪（卫星观测）'],storms:['Storms','风暴'],
  'weathermap:temperature':['Temperature','气温'],'weathermap:pressure':['Surface pressure','海平面气压'],'weathermap:humidity':['Humidity','湿度']
 };
 const items=p=>p.sections.flatMap(s=>s.items);
 const key=i=>i.engine||binding[i.label[0]];
-// One source drives each of the gauge/anomaly and name groups (sea temperature and sea ice are separate layers).
+// Each control drives its own layer: gauges and sea-level anomaly, rivers and lakes, sea temperature and sea ice.
 function syncGroup(p,i,on){
  if(!pages[p.id]||!key(i))return;
  for(const j of items(p)){
@@ -73,7 +73,6 @@ for(const p of catalog.filter(p=>pages[p.id])){
   if(key(i)==='rain'&&i.label[0]==='Rain')i.label=['Precipitation (satellite estimate)','降水（卫星估算）'];
   if(key(i)==="terrain"){i.engine="terrain";i.label=["Elevation contours · 250 m","等高线 · 250 米"]}
   if(pages[p.id].includes(i.label[0])||['buildings','roads'].includes(key(i)))selected.add(i.id);
-  if(['River networks','Lakes and reservoirs'].includes(i.label[0]))i.label=[i.label[0]+' · names',i.label[1]+' · 名称'],i.engine='labels';
   if(i.label[0]==='Surface pressure')i.engine='weathermap:pressure',i.label=['Sea-level pressure','海平面气压'];
  }
 }
@@ -132,7 +131,7 @@ const KIND={
  gauge:['Observed + tide prediction','实测与天文预报'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算']};
 const KIND_OF={earthquakes:'obs',lightning:'obs',metar:'obs',volcanoes:'report',storms:'report',floods:'report',wildfires:'report',landslides:'report',
  clouds:'sat',snow:'sat',rain:'est',sst:'analysis',seaice:'analysis',currents:'analysis',wind:'forecast',waves:'forecast',
- 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',
+ 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',
  terrain:'ref',seafloor:'ref',depthsource:'ref',labels:'ref',roads:'ref',buildings:'ref',map:'ref',daynight:'calc'};
 window.layerKind=i=>{const k=pages[page.id]&&key(i);return k?KIND[KIND_OF[k]]||null:null};
 window.markLayer=(i,l)=>{
