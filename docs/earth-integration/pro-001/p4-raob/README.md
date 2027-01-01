@@ -1,4 +1,4 @@
-# P4.5 Upper-air soundings (EARTH-PRO-001 phase 4, 2027-01-01 ~09:50 PT)
+# P4.5 Upper-air soundings (EARTH-PRO-001 phase 4, 2027-01-01 ~09:25 PT)
 Weather page, left toolbar "Atmosphere": new layer Upper-air soundings (radiosonde), own key `raob`.
 Why: the Owner's meteorology row asks for temperature and humidity at multiple heights. The approved GFS relay
 carries surface temperature/RH/MSLP and upper winds only; widening it needs Owner approval. Radiosondes give
