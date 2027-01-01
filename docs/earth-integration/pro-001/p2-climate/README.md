@@ -72,10 +72,19 @@
 - The WOA module now serves this key too (same depth panel). Click: 0.5N 150.5W pH 8.01 at 0 m → 7.68 at 500 m, Ω 0.83
   (undersaturated). ph.json 3/3 with the WOA temperature and oxygen regression, 0 page errors. Page: Oceans.
 
-## P2.5j Permafrost (2027-01-01 ~05:35 PT)
+## P2.5j Permafrost (2027-01-01 ~05:30 PT)
 - `earth-runtime/assets/js/pages/earth-permafrost.js` + `assets/data/earth/permafrost.{png,i16,json}` (1.6 MB,
   build_permafrost.py): Obu et al. 2019 (PANGAEA 888600, CC BY 3.0), 10 km, EPSG:3995 resampled by inverse mapping;
   formula checked against the file's own lat/lon (≤ 1 m). Zones from probability (≥90 / 50–90 / 10–50 / <10 %).
 - Area on the 0.25° grid 15.2 M km² probability-weighted vs 13.9 in the paper — stated in the status line, not adjusted.
 - Click: Yakutsk 99.8 % continuous, −6.0 °C; Fairbanks 22 % sporadic, +0.9 °C; Oslo none. 1/1, 0 page errors.
 - Surface runoff not connected: GRUN's figshare record states no licence; GLDAS / ERA5 need accounts.
+
+## P2.5 close (2027-01-01 ~05:40 PT): four items BLOCKED, with reasons
+- Surface runoff: GRUN states no licence; GLDAS / ERA5 need accounts; GRDC fields restrict commercial use.
+- Erosion risk: ESDAC GloSEM needs a data request form; ESDAC was temporarily unavailable, licence not re-read.
+- Water resource change: would be a third GRACE binding; distinct trend needs Earthdata (JPL) or GFZ (unreachable).
+- Biodiversity richness: GBIF facets cap at 1,000 species per request (measured: 1,001 entries for a 10° cell);
+  per-cell counts need a GBIF download (account); IUCN / BiodiversityMapping are non-commercial.
+- P2.5 connected 11 items (CO₂, glaciers, temperature at depth, oxygen, forest, species, Living Earth plates,
+  precipitation anomaly, reefs, pH, permafrost). Owner options are in ledger.json `blocker`.

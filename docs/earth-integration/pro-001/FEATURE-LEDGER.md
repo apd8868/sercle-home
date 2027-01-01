@@ -256,3 +256,4 @@
 - P2.5h Natural Earth reefs. Totals: 164 connected, 40 to connect, 6 blocked.
 - P2.5i GLODAPv2 ocean pH + aragonite saturation. Totals: 165 connected, 39 to connect, 6 blocked.
 - P2.5j Obu 2019 permafrost. Totals: 166 connected, 38 to connect, 6 blocked.
+- P2.5 close: runoff, erosion, water resource change, biodiversity richness BLOCKED (accounts / licence). Totals: 166 connected, 34 to connect, 10 blocked.

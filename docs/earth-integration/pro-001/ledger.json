@@ -2224,7 +2224,7 @@
   "engine": "bio:richness",
   "source": "GBIF species-count hex aggregation (computed, labelled sampling bias)",
   "licence": "CC BY",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -2233,7 +2233,8 @@
   "query": "record on connection",
   "timeline": "record on connection",
   "export": "record on connection",
-  "test": "pending"
+  "test": "pending",
+  "blocker": "Biodiversity richness: GBIF search facets return at most 1,000 species per request (counts would be capped); a true per-cell species count needs a GBIF occurrence download (account). Ready-made richness maps (IUCN, BiodiversityMapping.org) are non-commercial. Owner options: approve a GBIF account for a CC0/CC BY download, or accept an NC source."
  },
  {
   "id": "biosphere-marineecosystems-0",
@@ -2822,7 +2823,7 @@
   "engine": "gibs:GLDAS (runoff layer if listed) / MERRA2",
   "source": "NASA GIBS GLDAS (runoff layer if listed) / MERRA2",
   "licence": "NASA GIBS WMTS (public domain / NASA open data)",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -2833,7 +2834,7 @@
   "export": "record on connection",
   "gibsVerified": false,
   "test": "pending",
-  "blocker": "GRUN (figshare) states no licence; GLDAS/ERA5 need accounts; GRDC fields restrict commercial use. Looking for a commercial-use runoff product."
+  "blocker": "Surface runoff: GRUN (figshare 9228176) states no licence (API licence null, none on page); GLDAS needs a NASA Earthdata account, ERA5 a Copernicus CDS account; GRDC composite runoff restricts commercial use. Owner options: approve a free Earthdata or CDS account, or obtain GRUN licence terms from the authors."
  },
  {
   "id": "land-water-hydrology-4",
@@ -2910,7 +2911,7 @@
   "engine": "land:erosion",
   "source": "JRC GloSEM (licence check)",
   "licence": "check licence",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -2919,7 +2920,8 @@
   "query": "record on connection",
   "timeline": "record on connection",
   "export": "record on connection",
-  "test": "pending"
+  "test": "pending",
+  "blocker": "Erosion risk: JRC ESDAC GloSEM is obtained through a data request form (accepting conditions = new terms); on 2027-01-01 ESDAC redirected to a temporary-unavailability page so the licence could not be re-read. Owner options: approve the ESDAC request, or name another commercial-use erosion product."
  },
  {
   "id": "land-water-landsurface-3",
@@ -2953,7 +2955,7 @@
   "engine": "gibs:GRACE_Tellus ... trend (computed)",
   "source": "NASA GIBS GRACE_Tellus ... trend (computed)",
   "licence": "NASA GIBS WMTS (public domain / NASA open data)",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -2963,7 +2965,8 @@
   "timeline": "record on connection",
   "export": "record on connection",
   "gibsVerified": false,
-  "test": "pending"
+  "test": "pending",
+  "blocker": "Water resource change: GRACE total water storage already serves \"Ice sheet mass\" and \"Groundwater\" (labelled); a third binding would be a shared button. A distinct trend product needs mascon data: JPL (PO.DAAC) needs an Earthdata account, GFZ GravIS (CC BY 4.0) does not answer from this host, CSR mascons state no licence. Owner options: Earthdata account, or network access to GFZ."
  },
  {
   "id": "earth-history-eonsmajordivisions-0",
