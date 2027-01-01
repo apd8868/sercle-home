@@ -23,6 +23,11 @@ s=await st('ics-hadean-status');ok('Hadean outside reconstruction range',/inform
 const card=await earth().evaluate(()=>[...document.querySelectorAll('.history-cards p')].map(p=>p.textContent));ok('interval cards',card.length>=2,card);
 const q=await earth().evaluate(()=>window.EarthHistory.query(-33.87,151.21));ok('point query Sydney',q&&q.then&&Math.abs(q.then[0])<=90,q);
 await p.screenshot({path:`${OUT}/paleo-mesozoic.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+await earth().evaluate(()=>window.EarthHistory.setTime(65));l=await tick('^化石与灭绝|^Fossils and extinction');await p.waitForTimeout(40000);
+s=await st('fossils-status');const dv=await earth().evaluate(()=>document.querySelector('.div-panel p')?.textContent||null);
+ok('fossils at 65 Ma reconstructed + diversity panel shows End-Cretaceous',!!l&&/Fossils at 65 Ma/.test(s||'')&&/End-Cretaceous/.test(dv||'')&&/Cretaceous–Paleogene/.test(dv||''),{l,s,dv});
+await p.screenshot({path:`${OUT}/fossils-65.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+const q2=await earth().evaluate(()=>window.EarthHistory.query(0,-150));ok('ocean point not on a plate gives null, not 999.99',q2&&q2.then===null||q2&&Math.abs(q2.then[0])<=90,q2);
 const feed=()=>p.evaluate(()=>document.querySelector('#planet-info .feed')?.textContent||'');
 let f=await feed();ok('data panel: no off-page core layers',!/USGS|EONET|GFS|IMERG/.test(f)&&/Ancient continents/.test(f),f.slice(0,300));
 await p.goto('https://panorae.sercle.com/#global-events',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(20000);

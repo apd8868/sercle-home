@@ -53,6 +53,50 @@ async function draw(C,viewer,k){
  catch(e){window.EarthStatus?.fail(k+'-status',k==='paleocoast'?'Ancient continents':'Plate boundaries (reconstructed)','GPlates Web Service',e);}
  finally{const again=busy[k]==='again';busy[k]=false;if(again||(t!==ma&&window.EarthLayerControl?.isOn(k)))void draw(C,viewer,k);}
 }
+// Fossils: PBDB collection clusters (colls/summary level 2, CC BY 4.0) of animal and plant fossils whose age falls
+// mostly within ±5 Myr of the time, placed by reconstructing their present-day coordinates with the same MERDITH2021
+// model, so they sit on the drawn continents. Sized by occurrence count. The diversity panel charts marine animal genera per stage (PBDB snapshot) with the
+// big five mass extinctions at their ICS boundaries and a marker at the current time.
+const PBDB='https://paleobiodb.org/data1.2/';
+async function fossils(C,viewer){
+ const k='fossils',stat=m=>window.EarthStatus?.set('fossils-status',m);
+ if(busy[k]){busy[k]='again';return;}busy[k]=true;const t=ma;
+ try{
+  const ck='f'+t;let d=cache[ck];
+  if(!d){const cs=await get(PBDB+'colls/summary.json?level=2&base_name=Metazoa,Plantae&max_ma='+(t+5)+'&min_ma='+Math.max(0,t-5)+'&timerule=major',45000);
+   const rec=(cs.records||[]).filter(o=>Number.isFinite(+o.lng)&&Number.isFinite(+o.lat));
+   let pos=[];if(rec.length){const body=new URLSearchParams({points:rec.map(o=>(+o.lng).toFixed(3)+','+(+o.lat).toFixed(3)).join(','),time:String(t),model:MODEL});
+    const r=await fetch(GWS+'reconstruct/reconstruct_points/',{method:'POST',body,signal:AbortSignal.timeout(45000)}).then(r=>{if(!r.ok)throw Error('GPlates '+r.status);return r.json();});pos=r.coordinates||[];}
+   d=cache[ck]={rec,pos};}
+  if(!window.EarthLayerControl?.isOn(k))return;
+  drop(viewer,k);const pc=new C.PointPrimitiveCollection();let n=0,off=0,occ=0,col=0;
+  d.rec.forEach((o,q)=>{const c=d.pos[q];if(!c||Math.abs(c[0])>180||Math.abs(c[1])>90){off++;return;}n++;occ+=+o.noc||0;col+=+o.nco||0;
+   const v=+o.noc||1;pc.add({position:C.Cartesian3.fromDegrees(c[0],c[1]),pixelSize:Math.min(16,4+2.2*Math.log10(v+1)*2),color:C.Color.fromCssColorString(v>=500?'#ff7a45':v>=50?'#ffb347':'#ffe08a').withAlpha(.9),outlineColor:C.Color.BLACK,outlineWidth:1});});
+  prims[k]=viewer.scene.primitives.add(pc);
+  const lab=await label(t);
+  stat('Fossils at '+fmt(t)+' (±5 Myr, '+lab+'): '+n+' PBDB collection clusters ('+col.toLocaleString('en')+' collections, '+occ.toLocaleString('en')+' animal and plant occurrences)'+(off?', '+off+' clusters not on a reconstructed plate':'')+' · size and colour by occurrence count · positions reconstructed with MERDITH2021 · Paleobiology Database, CC BY 4.0 · sampling is uneven (where people collected), not a census');
+  drawDiversity();viewer.scene.requestRender();}
+ catch(e){window.EarthStatus?.fail('fossils-status','Fossils and extinction events','Paleobiology Database / GPlates',e);}
+ finally{const again=busy[k]==='again';busy[k]=false;if(again||(t!==ma&&window.EarthLayerControl?.isOn(k)))void fossils(C,viewer);}
+}
+let divP=null,divPanel=null;
+const div=()=>divP||(divP=fetch('assets/data/earth/pbdb-diversity.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('diversity '+r.status);return r.json();}).catch(e=>{divP=null;throw e;}));
+async function drawDiversity(){
+ if(!window.EarthLayerControl?.isOn('fossils')){divPanel?.remove();divPanel=null;return;}
+ const j=await div();const stages=[...j.stages].sort((a,b)=>b[1]-a[1]);const NS='http://www.w3.org/2000/svg',W=420,H=170,L=40,R=10,T=14,B=24,X=a=>L+(541-a)/541*(W-L-R),max=Math.max(...stages.map(s=>s[3])),Y=v=>T+(1-v/max)*(H-T-B);
+ if(!divPanel){divPanel=document.createElement('section');divPanel.className='prem-panel co2-panel div-panel';const h=document.createElement('strong');h.textContent='Marine animal genera and mass extinctions (PBDB)';divPanel.appendChild(h);document.body.appendChild(divPanel);}
+ divPanel.querySelector('svg')?.remove();divPanel.querySelector('p')?.remove();
+ const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',String(W));s.setAttribute('height',String(H));
+ const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;s.appendChild(e);return e;};
+ for(const a of [500,400,300,200,100,0]){el('line',{x1:X(a),x2:X(a),y1:T,y2:H-B,stroke:'#2a3342'});el('text',{x:X(a),y:H-8,fill:'#9aa4b2','font-size':10,'text-anchor':'middle'},a+' Ma');}
+ el('text',{x:4,y:T+8,fill:'#9aa4b2','font-size':10},String(max));
+ el('polyline',{points:stages.flatMap(st=>[X(st[1])+','+Y(st[3]),X(st[2])+','+Y(st[3])]).join(' '),fill:'none',stroke:'#5ac8fa','stroke-width':1.6});
+ for(const [name,a] of j.extinctions){const ln=el('line',{x1:X(a),x2:X(a),y1:T,y2:H-B,stroke:'#ff5a5a','stroke-dasharray':'3 2'});const tt=document.createElementNS(NS,'title');tt.textContent=name+' · '+a+' Ma';ln.appendChild(tt);}
+ if(ma<=541)el('line',{x1:X(ma),x2:X(ma),y1:T,y2:H-B,stroke:'#ffd166','stroke-width':2});
+ divPanel.appendChild(s);
+ const near=j.extinctions.find(e=>Math.abs(e[1]-ma)<=5),st=stages.find(x=>x[1]>=ma&&x[2]<=ma);
+ const p=document.createElement('p');p.textContent=(st?'At '+fmt(ma)+': '+st[0]+' stage, '+st[3]+' genera sampled. ':'Before the Phanerozoic record charted here. ')+(near?'Mass extinction: '+near[0]+' ('+near[2]+', '+near[1]+' Ma). ':'')+'Red lines: big five extinctions; yellow: current time. Snapshot '+j.retrieved+'.';divPanel.appendChild(p);
+}
 async function intervals(keys){
  const j=await ics(),L=j.intervals;
  return keys.map(k=>{const name=k.slice(4);const x=L.find(i=>i.name.toLowerCase()===name&&(i.type==='eon'||i.type==='era'));if(!x)return null;
@@ -81,13 +125,14 @@ async function refresh(){
  pn.querySelector('.history-info').textContent=(lab||'')+' · reconstructions: MERDITH2021, 0–1000 Ma';
 }
 function setTime(t){ma=Math.max(0,Math.min(MAX,Math.round(t/5)*5));clearTimeout(timer);
- timer=setTimeout(()=>{if(ctx)for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);},150);void refresh();}
+ timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);},150);void refresh();}
 let lastIcs='';
 async function sync(C,viewer,on){
  ctx={C,viewer};
  const icsKeys=['ics:hadean','ics:archean','ics:proterozoic','ics:phanerozoic','ics:paleozoic','ics:mesozoic','ics:cenozoic'].filter(on);
- const any=on('paleocoast')||on('paleoplates')||icsKeys.length;
+ const any=on('paleocoast')||on('paleoplates')||on('fossils')||icsKeys.length;
  showPanel(!!any);
+ if(!on('fossils')){drop(viewer,'fossils');divPanel?.remove();divPanel=null;window.EarthStatus?.set('fossils-status','');}else if(!prims.fossils)void fossils(C,viewer);
  for(const k of ['paleocoast','paleoplates']){
   if(!on(k)){drop(viewer,k);window.EarthStatus?.set(k+'-status','');}
   else if(!prims[k])void draw(C,viewer,k);
@@ -106,7 +151,8 @@ async function sync(C,viewer,on){
 }
 async function query(lat,lon){
  const r=await get(GWS+'reconstruct/reconstruct_points/?points='+lon.toFixed(4)+','+lat.toFixed(4)+'&time='+ma+'&model='+MODEL,20000);
- const c=r.coordinates?.[0];return {ma,label:await label(ma),then:c?[+c[1].toFixed(2),+c[0].toFixed(2)]:null};
+ const c=r.coordinates?.[0];const ok=c&&Math.abs(c[0])<=180&&Math.abs(c[1])<=90;   // 999.99 = not on a reconstructed plate
+ return {ma,label:await label(ma),then:ok?[+c[1].toFixed(2),+c[0].toFixed(2)]:null};
 }
 window.EarthHistory={sync,setTime,time:()=>ma,query,shown:k=>!!prims[k],intervals};
 })();
