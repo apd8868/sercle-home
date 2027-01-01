@@ -1,0 +1,80 @@
+{
+ "res": [
+  {
+   "name": "future-earth opens the globe runtime",
+   "ok": true,
+   "info": true
+  },
+  {
+   "name": "defaults: SSP2-4.5 + temperature, 2050",
+   "ok": true,
+   "info": {
+    "s": "SSP2-4.5 in 2050: global surface air temperature +1.95 °C vs 1850–1900 (5–95 %: 1.61 to 2.40), global mean sea level +0.36 m vs 1900, September Arctic sea ice 1.62 million km², ocean surface pH 7.964 · conditional scenario, not a forecast · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0",
+    "t": "Temperature anomaly chart, 2050, °C vs 1850–1900: SSP2-4.5 +1.95 °C · 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+   }
+  },
+  {
+   "name": "SSP2-4.5 2099 GSAT mean 2.748 (SPM.8a file)",
+   "ok": true,
+   "info": [
+    2099,
+    2.144,
+    2.748,
+    3.566
+   ]
+  },
+  {
+   "name": "sea level 2100: SSP5-8.5 central 0.93 m, SSP2-4.5 0.72 m, 2300 ranges",
+   "ok": true,
+   "info": {
+    "l": [
+     "SSP1-1.9 极低排放 · IPCC AR6参考模型",
+     "SSP5-8.5 极高排放 · IPCC AR6参考模型",
+     "海平面变化 · 相对 1900，AR6 至 2100 及 2300参考模型",
+     "冰范围 · 9 月北极海冰面积，AR6参考模型",
+     "不确定性 · AR6 公布的范围参考模型"
+    ],
+    "s": "Sea level change chart, 2100, m vs 1900: SSP1-1.9 +0.54 m · SSP2-4.5 +0.72 m · SSP5-8.5 +0.93 m · observed 1950–2020 (gauges, then altimetry), decadal projections 2020–2100; 2300 assessed: SSP1-2.6 0.46–3.25 m, SSP5-8.5 1.85–6.96 m (low-confidence up to 16.36 m) · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+   }
+  },
+  {
+   "name": "sea ice 2100 reported as unavailable (series ends 2099)",
+   "ok": true,
+   "info": "September Arctic sea-ice area chart, 2100, million km²: SSP1-1.9 unavailable · SSP2-4.5 unavailable · SSP5-8.5 unavailable · September, 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+  },
+  {
+   "name": "sea ice 2090 values with ranges",
+   "ok": true,
+   "info": "September Arctic sea-ice area chart, 2090, million km²: SSP1-1.9 2.42 (0.15–6.18) · SSP2-4.5 0.78 (0.00–4.11) · SSP5-8.5 0.31 (0.00–2.58) · September, 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+  },
+  {
+   "name": "uncertainty status",
+   "ok": true,
+   "info": "Uncertainty shown: shaded 5–95 % ranges for temperature and sea ice, shaded 17–83 % (likely) ranges for sea level where AR6 publishes them (SSP1-2.6, SSP3-7.0), dashed SSP5-8.5 low-confidence 83 % and dotted 95 % values (ice-sheet processes). Ranges are as published in AR6 WGI SPM.8; none are computed here."
+  },
+  {
+   "name": "3 charts with bands",
+   "ok": true,
+   "info": {
+    "charts": 3,
+    "bands": 8
+   }
+  },
+  {
+   "name": "SSP1-1.9 own status",
+   "ok": true,
+   "info": "SSP1-1.9 in 2090: global surface air temperature +1.42 °C vs 1850–1900 (5–95 %: 1.09 to 1.81), global mean sea level +0.51 m vs 1900, September Arctic sea ice 2.42 million km², ocean surface pH 8.032 · conditional scenario, not a forecast · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+  },
+  {
+   "name": "SSP5-8.5 off clears its status",
+   "ok": true,
+   "info": null
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}

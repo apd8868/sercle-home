@@ -1,0 +1,27 @@
+// EARTH-PRO-001 P2.7: Future Earth globe page, IPCC AR6 SPM.8 scenarios (headless simulation). CAND=<panorae-candidate> node fut.mjs <out>
+import {open} from '../tools/cand-context.mjs';import fs from 'fs';
+const OUT=process.argv[2]||'out';fs.mkdirSync(OUT,{recursive:true});
+const {b,p,errors}=await open();const res=[];
+const earth=()=>p.frames().find(f=>f.url().includes('/earth-runtime/'));
+const tick=re=>p.evaluate(src=>{const r=new RegExp(src);const i=[...document.querySelectorAll('input[data-variable]')].find(i=>r.test(i.closest('label')?.textContent||''));if(!i)return null;i.click();return i.closest('label').textContent.trim()},re);
+const st=c=>earth().evaluate(c=>{const l=document.querySelector('.panel-note .'+c);return l&&!l.hidden?l.textContent:null},c);
+const ok=(name,cond,info)=>{res.push({name,ok:!!cond,info});console.log(cond?'ok  ':'FAIL',name,'|',JSON.stringify(info).slice(0,330));};
+const shot=n=>p.screenshot({path:`${OUT}/${n}.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+await p.goto('https://panorae.sercle.com/#future-earth',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(18000);
+const rt=!!earth();ok('future-earth opens the globe runtime',rt,rt);
+let s=await st('ssp245-status'),t=await st('futtemp-status');
+ok('defaults: SSP2-4.5 + temperature, 2050',/SSP2-4\.5 in 2050: global surface air temperature \+\d\.\d\d °C vs 1850–1900 \(5–95 %: /.test(s||'')&&/Temperature anomaly chart, 2050/.test(t||''),{s,t});
+const v=await earth().evaluate(()=>window.EarthFuture.values('ssp245',2099));ok('SSP2-4.5 2099 GSAT mean 2.748 (SPM.8a file)',Math.abs(v.t[2]-2.748)<1e-6,v.t);
+await earth().evaluate(()=>window.EarthFuture.setYear(2100));
+let l=[];for(const r of ['^SSP1-1\\.9','^SSP5-8\\.5','^海平面变化|^Sea level change','^冰|^Ice extent','^不确定性|^Uncertainty'])l.push(await tick(r));await p.waitForTimeout(4000);
+s=await st('futsl-status');ok('sea level 2100: SSP5-8.5 central 0.93 m, SSP2-4.5 0.72 m, 2300 ranges',l.every(Boolean)&&/SSP5-8\.5 \+0\.93 m/.test(s||'')&&/SSP2-4\.5 \+0\.72 m/.test(s||'')&&/6\.96 m/.test(s||''),{l,s});
+s=await st('futice-status');ok('sea ice 2100 reported as unavailable (series ends 2099)',/2100/.test(s||'')&&/unavailable/.test(s||''),s);
+await earth().evaluate(()=>window.EarthFuture.setYear(2090));await p.waitForTimeout(1500);
+s=await st('futice-status');ok('sea ice 2090 values with ranges',/SSP1-1\.9 \d\.\d\d \(\d/.test(s||''),s);
+s=await st('futunc-status');ok('uncertainty status',/5–95 %/.test(s||'')&&/low-confidence/.test(s||''),s);
+const svg=await earth().evaluate(()=>({charts:document.querySelectorAll('.fut-panel svg').length,bands:document.querySelectorAll('.fut-panel polygon').length}));ok('3 charts with bands',svg.charts===3&&svg.bands>=5,svg);
+s=await st('ssp119-status');ok('SSP1-1.9 own status',/SSP1-1\.9 in 2090/.test(s||''),s);
+await shot('future-2090');
+await tick('^SSP5-8\\.5');await p.waitForTimeout(1500);ok('SSP5-8.5 off clears its status',!(await st('ssp585-status')),null);
+ok('no page errors',errors.length===0,errors.slice(0,5));
+fs.writeFileSync(`${OUT}/fut.json`,JSON.stringify({res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();

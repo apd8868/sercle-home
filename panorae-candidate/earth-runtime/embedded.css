@@ -50,3 +50,6 @@ html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
 .early-panel{left:calc(50% - 240px);right:auto;top:64px;bottom:auto;max-width:400px;max-height:28vh;overflow:auto}
 .early-panel.early-origin{top:auto;bottom:44px}
 .early-panel ol{margin:4px 0 0;padding-left:20px;font-size:11px;line-height:1.35}
+.fut-panel{left:14px;right:auto;top:64px;bottom:auto;max-width:430px;max-height:calc(100vh - 120px);overflow:auto}
+.fut-panel .fut-year{display:flex;gap:8px;align-items:center;margin:4px 0}.fut-panel .fut-year input{flex:1}
+.fut-panel .fut-title{margin:6px 0 0;font-weight:600}

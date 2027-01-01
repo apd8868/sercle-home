@@ -47,7 +47,7 @@
 - 250 Ma: +68 m (v1 unavailable); 400 Ma: +91 m (v1 +94 m). First test wrongly expected v1 at 250 Ma; the app was right.
 - hist.json 14/14, 0 page errors.
 
-## P2.6e Earth & Moon formation, origin of life (2027-01-01 ~06:50 PT)
+## P2.6e Earth & Moon formation, origin of life (2027-01-01 ~06:45 PT)
 - Two layers, each with its own markers, panel and status: `earthmoon` (6 dated events) and `origin` (10 events).
   Ages and ranges from cited peer-reviewed papers (one citation per event); disputed or debated evidence is labelled.
 - Locality coordinates only from Wikidata P625 (CC0, one bulk request saved as wikidata-localities.json). Six
