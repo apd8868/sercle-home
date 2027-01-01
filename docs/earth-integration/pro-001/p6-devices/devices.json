@@ -1,0 +1,462 @@
+{
+ "when": "2027-01-01T22:04:51.225Z",
+ "kind": "headless emulation, not real devices; WebKit engine is not Safari",
+ "res": [
+  {
+   "engine": "chromium",
+   "device": "Desktop 1600x900",
+   "checks": {
+    "globe": {
+     "w": 960,
+     "h": 597,
+     "cssW": 1045,
+     "cssH": 650,
+     "dpr": 1,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 255,
+     "w": 1045,
+     "h": 650,
+     "fits": true
+    },
+    "layout": {
+     "vw": 1600,
+     "vh": 900,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "click",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 900,
+     "vh": 1600,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 900,
+     "h": 463
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 36,
+   "ok": true
+  },
+  {
+   "engine": "firefox",
+   "device": "Desktop 1600x900",
+   "checks": {
+    "globe": {
+     "w": 960,
+     "h": 599,
+     "cssW": 1045,
+     "cssH": 652,
+     "dpr": 1,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 255,
+     "w": 1045,
+     "h": 652,
+     "fits": true
+    },
+    "layout": {
+     "vw": 1600,
+     "vh": 900,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "click",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 900,
+     "vh": 1600,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 900,
+     "h": 464
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 33,
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "device": "Desktop 1600x900",
+   "checks": {
+    "globe": {
+     "w": 960,
+     "h": 591,
+     "cssW": 1045,
+     "cssH": 643,
+     "dpr": 1,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 255,
+     "w": 1045,
+     "h": 643,
+     "fits": true
+    },
+    "layout": {
+     "vw": 1600,
+     "vh": 900,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "click",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 900,
+     "vh": 1600,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 900,
+     "h": 464
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 32,
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "device": "iPhone 15",
+   "checks": {
+    "globe": {
+     "w": 590,
+     "h": 533,
+     "cssW": 393,
+     "cssH": 355,
+     "dpr": 3,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 0,
+     "w": 393,
+     "h": 355,
+     "fits": true
+    },
+    "layout": {
+     "vw": 393,
+     "vh": 659,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "tap",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 659,
+     "vh": 393,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 960,
+     "h": 472
+    },
+    "fullscreen": "request not granted by the headless engine (control present)",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 32,
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "device": "iPad Pro 11",
+   "checks": {
+    "globe": {
+     "w": 960,
+     "h": 534,
+     "cssW": 834,
+     "cssH": 464,
+     "dpr": 2,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 0,
+     "w": 834,
+     "h": 464,
+     "fits": true
+    },
+    "layout": {
+     "vw": 834,
+     "vh": 1194,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "tap",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 1194,
+     "vh": 834,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 960,
+     "h": 774
+    },
+    "fullscreen": "request not granted by the headless engine (control present)",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 32,
+   "ok": true
+  },
+  {
+   "engine": "chromium",
+   "device": "Pixel 7",
+   "checks": {
+    "globe": {
+     "w": 618,
+     "h": 720,
+     "cssW": 412,
+     "cssH": 480,
+     "dpr": 2.625,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 0,
+     "w": 412,
+     "h": 480,
+     "fits": true
+    },
+    "layout": {
+     "vw": 412,
+     "vh": 839,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "tap",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 839,
+     "vh": 412,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 960,
+     "h": 375
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 34,
+   "ok": true
+  },
+  {
+   "engine": "chromium",
+   "device": "Galaxy Tab S4",
+   "checks": {
+    "globe": {
+     "w": 960,
+     "h": 930,
+     "cssW": 712,
+     "cssH": 690,
+     "dpr": 2.25,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 0,
+     "w": 712,
+     "h": 690,
+     "fits": true
+    },
+    "layout": {
+     "vw": 712,
+     "vh": 1138,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "tap",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "INPUT",
+     "name": "",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 1138,
+     "vh": 712,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 960,
+     "h": 649
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 36,
+   "ok": true
+  },
+  {
+   "engine": "firefox",
+   "device": "Desktop 1280x720",
+   "checks": {
+    "globe": {
+     "w": 768,
+     "h": 472,
+     "cssW": 768,
+     "cssH": 472,
+     "dpr": 1,
+     "webgl": true,
+     "viewer": true
+    },
+    "frame": {
+     "x": 230,
+     "w": 768,
+     "h": 472,
+     "fits": true
+    },
+    "layout": {
+     "vw": 1280,
+     "vh": 720,
+     "overflowX": false,
+     "leftVisible": true,
+     "toggles": 17,
+     "smallTargets": 0
+    },
+    "toggle": {
+     "input": "click",
+     "variable": "weather-atmosphere-1",
+     "before": true,
+     "after": false,
+     "changed": true
+    },
+    "keyboard": {
+     "focused": true,
+     "tag": "A",
+     "name": "自然事件",
+     "outline": true
+    },
+    "rotated": {
+     "vw": 720,
+     "vh": 1280,
+     "overflowX": false
+    },
+    "rotatedGlobe": {
+     "w": 720,
+     "h": 790
+    },
+    "fullscreen": "entered and exited",
+    "geolocation": "API present; permission not granted in the harness (real GPS untestable here)"
+   },
+   "errors": [],
+   "kind": "headless emulation",
+   "seconds": 34,
+   "ok": true
+  }
+ ]
+}
