@@ -39,9 +39,9 @@ function ensurePanel(){if(panel)return panel;panel=document.createElement('secti
  const h=document.createElement('strong');h.textContent='Research Lab · click the globe to add points';
  const bar=document.createElement('div');bar.className='rl-bar';
  const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',f);bar.appendChild(b);return b;};
- btn('Undo',()=>{pts.pop();update();});btn('Clear',()=>{pts=[];closed=false;update();});
+ btn('Undo',()=>{pts.pop();update();}).className='rl-undo';btn('Clear',()=>{pts=[];closed=false;update();}).className='rl-clear';
  btn('Close polygon',()=>{closed=!closed;update();}).className='rl-close';
- btn('Export GeoJSON',()=>{if(pts.length<2)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(geojson(),null,1)],{type:'application/geo+json'}));a.download='panorae-measurement.geojson';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
+ btn('Export GeoJSON',()=>{if(pts.length<2)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(geojson(),null,1)],{type:'application/geo+json'}));a.download='panorae-measurement.geojson';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}).className='rl-export';
  const m=document.createElement('div');m.className='rl-measure';const x=document.createElement('div');x.className='rl-xs';const ts=document.createElement('div');ts.className='rl-ts';
  panel.append(h,bar,m,x,ts);document.body.appendChild(panel);return panel;}
 function measureText(){const {C}=ctx;if(pts.length<2)return pts.length?'1 point: '+pts[0].lat.toFixed(4)+'°, '+pts[0].lon.toFixed(4)+'°. Add another.':'No points yet.';
@@ -53,7 +53,10 @@ function update(){
  if(!mOn)window.EarthStatus?.set('measure-status','');if(!xOn)window.EarthStatus?.set('xsection-status','');
  for(const k of TS)if(!isOn(k))window.EarthStatus?.set(k+'-status','');
  if(!mOn&&!xOn&&!TS.some(isOn)){panel?.remove();panel=null;redraw();return;}   // workspace-only: points drawn, no Research Lab panel
- ensurePanel();panel.querySelector('.rl-close').textContent=closed?'Open line':'Close polygon';panel.querySelector('.rl-close').disabled=!mOn;
+ ensurePanel();panel.querySelector('.rl-close').textContent=closed?'Open line':'Close polygon';panel.querySelector('.rl-close').disabled=!mOn||pts.length<3;
+ // buttons are enabled only when they can act (no silent no-ops): undo/clear need a point, export needs a line
+ panel.querySelector('.rl-undo').disabled=!pts.length;panel.querySelector('.rl-clear').disabled=!pts.length;panel.querySelector('.rl-export').disabled=pts.length<2;
+ for(const [c,t] of [['.rl-undo','Remove the last point'],['.rl-clear','Remove all points'],['.rl-export',pts.length<2?'Add at least two points to export':'Download the line or polygon as GeoJSON'],['.rl-close',!mOn?'Turn on Spatial measurement to close a polygon':pts.length<3?'Add at least three points to close a polygon':'Close or open the polygon']])panel.querySelector(c).title=t;
  const mt=measureText();panel.querySelector('.rl-measure').textContent=mOn?mt:'';
  if(mOn)window.EarthStatus?.set('measure-status','Spatial measurement: '+mt+' · geodesic on the WGS84 ellipsoid (Cesium EllipsoidGeodesic); bearings are initial azimuths from north; area by spherical excess on the authalic sphere · export as GeoJSON');
  redraw();
