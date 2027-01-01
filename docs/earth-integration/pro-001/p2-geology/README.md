@@ -27,3 +27,11 @@ Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior sec
 - Points sized by maximum water height, coloured by cause. Click adds a "Tsunami report" row (nearest event within 150 km).
   Check: 38.3N 142.4E → 2011-03-11 Honshu, earthquake M9.1, max water height 39 m.
 - Labelled historical record, not a warning product. Full geology test 5/5, 0 page errors (cand.json, tsunami.jpg).
+
+## P2.3d Interior cross-section (2027-01-01 ~02:55 PT, headless simulation)
+- `earth-runtime/assets/js/pages/earth-prem.js` + `assets/data/earth/prem.json` (PREM, Dziewonski & Anderson 1981; isotropic,
+  ocean replaced by crust; 88 rows from ObsPy TauP prem.nd, built by build_prem.py). No network access.
+- Panel over the globe: to-scale cut-away of crust, mantle, outer and inner core, plus Vp, Vs and density against depth with
+  the core-mantle (2891 km) and inner-core (5149.5 km) boundaries. Hover reads model values; Vs = 0 is marked liquid.
+  Check: 3000 km → Vp 8.25 km/s, Vs 0, density 10.07 g/cm³ (outer core).
+- New kind tag "Reference model / 参考模型" (was showing "not connected"). Full geology test 6/6, 0 page errors (cand.json, prem.jpg).

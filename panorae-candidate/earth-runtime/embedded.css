@@ -25,3 +25,10 @@ html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
 .wind-symbols{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .wind-symbols[hidden]{display:none}
 .embedded #earth-engine-status[data-i18n="engineContextLost"]{max-width:min(360px,calc(100% - 18px));white-space:normal;line-height:1.5;color:#ffe1a9;background:#0a1627f2}
+/* PRO-001 P2.3 PREM interior section panel */
+.prem-panel{position:fixed;right:14px;bottom:44px;z-index:30;width:480px;max-width:calc(100vw - 28px);background:rgba(8,14,24,.94);border:1px solid #33465e;border-radius:10px;padding:8px 10px;color:#dfe8f4;font:12px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.prem-panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.prem-panel header button{background:none;border:0;color:#dfe8f4;font-size:18px;cursor:pointer;line-height:1}
+.prem-panel svg{width:100%;height:auto;display:block}
+.prem-panel .prem-read{margin:4px 0 2px;min-height:2.6em;color:#fff}
+.prem-panel .prem-src{margin:0;color:#9fb0c8;font-size:11px}
