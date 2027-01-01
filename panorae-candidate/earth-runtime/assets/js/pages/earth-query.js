@@ -250,6 +250,7 @@ function render(state){
   if(window.EarthAlerts&&(layer('nwsalerts')||layer('gdacs'))){const a=window.EarthAlerts.query(p.lat,p.lon);
    if(layer('nwsalerts'))row(dl,'US weather alerts here',a.nws&&a.nws.length?a.nws.map(x=>x.event+' ('+x.severity+', until '+String(x.expires).slice(0,16).replace('T',' ')+')').join('; '):'none with a polygon at this point','NWS api.weather.gov · zone-based alerts not checked');
    if(a.gdacs)row(dl,'GDACS event',a.gdacs.name+' · '+a.gdacs.type+' · '+a.gdacs.level+' alert'+(a.gdacs.severity?' · '+a.gdacs.severity:''),'GDACS event '+a.gdacs.id+' from '+String(a.gdacs.from).slice(0,16).replace('T',' ')+' UTC · '+Math.round(a.gdacs.km)+' km away');}
+  if(layer('gbif')){const g=state.gbif;if(g&&!g.failed)row(dl,'Species within 10 km',g.records?g.records.toLocaleString('en')+' records; most recorded: '+g.top.map(t=>t[0]+' '+t[1]).join('; '):'no CC0 / CC BY records','GBIF.org occurrence search · CC0 and CC BY only');}
   for(const k of ['woatemp','woaoxygen']){const w=state[k];if(w&&!w.failed&&w.profile)row(dl,(k==='woatemp'?'Temperature':'Dissolved oxygen')+' at '+w.depth+' m',w.value==null?'no water at this depth (sea floor shallower, or land)':w.value+' '+w.unit,'WOA23 annual climatology, 1° cell '+w.cell.join(', ')+' · profile: '+w.profile.filter(q=>q[1]!=null).map(q=>q[0]+' m '+q[1]).join(', '));}
   if(layer('glaciers')){const g=state.glacier;if(g&&!g.failed)row(dl,'Glacier / ice',(g.name||'unnamed')+' · '+g.kind,'Natural Earth 10m glaciated areas · mapped extent');else if(g===null)row(dl,'Glacier / ice','not inside a mapped glaciated area','Natural Earth 10m glaciated areas');}
   {const g=state.gravity;if(g&&!g.failed&&Number.isFinite(g.mgal))row(dl,'Free-air gravity anomaly',(g.mgal>0?'+':'')+g.mgal.toFixed(1)+' mGal','EGM2008 degree/order 720 · '+g.res+'° cell at '+g.cellLat.toFixed(3)+', '+g.cellLon.toFixed(3)+' · model');}
@@ -315,6 +316,7 @@ function render(state){
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
    fill(get(window.EarthTectonics&&(layer('plates')||layer('platevel')),()=>window.EarthTectonics.nearest(p.lat,p.lon)),v=>{state.plate=v;}),
    fill(get(window.EarthTectonics&&layer('faults'),()=>window.EarthTectonics.nearestFault(p.lat,p.lon)),v=>{state.fault=v;}),
+   fill(get(window.EarthGbif&&layer('gbif'),()=>window.EarthGbif.at(p.lat,p.lon)),v=>{state.gbif=v;}),
    fill(get(window.EarthWoa&&layer('woatemp'),()=>window.EarthWoa.at('woatemp',p.lat,p.lon)),v=>{state.woatemp=v;}),
    fill(get(window.EarthWoa&&layer('woaoxygen'),()=>window.EarthWoa.at('woaoxygen',p.lat,p.lon)),v=>{state.woaoxygen=v;}),
    fill(get(window.EarthGlaciers&&layer('glaciers'),()=>window.EarthGlaciers.at(p.lat,p.lon)),v=>{state.glacier=v;}),

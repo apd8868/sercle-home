@@ -31,3 +31,12 @@
   classes 1–5 (evergreen/deciduous needleleaf and broadleaf forests, mixed forests); other classes transparent.
 - Click: 4.5S 65W → "Evergreen Broadleaf Forests"; 3.1S 60W (Manaus city) → "not forest (Urban and Built-up Lands)".
 - Wetlands (single-class filter, same code path) re-tested: pass. forest.json 2/2, 0 page errors. Page: Biosphere.
+
+## P2.5e Species observations (2027-01-01 ~04:35 PT)
+- `earth-runtime/assets/js/pages/earth-gbif.js`: GBIF occurrence search, live, `license=CC0_1_0&license=CC_BY_4_0`.
+  CSP: exact host `https://api.gbif.org` (CORS *). GBIF density map tiles ignore the licence filter (identical bytes
+  with and without it), so they are not used: they would include CC BY-NC records.
+- Licence check (SF Bay box): unfiltered CC BY 63.5 M, CC BY-NC 5.1 M, CC0 2.5 M; filtered CC BY 55.9 M, CC0 2.0 M, no NC.
+- Up to 300 points in view, reloaded on camera stop, coloured by kingdom. Click (37.77N 122.45W): 3.9 M records within
+  10 km, most recorded Anna's Hummingbird (129,153). gbif.json 1/1, 0 page errors. Page: Biosphere.
+- Biodiversity richness stays to connect (needs a species-count grid; not from this endpoint).

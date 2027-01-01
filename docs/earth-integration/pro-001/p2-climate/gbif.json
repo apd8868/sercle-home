@@ -1,0 +1,60 @@
+{
+ "when": "2027-01-01T12:28:52.710Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "biosphere",
+   "k": "gbif",
+   "label": "物种观测 · GBIF（CC0 / CC BY 记录）实时观测",
+   "ok": true,
+   "on": true,
+   "status": "Species observations: 300 of 57,940,360 CC0 / CC BY records in view (Animalia 205, Fungi 55, Plantae 36, Chromista 4) · GBIF.org occurrence search · CC BY-NC records excluded · published observations, not a census",
+   "shown": true,
+   "near": {
+    "view": {
+     "count": 57940360,
+     "shown": 300,
+     "kingdoms": {
+      "Animalia": 205,
+      "Fungi": 55,
+      "Plantae": 36,
+      "Chromista": 4
+     },
+     "box": [
+      36.46,
+      39.08,
+      -125.11,
+      -119.69
+     ]
+    },
+    "sf": {
+     "records": 3914528,
+     "top": [
+      [
+       "Calypte anna (R.Lesson, 1829) (Anna's Hummingbird)",
+       129153
+      ],
+      [
+       "Zonotrichia leucophrys (J.R.Forster, 1772) (White-crowned Sparrow)",
+       114737
+      ],
+      [
+       "Corvus corax Linnaeus, 1758 (Common Raven)",
+       100898
+      ],
+      [
+       "Larus occidentalis Audubon, 1839 (Western Gull)",
+       100199
+      ],
+      [
+       "Melospiza melodia (A.Wilson, 1810) (Song Sparrow)",
+       99578
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
