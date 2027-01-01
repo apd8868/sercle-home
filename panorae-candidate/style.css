@@ -122,3 +122,6 @@ body.planet .visual:fullscreen{height:100vh;max-height:none}
 .wind-ends{display:flex;justify-content:space-between;color:#b3cdd7;font-size:11px}
 .wind-hint{margin:5px 0 0;font-size:12px;line-height:1.45;color:#c6d8e4}
 .sea-settings{padding:4px 10px 10px;color:var(--muted)}.sea-settings input{width:100%;accent-color:#41bfc4}
+.scenario-table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.82rem}
+.scenario-table th,.scenario-table td{border-bottom:1px solid rgba(255,255,255,.12);padding:.25rem .3rem;text-align:left;white-space:nowrap}
+.scenario-table tr.selected td{color:#f1d38a;font-weight:600}
