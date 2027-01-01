@@ -4480,5 +4480,26 @@
   "name": "区域降水变化 / Regional precipitation change (CMIP6)",
   "engine": "regprecip",
   "query": "click region: median and likely range (% of 1995-2014), models"
+ },
+ {
+  "id": "oceans-p4-seafeatures",
+  "page": "oceans",
+  "name": "海底地名 / Undersea feature names (GEBCO)",
+  "status": "CONNECTED (P4.2)",
+  "connected": true,
+  "phase": "P4 addition (beyond the 210 baseline catalog)",
+  "engine": "seafeatures",
+  "source": "IHO-IOC GEBCO Gazetteer of Undersea Feature Names (IHO DCDB / NOAA NCEI ArcGIS service Undersea_Features), bundled snapshot 2027-01-01",
+  "licence": "free use with citation (\"IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net\"); hosted by NOAA NCEI",
+  "coverage": "global ocean floor, 5,477 named features (83 generic types)",
+  "resolution": "as published (server generalisation 0.01 deg)",
+  "update": "static snapshot; gazetteer updated by SCUFN",
+  "accuracy": "positions and names as published; label priority and zoom thresholds are display only",
+  "render": "outlines/lines by class, points; labels by feature size, no overlap, none behind the limb",
+  "query": "click: containing polygon(s) or nearest line/point within 60 km, with GEBCO id",
+  "timeline": "n/a",
+  "export": "EarthSeaFeatures.at (research export in phase 5)",
+  "test": "p4-seafeatures/sf.json (headless)",
+  "blocker": ""
  }
 ]

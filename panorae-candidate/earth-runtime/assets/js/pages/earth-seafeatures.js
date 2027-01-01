@@ -16,13 +16,15 @@ const cls=t=>{for(const c of CLS)if(c[0].test(t))return c;return [null,'#cfd6df'
 const load=()=>data?Promise.resolve(data):fetch(SRC).then(r=>{if(!r.ok)throw Error('seafeatures.json '+r.status);return r.json();}).then(j=>data=j);
 const title=f=>{const t=data.types[f[1]];return (f[2]?f[2]+' ':'')+t;};
 // camera height (m) below which a label may show: grows with the feature's extent
-const showBelow=f=>Math.min(2.2e7,Math.max(f[0]===0?1.2e6:1.8e6,f[4]*9000));
+const showBelow=f=>Math.min(2.2e7,Math.max(f[0]===0?3e6:3.5e6,f[4]*9000));
+// placement priority (display only): the classes Phase 4 names first (trenches, basins, ridges), then by real extent
+const W={'trench/fracture':2,'basin/plain':1.6,'ridge/rise':1.3};const prio=f=>(f[4]+50)*(W[cls(data.types[f[1]])[2]]||1)*(/Trench|Abyssal Plain|Basin|Ridge$/.test(data.types[f[1]])?1.5:1);
 function build(C,viewer){
  grp=new C.PrimitiveCollection();const inst=[],pts=new C.PointPrimitiveCollection();
  for(const f of data.f){const col=C.Color.fromCssColorString(cls(data.types[f[1]])[1]);
   if(f[0]===0)pts.add({position:C.Cartesian3.fromDegrees(f[5],f[6],2500),pixelSize:5,color:col,outlineColor:C.Color.BLACK,outlineWidth:1,distanceDisplayCondition:new C.DistanceDisplayCondition(0,showBelow(f)*1.6)});
   else for(const part of f[7]){if(part.length<2)continue;const ring=f[0]===2&&(part[0][0]!==part[part.length-1][0]||part[0][1]!==part[part.length-1][1])?part.concat([part[0]]):part;
-   inst.push(new C.GeometryInstance({geometry:new C.PolylineGeometry({positions:C.Cartesian3.fromDegreesArrayHeights(ring.flatMap(c=>[c[0],c[1],2500])),width:f[0]===1?2.2:1.4,arcType:C.ArcType.GEODESIC,vertexFormat:C.PolylineColorAppearance.VERTEX_FORMAT}),attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(col.withAlpha(f[0]===1?.95:.8))}}));}}
+   inst.push(new C.GeometryInstance({geometry:new C.PolylineGeometry({positions:C.Cartesian3.fromDegreesArrayHeights(ring.flatMap(c=>[c[0],c[1],2500])),width:f[0]===1?2.2:1.4,arcType:C.ArcType.GEODESIC,vertexFormat:C.PolylineColorAppearance.VERTEX_FORMAT}),attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(col.withAlpha(f[0]===1?.95:.8)),distanceDisplayCondition:new C.DistanceDisplayConditionGeometryInstanceAttribute(0,showBelow(f)*1.6)}}));}}
  grp.add(new C.Primitive({geometryInstances:inst,appearance:new C.PolylineColorAppearance({translucent:true}),asynchronous:false}));grp.add(pts);
  labels=new C.LabelCollection();
  for(const f of data.f)labels.add({position:C.Cartesian3.fromDegrees(f[5],f[6],3000),text:title(f),font:'12px sans-serif',fillColor:C.Color.fromCssColorString(cls(data.types[f[1]])[1]),outlineColor:C.Color.BLACK,outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.CENTER,horizontalOrigin:C.HorizontalOrigin.CENTER,disableDepthTestDistance:Number.POSITIVE_INFINITY,show:false,id:{seafeature:f[3]}});
@@ -33,7 +35,7 @@ function declutter(){
  if(!grp||!labels||!ctx)return;const {C,viewer}=ctx,cam=viewer.camera,h=cam.positionCartographic.height;
  const key=C.Matrix4.toArray(cam.viewMatrix).map(v=>v.toFixed(3)).join(',')+viewer.canvas.clientWidth;if(key===lastKey)return;lastKey=key;
  const occ=new C.EllipsoidalOccluder(C.Ellipsoid.WGS84,cam.positionWC),boxes=[],W=viewer.canvas.clientWidth,H=viewer.canvas.clientHeight;
- const order=data.order||(data.order=data.f.map((f,i)=>i).sort((a,b)=>data.f[b][4]-data.f[a][4]));let n=0;
+ const order=data.order||(data.order=data.f.map((f,i)=>i).sort((a,b)=>prio(data.f[b])-prio(data.f[a])));let n=0;
  for(const i of order){const f=data.f[i],l=labels.get(i);let show=false;
   if(h<showBelow(f)&&occ.isPointVisible(l.position)){const s=C.SceneTransforms.worldToWindowCoordinates(viewer.scene,l.position);
    if(s&&s.x>0&&s.y>0&&s.x<W&&s.y<H){const w=l.text.length*6.6+6,bh=16,b=[s.x-w/2,s.y-bh/2,s.x+w/2,s.y+bh/2];
