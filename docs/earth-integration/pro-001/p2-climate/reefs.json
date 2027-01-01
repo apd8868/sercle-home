@@ -1,0 +1,33 @@
+{
+ "when": "2027-01-01T13:08:46.412Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "biosphere",
+   "k": "reefs",
+   "label": "珊瑚礁 · Natural Earth（热带礁带，未区分类型）参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "status": "Reefs: 1043 mapped reef lines (Natural Earth 10m), all within 30°S–28°N · public domain · reef type not classified; not a coral health or cover survey",
+   "shown": true,
+   "near": {
+    "gbr": {
+     "km": 34.4,
+     "at": [
+      -18.609,
+      147.722
+     ]
+    },
+    "denver": {
+     "km": 2724.7,
+     "at": [
+      22.409,
+      -84.54
+     ]
+    }
+   }
+  }
+ ]
+}

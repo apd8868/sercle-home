@@ -48,7 +48,7 @@
   water storage); a third binding would be a shared button. It needs a distinct product (storage trend, cm/yr) from a
   commercial-use source (GFZ GravIS CC BY 4.0 under check; CSR mascons licence unclear).
 
-## P2.5g Precipitation anomaly (2027-01-01 ~05:15 PT)
+## P2.5g Precipitation anomaly (2027-01-01 ~05:05 PT)
 - `earth-runtime/assets/js/pages/earth-gpcp.js` + `assets/data/earth/gpcp/` (0.8 MB, build_gpcp.py): GPCP v2.3 monthly
   (NOAA NCEI CDR, public domain, 2.5°). Anomaly = month − mean of the same month 1991–2020 (360 files), latest 12 months
   (2025-10 … 2026-09). NOAA PSL and GFZ GravIS did not answer from this host; NCEI did.
@@ -56,3 +56,10 @@
 - Click: Mumbai 2026-09 2.79 mm/day, −5.55 (−67 %) vs mean 8.34; Sahara mean 0.05 → no percent (shown only where mean ≥ 0.5).
 - precip.json 1/1, 0 page errors. Page: Climate & cryosphere.
 - Water resource change stays to connect: GRACE already serves two items; GravIS (CC BY 4.0) unreachable from this host.
+
+## P2.5h Coral reefs (2027-01-01 ~05:10 PT)
+- `earth-runtime/assets/js/pages/earth-reefs.js` + `assets/data/earth/reefs.json` (176 KB, build_reefs.py): Natural Earth
+  10m reefs, public domain, 1,043 lines all within 30°S–28°N. Labelled "reef type not classified; not a coral survey".
+  UNEP-WCMC coral reefs (non-commercial licence) and Allen Coral Atlas (download needs an account) not used.
+- One Primitive with per-instance colours (no shared polyline material). Click: 18.3S 147.7E → 34.4 km to nearest reef;
+  Denver → 2,724.7 km. reefs.json 1/1, 0 page errors. Page: Biosphere.
