@@ -1,0 +1,6 @@
+ok   start: full 3D {"frame":true,"basic":false,"native":true,"c":{"lat":35.6662803957187,"lon":139.7599999510688,"ground":56.702089672259646}}
+ok   loss 1: basic globe shown {"frame":true,"basic":true,"native":false,"c":{"lat":35.6662803957187,"lon":139.75999995106883}}
+ok   loss 1: full 3D back near Tokyo {"frame":true,"basic":false,"native":true,"c":{"lat":35.664291166700714,"lon":139.75999994769538,"ground":53.4729882775656}}
+ok   loss 2: basic globe shown {"frame":true,"basic":true,"native":false,"c":{"lat":35.66429116670071,"lon":139.7599999476954}}
+FAIL loss 2: full 3D back near Tokyo {"frame":true,"basic":false,"native":true,"c":{"lat":17.86769244678023,"lon":18.0000003962204,"ground":94.75637361749874}}
+fails 1 errors 0

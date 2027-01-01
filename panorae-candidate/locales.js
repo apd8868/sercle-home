@@ -6,6 +6,26 @@
 const langs=[['en','English'],['zh','简体中文'],['zh-TW','繁體中文'],['es','Español'],['fr','Français'],['ja','日本語'],['ko','한국어']];
 const dict=Object.create(null);
 const rows=`
+Computed|Calculado|Calculé|計算値|계산값
+Daily analysis|Análisis diario|Analyse quotidienne|日次解析|일일 분석
+Depth sources|Fuentes de profundidad|Sources de profondeur|水深データの出典|수심 자료 출처
+Model forecast|Pronóstico de modelo|Prévision de modèle|モデル予報|모델 예보
+Not connected · design reference|No conectado · referencia de diseño|Non connecté · référence de conception|未接続 · デザイン参考|미연결 · 디자인 참고
+Observed + tide prediction|Observado + predicción de marea|Observé + prédiction de marée|実測値と天文潮予測|실측 및 조석 예측
+Observed · near real time|Observado · casi en tiempo real|Observé · quasi temps réel|観測 · ほぼリアルタイム|관측 · 준실시간
+Precipitation (satellite estimate)|Precipitación (estimación satelital)|Précipitations (estimation satellitaire)|降水量（衛星推定）|강수량(위성 추정)
+Reference data (static)|Datos de referencia (estáticos)|Données de référence (statiques)|参照データ（静的）|참조 자료(정적)
+Satellite estimate|Estimación satelital|Estimation satellitaire|衛星推定|위성 추정
+Satellite observation|Observación satelital|Observation satellitaire|衛星観測|위성 관측
+Scenario|Escenario|Scénario|シナリオ|시나리오
+Scenario reference|Referencia de escenarios|Référence des scénarios|シナリオ参考値|시나리오 참고값
+Seafloor|Fondo marino|Fond marin|海底地形|해저 지형
+Snow cover (satellite)|Cobertura de nieve (satélite)|Couverture neigeuse (satellite)|積雪域（衛星）|적설 범위(위성)
+Snow cover (satellite) · not snowfall|Cobertura de nieve (satélite) · no nevada|Couverture neigeuse (satellite) · pas les chutes de neige|積雪域（衛星）· 降雪ではありません|적설 범위(위성) · 강설 아님
+assessed best estimate|mejor estimación evaluada|meilleure estimation évaluée|評価された最良推定値|평가된 최적 추정치
+lower bound of the very likely range (5 %)|límite inferior del rango muy probable (5 %)|borne inférieure de la fourchette très probable (5 %)|可能性が非常に高い範囲の下限（5 %）|가능성이 매우 높은 범위의 하한(5 %)
+upper bound of the very likely range (95 %)|límite superior del rango muy probable (95 %)|borne supérieure de la fourchette très probable (95 %)|可能性が非常に高い範囲の上限（95 %）|가능성이 매우 높은 범위의 상한(95 %)
+Source: IPCC AR6 WGI Summary for Policymakers, Table SPM.1 (2021). °C relative to 1850–1900, best estimate (very likely range). Assessed from CMIP6 models and observational constraints; scenario projections, not a live or single-year forecast.|Fuente: IPCC AR6 GTI, Resumen para responsables de políticas, tabla SPM.1 (2021). °C respecto a 1850–1900, mejor estimación (rango muy probable). Evaluado a partir de modelos CMIP6 y restricciones observacionales; proyecciones de escenarios, no un pronóstico en tiempo real ni de un solo año.|Source : GIEC AR6 GTI, Résumé à l'intention des décideurs, tableau SPM.1 (2021). °C par rapport à 1850–1900, meilleure estimation (fourchette très probable). Évalué à partir des modèles CMIP6 et de contraintes observationnelles ; projections de scénarios, pas une prévision en temps réel ni pour une seule année.|出典：IPCC AR6 WG1 政策決定者向け要約 表 SPM.1（2021）。1850–1900 年比の °C、最良推定値（可能性が非常に高い範囲）。CMIP6 モデルと観測による制約から評価したシナリオ予測であり、リアルタイムや単年の予報ではありません。|출처: IPCC AR6 WG1 정책결정자를 위한 요약 표 SPM.1(2021). 1850–1900년 대비 °C, 최적 추정치(가능성이 매우 높은 범위). CMIP6 모델과 관측 제약으로 평가한 시나리오 전망이며, 실시간 또는 단일 연도 예보가 아닙니다.
 Global Events|Eventos mundiales|Événements mondiaux|世界の自然現象|전 세계 자연재해
 Events|Eventos|Événements|イベント|이벤트
 Earth Systems|Sistemas terrestres|Systèmes terrestres|地球システム|지구 시스템

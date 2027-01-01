@@ -1,0 +1,84 @@
+{
+ "when": "2027-01-01T09:17:42.429Z",
+ "kind": "headless simulation (software GL), WEBGL_lose_context",
+ "cand": true,
+ "steps": [
+  {
+   "name": "start: full 3D",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": false,
+    "native": true,
+    "c": {
+     "lat": 35.6662803957187,
+     "lon": 139.7599999510688,
+     "ground": 56.702089672259646
+    }
+   },
+   "t": "2027-01-01T09:15:42.353Z"
+  },
+  {
+   "name": "loss 1: basic globe shown",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": true,
+    "native": false,
+    "c": {
+     "lat": 35.66627988436726,
+     "lon": 139.75999995106702
+    }
+   },
+   "t": "2027-01-01T09:15:47.380Z"
+  },
+  {
+   "name": "loss 1: full 3D back near Tokyo",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": false,
+    "native": true,
+    "c": {
+     "lat": 35.66429064676773,
+     "lon": 139.75999994769336,
+     "ground": 53.47272939167044
+    }
+   },
+   "t": "2027-01-01T09:16:22.398Z"
+  },
+  {
+   "name": "loss 2: basic globe shown",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": true,
+    "native": false,
+    "c": {
+     "lat": 35.664290646767725,
+     "lon": 139.75999994769336
+    }
+   },
+   "t": "2027-01-01T09:16:27.412Z"
+  },
+  {
+   "name": "loss 2: full 3D back near Tokyo",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": false,
+    "native": true,
+    "c": {
+     "lat": 35.66230143866189,
+     "lon": 139.75999995513644,
+     "ground": 52.486084992924134
+    }
+   },
+   "t": "2027-01-01T09:17:42.428Z"
+  }
+ ],
+ "mem": {
+  "used": 148000000
+ },
+ "errors": []
+}

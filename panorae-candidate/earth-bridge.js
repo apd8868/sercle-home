@@ -315,12 +315,12 @@ function sync(){
   if(graphicsReset)frame.dataset.basic='true';
   else frame.addEventListener('panorae-graphics-reset',replaceLostGlobe,{once:true});
   frame.onload=()=>{ready=true;
- if(restorePoint){
-  const {lat,lon}=restorePoint;
-  if(Number.isFinite(lat)&&Number.isFinite(lon))frame.contentWindow.EarthView?.location(lat,lon);
-  restorePoint=null;
- }
- doc().addEventListener('panorae-view',e=>{street=e.detail==='map';point('map',street);layers();state();tools()});doc().addEventListener('panorae-ready',()=>{
+ // The place to come back to after a graphics reset: applied now (basic globe) and again when the 3D viewer reports
+ // ready, because the frame's load event can come before the 3D viewer exists.
+ const back=restorePoint;restorePoint=null;
+ const goBack=()=>{if(back&&Number.isFinite(back.lat)&&Number.isFinite(back.lon))frame?.contentWindow?.EarthView?.location(back.lat,back.lon)};
+ goBack();
+ doc().addEventListener('panorae-view',e=>{street=e.detail==='map';point('map',street);layers();state();tools()});doc().addEventListener('panorae-ready',()=>{goBack();
   for(const selector of ['[data-weathermap-field]','[data-wind-level]'])child(selector)?.dispatchEvent(new frame.contentWindow.Event('change'));
   state()
  });state();tools()};
