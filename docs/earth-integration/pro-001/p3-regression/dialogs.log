@@ -1,0 +1,6 @@
+ok   global-events 1 workbench-bar "科学原理" -> 科学原理 | focus: BUTTON "科学原理" workbench-bar
+ok   oceans 1 workbench-bar "科学原理" -> 科学原理 | focus: BUTTON "科学原理" workbench-bar
+ok   future-earth 1 workbench-bar "科学原理" -> 科学原理 | focus: BUTTON "科学原理" workbench-bar
+ok   research-lab 1 workbench-bar "科学原理" -> 科学原理 | focus: BUTTON "科学原理" workbench-bar
+nested ok {"nested":{"opener":"街道地图","title1":"Dialog B"},"n2":{"open":true,"title":"Dialog A","focus":"open B"},"n3":{"open":false,"focus":"街道地图"}}
+dialogs 4 pass 4 errors []

@@ -53,6 +53,7 @@ async function sync(want){
  const stat=m=>window.EarthStatus?.set('co2-status',m);
  if(!want){panel?.remove();panel=null;stat('');return;}
  if(panel)return;
+ stat('Atmospheric CO₂: loading the NOAA GML monthly series (gml.noaa.gov)…');
  try{const d=await load();if(panel||!window.EarthLayerControl?.isOn('co2'))return;panel=build(d);document.body.appendChild(panel);
   const L=d.mlo.at(-1),first=d.mlo[0],dy=yoy(d.mlo,L);
   stat('Atmospheric CO₂: Mauna Loa '+L.v.toFixed(2)+' ppm in '+ym(L)+(dy!=null?' ('+(dy>=0?'+':'')+dy.toFixed(2)+' ppm on a year earlier)':'')+', '+(L.v-first.v).toFixed(1)+' ppm above '+ym(first)+' · global mean '+d.gl.at(-1).v.toFixed(2)+' ppm ('+ym(d.gl.at(-1))+') · NOAA GML · observed, recent months preliminary');}

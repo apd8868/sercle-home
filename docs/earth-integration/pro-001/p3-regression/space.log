@@ -1,0 +1,12 @@
+items ["风场风场","地理标注参考数据（静态）","三维建筑参考数据（静态）","道路参考数据（静态）","太阳X射线实时观测","太阳黑子实时观测","日冕物质抛射 · WSA-Enlil 预报与 LASCO 目录参考模型","太阳耀斑实时观测","太阳风实时观测","磁层顶 · 实时太阳风驱动的 Shue 1998 模型计算","地磁活动（Kp）实时观测","辐射带 · 地球同步轨道电子通量（GOES）实时观测","电离层 · 总电子含量（GloTEC）模型实况","极光椭圆模型预报","极光可见线 · 未计入云量计算"]
+ok   xray "太阳X射线实时观测" | GOES-18 X-ray 0.1–0.8 nm: C3.0 (3.01e-6 W/m²) at 2027-01-01 16:45 UTC · 24 h peak C6.0 at 2027-01-01 16:30 UTC · observed
+ok   flares "太阳耀斑实时观测" | GOES flares, 2026-12-25 19:01 UTC to 2027-01-01 16:10 UTC: 66 events · 36 C-class · 0 M/X-class · observed
+ok   sunspots "太阳黑子实时观测" | Sunspot number 67 (SILSO monthly mean, 2026-11) · F10.7 radio flux 113 sfu (2026-12-31 20:00 UTC) · observed
+ok   solarwind "太阳风实时观测" | Solar wind at L1: 577 km/s (2027-01-01 16:42 UTC) · Bt 5 nT · Bz 3 nT GSM (2027-01-01 16:44 UTC) · observed, reaches Earth ~30–60 min later
+ok   kp "地磁活动（Kp）实时观测" | Planetary Kp 2.00 (below G1) for the 3 h from 2027-01-01 12:00 UTC · 24 h max 3.67 (below G1) · observed (estimated for the latest interval)
+ok   electrons "辐射带 · 地球同步轨道电子通量（GOES）实时观测" | GOES-19 >2 MeV electrons at geostationary orbit: 4086 pfu at 2027-01-01 16:40 UTC · above the 1000 pfu alert level · observed at GEO only, not a radiation-belt map
+ok   aurora "极光椭圆模型预报" | NOAA SWPC OVATION aurora: observed 2027-01-01 16:43 UTC, forecast for 2027-01-01 17:29 UTC · probability of visible aurora overhead · model nowcast
+ok   viewline "极光可见线 · 未计入云量计算" | Aurora view line (computed): equatorward edge of OVATION probability ≥ 10 % for 2027-01-01 17:29 UTC · clouds and moonlight not included
+ok   tec "电离层 · 总电子含量（GloTEC）模型实况" | NOAA SWPC GloTEC total electron content, 2027-01-01 16:25 UTC · 72×72 grid · assimilative model of GNSS data · colour 0–60 TECU
+ok   magnetopause "磁层顶 · 实时太阳风驱动的 Shue 1998 模型计算" | Magnetopause (model: Shue et al. 1998) from L1 solar wind 2027-01-01 16:45 UTC: dynamic pressure 0.58 nPa, Bz 2 nT → subsolar stand-off 12.4 Earth radii · computed, zoom out beyond 100,000 km to see it
+pass 10 / 10 errors 0 []
