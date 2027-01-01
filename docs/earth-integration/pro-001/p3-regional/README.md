@@ -1,4 +1,4 @@
-# P3.1 Regional CMIP6 projections (EARTH-PRO-001 phase 3, 2027-01-01 ~08:35 PT)
+# P3.1 Regional CMIP6 projections (EARTH-PRO-001 phase 3, 2027-01-01 ~08:19 PT)
 Future Earth page, left toolbar "Scenario outputs": two new layers with their own keys, maps, charts and status rows:
 Regional temperature change (CMIP6) and Regional precipitation change (CMIP6). Added to the catalog; recorded in the
 ledger as phase-3 additions outside the 210-item baseline.
