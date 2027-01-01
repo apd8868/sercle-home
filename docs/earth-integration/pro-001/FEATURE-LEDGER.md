@@ -257,3 +257,4 @@
 - P2.5i GLODAPv2 ocean pH + aragonite saturation. Totals: 165 connected, 39 to connect, 6 blocked.
 - P2.5j Obu 2019 permafrost. Totals: 166 connected, 38 to connect, 6 blocked.
 - P2.5 close: runoff, erosion, water resource change, biodiversity richness BLOCKED (accounts / licence). Totals: 166 connected, 34 to connect, 10 blocked.
+- P2.6a Earth history: 4 eons, 3 eras, ancient continents, reconstructed plate boundaries (GPlates MERDITH2021, CSP + gws.gplates.org); data-panel stale-status fix. Totals: 175 connected, 25 to connect, 10 blocked.

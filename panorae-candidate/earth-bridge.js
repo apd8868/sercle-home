@@ -19,7 +19,7 @@ const pages={
  weather:['Wind speed and direction','Satellite clouds'],
  oceans:['Surface currents'],geology:['Earthquakes','Volcanoes'],
  'land-water':['Elevation contours · 250 m','River networks'], 'climate-cryosphere':['Sea ice'],
- 'research-lab':['Geographic labels'],biosphere:['Vegetation index (NDVI)'],'space-weather':['Auroral oval','Geomagnetic activity (Kp)','Solar wind']
+ 'research-lab':['Geographic labels'],'earth-history':['Ancient continents'],biosphere:['Vegetation index (NDVI)'],'space-weather':['Auroral oval','Geomagnetic activity (Kp)','Solar wind']
 };
 const binding={
  Floods:'floods',Wildfires:'wildfires',Landslides:'landslides',Earthquakes:'earthquakes',Volcanoes:'volcanoes','Tropical cyclones':'storms',Storms:'storms',
@@ -82,6 +82,7 @@ const GIBS_ITEMS={
  'biosphere|Coral reefs':['reefs',['Reefs · Natural Earth (tropical belt, type not classified)','珊瑚礁 · Natural Earth（热带礁带，未区分类型）']],
  'biosphere|Species observations':['gbif',['Species observations · GBIF (CC0 / CC BY records)','物种观测 · GBIF（CC0 / CC BY 记录）']],
  'biosphere|Forest cover':['forest',['Forest cover · MODIS IGBP forest classes','森林覆盖 · MODIS IGBP 森林类别']],
+ 'earth-history|Ancient continents':['paleocoast',['Ancient continents · MERDITH2021 reconstruction','古大陆 · MERDITH2021 板块重建']],'earth-history|Plate boundaries':['paleoplates',['Plate boundaries (reconstructed) · MERDITH2021','板块边界（重建）· MERDITH2021']],'earth-history|Hadean':['ics:hadean',['Hadean · ICS time scale','冥古宙 · 国际年代地层表']],'earth-history|Archean':['ics:archean',['Archean · ICS time scale','太古宙 · 国际年代地层表']],'earth-history|Proterozoic':['ics:proterozoic',['Proterozoic · ICS time scale','元古宙 · 国际年代地层表']],'earth-history|Phanerozoic':['ics:phanerozoic',['Phanerozoic · ICS time scale','显生宙 · 国际年代地层表']],'earth-history|Paleozoic':['ics:paleozoic',['Paleozoic · ICS time scale','古生代 · 国际年代地层表']],'earth-history|Mesozoic':['ics:mesozoic',['Mesozoic · ICS time scale','中生代 · 国际年代地层表']],'earth-history|Cenozoic':['ics:cenozoic',['Cenozoic · ICS time scale','新生代 · 国际年代地层表']],
  'climate-cryosphere|Permafrost':['permafrost',['Permafrost · Obu et al. 2019 (2000–2016 model)','永久冻土 · Obu 等 2019（2000–2016 模型）']],
  'climate-cryosphere|Glaciers':['glaciers',['Glaciers and ice sheets · Natural Earth','冰川与冰盖 · Natural Earth']],'climate-cryosphere|Atmospheric CO₂':['co2',['Atmospheric CO₂ · NOAA Mauna Loa and global','大气二氧化碳 · NOAA 莫纳罗亚与全球']],'global-events|Confirmed reports':['confirmed',['Confirmed reports · USGS reviewed + EONET closed','已确认报道 · USGS 已复核与 EONET 已结束事件']],'global-events|Archived events':['archive',['Archived events · USGS catalogue by date','历史事件 · 按日期查询 USGS 目录']],'global-events|Forecasts / risk outlooks':['outlook',['Risk outlook · SPC convective outlook (US)','风险展望 · SPC 强对流展望（美国）']],
  'global-events|Severe weather':['nwsalerts',['Severe weather · US NWS alerts','极端天气 · 美国气象局预警']],'global-events|Official alerts':['gdacs',['Official alerts · GDACS','官方预警 · GDACS 全球灾害预警']],'global-events|Tsunamis':['tsunami',['Tsunamis · NOAA NCEI since 1900','海啸 · NOAA NCEI 1900 年以来']],
@@ -95,6 +96,7 @@ for(const p of catalog.filter(p=>pages[p.id])){
  for(const section of p.sections)section.items=section.items.filter(i=>i.label[0]!=='Rain and snow');
  if(more.length)p.sections.unshift({title:['Earth tools','地球工具'],items:more});
  for(const i of items(p)){
+  const orig=i.label[0];   // catalog label, before any relabel below: page defaults are listed by it
   // NASA GIBS science layers (earth-gibs.js), per page; labels say what the layer really is.
   const g=GIBS_ITEMS[p.id+'|'+i.label[0]];if(g){i.engine=g[0];if(g[1])i.label=g[1];}
   if(p.id==='global-events'&&i.label[0]==='Tropical cyclones'){i.label=['Severe storms and cyclones','强风暴及热带气旋'];i.engine='storms'}
@@ -105,7 +107,7 @@ for(const p of catalog.filter(p=>pages[p.id])){
   if(key(i)==='snow'&&i.label[0]!=='Snow cover'){i.engine='snow';i.label=['Snow cover (satellite) · not snowfall','积雪（卫星观测）· 非降雪'];}
   if(key(i)==='rain'&&i.label[0]==='Rain'){i.engine='rain';i.label=['Precipitation (satellite estimate)','降水（卫星估算）'];}
   if(key(i)==="terrain"){i.engine="terrain";i.label=["Elevation contours · 250 m","等高线 · 250 米"]}
-  if(pages[p.id].includes(i.label[0])||['buildings','roads'].includes(key(i)))selected.add(i.id);
+  if(pages[p.id].includes(i.label[0])||pages[p.id].includes(orig)||['buildings','roads'].includes(key(i)))selected.add(i.id);
   if(i.label[0]==='Surface pressure')i.engine='weathermap:pressure',i.label=['Sea-level pressure','海平面气压'];
  }
 }
@@ -164,7 +166,7 @@ const KIND={
  gauge:['Observed + tide prediction','实测与天文预报'],nowcast:['Model nowcast','模型实况'],reanalysis:['Reanalysis','再分析'],hist:['Historical (ended)','历史数据（已结束）'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算'],model:['Reference model','参考模型'],alert:['Official alert (live)','官方预警（实时）'],official:['Official forecast','官方预报'],clim:['Climatology (long-term mean)','气候态（长期平均）'],manalysis:['Monthly analysis','月分析']};
 const KIND_OF={earthquakes:'obs',lightning:'obs',metar:'obs',volcanoes:'report',storms:'report',floods:'report',wildfires:'report',landslides:'report',
  clouds:'sat',snow:'sat',rain:'est',sst:'analysis',seaice:'analysis',currents:'analysis',wind:'forecast',waves:'forecast',
- 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',airq:'reanalysis',ozone:'sat',salinity:'hist',chl:'sat',sstanom:'analysis',wetlands:'sat',ndvi:'sat',landcover:'sat',lcchange:'calc',methane:'sat',drought:'hist',slchange:'hist',seaiceext:'analysis',snowmonthly:'sat',grace:'hist',soil:'sat',flood:'sat',xray:'obs',flares:'obs',sunspots:'obs',solarwind:'obs',kp:'obs',electrons:'obs',aurora:'forecast',viewline:'calc',tec:'nowcast',magnetopause:'calc',plates:'ref',platevel:'ref',quakedepth:'obs',faults:'ref',tsunami:'hist',prem:'model',gravity:'model',co2:'obs',glaciers:'ref',permafrost:'model',forest:'sat',gbif:'obs',reefs:'ref',precipanom:'manalysis',woatemp:'clim',woaoxygen:'clim',glodapph:'clim',confirmed:'obs',archive:'hist',outlook:'official',nwsalerts:'alert',gdacs:'alert',
+ 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',airq:'reanalysis',ozone:'sat',salinity:'hist',chl:'sat',sstanom:'analysis',wetlands:'sat',ndvi:'sat',landcover:'sat',lcchange:'calc',methane:'sat',drought:'hist',slchange:'hist',seaiceext:'analysis',snowmonthly:'sat',grace:'hist',soil:'sat',flood:'sat',xray:'obs',flares:'obs',sunspots:'obs',solarwind:'obs',kp:'obs',electrons:'obs',aurora:'forecast',viewline:'calc',tec:'nowcast',magnetopause:'calc',plates:'ref',platevel:'ref',quakedepth:'obs',faults:'ref',tsunami:'hist',prem:'model',gravity:'model',co2:'obs',glaciers:'ref',permafrost:'model',paleocoast:'model',paleoplates:'model','ics:hadean':'ref','ics:archean':'ref','ics:proterozoic':'ref','ics:phanerozoic':'ref','ics:paleozoic':'ref','ics:mesozoic':'ref','ics:cenozoic':'ref',forest:'sat',gbif:'obs',reefs:'ref',precipanom:'manalysis',woatemp:'clim',woaoxygen:'clim',glodapph:'clim',confirmed:'obs',archive:'hist',outlook:'official',nwsalerts:'alert',gdacs:'alert',
  terrain:'ref',seafloor:'ref',depthsource:'ref',labels:'ref',roads:'ref',buildings:'ref',map:'ref',daynight:'calc'};
 window.layerKind=i=>{const k=pages[page.id]&&key(i);return k?KIND[KIND_OF[k]]||null:null};
 window.markLayer=(i,l)=>{
@@ -241,7 +243,11 @@ function apply(){
 function info(){
  const box=$('planet-info');if(!box||!ready||!active())return;
  const targets=box.querySelector('.feed');
- const values=Array.from(doc().querySelectorAll('.panel-note [class$="-status"],#earth-engine-status,.weathermap-legend')).filter(x=>!x.hidden&&x.textContent.trim()).map(x=>x.textContent.trim());
+ // Core engines keep fetching (and writing their status) whether or not their layer is on; only list a line while one
+ // of its layers is on this page, so the data panel does not report layers that are not shown.
+ const OWN={'quake-status':['earthquakes'],'event-status':['storms','volcanoes'],'land-status':['floods','wildfires','landslides'],'wind-status':['wind'],'cloud-status':['clouds'],'rain-status':['rain']},on=labels();
+ const shownFor=x=>{const c=[...x.classList].find(n=>OWN[n]);return !c||OWN[c].some(k=>on.includes(k));};
+ const values=Array.from(doc().querySelectorAll('.panel-note [class$="-status"],#earth-engine-status,.weathermap-legend')).filter(x=>!x.hidden&&x.textContent.trim()&&shownFor(x)).map(x=>x.textContent.trim());
  const text=street?child('.map-foot')?.textContent.trim():values.join('\n');
  if(targets&&targets.textContent!==text)targets.textContent=text||'';
 }
