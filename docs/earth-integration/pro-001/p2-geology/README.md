@@ -10,3 +10,12 @@
 - No new network hosts. 3/3 pass, 0 page errors (cand.json).
 Page: Geology; toolbar: left layer panel, right data-status panel, globe click query.
 Still to do in P2.3: fault lines (GEM), crustal deformation (GSRM), interior section (PREM), gravity (EGM2008), tsunami reports.
+
+## P2.3b Active faults (2027-01-01 ~02:50 PT, headless simulation)
+- `assets/data/earth/faults.json` (1.4 MB) from the GEM Global Active Faults Database (Styron & Pagani 2020, CC BY-SA 4.0;
+  the derived file keeps that licence), built by build_faults.py: 13,297 traces, 0.01° rounding, every other vertex.
+- Coloured by mechanism: blue reverse/thrust, red normal, green strike-slip, grey other. Click adds an "Active fault" row
+  (nearest trace within 25 km: name, type, net slip rate, source catalogue). Check: Mojave (35.67N 117.45W) → Tank Canyon, normal, 0.94 mm/yr (UCERF3).
+- Fixed in testing: a shared material per mechanism was destroyed once per line when the layer was switched off
+  (Cesium DeveloperError "This object was destroyed"); each line now has its own material.
+- Full geology test 4/4, 0 page errors (cand.json, faults.jpg).

@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T10:22:23.267Z",
+ "when": "2027-01-01T10:33:46.573Z",
  "kind": "headless simulation",
  "cand": true,
  "errors": [],
@@ -46,8 +46,23 @@
    "ok": true,
    "on": true,
    "shown": null,
-   "status": "Earthquake depth: USGS hypocentre depth, past 24 h M2.5+ feed · red < 70 km, yellow 70–300 km, blue > 300 km · observed",
+   "status": "Earthquake depth: USGS hypocentre depth, past 24 h M4.5+ feed · red < 70 km, yellow 70–300 km, blue > 300 km · observed",
    "near": null
+  },
+  {
+   "k": "faults",
+   "label": "活动断层 · GEM 全球数据库参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Active faults: GEM Global Active Faults Database (Styron & Pagani 2020), 13297 traces · blue reverse/thrust, red normal, green strike-slip · CC BY-SA 4.0 · mapped fault traces, simplified to 0.01°",
+   "near": {
+    "name": "Tank Canyon",
+    "type": "Normal",
+    "slipRate": 0.94,
+    "catalog": "UCERF3",
+    "km": 18.375425976313124
+   }
   }
  ]
 }

@@ -239,3 +239,4 @@
 
 ## Update 2027-01-01 P2.3a geology
 - Plate boundaries, relative plate velocity (PB2002) and earthquake depth connected. Totals: 145 connected, 62 to connect, 3 blocked.
+- P2.3b GEM active faults connected (CC BY-SA 4.0). Totals: 146 connected, 61 to connect, 3 blocked.
