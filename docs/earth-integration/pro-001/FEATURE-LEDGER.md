@@ -254,3 +254,4 @@
 - P2.5f Living Earth plate boundaries bound to the PB2002 engine. Totals: 162 connected, 42 to connect, 6 blocked.
 - P2.5g GPCP precipitation anomaly (12 months vs 1991-2020). Totals: 163 connected, 41 to connect, 6 blocked.
 - P2.5h Natural Earth reefs. Totals: 164 connected, 40 to connect, 6 blocked.
+- P2.5i GLODAPv2 ocean pH + aragonite saturation. Totals: 165 connected, 39 to connect, 6 blocked.

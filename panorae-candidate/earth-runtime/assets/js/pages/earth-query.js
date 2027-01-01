@@ -253,6 +253,7 @@ function render(state){
   if(layer('reefs')){const g=state.reef;if(g&&!g.failed)row(dl,'Nearest mapped reef',g.km<1?'on a mapped reef line':g.km.toLocaleString('en')+' km','Natural Earth 10m reefs · type not classified');}
   if(layer('precipanom')){const g=state.gpcp;if(g&&!g.failed)row(dl,'Precipitation '+g.month,g.value==null?'no data':g.value+' mm/day; anomaly '+(g.anomaly>=0?'+':'')+g.anomaly+' mm/day'+(g.percent!=null?' ('+(g.percent>=0?'+':'')+g.percent+' %)':'')+' vs 1991–2020 mean '+g.mean,'GPCP v2.3 monthly, 2.5° cell '+(g.cell||[]).join(', ')+' · NOAA NCEI CDR');}
   if(layer('gbif')){const g=state.gbif;if(g&&!g.failed)row(dl,'Species within 10 km',g.records?g.records.toLocaleString('en')+' records; most recorded: '+g.top.map(t=>t[0]+' '+t[1]).join('; '):'no CC0 / CC BY records','GBIF.org occurrence search · CC0 and CC BY only');}
+  {const w=state.glodapph;if(layer('glodapph')&&w&&!w.failed&&w.profile)row(dl,'Seawater pH at '+w.depth+' m',w.value==null?'no data at this depth (sea floor shallower, land, or masked region)':w.value.toFixed(3)+(w.omega!=null?' · aragonite saturation Ω '+w.omega+(w.omega<1?' (undersaturated: aragonite shells dissolve)':''):''),'GLODAPv2.2016b mapped climatology (normalised to 2002), 1° cell '+w.cell.join(', '));}
   for(const k of ['woatemp','woaoxygen']){const w=state[k];if(w&&!w.failed&&w.profile)row(dl,(k==='woatemp'?'Temperature':'Dissolved oxygen')+' at '+w.depth+' m',w.value==null?'no water at this depth (sea floor shallower, or land)':w.value+' '+w.unit,'WOA23 annual climatology, 1° cell '+w.cell.join(', ')+' · profile: '+w.profile.filter(q=>q[1]!=null).map(q=>q[0]+' m '+q[1]).join(', '));}
   if(layer('glaciers')){const g=state.glacier;if(g&&!g.failed)row(dl,'Glacier / ice',(g.name||'unnamed')+' · '+g.kind,'Natural Earth 10m glaciated areas · mapped extent');else if(g===null)row(dl,'Glacier / ice','not inside a mapped glaciated area','Natural Earth 10m glaciated areas');}
   {const g=state.gravity;if(g&&!g.failed&&Number.isFinite(g.mgal))row(dl,'Free-air gravity anomaly',(g.mgal>0?'+':'')+g.mgal.toFixed(1)+' mGal','EGM2008 degree/order 720 · '+g.res+'° cell at '+g.cellLat.toFixed(3)+', '+g.cellLon.toFixed(3)+' · model');}
@@ -322,6 +323,7 @@ function render(state){
    fill(get(window.EarthGpcp&&layer('precipanom'),()=>window.EarthGpcp.at(p.lat,p.lon)),v=>{state.gpcp=v;}),
    fill(get(window.EarthGbif&&layer('gbif'),()=>window.EarthGbif.at(p.lat,p.lon)),v=>{state.gbif=v;}),
    fill(get(window.EarthWoa&&layer('woatemp'),()=>window.EarthWoa.at('woatemp',p.lat,p.lon)),v=>{state.woatemp=v;}),
+   fill(get(window.EarthWoa&&layer('glodapph'),()=>window.EarthWoa.at('glodapph',p.lat,p.lon)),v=>{state.glodapph=v;}),
    fill(get(window.EarthWoa&&layer('woaoxygen'),()=>window.EarthWoa.at('woaoxygen',p.lat,p.lon)),v=>{state.woaoxygen=v;}),
    fill(get(window.EarthGlaciers&&layer('glaciers'),()=>window.EarthGlaciers.at(p.lat,p.lon)),v=>{state.glacier=v;}),
    fill(get(window.EarthGravity&&layer('gravity'),()=>window.EarthGravity.at(p.lat,p.lon)),v=>{state.gravity=v;}),

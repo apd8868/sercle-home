@@ -1,0 +1,295 @@
+{
+ "when": "2027-01-01T13:20:32.281Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "oceans",
+   "k": "glodapph",
+   "label": "海水 pH 与文石饱和度 · GLODAPv2气候态（长期平均）",
+   "ok": true,
+   "on": true,
+   "status": "GLODAPv2.2016b seawater pH (total scale, in situ) at 500 m: 7.499 to 8.137 over 36772 ocean cells · colour 7.6 → 8.2 · mapped climatology normalised to 2002 (open-ocean surface pH has fallen by 0.016–0.019 per decade since the late 1980s, IPCC AR6 WG1 ch. 2), 1° grid · GLODAP / NOAA NCEI",
+   "shown": true,
+   "near": {
+    "pacific": {
+     "depth": 500,
+     "value": 7.68,
+     "profile": [
+      [
+       0,
+       8.01
+      ],
+      [
+       50,
+       8
+      ],
+      [
+       100,
+       7.96
+      ],
+      [
+       200,
+       7.87
+      ],
+      [
+       500,
+       7.68
+      ],
+      [
+       1000,
+       7.74
+      ],
+      [
+       2000,
+       7.77
+      ],
+      [
+       3000,
+       7.79
+      ],
+      [
+       4000,
+       7.8
+      ],
+      [
+       5000,
+       null
+      ]
+     ],
+     "unit": "",
+     "name": "seawater pH (total scale, in situ)",
+     "cell": [
+      0.5,
+      -150.5
+     ],
+     "omega": 0.83
+    },
+    "npac": {
+     "depth": 500,
+     "value": 7.64,
+     "profile": [
+      [
+       0,
+       8.1
+      ],
+      [
+       50,
+       8.11
+      ],
+      [
+       100,
+       8.07
+      ],
+      [
+       200,
+       7.98
+      ],
+      [
+       500,
+       7.64
+      ],
+      [
+       1000,
+       7.57
+      ],
+      [
+       2000,
+       7.63
+      ],
+      [
+       3000,
+       7.73
+      ],
+      [
+       4000,
+       7.75
+      ],
+      [
+       5000,
+       7.72
+      ]
+     ],
+     "unit": "",
+     "name": "seawater pH (total scale, in situ)",
+     "cell": [
+      45.5,
+      -160.5
+     ],
+     "omega": 0.65
+    }
+   }
+  },
+  {
+   "page": "oceans",
+   "k": "woatemp",
+   "label": "深海温度 · 世界海洋图集 2023气候态（长期平均）",
+   "ok": true,
+   "on": true,
+   "status": "World Ocean Atlas 2023 sea water temperature at 500 m: -2.1 to 21.6 °C over 37311 ocean cells · colour -2 → 30 °C · annual climatology (long-term mean), 1° grid · NOAA NCEI",
+   "shown": true,
+   "near": {
+    "pacific": {
+     "depth": 500,
+     "value": 8.14,
+     "profile": [
+      [
+       0,
+       26.95
+      ],
+      [
+       50,
+       26.6
+      ],
+      [
+       100,
+       24.68
+      ],
+      [
+       200,
+       13.05
+      ],
+      [
+       500,
+       8.14
+      ],
+      [
+       1000,
+       4.56
+      ],
+      [
+       2000,
+       2.26
+      ],
+      [
+       3000,
+       1.68
+      ],
+      [
+       4000,
+       1.41
+      ],
+      [
+       5000,
+       null
+      ]
+     ],
+     "unit": "°C",
+     "name": "sea water temperature",
+     "cell": [
+      0.5,
+      -150.5
+     ]
+    },
+    "redsea1000": {
+     "depth": 500,
+     "value": 21.62,
+     "profile": [
+      [
+       0,
+       28.12
+      ],
+      [
+       50,
+       26.73
+      ],
+      [
+       100,
+       24.18
+      ],
+      [
+       200,
+       22.03
+      ],
+      [
+       500,
+       21.62
+      ],
+      [
+       1000,
+       21.71
+      ],
+      [
+       2000,
+       null
+      ],
+      [
+       3000,
+       null
+      ],
+      [
+       4000,
+       null
+      ],
+      [
+       5000,
+       null
+      ]
+     ],
+     "unit": "°C",
+     "name": "sea water temperature",
+     "cell": [
+      21.5,
+      38.5
+     ]
+    },
+    "land": null
+   }
+  },
+  {
+   "page": "oceans",
+   "k": "woaoxygen",
+   "label": "溶解氧 · 世界海洋图集 2023气候态（长期平均）",
+   "ok": true,
+   "on": true,
+   "status": "World Ocean Atlas 2023 dissolved oxygen at 500 m: 0.2 to 329.5 µmol/kg over 37311 ocean cells · colour 0 → 350 µmol/kg · annual climatology (long-term mean), 1° grid · NOAA NCEI",
+   "shown": true,
+   "near": {
+    "omz": [
+     [
+      0,
+      202.3
+     ],
+     [
+      50,
+      112.7
+     ],
+     [
+      100,
+      20.8
+     ],
+     [
+      200,
+      16.6
+     ],
+     [
+      500,
+      4.9
+     ],
+     [
+      1000,
+      21
+     ],
+     [
+      2000,
+      93.7
+     ],
+     [
+      3000,
+      117
+     ],
+     [
+      4000,
+      null
+     ],
+     [
+      5000,
+      null
+     ]
+    ],
+    "panel": true
+   }
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 import {open} from '../tools/cand-context.mjs';import fs from 'fs';
 const OUT=process.argv[2]||'out';const only=(process.argv[3]||'').split(',').filter(Boolean);fs.mkdirSync(OUT,{recursive:true});
 const CASES=[
+ ['oceans','^海水 pH|^Ocean pH','glodapph',[0,-150,2e7],()=>window.EarthWoa.shown('glodapph'),async()=>({pacific:await window.EarthWoa.at('glodapph',0.5,-150.5),npac:await window.EarthWoa.at('glodapph',45.5,-160.5)})],
  ['biosphere','^珊瑚礁|^Reefs','reefs',[-18,147,3e6],()=>window.EarthReefs.shown(),async()=>({gbr:await window.EarthReefs.nearest(-18.3,147.7),denver:await window.EarthReefs.nearest(39.7,-105)})],
  ['climate-cryosphere','^降水异常|^Precipitation anomaly','precipanom',[15,60,2e7],()=>window.EarthGpcp.shown(),async()=>({mumbai:await window.EarthGpcp.at(19,73),sahara:await window.EarthGpcp.at(23,12),panel:!!document.querySelector('.gpcp-panel')})],
  ['living-earth','^板块边界|^Plate boundaries','plates',[10,140,1.6e7],()=>window.EarthLayerControl.isOn('plates'),async()=>window.EarthTectonics?.nearest?await window.EarthTectonics.nearest(11.3,142.2):'no nearest()'],

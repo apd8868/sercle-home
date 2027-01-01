@@ -63,3 +63,11 @@
   UNEP-WCMC coral reefs (non-commercial licence) and Allen Coral Atlas (download needs an account) not used.
 - One Primitive with per-instance colours (no shared polyline material). Click: 18.3S 147.7E → 34.4 km to nearest reef;
   Denver → 2,724.7 km. reefs.json 1/1, 0 page errors. Page: Biosphere.
+
+## P2.5i Ocean pH / acidification (2027-01-01 ~05:30 PT)
+- GLODAPv2.2016b mapped climatology (NOAA NCEI 0162565; "freely available" with citation), 223 MB archive, pH (total
+  scale, in situ) and aragonite saturation Ω at the 10 WOA depths; bundled (woa/glodap*.{png,i16,json}, +2.9 MB).
+  build_glodap.py (longitudes 20.5–379.5 rolled to −180..180). Normalised to 2002; status quotes the IPCC AR6 decline
+  (0.016–0.019 per decade) rather than shifting values.
+- The WOA module now serves this key too (same depth panel). Click: 0.5N 150.5W pH 8.01 at 0 m → 7.68 at 500 m, Ω 0.83
+  (undersaturated). ph.json 3/3 with the WOA temperature and oxygen regression, 0 page errors. Page: Oceans.
