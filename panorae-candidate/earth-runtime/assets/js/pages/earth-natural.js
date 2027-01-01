@@ -180,5 +180,5 @@ async function nearest(lat,lon,code){
  if(grp){if(!best)return grp;if(best.cls==='sea'||best.cls==='ocean'||best.cls==='undersea')best.group=grp;}
  return best;
 }
-window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest};
+window.EarthNatural={sync,destroy:clear,source:()=>data?.source||'',nearest,labelEntities:()=>want?[...labels.map(x=>x.entity),...seaShown.values()]:[]};
 })();

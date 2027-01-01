@@ -1,0 +1,70 @@
+{
+ "when": "2027-01-01T07:02:51.423Z",
+ "kind": "headless simulation",
+ "cand": false,
+ "errors": [],
+ "views": [
+  {
+   "n": "asia-20000km",
+   "drawn": 8,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "asia-11500km",
+   "drawn": 14,
+   "overlapPairs": 1,
+   "sample": [
+    "日本×东京"
+   ]
+  },
+  {
+   "n": "asia-6000km",
+   "drawn": 20,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "asia-3000km",
+   "drawn": 18,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "europe-1500km",
+   "drawn": 11,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "europe-600km",
+   "drawn": 3,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "japan-300km",
+   "drawn": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "alps-120km",
+   "drawn": 0,
+   "overlapPairs": 0,
+   "sample": []
+  }
+ ],
+ "flicker": [
+  {
+   "n": "pan-6000km",
+   "labels": 23,
+   "reversals": 0
+  },
+  {
+   "n": "pan-1500km",
+   "labels": 15,
+   "reversals": 0
+  }
+ ]
+}

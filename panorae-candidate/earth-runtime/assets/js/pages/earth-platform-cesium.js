@@ -216,7 +216,10 @@ function sync(){
  if(on('terrain')&&!contours)contours=C.Material.fromType('ElevationContour',{spacing:250,width:1.2,color:new C.Color(1,0.86,0.49,0.65)});
  viewer.scene.globe.material=on('terrain')?contours:undefined;
  fadeKey='';if(viewer)fadeAtmosphere(altitude());
- for(const {entity,p} of placeLabels){entity.show=on('labels');entity.label.text=window.EarthLocale.place(p.name);}
+ // Natural Earth places replace the 21 built-in names once places.json has loaded; the built-in set stays as fallback.
+ const placesLang=window.EarthLocale?.language?.()||'en';
+ for(const {entity,p} of placeLabels){entity.show=on('labels')&&!window.EarthPlaces?.ready();entity.label.text=window.EarthLocale.place(p.name);}
+ void window.EarthPlaces?.sync(C,viewer,on('labels'),placesLang).then(ok=>{if(ok)for(const {entity} of placeLabels)entity.show=false;viewer?.scene.requestRender();});
  void window.EarthNatural?.sync(C,viewer,on('labels'),window.EarthLocale?.language?.()||'en');
  for(const e of wind)e.show=on('wind');
  syncEvents();viewer.scene.requestRender();

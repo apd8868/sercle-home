@@ -1,0 +1,76 @@
+{
+ "when": "2027-01-01T07:11:14.194Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "views": [
+  {
+   "n": "asia-20000km",
+   "drawn": 11,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "asia-11500km",
+   "drawn": 23,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "asia-6000km",
+   "drawn": 38,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "asia-3000km",
+   "drawn": 35,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "europe-1500km",
+   "drawn": 45,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "europe-600km",
+   "drawn": 22,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "japan-300km",
+   "drawn": 15,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  },
+  {
+   "n": "alps-120km",
+   "drawn": 2,
+   "backLC": 0,
+   "overlapPairs": 0,
+   "sample": []
+  }
+ ],
+ "flicker": [
+  {
+   "n": "pan-6000km",
+   "labels": 44,
+   "reversals": 0
+  },
+  {
+   "n": "pan-1500km",
+   "labels": 19,
+   "reversals": 0
+  }
+ ]
+}
