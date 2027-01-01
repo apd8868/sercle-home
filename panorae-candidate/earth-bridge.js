@@ -77,7 +77,8 @@ const GIBS_ITEMS={
  'space-weather|Geomagnetic activity (Kp)':['kp'],'space-weather|Radiation belts':['electrons',['Radiation belts · GOES electrons at GEO','辐射带 · 地球同步轨道电子通量（GOES）']],
  'space-weather|Auroral oval':['aurora'],'space-weather|Visibility outlook':['viewline',['Aurora view line · clouds not included','极光可见线 · 未计入云量']],
  'space-weather|Ionosphere':['tec',['Ionosphere · total electron content (GloTEC)','电离层 · 总电子含量（GloTEC）']],'space-weather|Magnetosphere':['magnetopause',['Magnetopause · Shue 1998 model from live solar wind','磁层顶 · 实时太阳风驱动的 Shue 1998 模型']],
- 'geology|Plate boundaries':['plates'],'geology|Plate velocity (mm/yr)':['platevel',['Relative plate velocity (mm/yr) · PB2002 model','板块相对速度（毫米/年）· PB2002 模型']],'geology|Earthquake depth':['quakedepth'],'global-events|Severe weather':['nwsalerts',['Severe weather · US NWS alerts','极端天气 · 美国气象局预警']],'global-events|Official alerts':['gdacs',['Official alerts · GDACS','官方预警 · GDACS 全球灾害预警']],'global-events|Tsunamis':['tsunami',['Tsunamis · NOAA NCEI since 1900','海啸 · NOAA NCEI 1900 年以来']],
+ 'geology|Plate boundaries':['plates'],'geology|Plate velocity (mm/yr)':['platevel',['Relative plate velocity (mm/yr) · PB2002 model','板块相对速度（毫米/年）· PB2002 模型']],'geology|Earthquake depth':['quakedepth'],'global-events|Confirmed reports':['confirmed',['Confirmed reports · USGS reviewed + EONET closed','已确认报道 · USGS 已复核与 EONET 已结束事件']],'global-events|Archived events':['archive',['Archived events · USGS catalogue by date','历史事件 · 按日期查询 USGS 目录']],'global-events|Forecasts / risk outlooks':['outlook',['Risk outlook · SPC convective outlook (US)','风险展望 · SPC 强对流展望（美国）']],
+ 'global-events|Severe weather':['nwsalerts',['Severe weather · US NWS alerts','极端天气 · 美国气象局预警']],'global-events|Official alerts':['gdacs',['Official alerts · GDACS','官方预警 · GDACS 全球灾害预警']],'global-events|Tsunamis':['tsunami',['Tsunamis · NOAA NCEI since 1900','海啸 · NOAA NCEI 1900 年以来']],
  'geology|Gravity field':['gravity',['Gravity field · EGM2008 free-air anomaly','重力场 · EGM2008 自由空气异常']],'geology|Interior cross-section':['prem',['Interior cross-section · PREM model','地球内部剖面 · PREM 模型']],'geology|Tsunami reports':['tsunami',['Tsunami reports · NOAA NCEI since 1900','海啸报道 · NOAA NCEI 1900 年以来']],'geology|Fault lines':['faults',['Active faults · GEM database','活动断层 · GEM 全球数据库']],
  'land-water|Land cover':['landcover'],'land-water|Flood extent':['flood',['Flood extent · MODIS 2-day','洪水范围 · MODIS 两日']]};
 for(const p of catalog.filter(p=>pages[p.id])){
@@ -154,10 +155,10 @@ const labels=()=>currentLayers().map(key).filter(Boolean).flatMap(x=>x.split(' '
 const KIND={
  obs:['Observed · near real time','实时观测'],report:['Event reports','事件报道'],sat:['Satellite observation','卫星观测'],
  est:['Satellite estimate','卫星估算'],analysis:['Daily analysis','日分析'],forecast:['Model forecast','模型预报'],
- gauge:['Observed + tide prediction','实测与天文预报'],nowcast:['Model nowcast','模型实况'],reanalysis:['Reanalysis','再分析'],hist:['Historical (ended)','历史数据（已结束）'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算'],model:['Reference model','参考模型'],alert:['Official alert (live)','官方预警（实时）']};
+ gauge:['Observed + tide prediction','实测与天文预报'],nowcast:['Model nowcast','模型实况'],reanalysis:['Reanalysis','再分析'],hist:['Historical (ended)','历史数据（已结束）'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算'],model:['Reference model','参考模型'],alert:['Official alert (live)','官方预警（实时）'],official:['Official forecast','官方预报']};
 const KIND_OF={earthquakes:'obs',lightning:'obs',metar:'obs',volcanoes:'report',storms:'report',floods:'report',wildfires:'report',landslides:'report',
  clouds:'sat',snow:'sat',rain:'est',sst:'analysis',seaice:'analysis',currents:'analysis',wind:'forecast',waves:'forecast',
- 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',airq:'reanalysis',ozone:'sat',salinity:'hist',chl:'sat',sstanom:'analysis',wetlands:'sat',ndvi:'sat',landcover:'sat',lcchange:'calc',methane:'sat',drought:'hist',slchange:'hist',seaiceext:'analysis',snowmonthly:'sat',grace:'hist',soil:'sat',flood:'sat',xray:'obs',flares:'obs',sunspots:'obs',solarwind:'obs',kp:'obs',electrons:'obs',aurora:'forecast',viewline:'calc',tec:'nowcast',magnetopause:'calc',plates:'ref',platevel:'ref',quakedepth:'obs',faults:'ref',tsunami:'hist',prem:'model',gravity:'model',nwsalerts:'alert',gdacs:'alert',
+ 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',airq:'reanalysis',ozone:'sat',salinity:'hist',chl:'sat',sstanom:'analysis',wetlands:'sat',ndvi:'sat',landcover:'sat',lcchange:'calc',methane:'sat',drought:'hist',slchange:'hist',seaiceext:'analysis',snowmonthly:'sat',grace:'hist',soil:'sat',flood:'sat',xray:'obs',flares:'obs',sunspots:'obs',solarwind:'obs',kp:'obs',electrons:'obs',aurora:'forecast',viewline:'calc',tec:'nowcast',magnetopause:'calc',plates:'ref',platevel:'ref',quakedepth:'obs',faults:'ref',tsunami:'hist',prem:'model',gravity:'model',confirmed:'obs',archive:'hist',outlook:'official',nwsalerts:'alert',gdacs:'alert',
  terrain:'ref',seafloor:'ref',depthsource:'ref',labels:'ref',roads:'ref',buildings:'ref',map:'ref',daynight:'calc'};
 window.layerKind=i=>{const k=pages[page.id]&&key(i);return k?KIND[KIND_OF[k]]||null:null};
 window.markLayer=(i,l)=>{
@@ -168,7 +169,7 @@ window.markLayer=(i,l)=>{
   queueMicrotask(()=>{if(l.isConnected){l.after(slot);fillSea(slot)}});
  }
  if(page.id!=='global-events')return;
- const link={'Confirmed reports':'live','Archived events':'history','Forecasts / risk outlooks':'forecast'}[i.label[0]];
+ const link=null;
  if(link)i.redirect=link;
  if(link)l.replaceChildren(btn(L(i.label)+' ↗',()=>{eventCategory=link;showScience('events')}));
 };

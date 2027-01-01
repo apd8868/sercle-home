@@ -246,6 +246,7 @@ function render(state){
   // Nearest PB2002 boundary step (within 150 km).
   {const pl=state.plate;if(pl&&!pl.failed&&pl.boundary)row(dl,'Plate boundary',pl.boundary+' · '+pl.type+' · '+pl.velocity+' mm/yr (azimuth '+pl.azimuth+'°)','Bird (2003) PB2002 · relative velocity, model · step '+Math.round(pl.km)+' km away');}
   {const f=state.fault;if(f&&!f.failed&&f.type)row(dl,'Active fault',(f.name||'unnamed fault')+' · '+f.type+(f.slipRate!=null?' · '+f.slipRate+' mm/yr net slip':''),'GEM Global Active Faults'+(f.catalog?' ('+f.catalog+')':'')+' · trace '+Math.round(f.km)+' km away');}
+  if(window.EarthEventFilters&&layer('outlook')){const o=window.EarthEventFilters.outlookAt(p.lat,p.lon);if(o)row(dl,'SPC convective outlook (day '+o.day+')',o.category||'no categorical risk at this point',o.valid?'NOAA SPC · valid '+o.valid:'NOAA SPC · United States only');}
   if(window.EarthAlerts&&(layer('nwsalerts')||layer('gdacs'))){const a=window.EarthAlerts.query(p.lat,p.lon);
    if(layer('nwsalerts'))row(dl,'US weather alerts here',a.nws&&a.nws.length?a.nws.map(x=>x.event+' ('+x.severity+', until '+String(x.expires).slice(0,16).replace('T',' ')+')').join('; '):'none with a polygon at this point','NWS api.weather.gov · zone-based alerts not checked');
    if(a.gdacs)row(dl,'GDACS event',a.gdacs.name+' · '+a.gdacs.type+' · '+a.gdacs.level+' alert'+(a.gdacs.severity?' · '+a.gdacs.severity:''),'GDACS event '+a.gdacs.id+' from '+String(a.gdacs.from).slice(0,16).replace('T',' ')+' UTC · '+Math.round(a.gdacs.km)+' km away');}

@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T11:12:31.841Z",
+ "when": "2027-01-01T11:34:06.447Z",
  "kind": "headless simulation",
  "cand": true,
  "errors": [],
@@ -10,7 +10,7 @@
    "ok": true,
    "on": true,
    "shown": true,
-   "status": "US weather alerts (NWS, api.weather.gov): 538 active · 5 extreme, 180 severe, 159 moderate, 181 minor · 71 polygons drawn, 467 zone-based alerts listed only · United States only · checked 2027-01-01 11:11 UTC",
+   "status": "US weather alerts (NWS, api.weather.gov): 542 active · 5 extreme, 181 severe, 161 moderate, 182 minor · 73 polygons drawn, 469 zone-based alerts listed only · United States only · checked 2027-01-01 11:32 UTC",
    "near": {
     "nws": [
      {
@@ -28,7 +28,7 @@
    "ok": true,
    "on": true,
    "shown": true,
-   "status": "GDACS current events (EC JRC / UN OCHA): 100 · 0 red, 4 orange, 96 green alert · earthquakes, cyclones, floods, volcanoes, droughts, wildfires · checked 2027-01-01 11:11 UTC",
+   "status": "GDACS current events (EC JRC / UN OCHA): 100 · 0 red, 4 orange, 96 green alert · earthquakes, cyclones, floods, volcanoes, droughts, wildfires · checked 2027-01-01 11:32 UTC",
    "near": {
     "gdacs": {
      "name": "Earthquake in Fiji",
@@ -42,12 +42,59 @@
    }
   },
   {
+   "k": "confirmed",
+   "label": "已确认报道 · USGS 已复核与 EONET 已结束事件实时观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Confirmed reports: 79 of 79 USGS M4.5+ earthquakes in the past 7 days are reviewed · 559 NASA EONET events closed in the past 30 days · checked 2027-01-01 11:32 UTC",
+   "near": {
+    "quakes": 79,
+    "events": 559
+   }
+  },
+  {
+   "k": "archive",
+   "label": "历史事件 · 按日期查询 USGS 目录历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Archived events 2026-01-01 to 2027-01-01: 139 USGS earthquakes M6+ · 500 NASA EONET events closed in the range (up to 500) · USGS ComCat / EONET · checked 2027-01-01 11:33 UTC",
+   "near": {
+    "status": "Archived events 2011-03-01 to 2011-03-31: 4 USGS earthquakes M7+ · 6 NASA EONET events closed in the range (up to 500) · USGS ComCat / EONET · checked 2027-01-01 11:33 UTC",
+    "panel": true,
+    "data": {
+     "quakes": 4,
+     "events": 6
+    }
+   }
+  },
+  {
+   "k": "outlook",
+   "label": "风险展望 · SPC 强对流展望（美国）官方预报",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "SPC day 1 convective outlook issued 2027-01-01 05:54 UTC, valid 2027-01-01 12:00 UTC to 2027-01-02 12:00 UTC: General Thunderstorms Risk, Marginal Risk, Slight Risk · NOAA Storm Prediction Center · United States only · official forecast",
+   "near": {
+    "data": {
+     "features": 3
+    },
+    "panel": true,
+    "at": {
+     "day": 1,
+     "category": null,
+     "valid": null
+    }
+   }
+  },
+  {
    "k": "tsunami",
    "label": "海啸 · NOAA NCEI 1900 年以来历史数据（已结束）",
    "ok": true,
    "on": true,
    "shown": true,
-   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 11:12 UTC",
+   "status": "Tsunami reports: NOAA NCEI Global Historical Tsunami Database, 1103 probable/definite source events 1900–2026 (latest 2026-11-30, RAT ISLANDS, ALEUTIAN ISLANDS, AK) · size = max water height, orange earthquake, purple landslide, red volcanic · historical record, not a warning · checked 11:33 UTC",
    "near": {
     "date": "2011-03-11",
     "place": "HONSHU ISLAND, JAPAN",

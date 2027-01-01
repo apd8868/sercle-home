@@ -32,3 +32,11 @@ html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
 .prem-panel svg{width:100%;height:auto;display:block}
 .prem-panel .prem-read{margin:4px 0 2px;min-height:2.6em;color:#fff}
 .prem-panel .prem-src{margin:0;color:#9fb0c8;font-size:11px}
+/* PRO-001 P2.4 event filter control panels */
+.ev-panel{position:fixed;right:14px;top:14px;z-index:30;background:rgba(8,14,24,.94);border:1px solid #33465e;border-radius:10px;padding:8px 10px;color:#dfe8f4;font:12px/1.4 system-ui,sans-serif;max-width:calc(100vw - 28px)}
+.ev-panel .ev-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.ev-panel input,.ev-panel select,.ev-panel button{font:inherit;background:#0f1a2a;color:#dfe8f4;border:1px solid #3a4d66;border-radius:6px;padding:2px 6px}
+.ev-panel input[type=number]{width:4.5em}
+.ev-panel button{cursor:pointer}
+.ev-panel small{display:block;color:#ffb3a8;margin-top:4px}
+.ev-panel-outlook{top:auto;bottom:44px}
