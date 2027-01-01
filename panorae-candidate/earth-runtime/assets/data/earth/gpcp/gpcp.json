@@ -1,0 +1,104 @@
+{
+ "source": "GPCP v2.3 monthly precipitation, NOAA NCEI Climate Data Record (Adler et al. 2018), 2.5 deg",
+ "baseline": "1991-2020 same calendar month",
+ "unit": "mm/day",
+ "scale": 0.01,
+ "colour": [
+  -4,
+  4
+ ],
+ "grid": {
+  "lat0": 88.75,
+  "lon0": -178.75,
+  "res": 2.5,
+  "nlat": 72,
+  "nlon": 144,
+  "order": "month, [value, anomaly], rows north to south; int16 LE, -32768 = no data"
+ },
+ "months": [
+  {
+   "month": "2025-10",
+   "file": "gpcp_v02r03_monthly_d202510_c20260108.nc",
+   "global_mean_anomaly": -0.033,
+   "min": -8.89,
+   "max": 20.45
+  },
+  {
+   "month": "2025-11",
+   "file": "gpcp_v02r03_monthly_d202511_c20260209.nc",
+   "global_mean_anomaly": -0.092,
+   "min": -5.64,
+   "max": 14.26
+  },
+  {
+   "month": "2025-12",
+   "file": "gpcp_v02r03_monthly_d202512_c20260320.nc",
+   "global_mean_anomaly": -0.028,
+   "min": -6.45,
+   "max": 12.98
+  },
+  {
+   "month": "2026-01",
+   "file": "gpcp_v02r03_monthly_d202601_c20260413.nc",
+   "global_mean_anomaly": -0.137,
+   "min": -6.64,
+   "max": 18.02
+  },
+  {
+   "month": "2026-02",
+   "file": "gpcp_v02r03_monthly_d202602_c20260608.nc",
+   "global_mean_anomaly": -0.069,
+   "min": -8.88,
+   "max": 23.01
+  },
+  {
+   "month": "2026-03",
+   "file": "gpcp_v02r03_monthly_d202603_c20260611.nc",
+   "global_mean_anomaly": -0.067,
+   "min": -7.36,
+   "max": 11.1
+  },
+  {
+   "month": "2026-04",
+   "file": "gpcp_v02r03_monthly_d202604_c20260709.nc",
+   "global_mean_anomaly": 0.001,
+   "min": -6.85,
+   "max": 14.83
+  },
+  {
+   "month": "2026-05",
+   "file": "gpcp_v02r03_monthly_d202605_c20260810.nc",
+   "global_mean_anomaly": 0.064,
+   "min": -7.68,
+   "max": 11.18
+  },
+  {
+   "month": "2026-06",
+   "file": "gpcp_v02r03_monthly_d202606_c20260908.nc",
+   "global_mean_anomaly": 0.015,
+   "min": -9.4,
+   "max": 15.39
+  },
+  {
+   "month": "2026-07",
+   "file": "gpcp_v02r03_monthly_d202607_c20261007.nc",
+   "global_mean_anomaly": 0.082,
+   "min": -9.7,
+   "max": 15.71
+  },
+  {
+   "month": "2026-08",
+   "file": "gpcp_v02r03_monthly_d202608_c20261109.nc",
+   "global_mean_anomaly": 0.113,
+   "min": -8.24,
+   "max": 20.47
+  },
+  {
+   "month": "2026-09",
+   "file": "gpcp_v02r03_monthly_d202609_c20261207.nc",
+   "global_mean_anomaly": 0.107,
+   "min": -7.43,
+   "max": 15.76
+  }
+ ]
+}

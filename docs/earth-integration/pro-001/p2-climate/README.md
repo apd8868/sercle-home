@@ -41,9 +41,18 @@
   10 km, most recorded Anna's Hummingbird (129,153). gbif.json 1/1, 0 page errors. Page: Biosphere.
 - Biodiversity richness stays to connect (needs a species-count grid; not from this endpoint).
 
-## P2.5f Plate boundaries on Living Earth (2027-01-01 ~04:45 PT)
+## P2.5f Plate boundaries on Living Earth (2027-01-01 ~04:40 PT)
 - The Living Earth item "Plate boundaries" now binds the PB2002 `plates` engine (P2.3a) — the same feature shown on a
   second page, not one button standing in for two features. Click near 11.3N 142.2E → PS/PA subduction zone, 25.2 mm/yr.
 - Water resource change is NOT bound to GRACE: GRACE already serves "Ice sheet mass" and "Groundwater" (labelled total
   water storage); a third binding would be a shared button. It needs a distinct product (storage trend, cm/yr) from a
   commercial-use source (GFZ GravIS CC BY 4.0 under check; CSR mascons licence unclear).
+
+## P2.5g Precipitation anomaly (2027-01-01 ~05:15 PT)
+- `earth-runtime/assets/js/pages/earth-gpcp.js` + `assets/data/earth/gpcp/` (0.8 MB, build_gpcp.py): GPCP v2.3 monthly
+  (NOAA NCEI CDR, public domain, 2.5°). Anomaly = month − mean of the same month 1991–2020 (360 files), latest 12 months
+  (2025-10 … 2026-09). NOAA PSL and GFZ GravIS did not answer from this host; NCEI did.
+- Month selector; opacity grows with |anomaly| (first render was an opaque white wash — fixed). Kind "Monthly analysis / 月分析".
+- Click: Mumbai 2026-09 2.79 mm/day, −5.55 (−67 %) vs mean 8.34; Sahara mean 0.05 → no percent (shown only where mean ≥ 0.5).
+- precip.json 1/1, 0 page errors. Page: Climate & cryosphere.
+- Water resource change stays to connect: GRACE already serves two items; GravIS (CC BY 4.0) unreachable from this host.

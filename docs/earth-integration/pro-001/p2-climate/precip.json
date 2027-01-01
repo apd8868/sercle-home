@@ -1,0 +1,42 @@
+{
+ "when": "2027-01-01T13:04:53.624Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "climate-cryosphere",
+   "k": "precipanom",
+   "label": "降水异常 · GPCP 月值对比 1991–2020月分析",
+   "ok": true,
+   "on": true,
+   "status": "Precipitation anomaly 2026-09: -7.43 to +15.76 mm/day against the 1991–2020 mean for that month; global mean +0.107 mm/day · brown drier, green wetter, ±4 mm/day, near-normal transparent · GPCP v2.3 monthly, 2.5° · NOAA NCEI Climate Data Record",
+   "shown": true,
+   "near": {
+    "mumbai": {
+     "month": "2026-09",
+     "value": 2.79,
+     "anomaly": -5.55,
+     "mean": 8.34,
+     "percent": -67,
+     "cell": [
+      18.75,
+      73.75
+     ]
+    },
+    "sahara": {
+     "month": "2026-09",
+     "value": 0.63,
+     "anomaly": 0.58,
+     "mean": 0.05,
+     "percent": null,
+     "cell": [
+      23.75,
+      11.25
+     ]
+    },
+    "panel": true
+   }
+  }
+ ]
+}
