@@ -1,0 +1,17 @@
+p2split/p2split rc=0 128s |  | FAIL lines: 0
+gibs/gibs rc=0 361s | pass 19 / 19 errors 0 | FAIL lines: 0
+space/sw rc=0 153s | pass 10 / 10 errors 0 [] | FAIL lines: 0
+geo/geo rc=0 110s | pass 7 / 7 errors 0 [] | FAIL lines: 0
+events/ev rc=0 122s | pass 6 / 6 errors 0 [] | FAIL lines: 0
+p25/p25 rc=0 290s | pass 10 / 10 errors 0 [] | FAIL lines: 0
+history/hist rc=0 203s | pass 17 / 17 errors 0 [] | FAIL lines: 0
+future/fut rc=0 78s | pass 23 / 23 errors 0 [] | FAIL lines: 0
+research/rl rc=0 80s | pass 11 / 11 errors 0 [] | FAIL lines: 0
+cme/cme rc=0 41s | pass 5 / 5 | FAIL lines: 0
+nav/nav rc=0 65s |  | FAIL lines: 0
+dialogs/dialogs rc=0 84s |  | FAIL lines: 0
+split/split rc=0 44s |  | FAIL lines: 0
+fault/fault rc=0 76s |  | FAIL lines: 0
+density/density rc=0 52s |  | FAIL lines: 0
+backside/probe rc=0 35s | (runner passed no candidate folder, so this measured production: 71 drawn behind the limb) -> rerun on candidate: 0 behind the limb in 8/8 views (backside-cand.log) | FAIL lines: 0
+DONE

@@ -1,0 +1,6 @@
+ok   both off {"l":{"sst":0,"ice":0},"t":["海表温度日分析",false],"i":["海冰日分析",false]}
+ok   SST only {"l":{"sst":1,"ice":0},"t":["海表温度日分析",true],"i":["海冰日分析",false]}
+ok   SST + sea ice {"l":{"sst":1,"ice":1},"t":["海表温度日分析",true],"i":["海冰日分析",true]}
+ok   sea ice only {"l":{"sst":0,"ice":1},"t":["海表温度日分析",false],"i":["海冰日分析",true]}
+ok   both off again {"l":{"sst":0,"ice":0},"t":["海表温度日分析",false],"i":["海冰日分析",false]}
+fails 0 errors []
