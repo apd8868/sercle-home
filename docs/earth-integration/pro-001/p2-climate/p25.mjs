@@ -3,6 +3,7 @@
 import {open} from '../tools/cand-context.mjs';import fs from 'fs';
 const OUT=process.argv[2]||'out';const only=(process.argv[3]||'').split(',').filter(Boolean);fs.mkdirSync(OUT,{recursive:true});
 const CASES=[
+ ['climate-cryosphere','^冰川与冰盖|^Glaciers and ice','glaciers',[66,-30,5e6],()=>window.EarthGlaciers.shown(),async()=>({vatna:await window.EarthGlaciers.at(64.4,-16.8),ross:await window.EarthGlaciers.at(-81,-175),paris:await window.EarthGlaciers.at(48.85,2.35)})],
  ['climate-cryosphere','^大气二氧化碳|^Atmospheric CO','co2',[20,-150,2e7],()=>window.EarthCO2.shown(),()=>window.EarthCO2.latest()],
 ];
 const {b,p,errors}=await open();const res=[];let page='';

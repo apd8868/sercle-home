@@ -1,9 +1,29 @@
 {
- "when": "2027-01-01T11:39:47.191Z",
+ "when": "2027-01-01T11:49:53.410Z",
  "kind": "headless simulation",
  "cand": true,
  "errors": [],
  "res": [
+  {
+   "page": "climate-cryosphere",
+   "k": "glaciers",
+   "label": "冰川与冰盖 · Natural Earth参考数据（静态）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "status": "Glaciers and ice sheets: Natural Earth 10m glaciated areas (1820 polygons) and Antarctic ice shelves (155) · mapped extents, public domain · coarser than the Randolph Glacier Inventory; not a current-year survey",
+   "near": {
+    "vatna": {
+     "kind": "glaciated area",
+     "name": "Vatnajökull"
+    },
+    "ross": {
+     "kind": "ice shelf",
+     "name": "Ross Ice Shelf"
+    },
+    "paris": null
+   }
+  },
   {
    "page": "climate-cryosphere",
    "k": "co2",

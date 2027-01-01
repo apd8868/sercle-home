@@ -250,6 +250,7 @@ function render(state){
   if(window.EarthAlerts&&(layer('nwsalerts')||layer('gdacs'))){const a=window.EarthAlerts.query(p.lat,p.lon);
    if(layer('nwsalerts'))row(dl,'US weather alerts here',a.nws&&a.nws.length?a.nws.map(x=>x.event+' ('+x.severity+', until '+String(x.expires).slice(0,16).replace('T',' ')+')').join('; '):'none with a polygon at this point','NWS api.weather.gov · zone-based alerts not checked');
    if(a.gdacs)row(dl,'GDACS event',a.gdacs.name+' · '+a.gdacs.type+' · '+a.gdacs.level+' alert'+(a.gdacs.severity?' · '+a.gdacs.severity:''),'GDACS event '+a.gdacs.id+' from '+String(a.gdacs.from).slice(0,16).replace('T',' ')+' UTC · '+Math.round(a.gdacs.km)+' km away');}
+  if(layer('glaciers')){const g=state.glacier;if(g&&!g.failed)row(dl,'Glacier / ice',(g.name||'unnamed')+' · '+g.kind,'Natural Earth 10m glaciated areas · mapped extent');else if(g===null)row(dl,'Glacier / ice','not inside a mapped glaciated area','Natural Earth 10m glaciated areas');}
   {const g=state.gravity;if(g&&!g.failed&&Number.isFinite(g.mgal))row(dl,'Free-air gravity anomaly',(g.mgal>0?'+':'')+g.mgal.toFixed(1)+' mGal','EGM2008 degree/order 720 · '+g.res+'° cell at '+g.cellLat.toFixed(3)+', '+g.cellLon.toFixed(3)+' · model');}
   {const t=state.tsunami;if(t&&!t.failed&&t.date)row(dl,'Tsunami report',t.date+' · '+t.place+' · '+t.cause+(t.eqMagnitude!=null?' M'+t.eqMagnitude:'')+(t.maxWaterHeight!=null?' · max water height '+t.maxWaterHeight+' m':'')+(t.deaths!=null?' · '+t.deaths+' deaths':''),'NOAA NCEI Global Historical Tsunami Database (event '+t.id+', '+t.validity+') · source '+Math.round(t.km)+' km away');}
   // NASA GIBS science layers that are on: colour band at the point, date and scope.
@@ -313,6 +314,7 @@ function render(state){
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
    fill(get(window.EarthTectonics&&(layer('plates')||layer('platevel')),()=>window.EarthTectonics.nearest(p.lat,p.lon)),v=>{state.plate=v;}),
    fill(get(window.EarthTectonics&&layer('faults'),()=>window.EarthTectonics.nearestFault(p.lat,p.lon)),v=>{state.fault=v;}),
+   fill(get(window.EarthGlaciers&&layer('glaciers'),()=>window.EarthGlaciers.at(p.lat,p.lon)),v=>{state.glacier=v;}),
    fill(get(window.EarthGravity&&layer('gravity'),()=>window.EarthGravity.at(p.lat,p.lon)),v=>{state.gravity=v;}),
    fill(get(window.EarthTsunami&&layer('tsunami'),()=>window.EarthTsunami.nearest(p.lat,p.lon)),v=>{state.tsunami=v;}),
    fill(get(window.EarthGibs&&window.EarthGibs.keys.some(layer),()=>window.EarthGibs.point(p.lat,p.lon,pixel)),v=>{state.gibs=v;})]);
