@@ -89,12 +89,28 @@ window.mapCatalogAction=(p,i)=>{
  });
 };
 let focus=null,graphicsReset=false,restorePoint=null;
+// A lost WebGL context (GPU reset, driver update, too many contexts, sleep) first falls back to the basic globe; the
+// full 3D globe is then tried again after 20 s, 60 s and 180 s while the tab is visible, at the same place. After three
+// losses within 30 minutes the basic globe stays, so a failing GPU is not hit again and again.
+const graphicsLosses=[];let graphicsRetry=null;
+function retryFullGlobe(delay){
+ clearTimeout(graphicsRetry);
+ graphicsRetry=setTimeout(()=>{
+  if(document.hidden){document.addEventListener('visibilitychange',()=>retryFullGlobe(2000),{once:true});return;}
+  if(!graphicsReset)return;
+  const basic=frame;graphicsReset=false;
+  if(basic){try{const v=basic.contentWindow?.EarthView;const c=v?.center?.();if(c&&Number.isFinite(c.lat))restorePoint={lat:c.lat,lon:c.lon};}catch(_){}basic.onload=null;basic.remove();}
+  frame=null;ready=false;lastArea='';sync();
+ },delay);
+}
 function replaceLostGlobe(e){
  if(graphicsReset||e.target!==frame)return;
  // Retire the whole failed WebGL document, including all render loops and async layer callbacks.
  graphicsReset=true;
  restorePoint=e.detail;
  frame.onload=null;frame.remove();frame=null;ready=false;lastArea='';
+ const now=Date.now();graphicsLosses.push(now);while(graphicsLosses.length&&now-graphicsLosses[0]>30*60000)graphicsLosses.shift();
+ if(graphicsLosses.length<=3)retryFullGlobe([20000,60000,180000][graphicsLosses.length-1]);
  sync();
 }
 window.returnToGlobe=()=>{street=false;focus=null};
@@ -299,7 +315,7 @@ function sync(){
   if(graphicsReset)frame.dataset.basic='true';
   else frame.addEventListener('panorae-graphics-reset',replaceLostGlobe,{once:true});
   frame.onload=()=>{ready=true;
- if(graphicsReset&&restorePoint){
+ if(restorePoint){
   const {lat,lon}=restorePoint;
   if(Number.isFinite(lat)&&Number.isFinite(lon))frame.contentWindow.EarthView?.location(lat,lon);
   restorePoint=null;

@@ -1,0 +1,68 @@
+{
+ "when": "2027-01-01T08:55:16.813Z",
+ "kind": "headless simulation (software GL), WEBGL_lose_context",
+ "cand": false,
+ "steps": [
+  {
+   "name": "start: full 3D",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": false,
+    "native": true,
+    "c": {
+     "lat": 35.6662803957187,
+     "lon": 139.7599999510688,
+     "ground": 56.702089672259646
+    }
+   },
+   "t": "2027-01-01T08:54:36.771Z"
+  },
+  {
+   "name": "loss 1: basic globe shown",
+   "ok": true,
+   "s": {
+    "frame": true,
+    "basic": true,
+    "native": false,
+    "c": {
+     "lat": 35.66627988436726,
+     "lon": 139.75999995106702
+    }
+   },
+   "t": "2027-01-01T08:54:41.794Z"
+  },
+  {
+   "name": "loss 1: full 3D back near Tokyo",
+   "ok": false,
+   "s": {
+    "frame": true,
+    "basic": true,
+    "native": false,
+    "c": {
+     "lat": 35.66627988436726,
+     "lon": 139.75999995106702
+    }
+   },
+   "t": "2027-01-01T08:55:16.810Z"
+  },
+  {
+   "name": "loss 2: no 3D canvas (still basic globe)",
+   "ok": false,
+   "s": {
+    "frame": true,
+    "basic": true,
+    "native": false,
+    "c": {
+     "lat": 35.66627988436726,
+     "lon": 139.75999995106702
+    }
+   },
+   "t": "2027-01-01T08:55:16.812Z"
+  }
+ ],
+ "mem": {
+  "used": 29400000
+ },
+ "errors": []
+}
