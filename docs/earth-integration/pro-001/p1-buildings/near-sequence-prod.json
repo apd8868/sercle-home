@@ -1,0 +1,134 @@
+{
+ "when": "2027-01-01T07:22:56.329Z",
+ "kind": "headless Chromium, ANGLE d3d11 GPU (simulation)",
+ "cand": false,
+ "errors": [],
+ "fails": {
+  "panorae.sercle.com net::ERR_ABORTED": 1,
+  "tiles.maps.eox.at net::ERR_CONNECTION_RESET": 1,
+  "assets.cms.plateau.reearth.io net::ERR_ABORTED": 46
+ },
+ "res": [
+  {
+   "name": "tokyo-shinjuku",
+   "tilesets": 0,
+   "sse": [],
+   "frames": 1340,
+   "fps": 54,
+   "p50": 17,
+   "p95": 21,
+   "max": 1077,
+   "over100": 8,
+   "over250": 2,
+   "longTasks": 20,
+   "longMax": 1046,
+   "loadedAt": 22354,
+   "tileMemMB": 0
+  },
+  {
+   "name": "tokyo-shibuya",
+   "tilesets": 4,
+   "sse": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "frames": 1416,
+   "fps": 57,
+   "p50": 17,
+   "p95": 20,
+   "max": 556,
+   "over100": 5,
+   "over250": 1,
+   "longTasks": 8,
+   "longMax": 536,
+   "loadedAt": 22711,
+   "tileMemMB": 9
+  },
+  {
+   "name": "tokyo-chiyoda",
+   "tilesets": 4,
+   "sse": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "frames": 1438,
+   "fps": 58,
+   "p50": 17,
+   "p95": 20,
+   "max": 203,
+   "over100": 5,
+   "over250": 0,
+   "longTasks": 8,
+   "longMax": 177,
+   "loadedAt": 22528,
+   "tileMemMB": 9
+  },
+  {
+   "name": "tokyo-shinjuku-again",
+   "tilesets": 4,
+   "sse": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "frames": 1448,
+   "fps": 58,
+   "p50": 17,
+   "p95": 20,
+   "max": 205,
+   "over100": 4,
+   "over250": 0,
+   "longTasks": 8,
+   "longMax": 184,
+   "loadedAt": 22136,
+   "tileMemMB": 0
+  },
+  {
+   "name": "paris",
+   "tilesets": 4,
+   "sse": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "frames": 1391,
+   "fps": 56,
+   "p50": 17,
+   "p95": 29,
+   "max": 216,
+   "over100": 5,
+   "over250": 0,
+   "longTasks": 19,
+   "longMax": 168,
+   "loadedAt": null,
+   "tileMemMB": 0
+  },
+  {
+   "name": "new-york",
+   "tilesets": 4,
+   "sse": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "frames": 1486,
+   "fps": 59,
+   "p50": 17,
+   "p95": 19,
+   "max": 78,
+   "over100": 0,
+   "over250": 0,
+   "longTasks": 3,
+   "longMax": 64,
+   "loadedAt": null,
+   "tileMemMB": 0
+  }
+ ]
+}
