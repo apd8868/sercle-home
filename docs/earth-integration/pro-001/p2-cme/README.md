@@ -1,4 +1,4 @@
-# CME — space-weather-solaractivity-2 (EARTH-PRO-001, 2027-01-01 ~07:50 PT)
+# CME — space-weather-solaractivity-2 (EARTH-PRO-001, 2027-01-01 ~07:43 PT)
 Previously left undone because NASA DONKI via api.nasa.gov needs an API key (and kauai.ccmc.gsfc.nasa.gov is
 unreachable from here). Now connected with two keyless sources, shown separately and labelled:
 - Forecast at Earth (live): NOAA SWPC WSA-Enlil time series (services.swpc.noaa.gov, already in the CSP; public

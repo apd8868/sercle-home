@@ -1,0 +1,94 @@
+{
+ "when": "2027-01-01T16:20:21.336Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "name": "regional temperature on its own key, world default, 4 SSPs with model counts",
+   "ok": true,
+   "info": {
+    "lt": "区域温度变化 · CMIP6 多模式集合，58 个 AR6 区域参考模型",
+    "s": "Regional temperature projections · World (world, land-ocean), 2081–2100 vs 1995–2014: SSP1-2.6 +1.11 °C (likely +0.68 to +1.60, very likely +0.59 to +1.93; 32 models, 100 % agree on sign); SSP2-4.5 +2.11 °C (likely +1.53 to +2.53, very likely +1.40 to +2.99; 34 models, 100 % agree on sign); SSP3-7.0 +3.04 °C (likely +2.39 to +3.62, very likely +2.22 to +4.31; 30 models, 100 % agree on sign); SSP5-8.5 +3.92 °C (likely +3.00 to +4.81, very likely +2.74 to +5.56; 34 models, 100 % agree on sign) · 1995–2014 mean: models (median) 14.44 °C, W5E5 observed 14.36 °C → model bias +0.08 °C · globe: SSP2-4.5 median percentile · raw CMIP6 model spread (one run per model), not the AR6 assessed range · IPCC AR6 Atlas repository (Iturbide et al. 2022), CC BY 4.0"
+   }
+  },
+  {
+   "name": "globe map drawn for temperature",
+   "ok": true,
+   "info": {
+    "ssp": "ssp245",
+    "per": 2,
+    "q": 2,
+    "region": "world",
+    "mapFor": "regtemp"
+   }
+  },
+  {
+   "name": "click Italy -> Mediterranean (MED), SSP2-4.5 2081-2100 median +2.22 °C, bias vs W5E5",
+   "ok": true,
+   "info": {
+    "rq": {
+     "region": "MED",
+     "name": "Mediterranean",
+     "ssp": "SSP2-4.5",
+     "period": "2081–2100",
+     "tas": {
+      "median": 2.22,
+      "likely": [
+       1.89,
+       2.98
+      ],
+      "n": 34
+     }
+    },
+    "s": "Regional temperature projections · Mediterranean (MED, land-ocean), 2081–2100 vs 1995–2014: SSP1-2.6 +1.28 °C (likely +0.82 to +1.94, very likely +0.74 to +2.27; 32 models, 100 % agree on sign); SSP2-4.5 +2.22 °C (likely +1.89 to +2.98, very likely +1.48 to +3.40; 34 models, 100 % agree on sign); SSP3-7.0 +3.41 °C (likely +3.00 to +4.13, very likely +2.45 to +5.04; 30 models, 100 % agree on sign); SSP5-8.5 +4.55 °C (likely +3.65 to +5.60, very likely +3.16 to +6.15; 34 models, 100 % agree on sign) · 1995–2014 mean: models (median) 16.89 °C, W5E5 observed 17.01 °C → model bias -0.12 °C · globe: SSP2-4.5 median percentile · raw CMIP6 model spread (one run per model), not the AR6 assessed range · IPCC AR6 Atlas repository (Iturbide et al. 2022), CC BY 4.0"
+   }
+  },
+  {
+   "name": "annual series consistent: 2081-2100 mean of annual medians within 0.3 °C of period median, history continuous at 2014/2015",
+   "ok": true,
+   "info": {
+    "annMean": 2.2915,
+    "periodMedian": 2.22,
+    "y2014": 0.34,
+    "y2015": 0.54,
+    "base": 0.014999999999999989
+   }
+  },
+  {
+   "name": "precipitation on its own key; MED SSP5-8.5 drying -19 %; map switches to the newly ticked layer",
+   "ok": true,
+   "info": {
+    "lp": "区域降水变化 · CMIP6 多模式集合，58 个 AR6 区域参考模型",
+    "s": "Regional precipitation projections · Mediterranean (MED, land-ocean), 2081–2100 vs 1995–2014: SSP1-2.6 -4.0 % (likely -8.6 to +2.0, very likely -11.2 to +7.6; 31 models, 74 % agree on sign); SSP2-4.5 -7.5 % (likely -12.9 to -3.3, very likely -15.3 to -1.1; 32 models, 97 % agree on sign); SSP3-7.0 -16.2 % (likely -18.5 to -10.2, very likely -21.4 to -7.2; 28 models, 100 % agree on sign); SSP5-8.5 -19.0 % (likely -23.3 to -13.9, very likely -24.8 to -11.1; 33 models, 100 % agree on sign) · 1995–2014 mean: models (median) 1.21 mm/day, W5E5 observed 1.47 mm/day → model bias -17 % · globe: SSP5-8.5 median percentile · raw CMIP6 model spread (one run per model), not the AR6 assessed range · IPCC AR6 Atlas repository (Iturbide et al. 2022), CC BY 4.0",
+    "st2": {
+     "ssp": "ssp585",
+     "per": 2,
+     "q": 2,
+     "region": "MED",
+     "mapFor": "regprecip"
+    }
+   }
+  },
+  {
+   "name": "point in polygon across dateline and poles",
+   "ok": true,
+   "info": {
+    "sah": "SAH",
+    "aro": "ARO",
+    "npo": "NPO",
+    "npo2": "NPO",
+    "ean": "EAN"
+   }
+  },
+  {
+   "name": "both off: panel and map removed",
+   "ok": true,
+   "info": null
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}
