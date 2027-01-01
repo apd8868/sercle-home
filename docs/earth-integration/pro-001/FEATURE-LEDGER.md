@@ -229,3 +229,7 @@
 - Tides / Sea level anomaly: independent (gauges: NOAA CO-OPS + UHSLC observed; anomaly: NOAA/NESDIS altimetry 0.25° daily, click query).
 - Sea surface temperature / Sea ice: independent since P1.10.
 - Counts unchanged: 113 connected, 94 to connect, 3 blocked (of 210).
+
+## Update 2027-01-01 P2.1 NASA GIBS engine
+- 19 items connected (ledger.json status "CONNECTED (P2.1 GIBS)", each with source, resolution, update, limits, test).
+- Totals: 132 connected, 75 to connect, 3 blocked (of 210). Evidence: p2-gibs/.

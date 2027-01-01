@@ -19,7 +19,7 @@ const pages={
  weather:['Wind speed and direction','Satellite clouds'],
  oceans:['Surface currents'],geology:['Earthquakes','Volcanoes'],
  'land-water':['Elevation contours · 250 m','River networks'], 'climate-cryosphere':['Sea ice'],
- 'research-lab':['Geographic labels']
+ 'research-lab':['Geographic labels'],biosphere:['Vegetation index (NDVI)']
 };
 const binding={
  Floods:'floods',Wildfires:'wildfires',Landslides:'landslides',Earthquakes:'earthquakes',Volcanoes:'volcanoes','Tropical cyclones':'storms',Storms:'storms',
@@ -57,20 +57,40 @@ window.catalogChange=(p,i,on)=>{
  if(page===p){window.beforeLayerChange(i,on);layers();right()}
  for(const input of document.querySelectorAll('[data-catalog-id]'))input.checked=selected.has(input.dataset.catalogId);
 };
+const GIBS_ITEMS={
+ 'weather|Air quality (PM2.5, ozone)':['airq',['Dust PM2.5 (reanalysis) · not total PM2.5','沙尘 PM2.5（再分析）· 非总 PM2.5']],
+ 'oceans|Salinity':['salinity',['Sea surface salinity · Aquarius 2011–2015','海表盐度 · Aquarius 2011–2015']],
+ 'oceans|Chlorophyll':['chl'],'biosphere|Chlorophyll':['chl'],
+ 'oceans|Marine heatwaves':['sstanom',['Sea surface temperature anomaly · not heatwave classes','海表温度异常 · 非热浪分级']],
+ 'climate-cryosphere|Temperature anomaly':['sstanom',['Sea surface temperature anomaly','海表温度异常']],
+ 'biosphere|Wetlands':['wetlands'],'biosphere|Vegetation index (NDVI)':['ndvi'],
+ 'biosphere|Land cover change':['lcchange',['Land cover change · 2001 vs newest year','土地覆盖变化 · 2001 年对比最新年份']],
+ 'climate-cryosphere|Methane':['methane',['Methane · 400 hPa (mid-troposphere)','甲烷 · 400 hPa（对流层中层）']],
+ 'climate-cryosphere|Drought':['drought',['Drought hazard frequency 1980–2000','干旱灾害频率 1980–2000']],
+ 'climate-cryosphere|Sea level change':['slchange',['Sea surface height anomaly · 1992–2019','海面高度异常 · 1992–2019']],
+ 'climate-cryosphere|Sea ice extent':['seaiceext',['Sea ice extent (≥ 15 %)','海冰范围（≥ 15 %）']],
+ 'climate-cryosphere|Snow cover':['snowmonthly',['Snow cover · monthly average','积雪 · 月平均']],
+ 'climate-cryosphere|Ice sheet mass':['grace',['Total water storage anomaly (GRACE, to 2022)','陆地总储水异常（GRACE，至 2022 年）']],
+ 'land-water|Groundwater':['grace',['Total water storage anomaly (GRACE, to 2022) · not groundwater alone','陆地总储水异常（GRACE，至 2022 年）· 非单独地下水']],
+ 'land-water|Soil moisture':['soil',['Surface soil moisture (satellite)','表层土壤水分（卫星）']],
+ 'land-water|Land cover':['landcover'],'land-water|Flood extent':['flood',['Flood extent · MODIS 2-day','洪水范围 · MODIS 两日']]};
 for(const p of catalog.filter(p=>pages[p.id])){
  const add=['living-earth','research-lab'].includes(p.id)?Object.keys(extra):
- ({weather:['labels'],oceans:['depthsource','labels'],geology:['landslides','depthsource','labels'], 'global-events':['lightning','labels'],'climate-cryosphere':['seaice','labels'],'land-water':['floods','seafloor','depthsource','buildings','roads']})[p.id];
+ ({weather:['labels'],oceans:['depthsource','labels'],geology:['landslides','depthsource','labels'], 'global-events':['lightning','labels'],'climate-cryosphere':['seaice','labels'],'land-water':['floods','seafloor','depthsource','buildings','roads'],biosphere:['labels']})[p.id]||[];
  const more=[...new Set([...add,'wind','buildings','roads'])].filter(k=>!items(p).some(i=>key(i)===k)).map(k=>({id:p.id+'-earth-'+k,engine:k,label:extra[k]}));
  // Keep independent switches for rain and snow. Combined modes share one control.
  for(const section of p.sections)section.items=section.items.filter(i=>i.label[0]!=='Rain and snow');
  if(more.length)p.sections.unshift({title:['Earth tools','地球工具'],items:more});
  for(const i of items(p)){
+  // NASA GIBS science layers (earth-gibs.js), per page; labels say what the layer really is.
+  const g=GIBS_ITEMS[p.id+'|'+i.label[0]];if(g){i.engine=g[0];if(g[1])i.label=g[1];}
   if(p.id==='global-events'&&i.label[0]==='Tropical cyclones'){i.label=['Severe storms and cyclones','强风暴及热带气旋'];i.engine='storms'}
   if(i.label[0]==='Visibility'){i.engine='metar';i.label=['Observation stations · visibility','观测站 · 能见度']}
   // Rain / Snow items drive satellite precipitation (IMERG, liquid-equivalent rate) and satellite snow cover (VIIRS,
   // snow on the ground); say so, so snowfall is not confused with snow cover. Falling snow is in Observation stations.
-  if(key(i)==='snow'&&i.label[0]!=='Snow cover')i.label=['Snow cover (satellite) · not snowfall','积雪（卫星观测）· 非降雪'];
-  if(key(i)==='rain'&&i.label[0]==='Rain')i.label=['Precipitation (satellite estimate)','降水（卫星估算）'];
+  // The engine is pinned before the label changes, because key() otherwise looks the layer up by the label.
+  if(key(i)==='snow'&&i.label[0]!=='Snow cover'){i.engine='snow';i.label=['Snow cover (satellite) · not snowfall','积雪（卫星观测）· 非降雪'];}
+  if(key(i)==='rain'&&i.label[0]==='Rain'){i.engine='rain';i.label=['Precipitation (satellite estimate)','降水（卫星估算）'];}
   if(key(i)==="terrain"){i.engine="terrain";i.label=["Elevation contours · 250 m","等高线 · 250 米"]}
   if(pages[p.id].includes(i.label[0])||['buildings','roads'].includes(key(i)))selected.add(i.id);
   if(i.label[0]==='Surface pressure')i.engine='weathermap:pressure',i.label=['Sea-level pressure','海平面气压'];
@@ -128,10 +148,10 @@ const labels=()=>currentLayers().map(key).filter(Boolean).flatMap(x=>x.split(' '
 const KIND={
  obs:['Observed · near real time','实时观测'],report:['Event reports','事件报道'],sat:['Satellite observation','卫星观测'],
  est:['Satellite estimate','卫星估算'],analysis:['Daily analysis','日分析'],forecast:['Model forecast','模型预报'],
- gauge:['Observed + tide prediction','实测与天文预报'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算']};
+ gauge:['Observed + tide prediction','实测与天文预报'],reanalysis:['Reanalysis','再分析'],hist:['Historical (ended)','历史数据（已结束）'],ref:['Reference data (static)','参考数据（静态）'],calc:['Computed','计算']};
 const KIND_OF={earthquakes:'obs',lightning:'obs',metar:'obs',volcanoes:'report',storms:'report',floods:'report',wildfires:'report',landslides:'report',
  clouds:'sat',snow:'sat',rain:'est',sst:'analysis',seaice:'analysis',currents:'analysis',wind:'forecast',waves:'forecast',
- 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',
+ 'weathermap:temperature':'forecast','weathermap:pressure':'forecast','weathermap:humidity':'forecast',tides:'gauge',sla:'analysis',rivers:'ref',lakes:'ref',airq:'reanalysis',ozone:'sat',salinity:'hist',chl:'sat',sstanom:'analysis',wetlands:'sat',ndvi:'sat',landcover:'sat',lcchange:'calc',methane:'sat',drought:'hist',slchange:'hist',seaiceext:'analysis',snowmonthly:'sat',grace:'hist',soil:'sat',flood:'sat',
  terrain:'ref',seafloor:'ref',depthsource:'ref',labels:'ref',roads:'ref',buildings:'ref',map:'ref',daynight:'calc'};
 window.layerKind=i=>{const k=pages[page.id]&&key(i);return k?KIND[KIND_OF[k]]||null:null};
 window.markLayer=(i,l)=>{

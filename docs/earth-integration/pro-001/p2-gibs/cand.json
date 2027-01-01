@@ -1,0 +1,350 @@
+{
+ "when": "2027-01-01T10:04:31.108Z",
+ "kind": "headless simulation (software GL)",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "pg": "weather",
+   "k": "airq",
+   "label": "沙尘 PM2.5（再分析）· 非总 PM2.5再分析",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-10-01",
+   "status": "Dust PM2.5 surface concentration only (MERRA-2 monthly reanalysis); not total PM2.5, no ozone · NASA GIBS MERRA2_Dust_Surface_Mass_Concentration_PM25_Monthly · 2026-10-01",
+   "pt": {
+    "key": "airq",
+    "id": "MERRA2_Dust_Surface_Mass_Concentration_PM25_Monthly",
+    "date": "2026-10-01",
+    "value": "2.300e-08 – 2.350e-08",
+    "scope": "Dust PM2.5 surface concentration only (MERRA-2 monthly reanalysis); not total PM2.5, no ozone",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MERRA2_Dust_Surface_Mass_Concentration_PM25_Monthly_H.png"
+   }
+  },
+  {
+   "pg": "oceans",
+   "k": "salinity",
+   "label": "海表盐度 · Aquarius 2011–2015历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2015-06-01",
+   "status": "Historical: Aquarius 2011-2015 (mission ended); no current salinity layer in GIBS · NASA GIBS Aquarius_Sea_Surface_Salinity_L3_Monthly · 2015-06-01",
+   "pt": {
+    "key": "salinity",
+    "id": "Aquarius_Sea_Surface_Salinity_L3_Monthly",
+    "date": "2015-06-01",
+    "value": "37.07 – 37.11",
+    "scope": "Historical: Aquarius 2011-2015 (mission ended); no current salinity layer in GIBS",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/Aquarius_Sea_Surface_Salinity_L3_Monthly_H.png"
+   }
+  },
+  {
+   "pg": "oceans",
+   "k": "chl",
+   "label": "叶绿素卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-31",
+   "status": "PACE OCI daily chlorophyll-a; clouds and polar night leave gaps · NASA GIBS OCI_PACE_Chlorophyll_a · 2026-12-31",
+   "pt": {
+    "key": "chl",
+    "id": "OCI_PACE_Chlorophyll_a",
+    "date": "2026-12-31",
+    "value": "0.368 – 0.379",
+    "scope": "PACE OCI daily chlorophyll-a; clouds and polar night leave gaps",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_Chlorophyll_H.png"
+   }
+  },
+  {
+   "pg": "oceans",
+   "k": "sstanom",
+   "label": "海表温度异常 · 非热浪分级日分析",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-31",
+   "status": "Sea surface temperature anomaly (MUR daily analysis); not a marine-heatwave classification, no land · NASA GIBS GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies · 2026-12-31",
+   "pt": {
+    "key": "sstanom",
+    "id": "GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies",
+    "date": "2026-12-31",
+    "value": "≥ 3.0",
+    "scope": "Sea surface temperature anomaly (MUR daily analysis); not a marine-heatwave classification, no land",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/GHRSST_Sea_Surface_Temperature_Anomalies_H.png"
+   }
+  },
+  {
+   "pg": "biosphere",
+   "k": "wetlands",
+   "label": "湿地卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2024-01-01",
+   "status": "IGBP class 11 permanent wetlands only (MODIS annual land cover) · NASA GIBS MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual · 2024-01-01",
+   "pt": {
+    "key": "wetlands",
+    "id": "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",
+    "date": "2024-01-01",
+    "value": "not permanent wetlands (Evergreen Broadleaf Forests)",
+    "scope": "IGBP class 11 permanent wetlands only (MODIS annual land cover)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_IGBP_Land_Cover_Type_H.png"
+   }
+  },
+  {
+   "pg": "biosphere",
+   "k": "ndvi",
+   "label": "植被指数卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-11",
+   "status": "NDVI, 16-day composite (MODIS Aqua) · NASA GIBS MODIS_Aqua_L3_NDVI_16Day · 2026-12-11",
+   "pt": {
+    "key": "ndvi",
+    "id": "MODIS_Aqua_L3_NDVI_16Day",
+    "date": "2026-12-11",
+    "value": "0.730 – 0.740",
+    "scope": "NDVI, 16-day composite (MODIS Aqua)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_L3_NDVI_H.png"
+   }
+  },
+  {
+   "pg": "biosphere",
+   "k": "lcchange",
+   "label": "土地覆盖变化 · 2001 年对比最新年份计算",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2024-01-01",
+   "status": "Cells whose IGBP class differs between 2001 and the newest year, coloured by the new class (computed from MODIS annual land cover) · NASA GIBS MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual · 2024-01-01",
+   "pt": {
+    "key": "lcchange",
+    "id": "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",
+    "date": "2024-01-01",
+    "value": "no change · Evergreen Broadleaf Forests",
+    "scope": "Cells whose IGBP class differs between 2001 and the newest year, coloured by the new class (computed from MODIS annual land cover)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_IGBP_Land_Cover_Type_H.png"
+   }
+  },
+  {
+   "pg": "biosphere",
+   "k": "chl",
+   "label": "叶绿素卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-31",
+   "status": "PACE OCI daily chlorophyll-a; clouds and polar night leave gaps · NASA GIBS OCI_PACE_Chlorophyll_a · 2026-12-31",
+   "pt": {
+    "key": "chl",
+    "id": "OCI_PACE_Chlorophyll_a",
+    "date": "2026-12-31",
+    "value": "0.368 – 0.379",
+    "scope": "PACE OCI daily chlorophyll-a; clouds and polar night leave gaps",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_Chlorophyll_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "sstanom",
+   "label": "海表温度异常日分析",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-31",
+   "status": "Sea surface temperature anomaly (MUR daily analysis); not a marine-heatwave classification, no land · NASA GIBS GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies · 2026-12-31",
+   "pt": {
+    "key": "sstanom",
+    "id": "GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies",
+    "date": "2026-12-31",
+    "value": "≥ 3.0",
+    "scope": "Sea surface temperature anomaly (MUR daily analysis); not a marine-heatwave classification, no land",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/GHRSST_Sea_Surface_Temperature_Anomalies_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "methane",
+   "label": "甲烷 · 400 hPa（对流层中层）卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-10-01",
+   "status": "Methane at 400 hPa, mid-troposphere (AIRS monthly); not surface concentration · NASA GIBS AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day · 2026-10-01",
+   "pt": {
+    "key": "methane",
+    "id": "AIRS_L3_Methane_400hPa_Volume_Mixing_Ratio_Monthly_Day",
+    "date": "2026-10-01",
+    "value": "1950.0 – 1952.0",
+    "scope": "Methane at 400 hPa, mid-troposphere (AIRS monthly); not surface concentration",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/AIRS_Methane_Volume_Mixing_Ratio_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "drought",
+   "label": "干旱灾害频率 1980–2000历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": null,
+   "status": "Historical hazard: drought frequency 1980-2000 (NASA SEDAC); not current drought · NASA GIBS NDH_Drought_Hazard_Frequency_Distribution_1980-2000 · fixed period",
+   "pt": {
+    "key": "drought",
+    "id": "NDH_Drought_Hazard_Frequency_Distribution_1980-2000",
+    "date": null,
+    "value": "7",
+    "scope": "Historical hazard: drought frequency 1980-2000 (NASA SEDAC); not current drought",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/NDH_Drought_Hazard_Frequency_Distribution_1980-2000_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "slchange",
+   "label": "海面高度异常 · 1992–2019历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2019-01-22",
+   "status": "Historical: sea surface height anomaly 1992-2019 (MEaSUREs, 5-day); ended in GIBS · NASA GIBS JPL_MEaSUREs_L4_Sea_Surface_Height_Anomalies · 2019-01-22",
+   "pt": {
+    "key": "slchange",
+    "id": "JPL_MEaSUREs_L4_Sea_Surface_Height_Anomalies",
+    "date": "2019-01-22",
+    "value": "0.09 – 0.10",
+    "scope": "Historical: sea surface height anomaly 1992-2019 (MEaSUREs, 5-day); ended in GIBS",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MEaSUREs_Sea_Surface_Height_Anomalies_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "seaiceext",
+   "label": "海冰范围（≥ 15 %）日分析",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-31",
+   "status": "Sea-ice extent: cells with concentration 15 % and above (NASA JPL MUR GHRSST L4 daily analysis) · NASA GIBS GHRSST_L4_MUR_Sea_Ice_Concentration · 2026-12-31",
+   "pt": {
+    "key": "seaiceext",
+    "id": "GHRSST_L4_MUR_Sea_Ice_Concentration",
+    "date": "2026-12-31",
+    "value": "inside extent · 100",
+    "scope": "Sea-ice extent: cells with concentration 15 % and above (NASA JPL MUR GHRSST L4 daily analysis)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/GHRSST_Sea_Ice_Concentration_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "snowmonthly",
+   "label": "积雪 · 月平均卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-11-01",
+   "status": "Monthly average snow cover, % of days (MODIS Terra) · NASA GIBS MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct · 2026-11-01",
+   "pt": {
+    "key": "snowmonthly",
+    "id": "MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct",
+    "date": "2026-11-01",
+    "value": "97",
+    "scope": "Monthly average snow cover, % of days (MODIS Terra)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_NDSI_Snow_Cover_H.png"
+   }
+  },
+  {
+   "pg": "climate-cryosphere",
+   "k": "grace",
+   "label": "陆地总储水异常（GRACE，至 2022 年）历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2022-07-01",
+   "status": "Total water storage anomaly, equivalent water thickness (GRACE/GRACE-FO mascon, monthly); GIBS copy ends 2022-07; includes ice, snow, soil and groundwater · NASA GIBS GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI · 2022-07-01",
+   "pt": {
+    "key": "grace",
+    "id": "GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI",
+    "date": "2022-07-01",
+    "value": "-23.50 – -23.25",
+    "scope": "Total water storage anomaly, equivalent water thickness (GRACE/GRACE-FO mascon, monthly); GIBS copy ends 2022-07; includes ice, snow, soil and groundwater",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI_H.png"
+   }
+  },
+  {
+   "pg": "land-water",
+   "k": "soil",
+   "label": "表层土壤水分（卫星）卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-29",
+   "status": "Surface soil moisture, top few cm (AMSR2 C1-band, LPRM, daily) · NASA GIBS LPRM_AMSR2_Surface_Soil_Moisture_C1_Band_Day_Daily · 2026-12-29",
+   "pt": {
+    "key": "soil",
+    "id": "LPRM_AMSR2_Surface_Soil_Moisture_C1_Band_Day_Daily",
+    "date": "2026-12-29",
+    "value": "28",
+    "scope": "Surface soil moisture, top few cm (AMSR2 C1-band, LPRM, daily)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/LPRM_AMSR2_Surface_Soil_Moisture_C1_Band_Day_Daily_H.png"
+   }
+  },
+  {
+   "pg": "land-water",
+   "k": "grace",
+   "label": "陆地总储水异常（GRACE，至 2022 年）· 非单独地下水历史数据（已结束）",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2022-07-01",
+   "status": "Total water storage anomaly, equivalent water thickness (GRACE/GRACE-FO mascon, monthly); GIBS copy ends 2022-07; includes ice, snow, soil and groundwater · NASA GIBS GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI · 2022-07-01",
+   "pt": {
+    "key": "grace",
+    "id": "GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI",
+    "date": "2022-07-01",
+    "value": "< -30.00",
+    "scope": "Total water storage anomaly, equivalent water thickness (GRACE/GRACE-FO mascon, monthly); GIBS copy ends 2022-07; includes ice, snow, soil and groundwater",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI_H.png"
+   }
+  },
+  {
+   "pg": "land-water",
+   "k": "landcover",
+   "label": "土地覆盖卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2024-01-01",
+   "status": "IGBP land cover classes (MODIS annual) · NASA GIBS MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual · 2024-01-01",
+   "pt": {
+    "key": "landcover",
+    "id": "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",
+    "date": "2024-01-01",
+    "value": "Croplands",
+    "scope": "IGBP land cover classes (MODIS annual)",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_IGBP_Land_Cover_Type_H.png"
+   }
+  },
+  {
+   "pg": "land-water",
+   "k": "flood",
+   "label": "洪水范围 · MODIS 两日卫星观测",
+   "ok": true,
+   "on": true,
+   "shown": true,
+   "date": "2026-12-16",
+   "status": "MODIS 2-day flood product (water beyond normal extent); cloud shadow can be misclassified · NASA GIBS MODIS_Combined_Flood_2-Day · 2026-12-16",
+   "pt": {
+    "key": "flood",
+    "id": "MODIS_Combined_Flood_2-Day",
+    "date": "2026-12-16",
+    "value": null,
+    "scope": "MODIS 2-day flood product (water beyond normal extent); cloud shadow can be misclassified",
+    "legend": "https://gibs.earthdata.nasa.gov/legends/MODIS_Flood_H.png"
+   }
+  }
+ ]
+}

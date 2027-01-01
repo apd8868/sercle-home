@@ -243,6 +243,11 @@ function render(state){
    row(dl,t('qPresentWx'),(mt.kind==='none'?t('wxNone'):t('wx_'+mt.kind))+(mt.wx?' ('+mt.wx+')':''),src);
    row(dl,t('qRawReport'),mt.raw,src);
   }
+  // NASA GIBS science layers that are on: colour band at the point, date and scope.
+  for(const g of (Array.isArray(state.gibs)?state.gibs:[])){
+   if(g.failed)row(dl,g.scope.split(' (')[0].split(';')[0],t('qUnavailable'),'NASA GIBS '+g.id+' · '+g.failed);
+   else row(dl,g.scope.split(' (')[0].split(';')[0],g.value===null?'no data at this point':g.value,'NASA GIBS '+g.id+(g.date?' · '+g.date:'')+' · '+t('qColourBand'));
+  }
   const sn=state.snow;
   if(sn?.failed)row(dl,t('snowCover'),t('qUnavailable'),'NOAA-20/21 VIIRS NDSI');
   else if(sn)row(dl,t('snowCover'),sn.day?fmt(sn.ndsi)+' · '+t('qSnowFraction'):t('qSnowNone'),(sn.sat||'NOAA-20/21')+' VIIRS NDSI · '+(sn.day||sn.from+' – '+sn.to)+' · '+t('qObserved'));
@@ -296,7 +301,8 @@ function render(state){
    fill(get(window.EarthTides?.weather,()=>window.EarthTides.weather(p.lat,p.lon)),v=>{state.station=v;}),
    fill(get(window.EarthMetar,()=>window.EarthMetar.nearest(p.lat,p.lon)),v=>{state.metar=v;}),
    fill(get(window.EarthLightning&&layer('lightning'),()=>window.EarthLightning.near(p.lat,p.lon)),v=>{state.lightning=v;}),
-   fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;})]);
+   fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
+   fill(get(window.EarthGibs&&window.EarthGibs.keys.some(layer),()=>window.EarthGibs.point(p.lat,p.lon,pixel)),v=>{state.gibs=v;})]);
  }
  // A click is a press and release with little movement; drags rotate the globe as before.
  let down=null;

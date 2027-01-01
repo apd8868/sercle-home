@@ -1,4 +1,4 @@
-# P2.0 split shared controls (headless simulation, 2027-01-01 ~01:40 PT)
+# P2.0 split shared controls (headless simulation, 2027-01-01 ~01:30 PT)
 
 | Pair | Production (V24) | Candidate |
 |---|---|---|
