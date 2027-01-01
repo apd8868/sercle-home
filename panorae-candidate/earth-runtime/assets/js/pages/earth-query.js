@@ -253,6 +253,7 @@ function render(state){
   if(layer('paleocoast')||layer('paleoplates')){const g=state.paleo;if(g&&!g.failed)row(dl,'At '+g.ma+' Ma',g.then?'this present-day point was near '+g.then[0]+'°, '+g.then[1]+'° ('+g.label+')':'not on a reconstructed plate at that time','MERDITH2021 via GPlates Web Service · model reconstruction');}
   if(layer('permafrost')){const g=state.permafrost;if(g&&!g.failed)row(dl,'Permafrost',g.outside?'outside the Northern Hemisphere map (25°N and north)':g.probability==null?'no data (sea, ice sheet or outside the model)':Math.round(g.probability*100)+' % probability · '+g.zone+(g.magt!=null?' · ground temperature '+g.magt.toFixed(1)+' °C':''),'Obu et al. 2019, 2000–2016 model, 0.25° cell');}
   if(layer('reefs')){const g=state.reef;if(g&&!g.failed)row(dl,'Nearest mapped reef',g.km<1?'on a mapped reef line':g.km.toLocaleString('en')+' km','Natural Earth 10m reefs · type not classified');}
+  if(layer('futtemp')){const g=state.future;if(g&&!g.failed)row(dl,'Warming at +'+g.level+' °C global',g.value==null?'no data':(g.value>=0?'+':'')+g.value.toFixed(2)+' °C vs 1850–1900 (annual mean, 1° cell '+g.cell.join(', ')+')','IPCC AR6 WGI SPM.5, CMIP6 multi-model mean; level chosen for '+g.scenario+' in '+g.year+' · CC BY 4.0');}
   if(layer('precipanom')){const g=state.gpcp;if(g&&!g.failed)row(dl,'Precipitation '+g.month,g.value==null?'no data':g.value+' mm/day; anomaly '+(g.anomaly>=0?'+':'')+g.anomaly+' mm/day'+(g.percent!=null?' ('+(g.percent>=0?'+':'')+g.percent+' %)':'')+' vs 1991–2020 mean '+g.mean,'GPCP v2.3 monthly, 2.5° cell '+(g.cell||[]).join(', ')+' · NOAA NCEI CDR');}
   if(layer('gbif')){const g=state.gbif;if(g&&!g.failed)row(dl,'Species within 10 km',g.records?g.records.toLocaleString('en')+' records; most recorded: '+g.top.map(t=>t[0]+' '+t[1]).join('; '):'no CC0 / CC BY records','GBIF.org occurrence search · CC0 and CC BY only');}
   {const w=state.glodapph;if(layer('glodapph')&&w&&!w.failed&&w.profile)row(dl,'Seawater pH at '+w.depth+' m',w.value==null?'no data at this depth (sea floor shallower, land, or masked region)':w.value.toFixed(3)+(w.omega!=null?' · aragonite saturation Ω '+w.omega+(w.omega<1?' (undersaturated: aragonite shells dissolve)':''):''),'GLODAPv2.2016b mapped climatology (normalised to 2002), 1° cell '+w.cell.join(', '));}
@@ -325,6 +326,7 @@ function render(state){
    fill(get(window.EarthPermafrost&&layer('permafrost'),()=>window.EarthPermafrost.at(p.lat,p.lon)),v=>{state.permafrost=v;}),
    fill(get(window.EarthReefs&&layer('reefs'),()=>window.EarthReefs.nearest(p.lat,p.lon)),v=>{state.reef=v;}),
    fill(get(window.EarthGpcp&&layer('precipanom'),()=>window.EarthGpcp.at(p.lat,p.lon)),v=>{state.gpcp=v;}),
+   fill(get(window.EarthFuture&&layer('futtemp'),()=>window.EarthFuture.at(p.lat,p.lon)),v=>{state.future=v;}),
    fill(get(window.EarthGbif&&layer('gbif'),()=>window.EarthGbif.at(p.lat,p.lon)),v=>{state.gbif=v;}),
    fill(get(window.EarthWoa&&layer('woatemp'),()=>window.EarthWoa.at('woatemp',p.lat,p.lon)),v=>{state.woatemp=v;}),
    fill(get(window.EarthWoa&&layer('glodapph'),()=>window.EarthWoa.at('glodapph',p.lat,p.lon)),v=>{state.glodapph=v;}),

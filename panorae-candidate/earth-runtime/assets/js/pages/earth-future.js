@@ -12,6 +12,18 @@ const SC={ssp119:['SSP1-1.9','#00add0'],ssp126:['SSP1-2.6','#4f7fc4'],ssp245:['S
 const OUT={futtemp:['Temperature anomaly','°C vs 1850–1900'],futsl:['Sea level change','m vs 1900'],futice:['September Arctic sea-ice area','million km²']};
 const ALL=[...Object.keys(SC),...Object.keys(OUT),'futunc'];
 let dataP=null,panel=null,year=2050,ctx=null;
+// Globe map: AR6 SPM.5 CMIP6 multi-model mean warming maps at 1, 1.5, 2 and 4 degC global warming (CEDA, CC BY 4.0).
+// With Temperature anomaly on, the map scenario's temperature in the chosen year picks the nearest published level;
+// the map is shown as published (not rescaled) and the status names the level and the gap.
+const AR='assets/data/earth/ar6/',LV=['1','1.5','2','4'];let prevPicked=[],mapSc=null,mapLayer=null,mapLv=null,gridC={},smP=null;
+const spm5=()=>smP||(smP=fetch(AR+'spm5.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('spm5 '+r.status);return r.json();}).catch(e=>{smP=null;throw e;}));
+const grid=lv=>gridC[lv]||(gridC[lv]=fetch(AR+'spm5-gwl'+lv.replace('.','_')+'.i16',{signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error('spm5 grid '+r.status);return r.arrayBuffer();}).then(b=>new Int16Array(b)).catch(e=>{delete gridC[lv];throw e;}));
+const nearest=t=>LV.reduce((b,l)=>Math.abs(+l-t)<Math.abs(+b-t)?l:b,LV[0]);
+function setMap(lv){const {C,viewer}=ctx||{};if(!viewer)return;if(lv===mapLv&&mapLayer)return;
+ if(mapLayer){viewer.imageryLayers.remove(mapLayer,true);mapLayer=null;}mapLv=lv;if(!lv)return;
+ mapLayer=viewer.imageryLayers.addImageryProvider(new C.SingleTileImageryProvider({url:AR+'spm5-gwl'+lv.replace('.','_')+'.png',tileWidth:360,tileHeight:180,rectangle:C.Rectangle.fromDegrees(-180,-90,180,90)}));mapLayer.alpha=.85;viewer.scene.requestRender();}
+async function at(lat,lon){if(!mapLv)return null;const g=await grid(mapLv),r=Math.min(179,Math.max(0,Math.floor(90-lat))),c=((Math.floor(lon+180)%360)+360)%360,v=g[r*360+c];
+ return {level:mapLv,scenario:mapSc?SC[mapSc][0]:null,year,value:v===-32768?null:v/100,cell:[89.5-r,-179.5+c]};}
 const data=()=>dataP||(dataP=fetch('assets/data/earth/future-ar6.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('future-ar6 '+r.status);return r.json();}).catch(e=>{dataP=null;throw e;}));
 const isOn=k=>!!window.EarthLayerControl?.isOn(k);
 const row=(S,y)=>S.find(r=>r[0]===y)||null;
@@ -52,28 +64,43 @@ function chart(j,key,picked,unc){
  el('line',{x1:X(year),x2:X(year),y1:T,y2:H-B,stroke:'#ffd166','stroke-width':1.5});
  return s;
 }
+let gen=0;
 async function render(){
+ const my=++gen;
  const picked=Object.keys(SC).filter(isOn),outs=Object.keys(OUT).filter(isOn),unc=isOn('futunc');
  const any=picked.length||outs.length||unc;
  for(const k of ALL)if(!isOn(k))window.EarthStatus?.set(k+'-status','');
+ const added=picked.filter(k=>!prevPicked.includes(k));prevPicked=picked;
+ if(added.length)mapSc=added[added.length-1];else if(!picked.includes(mapSc))mapSc=picked[picked.length-1]||null;
+ if(!isOn('futtemp')||!mapSc)setMap(null);
  if(!any){panel?.remove();panel=null;return;}
- let j;try{j=await data();}catch(e){for(const k of ALL)if(isOn(k))window.EarthStatus?.fail(k+'-status','IPCC AR6 scenarios','future-ar6.json',e);return;}
+ let j;try{j=await data();}catch(e){if(my!==gen)return;for(const k of ALL)if(isOn(k))window.EarthStatus?.fail(k+'-status','IPCC AR6 scenarios','future-ar6.json',e);return;}
  if(!panel){panel=document.createElement('section');panel.className='prem-panel fut-panel';
   const h=document.createElement('strong');h.textContent='IPCC AR6 scenarios (WGI SPM.8)';
   const lab=document.createElement('label');lab.className='fut-year';const sp=document.createElement('span');const r=document.createElement('input');
   r.type='range';r.min='2015';r.max='2100';r.step='1';r.value=String(year);r.setAttribute('aria-label','Projection year');
   r.addEventListener('input',()=>{year=+r.value;sp.textContent=String(year);void render();});sp.textContent=String(year);lab.append(r,sp);
   const body=document.createElement('div');body.className='fut-body';panel.append(h,lab,body);document.body.appendChild(panel);}
- const body=panel.querySelector('.fut-body');body.replaceChildren();
+ if(my!==gen)return;
+ const body=document.createDocumentFragment();
+ if(isOn('futtemp')&&mapSc){const v=values(j,mapSc,year),t=v.t?.[2];
+  const lab=document.createElement('label');lab.className='fut-map';lab.textContent='Globe map scenario ';const sel=document.createElement('select');
+  for(const k of picked){const o=document.createElement('option');o.value=k;o.textContent=SC[k][0];if(k===mapSc)o.selected=true;sel.appendChild(o);}
+  sel.addEventListener('change',()=>{mapSc=sel.value;void render();});lab.appendChild(sel);body.appendChild(lab);
+  const lv=t==null?null:nearest(t);setMap(lv);
+  try{const m=await spm5();if(my!==gen)return;const p=document.createElement('p');p.className='fut-mapnote';
+   p.textContent=lv?'Globe: AR6 SPM.5 map at +'+lv+' °C global warming (CMIP6 multi-model mean, annual, vs 1850–1900; Arctic land and sea above 66.5°N '+m.levels[lv].arctic_mean+' °C). '+SC[mapSc][0]+' reaches '+sgn(t,2)+' °C in '+year+(Math.abs(+lv-t)>0.25?'; nearest published level, the map is not rescaled':'')+'. Colour: white 0, yellow 1, orange 2, red 3–4, dark red 5–7+ °C.':'Globe: no temperature value for this year.';body.appendChild(p);}catch(e){}
+ }
  if(!picked.length&&(outs.length||unc)){const p=document.createElement('p');p.textContent='Tick one or more SSP scenarios to draw their projections.';body.appendChild(p);}
  for(const key of outs){const t=document.createElement('p');t.className='fut-title';t.textContent=OUT[key][0]+' ('+OUT[key][1]+')';body.appendChild(t);body.appendChild(chart(j,key,picked,unc));
   const vals=picked.map(k=>{const v=values(j,k,year);return SC[k][0]+' '+(key==='futtemp'?sgn(v.t?.[2],2)+' °C'+(unc&&v.t?' ('+f(v.t[1],1)+'–'+f(v.t[3],1)+')':''):key==='futice'?f(v.i?.[2],2)+(unc&&v.i?' ('+f(v.i[1],2)+'–'+f(v.i[3],2)+')':''):sgn(v.slc,2)+' m'+(unc&&v.sllo!=null?' (likely '+f(v.sllo,2)+'–'+f(v.slhi,2)+')':''));});
   const p=document.createElement('p');p.textContent=year+': '+(vals.join(' · ')||'no scenario ticked')+(key==='futsl'&&year%10?' (between decadal values, interpolated)':'');body.appendChild(p);
-  window.EarthStatus?.set(key+'-status',OUT[key][0]+' chart, '+year+', '+OUT[key][1]+': '+(vals.join(' · ')||'tick a scenario')+' · '+(key==='futtemp'?'1950–2014 historical, 2015–2099 projections':key==='futice'?'September, 1950–2014 historical, 2015–2099 projections':'observed 1950–2020 (gauges, then altimetry), decadal projections 2020–2100; 2300 assessed: SSP1-2.6 '+j.sl2300['SSP1-2.6 lower']+'–'+j.sl2300['SSP1-2.6 upper']+' m, SSP5-8.5 '+j.sl2300['SSP5-8.5 lower']+'–'+j.sl2300['SSP5-8.5 upper']+' m (low-confidence up to '+j.sl2300['SSP5-8.5 low confidence']+' m)')+' · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0');}
+  window.EarthStatus?.set(key+'-status',(key==='futtemp'&&mapLv?'Globe: AR6 SPM.5 warming map at +'+mapLv+' °C ('+SC[mapSc][0]+' in '+year+') · ':'')+OUT[key][0]+' chart, '+year+', '+OUT[key][1]+': '+(vals.join(' · ')||'tick a scenario')+' · '+(key==='futtemp'?'1950–2014 historical, 2015–2099 projections':key==='futice'?'September, 1950–2014 historical, 2015–2099 projections':'observed 1950–2020 (gauges, then altimetry), decadal projections 2020–2100; 2300 assessed: SSP1-2.6 '+j.sl2300['SSP1-2.6 lower']+'–'+j.sl2300['SSP1-2.6 upper']+' m, SSP5-8.5 '+j.sl2300['SSP5-8.5 lower']+'–'+j.sl2300['SSP5-8.5 upper']+' m (low-confidence up to '+j.sl2300['SSP5-8.5 low confidence']+' m)')+' · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0');}
  for(const k of picked){const v=values(j,k,year);
   window.EarthStatus?.set(k+'-status',SC[k][0]+' in '+year+': global surface air temperature '+sgn(v.t?.[2],2)+' °C vs 1850–1900 (5–95 %: '+f(v.t?.[1],2)+' to '+f(v.t?.[3],2)+'), global mean sea level '+sgn(v.slc,2)+' m vs 1900'+(v.interp?' (interpolated)':'')+', September Arctic sea ice '+f(v.i?.[2],2)+' million km², ocean surface pH '+f(v.p?.[2],3)+' · conditional scenario, not a forecast · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0');}
+ if(my!==gen)return;panel.querySelector('.fut-body').replaceChildren(body);
  if(unc)window.EarthStatus?.set('futunc-status','Uncertainty shown: shaded 5–95 % ranges for temperature and sea ice, shaded 17–83 % (likely) ranges for sea level where AR6 publishes them (SSP1-2.6, SSP3-7.0), dashed SSP5-8.5 low-confidence 83 % and dotted 95 % values (ice-sheet processes). Ranges are as published in AR6 WGI SPM.8; none are computed here.');
 }
 function sync(C,viewer,on){ctx={C,viewer};void render();}
-window.EarthFuture={sync,setYear:y=>{year=Math.max(2015,Math.min(2100,Math.round(y)));const r=panel?.querySelector('.fut-year input');if(r){r.value=String(year);panel.querySelector('.fut-year span').textContent=String(year);}return render();},year:()=>year,values:async(k,y)=>values(await data(),k,y)};
+window.EarthFuture={sync,at,map:()=>({scenario:mapSc,level:mapLv,shown:!!mapLayer}),setYear:y=>{year=Math.max(2015,Math.min(2100,Math.round(y)));const r=panel?.querySelector('.fut-year input');if(r){r.value=String(year);panel.querySelector('.fut-year span').textContent=String(year);}return render();},year:()=>year,values:async(k,y)=>values(await data(),k,y)};
 })();

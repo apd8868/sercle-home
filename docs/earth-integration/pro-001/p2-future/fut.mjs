@@ -11,6 +11,10 @@ await p.goto('https://panorae.sercle.com/#future-earth',{waitUntil:'domcontentlo
 const rt=!!earth();ok('future-earth opens the globe runtime',rt,rt);
 let s=await st('ssp245-status'),t=await st('futtemp-status');
 ok('defaults: SSP2-4.5 + temperature, 2050',/SSP2-4\.5 in 2050: global surface air temperature \+\d\.\d\d °C vs 1850–1900 \(5–95 %: /.test(s||'')&&/Temperature anomaly chart, 2050/.test(t||''),{s,t});
+let mp=await earth().evaluate(()=>window.EarthFuture.map());ok('globe map: SSP2-4.5 2050 (+1.95) -> SPM.5 +2 degC map',mp.shown&&mp.level==='2'&&/Globe: AR6 SPM\.5 warming map at \+2 °C/.test(t||''),{mp,t});
+await earth().evaluate(()=>window.EarthView.location(70,-40,2.2e7));await p.waitForTimeout(9000);await shot('future-map-2050');
+const dup=await earth().evaluate(()=>({notes:document.querySelectorAll('.fut-panel .fut-mapnote').length,charts:document.querySelectorAll('.fut-panel svg').length}));ok('panel drawn once (no duplicate content from overlapping redraws)',dup.notes===1&&dup.charts===1,dup);
+const qa=await earth().evaluate(()=>window.EarthFuture.at(75,-40));ok('point query Greenland at +2 degC',qa&&qa.level==='2'&&qa.value>3,qa);
 const v=await earth().evaluate(()=>window.EarthFuture.values('ssp245',2099));ok('SSP2-4.5 2099 GSAT mean 2.748 (SPM.8a file)',Math.abs(v.t[2]-2.748)<1e-6,v.t);
 await earth().evaluate(()=>window.EarthFuture.setYear(2100));
 let l=[];for(const r of ['^SSP1-1\\.9','^SSP5-8\\.5','^海平面变化|^Sea level change','^冰|^Ice extent','^不确定性|^Uncertainty'])l.push(await tick(r));await p.waitForTimeout(4000);
@@ -22,6 +26,7 @@ s=await st('futunc-status');ok('uncertainty status',/5–95 %/.test(s||'')&&/low
 const svg=await earth().evaluate(()=>({charts:document.querySelectorAll('.fut-panel svg').length,bands:document.querySelectorAll('.fut-panel polygon').length}));ok('3 charts with bands',svg.charts===3&&svg.bands>=5,svg);
 s=await st('ssp119-status');ok('SSP1-1.9 own status',/SSP1-1\.9 in 2090/.test(s||''),s);
 await shot('future-2090');
+mp=await earth().evaluate(()=>window.EarthFuture.map());ok('map follows the last ticked scenario: SSP5-8.5 2090 (+4.3) -> +4 degC map',mp.scenario==='ssp585'&&mp.level==='4',mp);
 await tick('^SSP5-8\\.5');await p.waitForTimeout(1500);ok('SSP5-8.5 off clears its status',!(await st('ssp585-status')),null);
 ok('no page errors',errors.length===0,errors.slice(0,5));
 fs.writeFileSync(`${OUT}/fut.json`,JSON.stringify({res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length,'errors',errors.length,JSON.stringify(errors.slice(0,3)));await b.close();

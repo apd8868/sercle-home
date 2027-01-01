@@ -10,7 +10,41 @@
    "ok": true,
    "info": {
     "s": "SSP2-4.5 in 2050: global surface air temperature +1.95 °C vs 1850–1900 (5–95 %: 1.61 to 2.40), global mean sea level +0.36 m vs 1900, September Arctic sea ice 1.62 million km², ocean surface pH 7.964 · conditional scenario, not a forecast · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0",
-    "t": "Temperature anomaly chart, 2050, °C vs 1850–1900: SSP2-4.5 +1.95 °C · 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+    "t": "Globe: AR6 SPM.5 warming map at +2 °C (SSP2-4.5 in 2050) · Temperature anomaly chart, 2050, °C vs 1850–1900: SSP2-4.5 +1.95 °C · 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+   }
+  },
+  {
+   "name": "globe map: SSP2-4.5 2050 (+1.95) -> SPM.5 +2 degC map",
+   "ok": true,
+   "info": {
+    "mp": {
+     "scenario": "ssp245",
+     "level": "2",
+     "shown": true
+    },
+    "t": "Globe: AR6 SPM.5 warming map at +2 °C (SSP2-4.5 in 2050) · Temperature anomaly chart, 2050, °C vs 1850–1900: SSP2-4.5 +1.95 °C · 1950–2014 historical, 2015–2099 projections · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+   }
+  },
+  {
+   "name": "panel drawn once (no duplicate content from overlapping redraws)",
+   "ok": true,
+   "info": {
+    "notes": 1,
+    "charts": 1
+   }
+  },
+  {
+   "name": "point query Greenland at +2 degC",
+   "ok": true,
+   "info": {
+    "level": "2",
+    "scenario": "SSP2-4.5",
+    "year": 2050,
+    "value": 3.2,
+    "cell": [
+     74.5,
+     -39.5
+    ]
    }
   },
   {
@@ -64,6 +98,15 @@
    "name": "SSP1-1.9 own status",
    "ok": true,
    "info": "SSP1-1.9 in 2090: global surface air temperature +1.42 °C vs 1850–1900 (5–95 %: 1.09 to 1.81), global mean sea level +0.51 m vs 1900, September Arctic sea ice 2.42 million km², ocean surface pH 8.032 · conditional scenario, not a forecast · IPCC AR6 WGI SPM.8 data, CEDA, CC BY 4.0"
+  },
+  {
+   "name": "map follows the last ticked scenario: SSP5-8.5 2090 (+4.3) -> +4 degC map",
+   "ok": true,
+   "info": {
+    "scenario": "ssp585",
+    "level": "4",
+    "shown": true
+   }
   },
   {
    "name": "SSP5-8.5 off clears its status",
