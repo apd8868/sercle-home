@@ -26,7 +26,7 @@
   Test harness: probes no longer use eval inside the page (the runtime CSP forbids it).
 - Test deferred one tick (host CPU 93–100% from another project's render job); then 4/4 pass, 0 page errors.
 
-## P2.5d Forest cover (2027-01-01 ~04:25 PT)
+## P2.5d Forest cover (2027-01-01 ~04:20 PT)
 - GIBS engine key `forest`: MODIS annual IGBP land cover (500 m, newest 2024), new multi-class filter `any:` keeps
   classes 1–5 (evergreen/deciduous needleleaf and broadleaf forests, mixed forests); other classes transparent.
 - Click: 4.5S 65W → "Evergreen Broadleaf Forests"; 3.1S 60W (Manaus city) → "not forest (Urban and Built-up Lands)".
