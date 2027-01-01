@@ -1,0 +1,28 @@
+ok   start #global-events {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+click 街道地图
+ok   street map on {"hash":"#global-events","badge":"街道地图","title":"全球自然事件","fs":false,"mapBtn":["三维地球"],"h":11500,"lat":18,"lon":18,"streetVisible":true,"globeVisible":false}
+click 三维地球
+ok   back to globe {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+ok   place selected: 东京 {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":1,"lat":35.67,"lon":139.65,"streetVisible":false,"globeVisible":true}
+click 探索街道
+ok   explore street from place (3D street level) {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":1,"lat":35.67,"lon":139.65,"streetVisible":false,"globeVisible":true}
+click 街道地图
+ok   street map at Tokyo {"hash":"#global-events","badge":"街道地图","title":"全球自然事件","fs":false,"mapBtn":["三维地球"],"h":1,"lat":35.67,"lon":139.65,"streetVisible":true,"globeVisible":false}
+click 三维地球
+ok   globe follows the panned street map (east of Tokyo) {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":1,"lat":35.67,"lon":139.66,"streetVisible":false,"globeVisible":true}
+click 重置视图
+ok   reset view {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+ok   fullscreen on {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":true,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+ok   fullscreen off {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+click 事件中心
+ok   event centre {"hash":"#event-center","badge":"设计参考 · 非实时","title":"全球自然事件","fs":false,"mapBtn":[]}
+ok   Back -> globe {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+ok   Forward -> event centre {"hash":"#event-center","badge":"设计参考 · 非实时","title":"全球自然事件","fs":false,"mapBtn":[]}
+ok   Back again {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+click 地球系统
+ok   tab Earth systems {"hash":"#living-earth","badge":"三维地球","title":"地球全景","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+click 街道地图
+ok   street on Earth systems {"hash":"#living-earth","badge":"街道地图","title":"地球全景","fs":false,"mapBtn":["三维地球"],"h":11500,"lat":18,"lon":18,"streetVisible":true,"globeVisible":false}
+ok   Back from street page -> global events globe {"hash":"#global-events","badge":"三维地球","title":"全球自然事件","fs":false,"mapBtn":["街道地图"],"h":11500,"lat":18,"lon":18,"streetVisible":false,"globeVisible":true}
+ok   Forward -> Earth systems (globe or street restored) {"hash":"#living-earth","badge":"街道地图","title":"地球全景","fs":false,"mapBtn":["三维地球"],"h":11500,"lat":18,"lon":18,"streetVisible":true,"globeVisible":false}
+fails 0 errors []

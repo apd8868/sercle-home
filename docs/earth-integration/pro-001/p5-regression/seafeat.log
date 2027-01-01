@@ -1,0 +1,7 @@
+ok   own key; status with 5,477 features and GEBCO citation | {"l":"海底地名 · 海沟、海山、海岭、海盆（GEBCO 地名录）参考数据（静态）","s":"Undersea feature names: 5,477 named features (2614 seamount/hill, 1245 ridge/rise, 80 other, 478 trench/fracture, 665 canyon/channel, 395 basin/plain) · labels appear with zoom in order of feature size, none drawn behind the globe or overlapping · positions as published · IHO-IOC GEBCO Gazetteer of "}
+ok   global view over the Pacific: major features labelled (Mariana Trench), no overlap, none behind the limb | {"n":21,"overlaps":0,"behind":0,"sample":["Aleutian Trench","Caroline Seamounts","Clarion Fracture Zone","East Mariana Ridge","Galapagos Fracture Zone","Kuril-Kamchatka Trench","Kyushu-Palau Ridge","Mariana Trench","Mendocino Fracture Zone","Molokai Fracture Zone","Murray Fracture Zone","New Caledonia Trough"]}
+ok   regional view South Atlantic: more, smaller features appear (seamounts/hills), still no overlap or limb leak | {"n":11,"overlaps":0,"sample":["Filippov Seamount","Samarin Seamount","Wüst Seamount","Konstantinov Ridge","Rio Grande Fracture Zone","Tristan da Cunha Fracture Zone","Fangzhou Seamount","Wenwang Ridge","Northfleet Seamount","Ribas Seamount","Hackspacher Seamount"]}
+ok   click query: Mariana Trench near Challenger Deep; an answer (or none) near Hawaii | {"mar":{"within":[],"near":{"name":"Mariana Trench","type":"Trench","id":1870,"cls":"trench/fracture","km":6}},"hawaii":{"within":[],"near":null}}
+ok   off removes primitives and status | null
+ok   no page errors | []
+pass 6 / 6

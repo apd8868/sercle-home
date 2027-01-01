@@ -1,0 +1,11 @@
+ok   land-water false false ["河流网络参考数据（静态）","湖泊与水库参考数据（静态）"] {"rivers":{"on":false,"drawn":false},"lakes":{"on":false,"drawn":false}}
+ok   land-water true false ["河流网络参考数据（静态）","湖泊与水库参考数据（静态）"] {"rivers":{"on":true,"drawn":true},"lakes":{"on":false,"drawn":false}}
+ok   land-water true true ["河流网络参考数据（静态）","湖泊与水库参考数据（静态）"] {"rivers":{"on":true,"drawn":true},"lakes":{"on":true,"drawn":true}}
+ok   land-water false true ["河流网络参考数据（静态）","湖泊与水库参考数据（静态）"] {"rivers":{"on":false,"drawn":false},"lakes":{"on":true,"drawn":true}}
+ok   land-water false false ["河流网络参考数据（静态）","湖泊与水库参考数据（静态）"] {"rivers":{"on":false,"drawn":false},"lakes":{"on":false,"drawn":false}}
+ok   oceans false false ["潮汐实测与天文预报","海平面异常日分析"] {"tides":{"on":false,"drawn":null},"sla":{"on":false,"drawn":null}}
+ok   oceans true false ["潮汐实测与天文预报","海平面异常日分析"] {"tides":{"on":true,"drawn":null},"sla":{"on":false,"drawn":null}}
+ok   oceans true true ["潮汐实测与天文预报","海平面异常日分析"] {"tides":{"on":true,"drawn":null},"sla":{"on":true,"drawn":null}}
+ok   oceans false true ["潮汐实测与天文预报","海平面异常日分析"] {"tides":{"on":false,"drawn":null},"sla":{"on":true,"drawn":null}}
+ok   oceans false false ["潮汐实测与天文预报","海平面异常日分析"] {"tides":{"on":false,"drawn":null},"sla":{"on":false,"drawn":null}}
+fails 0 errors 0
