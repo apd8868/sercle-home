@@ -26,7 +26,7 @@ process.on('exit',unlock);
 // Estimate from run-v2-b: renderer ~2.5 GB + browser ~2.4 GB + GPU process -> 6 GB, VRAM ~2 GB.
 {const {execFileSync}=await import('node:child_process');
  const PY='C:/Users/apd88/AppData/Local/Programs/Python/Python312/python.exe',GATE='C:/Sercle-Test-VMs/Sercle-AE-V1/host/host_resource_gate.py';
- try{console.log(new Date().toISOString(),'gate:',execFileSync(PY,[GATE,'--per-worker-gb','6','--vram-gb','2','--want','1','--name','earth-soak-pro001','--owner-pid',String(process.pid),'--max-wait','7200'],{encoding:'utf8',windowsHide:true}).trim().slice(0,300));}
+ try{console.log(new Date().toISOString(),'gate:',execFileSync(PY,[GATE,'--per-worker-gb',String(process.env.SOAK_GATE_GB||6),'--vram-gb','2','--want','1','--name','earth-soak-pro001','--owner-pid',String(process.pid),'--max-wait','7200'],{encoding:'utf8',windowsHide:true}).trim().slice(0,300));}
  catch(e){console.error(new Date().toISOString(),'gate refused or timed out:',String(e.stdout||e.message).slice(0,300));process.exit(4);}}
 fs.mkdirSync(OUT,{recursive:true});
 let seg=1;const log=o=>fs.appendFileSync(path.join(OUT,'seg-'+String(seg).padStart(2,'0')+'.jsonl'),JSON.stringify({t:new Date().toISOString(),...o})+'\n');

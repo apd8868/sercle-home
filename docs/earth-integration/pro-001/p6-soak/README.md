@@ -21,4 +21,10 @@ The candidate cannot run on its own: it must be laid over the complete productio
 Nothing has been deployed.
 
 ## 24 h run
-Started 2027-01-01 ~15:05 PT; results are added when it ends.
+- Part 1: started 2027-01-01 15:02 PT (gate 6 GB). Stopped cleanly at minute 52 (15:55 PT) at the request of the AE-V1
+  VM session, to free memory for an Owner-approved 33 GB run at 22:30 PT (the Owner's standing rule lets the VM pause
+  Earth work). 52 minutes: 52–60 fps, 0 page errors, WebGL context live, first partial outage (GIBS/PacIOOS failing,
+  minutes 30–39) passed with no errors; at minute 40 five EOX tile connection resets (the host network issue in
+  p6-buttons), imagery retried. Memory at minute 45: about 2.0 GB working set, 2.4 GB private. File: 24h-part1-stopped-for-VM.jsonl.
+- Part 2: a fresh 24 h run restarts on the VM's go-ahead (about 23:00 PT) with a 5 GB request (SOAK_GATE_GB=5, the
+  previous 24 h peak). Results are added when it ends.
