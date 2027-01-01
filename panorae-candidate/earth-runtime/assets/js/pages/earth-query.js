@@ -345,7 +345,7 @@ function render(state){
  const onUp=e=>{
   if(!down||!e.isPrimary)return;
   const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;
-  if(moved<6&&dt<450)void query(e.clientX,e.clientY);
+  if(moved<6&&dt<450){const c=window.EarthResearch&&pick(e.clientX,e.clientY);if(c&&window.EarthResearch.capture(c))return;void query(e.clientX,e.clientY);}
  };
  // Cursor readout: local terrain tiles only, throttled; no network request per move.
  let pending=null,busy=false,inside=false;

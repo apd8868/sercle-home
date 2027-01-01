@@ -1,0 +1,73 @@
+{
+ "when": "2027-01-01T15:31:27.438Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "name": "research-lab opens the globe runtime",
+   "ok": true,
+   "info": null
+  },
+  {
+   "name": "London-Paris geodesic ~344 km (WGS84)",
+   "ok": true,
+   "info": {
+    "l": "空间测量 · 测地距离、方位、面积分析工具",
+    "t": 343923.1200906852,
+    "s": "Spatial measurement: 2 points · total 343.92 km · segments: 343.92 km at 148.0° · geodesic on the WGS84 ellipsoid (Cesium EllipsoidGeodesic); bearings are initial azimuths from north; area by spherical excess on the authalic sphere · export as GeoJSON"
+   }
+  },
+  {
+   "name": "1x1 degree square at the equator ~12,364 km2",
+   "ok": true,
+   "info": {
+    "a": 12363711935.191166,
+    "s": "Spatial measurement: 4 points · total 443.77 km (closed) · segments: 111.32 km at 90.0°; 110.57 km at 0.0°; 111.30 km at 270.0° · area 12,364 km² · geodesic on the WGS84 ellipsoid (Cesium EllipsoidGeodesic); bearings are initial azimuths from north; area by spherical excess on the authalic sphere · export as GeoJSON"
+   }
+  },
+  {
+   "name": "GeoJSON export: closed Polygon with area and datum",
+   "ok": true,
+   "info": {
+    "tool": "Panorae Research Lab measurement",
+    "datum": "WGS84",
+    "length_m": 443770.9,
+    "area_m2": 12363711935,
+    "area_method": "spherical excess, authalic sphere R=6371007.2 m",
+    "created": "2027-01-01T15:30:59.311Z"
+   }
+  },
+  {
+   "name": "a real click adds a point instead of opening the point query",
+   "ok": true,
+   "info": {
+    "n": 1,
+    "q": true
+   }
+  },
+  {
+   "name": "Atlantic section: seabed below -4000 m, ocean temperature at depth",
+   "ok": true,
+   "info": {
+    "l": "垂直剖面 · 地形与海洋温度分析工具",
+    "sec": {
+     "n": 64,
+     "minh": -5548.8624805329055,
+     "wet": 64,
+     "rects": 497
+    },
+    "s": "Vertical cross-section: 5192.1 km, 64 samples · elevation -5549 to 0 m (Terrain Tiles on land, ETOPO1 at sea, zoom 10, EGM96) · ocean temperature 2.2 to 18.6 °C (WOA23 annual mean, NOAA NCEI, 1°, 10 depths) · samples spaced by geodesic distance"
+   }
+  },
+  {
+   "name": "both off: panel removed, clicks go back to the point query",
+   "ok": true,
+   "info": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}
