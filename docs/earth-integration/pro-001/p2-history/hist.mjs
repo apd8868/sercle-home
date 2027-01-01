@@ -37,6 +37,17 @@ s=await st('paleosealevel-status');const slx=await earth().evaluate(()=>document
 ok('paleo sea level at 250 Ma: v0 only, v1 (330-550 Ma) unavailable',!!l&&/Paleo sea level at 250 Ma: \+\d+ m eustatic/.test(s||'')&&/v1 \(purple, 330–550 Ma\) unavailable/.test(slx||''),{l,s,slx});
 await earth().evaluate(()=>window.EarthHistory.setTime(400));await p.waitForTimeout(8000);const s4=await st('paleosealevel-status');ok('paleo sea level at 400 Ma: both versions',/Paleo sea level at 400 Ma: \+\d+ m \(v1 \+\d+ m\)/.test(s4||''),s4);
 await p.screenshot({path:`${OUT}/sealevel-400.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+for(const r of ['^化石与灭绝|^Fossils and extinction','^古气候|^Paleoclimate','^古海平面|^Paleo sea level'])await tick(r);
+await earth().evaluate(()=>window.EarthHistory.setTime(600));
+const lm=await tick('^地球与月球形成|^Earth & Moon formation'),lo=await tick('^生命起源|^Origin of life');await p.waitForTimeout(35000);
+const sm=await st('earthmoon-status'),so=await st('origin-status');
+const ee=await earth().evaluate(()=>({m:document.querySelectorAll('.early-earthmoon li').length,o:document.querySelectorAll('.early-origin li').length,shm:window.EarthHistory.shown('earthmoon'),sho:window.EarthHistory.shown('origin'),txt:document.querySelector('.early-origin li')?.textContent}));
+ok('Earth & Moon formation: 6 events, 3 localities moved to 600 Ma',!!lm&&ee.m===6&&ee.shm&&/6 dated events .*3 localities on the globe moved to 600 Ma/.test(sm||''),{lm,sm,ee});
+ok('Origin of life: 10 events, 4 localities, disputed labelled',!!lo&&ee.o===10&&ee.sho&&/10 dated events \(\d+ disputed/.test(so||'')&&/4 localities/.test(so||''),{lo,so});
+await p.screenshot({path:`${OUT}/early-earth-600.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+await tick('^地球与月球形成|^Earth & Moon formation');await p.waitForTimeout(3000);
+const off=await earth().evaluate(()=>({sh:window.EarthHistory.shown('earthmoon'),pn:!!document.querySelector('.early-earthmoon')}));
+ok('Earth & Moon off: markers and panel removed',!off.sh&&!off.pn&&!(await st('earthmoon-status')),off);
 const feed=()=>p.evaluate(()=>document.querySelector('#planet-info .feed')?.textContent||'');
 let f=await feed();ok('data panel: no off-page core layers',!/USGS|EONET|GFS|IMERG/.test(f)&&/Ancient continents/.test(f),f.slice(0,300));
 await p.goto('https://panorae.sercle.com/#global-events',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(20000);

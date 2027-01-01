@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T14:24:14.397Z",
+ "when": "2027-01-01T14:44:31.154Z",
  "kind": "headless simulation",
  "errors": [],
  "res": [
@@ -103,14 +103,45 @@
    "info": "Paleo sea level at 400 Ma: +91 m (v1 +94 m) eustatic, relative to present · PANALESIS model, Franziskakis et al. 2025, Zenodo 15396265, CC BY 4.0 · interpolated between published ages · model output, not observation"
   },
   {
+   "name": "Earth & Moon formation: 6 events, 3 localities moved to 600 Ma",
+   "ok": true,
+   "info": {
+    "lm": "地球与月球形成 · 定年事件与最古老岩石参考数据（静态）",
+    "sm": "Earth & Moon formation: 6 dated events (2 disputed or debated, labelled), 3 localities on the globe moved to 600 Ma with MERDITH2021 (rocks predate the 1000 Ma model limit) · ages from cited literature · coordinates Wikidata (CC0)",
+    "ee": {
+     "m": 6,
+     "o": 10,
+     "shm": true,
+     "sho": true,
+     "txt": "Last universal common ancestor (LUCA), molecular-clock estimate — 4.2 Ga (4.33 Ga–4.09 Ga) · model estimate · Moody et al. 2024, Nature Ecol. Evol. 8, 1654 · no open coordinate, not on the map"
+    }
+   }
+  },
+  {
+   "name": "Origin of life: 10 events, 4 localities, disputed labelled",
+   "ok": true,
+   "info": {
+    "lo": "生命起源 · 最早生命证据参考数据（静态）",
+    "so": "Origin of life: 10 dated events (2 disputed or debated, labelled), 4 localities on the globe moved to 600 Ma with MERDITH2021 (rocks predate the 1000 Ma model limit) · ages from cited literature · coordinates Wikidata (CC0)"
+   }
+  },
+  {
+   "name": "Earth & Moon off: markers and panel removed",
+   "ok": true,
+   "info": {
+    "sh": false,
+    "pn": false
+   }
+  },
+  {
    "name": "data panel: no off-page core layers",
    "ok": true,
-   "info": "Paleoclimate at 400 Ma: global mean surface temperature 17.34 °C (nearest map 400 Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C\nPaleo sea level at 400 Ma: +91 m (v1 +94 m) eustatic, relativ"
+   "info": "Origin of life: 10 dated events (2 disputed or debated, labelled), 4 localities on the globe moved to 600 Ma with MERDITH2021 (rocks predate the 1000 Ma model limit) · ages from cited literature · coordinates Wikidata (CC0)\nAncient continents at 600 Ma (Proterozoic › Neoproterozoic › Ediacaran): 123"
   },
   {
    "name": "data panel: on-page core layers still listed (global events)",
    "ok": true,
-   "info": "USGS · M4.5+ · 24 h · 5 · 14:23:31 UTC\nNASA EONET · 风暴与火山 · 36 · 14:21:31 UTC\nCesium · 三维地球"
+   "info": "USGS · M4.5+ · 24 h · 5 · 14:44:10 UTC\nNASA EONET · 风暴与火山 · 36 · 14:41:12 UTC\nCesium · 三维地球"
   }
  ]
 }

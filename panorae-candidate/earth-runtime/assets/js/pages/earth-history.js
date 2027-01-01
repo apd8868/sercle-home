@@ -180,14 +180,53 @@ async function refresh(){
  pn.querySelector('.history-info').textContent=(lab||'')+' · reconstructions: MERDITH2021, 0–1000 Ma';
 }
 function setTime(t){ma=Math.max(0,Math.min(MAX,Math.round(t/5)*5));clearTimeout(timer);
- timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);void paleoclimate();void sealevel();},150);void refresh();}
+ timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);void paleoclimate();void sealevel();for(const k of ['earthmoon','origin'])if(window.EarthLayerControl?.isOn(k))void early(ctx.C,ctx.viewer,k);},150);void refresh();}
 let lastIcs='';
+// Early Earth (Earth & Moon formation; origin of life): cited event ages on a 4.6 Ga timeline, and the localities that
+// have a Wikidata coordinate (CC0) as markers, moved with MERDITH2021 to the slider time (their rocks are older than the
+// 1000 Ma model limit, so this is where the site sits at the shown time, not where it formed).
+let eeP=null;const eePanels={};
+const eeData=()=>eeP||(eeP=fetch('assets/data/earth/early-earth.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('early-earth '+r.status);return r.json();}).catch(e=>{eeP=null;throw e;}));
+const EE={earthmoon:['Earth & Moon formation','地球与月球形成','#c39bff'],origin:['Origin of life','生命起源','#7ee081']};
+async function early(C,viewer,k){
+ const stat=m=>window.EarthStatus?.set(k+'-status',m);
+ if(!window.EarthLayerControl?.isOn(k)){drop(viewer,k);eePanels[k]?.remove();delete eePanels[k];stat('');return;}
+ try{const j=await eeData(),E=j[k],[en,,col]=EE[k];
+  const locs=E.filter(e=>e.loc);let pos=locs.map(e=>[e.loc[1],e.loc[0]]),moved=false;
+  try{if(locs.length&&ma>0){const body=new URLSearchParams({points:pos.map(p=>p[0]+','+p[1]).join(','),time:String(ma),model:MODEL});
+   const r=await fetch(GWS+'reconstruct/reconstruct_points/',{method:'POST',body,signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error('GPlates '+r.status);return r.json();});
+   const c=r.coordinates||[];if(c.length===pos.length){pos=c.map((p,q)=>Math.abs(p[0])<=180&&Math.abs(p[1])<=90?p:pos[q]);moved=true;}}}catch(e){}
+  if(!window.EarthLayerControl?.isOn(k))return;
+  drop(viewer,k);const pc=new C.PointPrimitiveCollection(),lc=new C.LabelCollection(),grp=new C.PrimitiveCollection();
+  locs.forEach((e,q)=>{const p=C.Cartesian3.fromDegrees(pos[q][0],pos[q][1]);pc.add({position:p,pixelSize:11,color:C.Color.fromCssColorString(col),outlineColor:C.Color.BLACK,outlineWidth:2});
+   lc.add({position:p,text:fmt(e.ma)+' · '+e.en.split(':').pop().split(',').pop().trim(),font:'12px sans-serif',fillColor:C.Color.WHITE,outlineColor:C.Color.BLACK,outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new C.Cartesian2(10,-8),disableDepthTestDistance:0});});
+  grp.add(pc);grp.add(lc);prims[k]=viewer.scene.primitives.add(grp);
+  let pn=eePanels[k];if(!pn){pn=eePanels[k]=document.createElement('section');pn.className='prem-panel early-panel early-'+k;const h=document.createElement('strong');h.textContent=en+' · timeline 4.6 Ga to 0.5 Ga';pn.appendChild(h);document.body.appendChild(pn);}
+  pn.querySelectorAll('svg,ol,p').forEach(x=>x.remove());
+  const NS='http://www.w3.org/2000/svg',W=380,Ht=46,X=a=>12+(4600-a)/4100*(W-24);
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+Ht);s.setAttribute('width',String(W));s.setAttribute('height',String(Ht));
+  const el=(n,a,t)=>{const x=document.createElementNS(NS,n);for(const q in a)x.setAttribute(q,a[q]);if(t)x.textContent=t;s.appendChild(x);return x;};
+  el('line',{x1:12,x2:W-12,y1:20,y2:20,stroke:'#3a4556','stroke-width':2});
+  for(const g of [4.5,4,3.5,3,2.5,2,1.5,1,0.5])el('text',{x:X(g*1000),y:42,fill:'#9aa4b2','font-size':9,'text-anchor':'middle'},g+' Ga');
+  E.forEach((e,q)=>{if(e.range)el('line',{x1:X(e.range[0]),x2:X(e.range[1]),y1:20,y2:20,stroke:col,'stroke-width':6,'stroke-opacity':.45});
+   const c=el('circle',{cx:X(e.ma),cy:20,r:3.5,fill:col,stroke:'#000'});const t=document.createElementNS(NS,'title');t.textContent=e.en+' · '+fmt(e.ma);c.appendChild(t);
+   el('text',{x:X(e.ma),y:11-(q%2)*0,fill:'#cfd6df','font-size':8,'text-anchor':'middle'},String(q+1));});
+  if(ma>=500)el('line',{x1:X(ma),x2:X(ma),y1:6,y2:30,stroke:'#ffd166','stroke-width':2});
+  pn.appendChild(s);
+  const ol=document.createElement('ol');
+  for(const e of E){const li=document.createElement('li');li.textContent=e.en+' — '+fmt(e.ma)+(e.range?' ('+fmt(e.range[0])+'–'+fmt(e.range[1])+')':'')+' · '+e.status+' · '+e.ref+(e.loc?'':' · no open coordinate, not on the map');ol.appendChild(li);}
+  pn.appendChild(ol);
+  const n=locs.length,dis=E.filter(e=>/disputed|debated/.test(e.status)).length;
+  stat(en+': '+E.length+' dated events ('+dis+' disputed or debated, labelled), '+n+' localities on the globe'+(moved?' moved to '+fmt(ma)+' with MERDITH2021 (rocks predate the 1000 Ma model limit)':' at present-day positions')+' · ages from cited literature · coordinates Wikidata (CC0)');}
+ catch(e){window.EarthStatus?.fail(k+'-status',EE[k][0],'early-earth.json',e);}
+}
 async function sync(C,viewer,on){
  ctx={C,viewer};
  const icsKeys=['ics:hadean','ics:archean','ics:proterozoic','ics:phanerozoic','ics:paleozoic','ics:mesozoic','ics:cenozoic'].filter(on);
- const any=on('paleocoast')||on('paleoplates')||on('fossils')||on('paleoclimate')||on('paleosealevel')||icsKeys.length;
+ const any=on('paleocoast')||on('paleoplates')||on('fossils')||on('paleoclimate')||on('paleosealevel')||on('earthmoon')||on('origin')||icsKeys.length;
  showPanel(!!any);
  void paleoclimate();void sealevel();
+ for(const k of ['earthmoon','origin'])if(!on(k)||!prims[k])void early(C,viewer,k);
  if(!on('fossils')){drop(viewer,'fossils');divPanel?.remove();divPanel=null;window.EarthStatus?.set('fossils-status','');}else if(!prims.fossils)void fossils(C,viewer);
  for(const k of ['paleocoast','paleoplates']){
   if(!on(k)){drop(viewer,k);window.EarthStatus?.set(k+'-status','');}

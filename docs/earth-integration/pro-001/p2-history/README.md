@@ -39,10 +39,21 @@
   to compare. Shown as published, with a note in the panel — not smoothed or removed.
 - Panel placed bottom right (first placement overlapped the diversity panel). hist.json 12/12, 0 page errors.
 
-## P2.6d Paleo sea level (2027-01-01 ~06:30 PT)
+## P2.6d Paleo sea level (2027-01-01 ~06:22 PT)
 - Franziskakis et al. 2025 PANALESIS/TopoChronia sea-level summaries (Zenodo 15396265, CC BY 4.0). Only the 3.8 KB
   summary zip was read from the 1.3 GB archive, with HTTP range requests (remzip.py); dSL column → paleosealevel.json.
 - v0 0–545 Ma and v1 330–550 Ma drawn as two curves; values interpolated between published ages, "unavailable" outside
   each range. Model output, not a proxy record; the model's −12 m at 0 Ma is stated in the panel.
 - 250 Ma: +68 m (v1 unavailable); 400 Ma: +91 m (v1 +94 m). First test wrongly expected v1 at 250 Ma; the app was right.
 - hist.json 14/14, 0 page errors.
+
+## P2.6e Earth & Moon formation, origin of life (2027-01-01 ~06:50 PT)
+- Two layers, each with its own markers, panel and status: `earthmoon` (6 dated events) and `origin` (10 events).
+  Ages and ranges from cited peer-reviewed papers (one citation per event); disputed or debated evidence is labelled.
+- Locality coordinates only from Wikidata P625 (CC0, one bulk request saved as wikidata-localities.json). Six
+  formations have no Wikidata coordinate (Dresser, Strelley Pool, Gunflint, Francevillian not used), so they are
+  listed with "no open coordinate, not on the map" — no coordinate was typed by hand.
+- Markers are moved to the slider time with MERDITH2021 (the rocks predate the 1000 Ma model limit; the status says so).
+- Layout: panels shortened and shifted so they clear the time panel and the globe. hist.json 17/17, 0 page errors,
+  including turning Earth & Moon off (markers, panel and status removed).
+- With this, every Earth history ledger item is connected; P2.6 complete.
