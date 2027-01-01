@@ -3,6 +3,8 @@
 import {open} from '../tools/cand-context.mjs';import fs from 'fs';
 const OUT=process.argv[2]||'out';const only=(process.argv[3]||'').split(',').filter(Boolean);fs.mkdirSync(OUT,{recursive:true});
 const CASES=[
+ ['oceans','^深海温度|^Temperature at depth','woatemp',[0,-150,2e7],()=>window.EarthWoa.shown('woatemp'),async()=>({pacific:await window.EarthWoa.at('woatemp',0.5,-150.5),redsea1000:(await window.EarthWoa.at('woatemp',21.5,38.5)),land:(await window.EarthWoa.at('woatemp',40,-100)).value})],
+ ['oceans','^溶解氧|^Dissolved oxygen','woaoxygen',[10,-100,2e7],()=>window.EarthWoa.shown('woaoxygen'),async()=>({omz:(await window.EarthWoa.at('woaoxygen',10.5,-100.5)).profile,panel:!!document.querySelector('.woa-panel')})],
  ['climate-cryosphere','^冰川与冰盖|^Glaciers and ice','glaciers',[66,-30,5e6],()=>window.EarthGlaciers.shown(),async()=>({vatna:await window.EarthGlaciers.at(64.4,-16.8),ross:await window.EarthGlaciers.at(-81,-175),paris:await window.EarthGlaciers.at(48.85,2.35)})],
  ['climate-cryosphere','^大气二氧化碳|^Atmospheric CO','co2',[20,-150,2e7],()=>window.EarthCO2.shown(),()=>window.EarthCO2.latest()],
 ];
@@ -12,7 +14,9 @@ for(const [pg,re,k,view,shown,probe] of CASES.filter(c=>!only.length||only.inclu
  if(pg!==page){await p.goto('https://panorae.sercle.com/#'+pg,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(14000);page=pg;}
  const label=await p.evaluate(([src])=>{const r=new RegExp(src);const i=[...document.querySelectorAll('input[data-variable]')].find(i=>r.test(i.closest('label')?.textContent||''));if(!i)return null;if(!i.checked)i.click();return i.closest('label').textContent.trim()},[re]);
  await earth().evaluate(v=>window.EarthView.location(...v),view);await p.waitForTimeout(16000);
- const st=await earth().evaluate(async ([k,s,q])=>{const l=document.querySelector('.panel-note .'+k+'-status');let near=null;try{near=await eval('('+q+')')();}catch(e){near='ERR '+e.message;}return {on:window.EarthLayerControl.isOn(k),shown:eval('('+s+')')(),status:l&&!l.hidden?l.textContent:null,near};},[k,String(shown),String(probe)]);
+ const base=await earth().evaluate(k=>{const l=document.querySelector('.panel-note .'+k+'-status');return {on:window.EarthLayerControl.isOn(k),status:l&&!l.hidden?l.textContent:null};},k);
+ const shownV=await earth().evaluate(shown).catch(e=>'ERR '+e.message);let near=null;try{near=await earth().evaluate(probe);}catch(e){near='ERR '+e.message;}
+ const st={...base,shown:shownV,near};
  await p.screenshot({path:`${OUT}/${k}.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
  const ok=!!label&&st.on&&st.shown&&!!st.status&&!/unavailable/.test(st.status);
  res.push({page:pg,k,label,ok,...st});console.log(ok?'ok  ':'FAIL',k,JSON.stringify(label),'|',st.status,'|',JSON.stringify(st.near).slice(0,260));
