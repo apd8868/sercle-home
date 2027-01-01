@@ -268,3 +268,4 @@
 - P2.7e future continents (MULLER2019 extrapolation). P2.7 complete. Totals: 194 connected, 6 to connect, 10 blocked.
 - P2.8a spatial measurement + vertical cross-section (Research Lab globe tools). Totals: 196 connected, 4 to connect, 10 blocked.
 - P2.8b time series + dataset comparison + uncertainty (NASA POWER, CSP + power.larc.nasa.gov). P2.8 complete. Totals: 199 connected, 1 to connect, 10 blocked.
+- CME connected keyless (SWPC WSA-Enlil live + CDAW LASCO catalog). Totals: 200 connected, 0 to connect, 10 blocked.

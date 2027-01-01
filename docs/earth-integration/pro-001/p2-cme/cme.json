@@ -1,0 +1,46 @@
+{
+ "when": "2027-01-01T15:44:13.511Z",
+ "kind": "headless simulation",
+ "res": [
+  {
+   "name": "CME layer on its own key with forecast and catalog in status",
+   "ok": true,
+   "info": {
+    "l": "日冕物质抛射 · WSA-Enlil 预报与 LASCO 目录参考模型",
+    "s": "Coronal mass ejections · forecast: No CME material at Earth in the model run (2026-12-29 02:00 UTC to 2027-01-05 02:00 UTC) (NOAA SWPC WSA-Enlil, live) · observed: 1490 CMEs catalogued 2025-11 to 2026-08, 44 full halos (can be Earth-directed), fastest 1842 km/s on 2026-01-18 (SOHO/LASCO CME catalog, CDAW: NASA, CUA, NRL) · no API key used"
+   }
+  },
+  {
+   "name": "live Enlil run parsed, speed curve drawn, 6 latest halos listed",
+   "ok": true,
+   "info": {
+    "arr": [],
+    "svg": 1,
+    "li": 6
+   }
+  },
+  {
+   "name": "synthetic unit check: one arrival 06:00-18:00 on 2 Jan, peak 800 km/s",
+   "ok": true,
+   "info": [
+    {
+     "start": "2027-01-02T06:00:00.000Z",
+     "end": "2027-01-02T18:00:00.000Z",
+     "vmax": 800,
+     "nmax": 15
+    }
+   ]
+  },
+  {
+   "name": "off removes panel and status",
+   "ok": true,
+   "info": null
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,21 @@
+// EARTH-PRO-001 CME (space-weather-solaractivity-2), headless simulation. CAND=<panorae-candidate> node cme.mjs <out>
+import {open} from '../tools/cand-context.mjs';import fs from 'fs';
+const OUT=process.argv[2]||'out';fs.mkdirSync(OUT,{recursive:true});
+const {b,p,errors}=await open();const res=[];
+const earth=()=>p.frames().find(f=>f.url().includes('/earth-runtime/'));
+const tick=re=>p.evaluate(src=>{const r=new RegExp(src);const i=[...document.querySelectorAll('input[data-variable]')].find(i=>r.test(i.closest('label')?.textContent||''));if(!i)return null;i.click();return i.closest('label').textContent.trim()},re);
+const st=c=>earth().evaluate(c=>{const l=document.querySelector('.panel-note .'+c);return l&&!l.hidden?l.textContent:null},c);
+const ok=(name,cond,info)=>{res.push({name,ok:!!cond,info});console.log(cond?'ok  ':'FAIL',name,'|',JSON.stringify(info).slice(0,500));};
+await p.goto('https://panorae.sercle.com/#space-weather',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(18000);
+const l=await tick('^日冕物质抛射|^Coronal mass ejections');await p.waitForTimeout(20000);
+const s=await st('cme-status');
+ok('CME layer on its own key with forecast and catalog in status',!!l&&/WSA-Enlil, live/.test(s||'')&&/1490 CMEs catalogued 2025-11 to 2026-08, 44 full halos/.test(s||''),{l,s});
+const a=await earth().evaluate(()=>({arr:window.EarthCme.arrivals(),svg:document.querySelectorAll('.cme-panel svg polyline').length,li:document.querySelectorAll('.cme-panel li').length}));
+ok('live Enlil run parsed, speed curve drawn, 6 latest halos listed',Array.isArray(a.arr)&&a.svg===1&&a.li===6,a);
+const syn=await earth().evaluate(()=>{const t0=Date.UTC(2027,0,1),S=[];for(let h=0;h<72;h++){const c=h>=30&&h<42?0.05+0.01*(h-30):0;S.push({t:new Date(t0+h*36e5),v:400+(c?300:0)+(h===35?100:0),n:5+(c?10:0),c});}const a=window.EarthCme.detect(S);return a.map(x=>({start:x.start.toISOString(),end:x.end.toISOString(),vmax:x.vmax,nmax:x.nmax}));});
+ok('synthetic unit check: one arrival 06:00-18:00 on 2 Jan, peak 800 km/s',syn.length===1&&syn[0].start==='2027-01-02T06:00:00.000Z'&&syn[0].end==='2027-01-02T18:00:00.000Z'&&syn[0].vmax===800,syn);
+await p.screenshot({path:`${OUT}/cme.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+await tick('^日冕物质抛射|^Coronal mass ejections');await p.waitForTimeout(1500);
+ok('off removes panel and status',await earth().evaluate(()=>!document.querySelector('.cme-panel'))&&!(await st('cme-status')),null);
+ok('no page errors',errors.length===0,errors.slice(0,5));
+fs.writeFileSync(`${OUT}/cme.json`,JSON.stringify({when:new Date().toISOString(),kind:'headless simulation',res,errors},null,1));console.log('pass',res.filter(r=>r.ok).length,'/',res.length);await b.close();

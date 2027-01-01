@@ -12,7 +12,7 @@
 - Fix: distances were rounded to whole km above 100 km; now two decimals (one above 1,000 km).
 - rl.json 8/8, 0 page errors (headless simulation), including a real mouse click.
 
-## P2.8b Time series, dataset comparison, uncertainty (2027-01-01 ~07:40 PT)
+## P2.8b Time series, dataset comparison, uncertainty (2027-01-01 ~07:36 PT)
 - CSP: runtime connect-src gains the exact host https://power.larc.nasa.gov only (NASA POWER; CORS `*`; NASA open
   data, citation requested, no use restriction). Direct browser request, no relay.
 - Time series at the last clicked point: POWER monthly T2M and corrected precipitation since 1981 (MERRA-2,
