@@ -1249,7 +1249,7 @@
   "engine": "gfs:gust",
   "source": "NOAA GFS GUST surface via approved GFS relay (same relay, new field)",
   "licence": "public domain",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -1258,7 +1258,8 @@
   "query": "record on connection",
   "timeline": "record on connection",
   "export": "record on connection",
-  "test": "pending"
+  "test": "pending",
+  "blocker": "Needs Owner approval to widen the approved GFS upper-wind relay (api/earth-upper-wind, approved for fixed u/v isobaric queries by level and grid) with one more fixed query, Wind_speed_gust_surface from the same UCAR THREDDS dataset (checked: 69 KB NetCDF3 at 2 deg). UCAR THREDDS sends no CORS header and the PacIOOS ERDDAP GFS dataset has no gust variable."
  },
  {
   "id": "weather-severeweatherair-4",
@@ -1270,7 +1271,7 @@
   "engine": "fronts",
   "source": "NOAA WPC coded surface bulletin (new host) or GFS-derived thermal front parameter (computed, labelled)",
   "licence": "public domain",
-  "status": "TODO",
+  "status": "BLOCKED",
   "coverage": "record on connection",
   "resolution": "record on connection",
   "update": "record on connection",
@@ -1279,7 +1280,8 @@
   "query": "record on connection",
   "timeline": "record on connection",
   "export": "record on connection",
-  "test": "pending"
+  "test": "pending",
+  "blocker": "No source usable without a new relay: WPC coded surface bulletin (www.wpc.ncep.noaa.gov / tgftp.nws.noaa.gov) sends no CORS header. A thermal-front-parameter diagnostic from GFS 2 m temperature (PacIOOS ERDDAP, approved host) was built and tested on 2027-01-01 but rejected on quality: over the ocean 2 m temperature follows SST and misses the analysed Atlantic cold front, leaving mostly polar noise (record in earth-ae-tasks/pro-001/events/fronts-attempt). Owner decision: approve a fixed WPC bulletin relay, or widen the GFS relay with 850 hPa temperature and humidity for a proper theta-w front diagnostic."
  },
  {
   "id": "oceans-earth-depthsource",
