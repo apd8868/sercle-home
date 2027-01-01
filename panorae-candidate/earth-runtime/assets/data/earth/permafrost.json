@@ -1,0 +1,23 @@
+{
+ "source": "Obu et al. 2019 (PANGAEA 888600), Northern Hemisphere permafrost 2000-2016, 10 km, CC BY 3.0, ESA GlobPermafrost",
+ "png": {
+  "north": 90,
+  "south": 25,
+  "res": 0.1
+ },
+ "grid": {
+  "lat0": 89.875,
+  "lon0": -179.875,
+  "res": 0.25,
+  "nlat": 260,
+  "nlon": 1440,
+  "order": "[PerProb x1000, MAGT x100], rows north to south; int16 LE, -32768 = no data"
+ },
+ "zones_million_km2": {
+  "continuous": 11.42,
+  "discontinuous": 3.47,
+  "sporadic": 4.4,
+  "isolated": 9.28,
+  "probability_weighted": 15.16
+ }
+}

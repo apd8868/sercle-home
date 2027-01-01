@@ -64,10 +64,18 @@
 - One Primitive with per-instance colours (no shared polyline material). Click: 18.3S 147.7E → 34.4 km to nearest reef;
   Denver → 2,724.7 km. reefs.json 1/1, 0 page errors. Page: Biosphere.
 
-## P2.5i Ocean pH / acidification (2027-01-01 ~05:30 PT)
+## P2.5i Ocean pH / acidification (2027-01-01 ~05:20 PT)
 - GLODAPv2.2016b mapped climatology (NOAA NCEI 0162565; "freely available" with citation), 223 MB archive, pH (total
   scale, in situ) and aragonite saturation Ω at the 10 WOA depths; bundled (woa/glodap*.{png,i16,json}, +2.9 MB).
   build_glodap.py (longitudes 20.5–379.5 rolled to −180..180). Normalised to 2002; status quotes the IPCC AR6 decline
   (0.016–0.019 per decade) rather than shifting values.
 - The WOA module now serves this key too (same depth panel). Click: 0.5N 150.5W pH 8.01 at 0 m → 7.68 at 500 m, Ω 0.83
   (undersaturated). ph.json 3/3 with the WOA temperature and oxygen regression, 0 page errors. Page: Oceans.
+
+## P2.5j Permafrost (2027-01-01 ~05:35 PT)
+- `earth-runtime/assets/js/pages/earth-permafrost.js` + `assets/data/earth/permafrost.{png,i16,json}` (1.6 MB,
+  build_permafrost.py): Obu et al. 2019 (PANGAEA 888600, CC BY 3.0), 10 km, EPSG:3995 resampled by inverse mapping;
+  formula checked against the file's own lat/lon (≤ 1 m). Zones from probability (≥90 / 50–90 / 10–50 / <10 %).
+- Area on the 0.25° grid 15.2 M km² probability-weighted vs 13.9 in the paper — stated in the status line, not adjusted.
+- Click: Yakutsk 99.8 % continuous, −6.0 °C; Fairbanks 22 % sporadic, +0.9 °C; Oslo none. 1/1, 0 page errors.
+- Surface runoff not connected: GRUN's figshare record states no licence; GLDAS / ERA5 need accounts.

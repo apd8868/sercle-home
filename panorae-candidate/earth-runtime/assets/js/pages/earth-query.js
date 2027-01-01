@@ -250,6 +250,7 @@ function render(state){
   if(window.EarthAlerts&&(layer('nwsalerts')||layer('gdacs'))){const a=window.EarthAlerts.query(p.lat,p.lon);
    if(layer('nwsalerts'))row(dl,'US weather alerts here',a.nws&&a.nws.length?a.nws.map(x=>x.event+' ('+x.severity+', until '+String(x.expires).slice(0,16).replace('T',' ')+')').join('; '):'none with a polygon at this point','NWS api.weather.gov · zone-based alerts not checked');
    if(a.gdacs)row(dl,'GDACS event',a.gdacs.name+' · '+a.gdacs.type+' · '+a.gdacs.level+' alert'+(a.gdacs.severity?' · '+a.gdacs.severity:''),'GDACS event '+a.gdacs.id+' from '+String(a.gdacs.from).slice(0,16).replace('T',' ')+' UTC · '+Math.round(a.gdacs.km)+' km away');}
+  if(layer('permafrost')){const g=state.permafrost;if(g&&!g.failed)row(dl,'Permafrost',g.outside?'outside the Northern Hemisphere map (25°N and north)':g.probability==null?'no data (sea, ice sheet or outside the model)':Math.round(g.probability*100)+' % probability · '+g.zone+(g.magt!=null?' · ground temperature '+g.magt.toFixed(1)+' °C':''),'Obu et al. 2019, 2000–2016 model, 0.25° cell');}
   if(layer('reefs')){const g=state.reef;if(g&&!g.failed)row(dl,'Nearest mapped reef',g.km<1?'on a mapped reef line':g.km.toLocaleString('en')+' km','Natural Earth 10m reefs · type not classified');}
   if(layer('precipanom')){const g=state.gpcp;if(g&&!g.failed)row(dl,'Precipitation '+g.month,g.value==null?'no data':g.value+' mm/day; anomaly '+(g.anomaly>=0?'+':'')+g.anomaly+' mm/day'+(g.percent!=null?' ('+(g.percent>=0?'+':'')+g.percent+' %)':'')+' vs 1991–2020 mean '+g.mean,'GPCP v2.3 monthly, 2.5° cell '+(g.cell||[]).join(', ')+' · NOAA NCEI CDR');}
   if(layer('gbif')){const g=state.gbif;if(g&&!g.failed)row(dl,'Species within 10 km',g.records?g.records.toLocaleString('en')+' records; most recorded: '+g.top.map(t=>t[0]+' '+t[1]).join('; '):'no CC0 / CC BY records','GBIF.org occurrence search · CC0 and CC BY only');}
@@ -319,6 +320,7 @@ function render(state){
    fill(get(window.EarthSnow&&layer('snow'),()=>window.EarthSnow.point(p.lat,p.lon,pixel)),v=>{state.snow=v;}),
    fill(get(window.EarthTectonics&&(layer('plates')||layer('platevel')),()=>window.EarthTectonics.nearest(p.lat,p.lon)),v=>{state.plate=v;}),
    fill(get(window.EarthTectonics&&layer('faults'),()=>window.EarthTectonics.nearestFault(p.lat,p.lon)),v=>{state.fault=v;}),
+   fill(get(window.EarthPermafrost&&layer('permafrost'),()=>window.EarthPermafrost.at(p.lat,p.lon)),v=>{state.permafrost=v;}),
    fill(get(window.EarthReefs&&layer('reefs'),()=>window.EarthReefs.nearest(p.lat,p.lon)),v=>{state.reef=v;}),
    fill(get(window.EarthGpcp&&layer('precipanom'),()=>window.EarthGpcp.at(p.lat,p.lon)),v=>{state.gpcp=v;}),
    fill(get(window.EarthGbif&&layer('gbif'),()=>window.EarthGbif.at(p.lat,p.lon)),v=>{state.gbif=v;}),

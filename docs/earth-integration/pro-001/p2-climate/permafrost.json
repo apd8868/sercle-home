@@ -1,0 +1,46 @@
+{
+ "when": "2027-01-01T13:29:31.653Z",
+ "kind": "headless simulation",
+ "cand": true,
+ "errors": [],
+ "res": [
+  {
+   "page": "climate-cryosphere",
+   "k": "permafrost",
+   "label": "永久冻土 · Obu 等 2019（2000–2016 模型）参考模型",
+   "ok": true,
+   "on": true,
+   "status": "Permafrost (Northern Hemisphere, 2000–2016 model): continuous 11.42, discontinuous 3.47, sporadic 4.4, isolated 9.28 million km²; probability-weighted area 15.16 million km² on this 0.25° grid (paper: 13.9) · darkest = continuous · Obu et al. 2019, ESA GlobPermafrost, CC BY 3.0",
+   "shown": true,
+   "near": {
+    "yakutsk": {
+     "probability": 0.998,
+     "magt": -6.03,
+     "zone": "continuous",
+     "cell": [
+      62.125,
+      129.625
+     ]
+    },
+    "oslo": {
+     "probability": 0,
+     "magt": 5.99,
+     "zone": "none",
+     "cell": [
+      59.875,
+      10.875
+     ]
+    },
+    "fairbanks": {
+     "probability": 0.217,
+     "magt": 0.94,
+     "zone": "sporadic",
+     "cell": [
+      64.875,
+      -147.625
+     ]
+    }
+   }
+  }
+ ]
+}
