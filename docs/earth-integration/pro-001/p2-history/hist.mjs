@@ -32,6 +32,11 @@ await earth().evaluate(()=>window.EarthHistory.setTime(250));l=await tick('^古�
 s=await st('paleoclimate-status');const pcx=await earth().evaluate(()=>document.querySelector('.pc-panel p')?.textContent||null);
 ok('paleoclimate at 250 Ma (end-Permian hothouse)',!!l&&/Paleoclimate at 250 Ma: global mean surface temperature 32\.86/.test(s||'')&&/Nearest map 250 Ma/.test(pcx||''),{l,s,pcx});
 await p.screenshot({path:`${OUT}/paleoclimate-250.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
+l=await tick('^古海平面|^Paleo sea level');await p.waitForTimeout(8000);
+s=await st('paleosealevel-status');const slx=await earth().evaluate(()=>document.querySelector('.sl-panel p')?.textContent||null);
+ok('paleo sea level at 250 Ma: v0 only, v1 (330-550 Ma) unavailable',!!l&&/Paleo sea level at 250 Ma: \+\d+ m eustatic/.test(s||'')&&/v1 \(purple, 330–550 Ma\) unavailable/.test(slx||''),{l,s,slx});
+await earth().evaluate(()=>window.EarthHistory.setTime(400));await p.waitForTimeout(8000);const s4=await st('paleosealevel-status');ok('paleo sea level at 400 Ma: both versions',/Paleo sea level at 400 Ma: \+\d+ m \(v1 \+\d+ m\)/.test(s4||''),s4);
+await p.screenshot({path:`${OUT}/sealevel-400.jpg`,quality:72,clip:{x:255,y:205,width:1045,height:650}});
 const feed=()=>p.evaluate(()=>document.querySelector('#planet-info .feed')?.textContent||'');
 let f=await feed();ok('data panel: no off-page core layers',!/USGS|EONET|GFS|IMERG/.test(f)&&/Ancient continents/.test(f),f.slice(0,300));
 await p.goto('https://panorae.sercle.com/#global-events',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForTimeout(20000);

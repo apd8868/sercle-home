@@ -46,3 +46,4 @@ html.embedded .globe-wrap .cesium-widget-credits{bottom:4px!important}
 .history-panel{max-width:330px}.history-panel input[type=range]{width:200px;vertical-align:middle}.history-panel output{margin-left:6px;font-variant-numeric:tabular-nums}.history-info,.history-cards p{margin:4px 0 0;font-size:12px;line-height:1.35}
 .div-panel{max-width:450px}
 .pc-panel{left:auto;right:14px;top:auto;bottom:44px;max-width:450px}
+.sl-panel{right:auto;left:14px;top:auto;bottom:44px;max-width:450px}

@@ -30,7 +30,7 @@
   unsorted stages (zigzag) → sorted; point query now returns null instead of 999.99 off-plate.
 - hist.json 11/11, 0 page errors.
 
-## P2.6c Paleoclimate (2027-01-01 ~06:35 PT)
+## P2.6c Paleoclimate (2027-01-01 ~06:15 PT)
 - Scotese et al. 2021 paleotemperature maps (Zenodo 8238875, CC BY 4.0; 100 stage-level 1° maps, 0–540 Ma). Global mean
   (cos-latitude weighted) and 10° zonal means computed by build_paleoclimate.py → `assets/data/earth/paleoclimate.json`.
   The maps use PALEOMAP geography, so they are not drawn on the MERDITH2021 continents; a curve and zonal bars are shown.
@@ -38,3 +38,11 @@
 - The dataset's 65 Ma map gives 8.09 °C, far below 60 Ma (22.16) and 70 Ma (20.76); the accompanying PDF has no table
   to compare. Shown as published, with a note in the panel — not smoothed or removed.
 - Panel placed bottom right (first placement overlapped the diversity panel). hist.json 12/12, 0 page errors.
+
+## P2.6d Paleo sea level (2027-01-01 ~06:30 PT)
+- Franziskakis et al. 2025 PANALESIS/TopoChronia sea-level summaries (Zenodo 15396265, CC BY 4.0). Only the 3.8 KB
+  summary zip was read from the 1.3 GB archive, with HTTP range requests (remzip.py); dSL column → paleosealevel.json.
+- v0 0–545 Ma and v1 330–550 Ma drawn as two curves; values interpolated between published ages, "unavailable" outside
+  each range. Model output, not a proxy record; the model's −12 m at 0 Ma is stated in the panel.
+- 250 Ma: +68 m (v1 unavailable); 400 Ma: +91 m (v1 +94 m). First test wrongly expected v1 at 250 Ma; the app was right.
+- hist.json 14/14, 0 page errors.

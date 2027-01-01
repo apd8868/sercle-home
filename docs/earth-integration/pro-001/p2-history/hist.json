@@ -1,5 +1,5 @@
 {
- "when": "2027-01-01T14:16:07.589Z",
+ "when": "2027-01-01T14:24:14.397Z",
  "kind": "headless simulation",
  "errors": [],
  "res": [
@@ -89,14 +89,28 @@
    }
   },
   {
+   "name": "paleo sea level at 250 Ma: v0 only, v1 (330-550 Ma) unavailable",
+   "ok": true,
+   "info": {
+    "l": "古海平面 · PANALESIS 模型（Franziskakis 等 2025）参考模型",
+    "s": "Paleo sea level at 250 Ma: +68 m eustatic, relative to present · PANALESIS model, Franziskakis et al. 2025, Zenodo 15396265, CC BY 4.0 · interpolated between published ages · model output, not observation",
+    "slx": "At 250 Ma: v0 (blue) +68 m, v1 (purple, 330–550 Ma) unavailable relative to today's level. Model-derived from reconstructed topography and ocean volume, not a proxy record; the model gives −12 m at 0 Ma."
+   }
+  },
+  {
+   "name": "paleo sea level at 400 Ma: both versions",
+   "ok": true,
+   "info": "Paleo sea level at 400 Ma: +91 m (v1 +94 m) eustatic, relative to present · PANALESIS model, Franziskakis et al. 2025, Zenodo 15396265, CC BY 4.0 · interpolated between published ages · model output, not observation"
+  },
+  {
    "name": "data panel: no off-page core layers",
    "ok": true,
-   "info": "Paleoclimate at 250 Ma: global mean surface temperature 32.86 °C (nearest map 250 Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C\nFossils at 250 Ma (±5 Myr, Phanerozoic › Mesozoic › Triassic "
+   "info": "Paleoclimate at 400 Ma: global mean surface temperature 17.34 °C (nearest map 400 Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C\nPaleo sea level at 400 Ma: +91 m (v1 +94 m) eustatic, relativ"
   },
   {
    "name": "data panel: on-page core layers still listed (global events)",
    "ok": true,
-   "info": "USGS · M4.5+ · 24 h · 5 · 14:15:40 UTC\nNASA EONET · 风暴与火山 · 36 · 14:13:40 UTC\nCesium · 三维地球"
+   "info": "USGS · M4.5+ · 24 h · 5 · 14:23:31 UTC\nNASA EONET · 风暴与火山 · 36 · 14:21:31 UTC\nCesium · 三维地球"
   }
  ]
 }

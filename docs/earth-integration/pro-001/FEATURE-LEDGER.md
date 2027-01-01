@@ -260,3 +260,4 @@
 - P2.6a Earth history: 4 eons, 3 eras, ancient continents, reconstructed plate boundaries (GPlates MERDITH2021, CSP + gws.gplates.org); data-panel stale-status fix. Totals: 175 connected, 25 to connect, 10 blocked.
 - P2.6b fossils (PBDB clusters, reconstructed) + diversity and big five extinctions (CSP + paleobiodb.org). Totals: 176 connected, 24 to connect, 10 blocked.
 - P2.6c paleoclimate (Scotese et al. 2021 GMST, computed from maps). Totals: 177 connected, 23 to connect, 10 blocked.
+- P2.6d paleo sea level (PANALESIS, Franziskakis et al. 2025). Totals: 178 connected, 22 to connect, 10 blocked.

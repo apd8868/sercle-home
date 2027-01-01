@@ -126,6 +126,32 @@ async function paleoclimate(){
   stat('Paleoclimate at '+fmt(ma)+': global mean surface temperature '+near[1]+' °C (nearest map '+near[0]+' Ma; today 14.3 °C) · Scotese et al. 2021, Zenodo 8238875, CC BY 4.0 · means computed from the 1° maps · model constrained by proxies, uncertainty several °C');}
  catch(e){window.EarthStatus?.fail('paleoclimate-status','Paleoclimate','paleoclimate.json (Scotese et al. 2021)',e);}
 }
+// Paleo sea level: Franziskakis et al. 2025 PANALESIS eustatic sea level (Zenodo 15396265, CC BY 4.0), model-derived
+// from synthetic palaeotopography; v0 0-545 Ma, v1 330-550 Ma. Linear interpolation between published ages.
+let slP=null,slPanel=null;
+const slData=()=>slP||(slP=fetch('assets/data/earth/paleosealevel.json',{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error('paleosealevel '+r.status);return r.json();}).catch(e=>{slP=null;throw e;}));
+const interp=(S,a)=>{if(a<S[0][0]||a>S[S.length-1][0])return null;for(let i=1;i<S.length;i++)if(a<=S[i][0]){const [a0,v0]=S[i-1],[a1,v1]=S[i];return a1===a0?v0:v0+(v1-v0)*(a-a0)/(a1-a0);}return null;};
+async function sealevel(){
+ const stat=m=>window.EarthStatus?.set('paleosealevel-status',m);
+ if(!window.EarthLayerControl?.isOn('paleosealevel')){slPanel?.remove();slPanel=null;stat('');return;}
+ try{const j=await slData();if(!window.EarthLayerControl?.isOn('paleosealevel'))return;
+  const NS='http://www.w3.org/2000/svg',W=420,H=140,L=40,R=10,T=10,B=22,X=a=>L+(550-a)/550*(W-L-R),lo=-100,hi=400,Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  if(!slPanel){slPanel=document.createElement('section');slPanel.className='prem-panel sl-panel';const h=document.createElement('strong');h.textContent='Eustatic sea level (PANALESIS, Franziskakis et al. 2025)';slPanel.appendChild(h);document.body.appendChild(slPanel);}
+  slPanel.querySelectorAll('svg,p').forEach(e=>e.remove());
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',String(W));s.setAttribute('height',String(H));
+  const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;s.appendChild(e);return e;};
+  for(const v of [0,100,200,300,400])el('text',{x:2,y:Y(v)+3,fill:'#9aa4b2','font-size':10},v+' m');
+  el('line',{x1:L,x2:W-R,y1:Y(0),y2:Y(0),stroke:'#5a6b80','stroke-dasharray':'2 3'});
+  for(const a of [500,400,300,200,100,0])el('text',{x:X(a),y:H-6,fill:'#9aa4b2','font-size':10,'text-anchor':'middle'},a+' Ma');
+  el('polyline',{points:j.v1.map(x=>X(x[0])+','+Y(x[1])).join(' '),fill:'none',stroke:'#c39bff','stroke-width':1.2,'stroke-dasharray':'4 2'});
+  el('polyline',{points:j.v0.map(x=>X(x[0])+','+Y(x[1])).join(' '),fill:'none',stroke:'#5ac8fa','stroke-width':1.8});
+  if(ma<=550)el('line',{x1:X(ma),x2:X(ma),y1:T,y2:H-B,stroke:'#ffd166','stroke-width':2});
+  slPanel.appendChild(s);
+  const a=interp(j.v0,ma),b=interp(j.v1,ma),f=v=>v==null?'unavailable':(v>=0?'+':'')+v.toFixed(0)+' m';
+  const p=document.createElement('p');p.textContent='At '+fmt(ma)+': v0 (blue) '+f(a)+', v1 (purple, 330–550 Ma) '+f(b)+' relative to today\'s level. Model-derived from reconstructed topography and ocean volume, not a proxy record; the model gives −12 m at 0 Ma.';slPanel.appendChild(p);
+  stat('Paleo sea level at '+fmt(ma)+': '+f(a)+(b!=null?' (v1 '+f(b)+')':'')+' eustatic, relative to present · PANALESIS model, Franziskakis et al. 2025, Zenodo 15396265, CC BY 4.0 · interpolated between published ages · model output, not observation');}
+ catch(e){window.EarthStatus?.fail('paleosealevel-status','Paleo sea level','paleosealevel.json (Franziskakis et al. 2025)',e);}
+}
 async function intervals(keys){
  const j=await ics(),L=j.intervals;
  return keys.map(k=>{const name=k.slice(4);const x=L.find(i=>i.name.toLowerCase()===name&&(i.type==='eon'||i.type==='era'));if(!x)return null;
@@ -154,14 +180,14 @@ async function refresh(){
  pn.querySelector('.history-info').textContent=(lab||'')+' · reconstructions: MERDITH2021, 0–1000 Ma';
 }
 function setTime(t){ma=Math.max(0,Math.min(MAX,Math.round(t/5)*5));clearTimeout(timer);
- timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);void paleoclimate();},150);void refresh();}
+ timer=setTimeout(()=>{if(!ctx)return;for(const k of ['paleocoast','paleoplates'])if(window.EarthLayerControl?.isOn(k))void draw(ctx.C,ctx.viewer,k);if(window.EarthLayerControl?.isOn('fossils'))void fossils(ctx.C,ctx.viewer);void paleoclimate();void sealevel();},150);void refresh();}
 let lastIcs='';
 async function sync(C,viewer,on){
  ctx={C,viewer};
  const icsKeys=['ics:hadean','ics:archean','ics:proterozoic','ics:phanerozoic','ics:paleozoic','ics:mesozoic','ics:cenozoic'].filter(on);
- const any=on('paleocoast')||on('paleoplates')||on('fossils')||on('paleoclimate')||icsKeys.length;
+ const any=on('paleocoast')||on('paleoplates')||on('fossils')||on('paleoclimate')||on('paleosealevel')||icsKeys.length;
  showPanel(!!any);
- void paleoclimate();
+ void paleoclimate();void sealevel();
  if(!on('fossils')){drop(viewer,'fossils');divPanel?.remove();divPanel=null;window.EarthStatus?.set('fossils-status','');}else if(!prims.fossils)void fossils(C,viewer);
  for(const k of ['paleocoast','paleoplates']){
   if(!on(k)){drop(viewer,k);window.EarthStatus?.set(k+'-status','');}
